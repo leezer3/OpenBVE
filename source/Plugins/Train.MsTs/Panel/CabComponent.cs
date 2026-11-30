@@ -32,8 +32,12 @@ using OpenBveApi.Textures;
 using System;
 using System.Globalization;
 using System.IO;
+using OpenBveApi.Motor;
 using OpenBveApi.Objects;
 using TrainManager.Car;
+using TrainManager.SteamEngine;
+using OpenBveApi;
+using Path = OpenBveApi.Path;
 
 namespace Train.MsTs
 {
@@ -42,6 +46,8 @@ namespace Train.MsTs
 		private CabComponentType Type = CabComponentType.None;
 		private Texture DaytimeTexture;
 		private Texture NightTimeTexture;
+		private Texture OverlayTexture;
+		private Texture NightTimeOverlayTexture;
 		private PanelSubject panelSubject;
 		private Units Units;
 		private Vector2 Position = new Vector2(0, 0);
@@ -481,7 +487,6 @@ namespace Train.MsTs
 						worldWidth = worldHeight * Plugin.Renderer.Screen.AspectRatio;
 					}
 
-					elementIndex = -1;
 					if (CabviewFileParser.FileName.ToLowerInvariant().EndsWith("scotsman.cvf") && panelSubject == PanelSubject.Boiler_Water && Orientation == 0 && DirIncrease == true)
 					{
 						// MSTS default Scotsman has bug in CVF, causing boiler water gauge to go L-R rather than D-U as intended
@@ -496,7 +501,6 @@ namespace Train.MsTs
 						double y0 = (Position.Y / 240) - 0.5 * worldHeight; // half of reference 480px panel height...
 						double y1 = ((Position.Y + Size.Y) / 240) - 0.5 * worldHeight;
 						double translationTotal = (y1 - y0) * 0.2; // FIXME: why do we need this??
-						double minSizeMultiplier = 1.0;
 						double maxSizeMultiplier = (Size.Y / AreaSize.Y) * 0.9;
 						
 						switch(Style)
@@ -523,8 +527,8 @@ namespace Train.MsTs
 								v.Y += Size.Y - AreaSize.Y;
 								elementIndex = CabviewFileParser.CreateScalableYElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], v, Size, AreaSize, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White, DirIncrease);
 								f = CabviewFileParser.GetStackLanguageFromSubject(currentCar, panelSubject, Units);
-								double s0 = (minSizeMultiplier * Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
-								double s1 = (maxSizeMultiplier - minSizeMultiplier) / (Maximum - Minimum);
+								double s0 = (Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
+								double s1 = (maxSizeMultiplier - 1.0) / (Maximum - Minimum);
 								f += " " + s1.ToString(culture) + " * " + s0.ToString(culture) + " +";
 								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].ScaleYFunction = new FunctionScript(Plugin.CurrentHost, f, false);
 								break;
@@ -539,7 +543,6 @@ namespace Train.MsTs
 						double x0 = (Position.X / 320 - 0.5) * worldWidth; // half of reference 640px panel width...
 						double x1 = ((Position.X + Size.Y) / 320 - 0.5) * worldWidth;
 						double translationTotal = (x1 - x0) * 0.2; // FIXME: why do we need this??
-						double minSizeMultiplier = 1.0;
 						double maxSizeMultiplier = (Size.X / AreaSize.X) * 0.9;
 						switch (Style)
 						{
@@ -557,8 +560,8 @@ namespace Train.MsTs
 								v.X += Size.X - AreaSize.X;
 								elementIndex = CabviewFileParser.CreateScalableYElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], v, Size, AreaSize, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White, DirIncrease);
 								f = CabviewFileParser.GetStackLanguageFromSubject(currentCar, panelSubject, Units);
-								double s0 = (minSizeMultiplier * Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
-								double s1 = (maxSizeMultiplier - minSizeMultiplier) / (Maximum - Minimum);
+								double s0 = (Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
+								double s1 = (maxSizeMultiplier - 1.0) / (Maximum - Minimum);
 								f += " " + s1.ToString(culture) + " * " + s0.ToString(culture) + " +";
 								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].ScaleXFunction = new FunctionScript(Plugin.CurrentHost, f, false);
 								break;
@@ -597,7 +600,17 @@ namespace Train.MsTs
 
 					// create color functions
 					currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].ColorFunction = new CvfAnimation(Plugin.CurrentHost, panelSubject, Units, FrameMappings);
+					break;
+				case CabComponentType.Firebox:
+					Position.X *= rW;
+					Position.Y *= rH;
 
+					Size.X *= rW;
+					Size.Y *= rH;
+					// Approximation for the minute- The overlay texture is a generic coal graphic, and should I think shift in the Y-axis with regards to level in firebox
+					// Unclear as to what the other texture (Fire.ace for the default cabs) does- This is just a pure white block
+					// As a suspicion, something to do with blending more into white at higher fire temperatures...
+					CabviewFileParser.CreateElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], Position, Size, Vector2.Null, componentLayer * CabviewFileParser.StackDistance, PanelPosition, OverlayTexture, NightTimeOverlayTexture, new Color32(255,255,255,150));
 					break;
 			}
 		}
@@ -723,6 +736,52 @@ namespace Train.MsTs
 					else
 					{
 						Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: A texture file was not specified in CabComponent " + Type);
+					}
+					break;
+				case KujuTokenID.FuelCoal:
+				case KujuTokenID.FuelDiesel:
+				case KujuTokenID.FuelWater:
+					s = block.ReadString();
+					if (!string.IsNullOrEmpty(s))
+					{
+						string texturePath = string.Empty;
+						try
+						{
+							texturePath = OpenBveApi.Path.CombineFile(CabviewFileParser.CurrentFolder, s);
+						}
+						catch
+						{
+							Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: The overlay texture path contains invalid characters in CabComponent " + Type);
+						}
+
+						if (!File.Exists(texturePath))
+						{
+							Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: The overlay texture file " + s + " was not found in CabComponent " + Type);
+						}
+						else
+						{
+							Plugin.CurrentHost.RegisterTexture(texturePath, new TextureParameters(null, null), out OverlayTexture, true);
+						}
+
+						try
+						{
+							string fileName = Path.GetFileName(texturePath);
+							string textureDirectory = Path.GetDirectoryName(texturePath);
+							textureDirectory = OpenBveApi.Path.CombineDirectory(textureDirectory, "NIGHT");
+							texturePath = OpenBveApi.Path.CombineFile(textureDirectory, fileName);
+							if (File.Exists(texturePath))
+							{
+								Plugin.CurrentHost.RegisterTexture(texturePath, new TextureParameters(null, null), out NightTimeOverlayTexture, true);
+							}
+						}
+						catch
+						{
+							// ignored
+						}
+					}
+					else
+					{
+						Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: An overlay texture file was not specified in CabComponent " + Type);
 					}
 					break;
 				case KujuTokenID.Position:

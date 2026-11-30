@@ -437,6 +437,12 @@ namespace Train.MsTs
 				}
 				soundFiles.Clear();
 			}
+
+			if (currentCar.HasInteriorView && !string.IsNullOrEmpty(CabViewFile))
+			{
+				CabviewFileParser.ParseCabViewFile(CabViewFile, ref currentCar);
+				CabViewFile = string.Empty;
+			}
 		}
 
 		internal bool ReadWagonData(string fileName, ref string wagonName, bool isEngine, ref CarBase car, ref TrainBase train)
@@ -604,6 +610,8 @@ namespace Train.MsTs
 		internal double ExhaustInitialRate;
 		/// <summary>The rate of particle emissions at maximum power</summary>
 		internal double ExhaustMaxRate;
+
+		private string CabViewFile;
 
 		internal SteamEngineProperties SteamProperties = new SteamEngineProperties();
 
@@ -830,10 +838,10 @@ namespace Train.MsTs
 					{
 						break;
 					}
-					string cabViewFile = OpenBveApi.Path.CombineFile(OpenBveApi.Path.CombineDirectory(Path.GetDirectoryName(fileName), "CABVIEW"), block.ReadString());
-					if (!File.Exists(cabViewFile))
+					CabViewFile = OpenBveApi.Path.CombineFile(OpenBveApi.Path.CombineDirectory(Path.GetDirectoryName(fileName), "CABVIEW"), block.ReadString());
+					if (!File.Exists(CabViewFile))
 					{
-						Plugin.CurrentHost.AddMessage(MessageType.Warning, false, "MSTS Vehicle Parser: Cab view file " + cabViewFile + " was not found");
+						Plugin.CurrentHost.AddMessage(MessageType.Warning, false, "MSTS Vehicle Parser: Cab view file " + CabViewFile + " was not found");
 						return true;
 					}
 					if (car.CarSections.ContainsKey(CarSectionType.Interior))
@@ -841,7 +849,6 @@ namespace Train.MsTs
 						Plugin.CurrentHost.AddMessage(MessageType.Warning, false, "MSTS Vehicle Parser: Vehicle defines a CabView, but an interior is already present.");
 						return true;
 					}
-					CabviewFileParser.ParseCabViewFile(cabViewFile, ref car);
 					car.HasInteriorView = true;
 					break;
 				case KujuTokenID.Inside:

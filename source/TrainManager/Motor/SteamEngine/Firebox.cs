@@ -32,7 +32,7 @@ namespace TrainManager.SteamEngine
 	public class Firebox : AbstractComponent
 	{
 		/// <summary>The maximum fuel level in the firebox</summary>
-		private readonly double MaxFuelLevel;
+		public readonly double MaxFuelLevel;
 		/// <summary>The ideal fuel level in the firebox</summary>
 		private readonly double IdealFuelLevel;
 		/// <summary>The modifier for blast effect</summary>
@@ -157,6 +157,7 @@ namespace TrainManager.SteamEngine
 					{
 						// one shovel per keypress, but use a little randomisation for the mass
 						double fuelAdded = ShovelMass * (TrainManagerBase.currentHost.Random.Next(9, 11) / 10.0);
+						// ReSharper disable once CompareOfFloatsByEqualityOperator
 						if (BurnTime == 1.0)
 						{
 							// instant burn gets to temperature, e.g. oil
