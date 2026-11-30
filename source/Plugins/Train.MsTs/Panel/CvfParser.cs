@@ -337,6 +337,7 @@ namespace Train.MsTs
 		// get stack language from subject
 		internal static string GetStackLanguageFromSubject(CarBase car, PanelSubject subject, Units subjectUnits)
 		{
+			// ReSharper disable StringLiteralTypo
 			// transform subject
 			string Code = string.Empty;
 			switch (subject)
@@ -352,6 +353,7 @@ namespace Train.MsTs
 					switch (subjectUnits)
 					{
 						case Units.PSI:
+							
 							Code = "brakecylinder 0.000145038 *";
 							break;
 						case Units.Inches_Of_Mercury:
@@ -504,7 +506,6 @@ namespace Train.MsTs
 					break;
 				case PanelSubject.Tender_Water:
 					// Tender_Water (or tanks) returns a value in gallons / liters
-					Code = car.Index + " tenderwaterindex";
 					switch (subjectUnits)
 					{
 						case Units.Gallons:
@@ -571,6 +572,7 @@ namespace Train.MsTs
 					break;
 			}
 			return Code;
+			// ReSharper restore StringLiteralTypo
 		}
 
 		internal static int CreateElement(ref ElementsGroup Group, Vector2 TopLeft, Vector2 Size, Vector2 RelativeRotationCenter, double Distance, Vector3 Driver, Texture DaytimeTexture, Texture NightTimeTexture, Color32 Color, bool AddStateToLastElement = false)
