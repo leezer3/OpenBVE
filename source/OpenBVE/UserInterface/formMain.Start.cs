@@ -738,7 +738,7 @@ namespace OpenBve
 									{
 										ListViewItem Item = listView.Items.Add(folderName);
 										Item.ImageKey = @"folder";
-										if (checkDirectories)
+										if (checkDirectories == false)
 										{
 											string File = Path.CombineFile(Folders[i], "train.dat");
 											
