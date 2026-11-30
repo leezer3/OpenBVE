@@ -35,6 +35,10 @@ namespace Train.MsTs
 		internal double IdealFireMass = 770;
 		/// <summary>The mass of one shovel of coal in kg</summary>
 		internal double ShovelCoalMass = 0.5;
+		/// <summary>The maximum possible firing rate in kg/hr</summary>
+		internal double MaxPossibleFiringRate;
+		/// <summary>The maximum constant firing rate in kg/hr</summary>
+		internal double MaxConstantFiringRate;
 		/// <summary>The starting fire temperature in C</summary>
 		internal double StartingFireTemp = 500;
 		/// <summary>The starting fire mass in kg</summary>

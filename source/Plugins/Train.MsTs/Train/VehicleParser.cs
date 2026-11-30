@@ -1487,6 +1487,12 @@ namespace Train.MsTs
 				case KujuTokenID.ShovelCoalMass:
 					SteamProperties.Firebox.ShovelCoalMass = block.ReadSingle(UnitOfWeight.Kilograms);
 					break;
+				case KujuTokenID.SteamFiremanMaxPossibleFiringRate:
+					SteamProperties.Firebox.MaxPossibleFiringRate = block.ReadSingle(UnitOfWeight.Kilograms, UnitOfWeight.Pounds);
+					break;
+				case KujuTokenID.SteamFiremanMaxConstantFiringRate:
+					SteamProperties.Firebox.MaxConstantFiringRate = block.ReadSingle(UnitOfWeight.Kilograms, UnitOfWeight.Pounds);
+					break;
 				case KujuTokenID.BlastExponent:
 					SteamProperties.Firebox.BlastExponent = block.ReadSingle();
 					break;
@@ -1523,6 +1529,7 @@ namespace Train.MsTs
 					break;
 				case KujuTokenID.SteamBlowerMaxSteamUsageRate:
 					// actually in lbs / hr but with no mass unit
+					// may well have been broken in MSTS...
 					SteamProperties.BlowerSteamUsage = block.ReadSingle(UnitOfWeight.Pounds) / 3600; 
 					break;
 				case KujuTokenID.SteamBlowerEffectExponent:
