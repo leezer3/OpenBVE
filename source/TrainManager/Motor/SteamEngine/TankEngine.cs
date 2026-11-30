@@ -97,8 +97,6 @@ namespace TrainManager.SteamEngine
 
 		}
 
-		// TODO: PLACEHOLDER VALUES
-
 		public override double CurrentPower
 		{
 			get
@@ -109,7 +107,7 @@ namespace TrainManager.SteamEngine
 					return BaseCar.CurrentSpeed == 0 ? 0 : 1;
 				}
 
-				double power = 0;
+				double power;
 				if (BaseCar.baseTrain.Handles.Power is VariableHandle variableHandle)
 				{
 					power = variableHandle.GetPowerModifier;

@@ -2439,7 +2439,7 @@ namespace OpenBve {
 							if (j < 0) j += Train.Cars.Length;
 							if (j >= 0 & j < Train.Cars.Length)
 							{
-								if ((Train.Cars[j].TractionModel is TenderEngine || Train.Cars[j].TractionModel is TankEngine) && Train.Cars[j].TractionModel.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler b))
+								if (Train.Cars[j].TractionModel.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler b))
 								{
 									Function.Stack[s - 1] = b.CurrentPressure;
 								}
@@ -2461,9 +2461,31 @@ namespace OpenBve {
 							if (j < 0) j += Train.Cars.Length;
 							if (j >= 0 & j < Train.Cars.Length)
 							{
-								if ((Train.Cars[j].TractionModel is TenderEngine || Train.Cars[j].TractionModel is TankEngine) && Train.Cars[j].TractionModel.Components.TryGetTypedValue(EngineComponent.CylinderChest, out CylinderChest cc))
+								if (Train.Cars[j].TractionModel.Components.TryGetTypedValue(EngineComponent.CylinderChest, out CylinderChest cc))
 								{
 									Function.Stack[s - 1] = cc.CurrentPressure;
+								}
+							}
+							else
+							{
+								Function.Stack[s - 1] = 0.0;
+							}
+						}
+						else
+						{
+							Function.Stack[s - 1] = 0.0;
+						}
+						break;
+					case Instructions.FireLevelOfCar:
+						if (Train != null)
+						{
+							int j = (int)Math.Round(Function.Stack[s - 1]);
+							if (j < 0) j += Train.Cars.Length;
+							if (j >= 0 & j < Train.Cars.Length)
+							{
+								if (Train.Cars[j].TractionModel.Components.TryGetTypedValue(EngineComponent.Firebox, out Firebox f))
+								{
+									Function.Stack[s - 1] = f.FuelLevel;
 								}
 							}
 							else

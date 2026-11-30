@@ -567,6 +567,9 @@ namespace Train.MsTs
 				case PanelSubject.Steamheat_Pressure:
 					Code = "0";
 					break;
+				case PanelSubject.Firebox:
+					Code = car.Index + " firelevelindex";
+					break;
 				default:
 					Code = "0";
 					break;
