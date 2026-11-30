@@ -58,12 +58,12 @@ namespace TrainManager.SteamEngine
 			CylinderVolume = (Math.PI * (Diameter / 2) * StrokeLength) * totalNumber;
 		}
 
-		public CylinderChest(TractionModel engine, double diameter, double strokeLength, double volume) : base(engine)
+		public CylinderChest(TractionModel engine, double diameter, double strokeLength, double volume, int totalNumber) : base(engine)
 		{
 			Diameter = diameter;
 			StrokeLength = strokeLength;
-			TotalNumber = 1;
-			CylinderVolume = volume;
+			TotalNumber = totalNumber;
+			CylinderVolume = volume * totalNumber;
 		}
 
 		public override void Update(double timeElapsed)
@@ -143,7 +143,6 @@ namespace TrainManager.SteamEngine
 
 				boiler.CurrentSteamMass -= SteamMassFlow;
 			}
-			
 		}
 	}
 }

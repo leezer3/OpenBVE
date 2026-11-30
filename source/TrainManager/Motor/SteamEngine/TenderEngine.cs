@@ -57,7 +57,7 @@ namespace TrainManager.SteamEngine
 
 			if (Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler b))
 			{
-				Message[messageIdx++] = "Boiler Pressure: " + Math.Round(b.CurrentPressure, 2) + " psi, Water Level: " + Math.Round(b.WaterLevel * 100, 2) + "l";
+				Message[messageIdx++] = "Boiler Pressure: " + Math.Round(b.CurrentPressure, 2) + " psi, Water Level: " + Math.Round(b.WaterLevel, 2) + "l";
 				Message[messageIdx++] = "Current Steam Mass: " + Math.Round(b.CurrentSteamMass, 2) + " kg";
 				Message[messageIdx++] = "Steam Generation Rate: " + Math.Round(b.MaxOutput, 2) + " kg/s";
 
@@ -115,8 +115,7 @@ namespace TrainManager.SteamEngine
 					}
 				}
 
-				//Message[0] = @"Power " + power;
-				return (double)BaseCar.baseTrain.Handles.Power.Actual / BaseCar.baseTrain.Handles.Power.MaximumDriverNotch;
+				return power;
 			}
 		}
 

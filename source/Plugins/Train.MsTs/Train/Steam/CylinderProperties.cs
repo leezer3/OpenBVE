@@ -51,7 +51,7 @@ namespace Train.MsTs
 			// ReSharper disable once CompareOfFloatsByEqualityOperator
 			if (Volume != -1)
 			{
-				model.Components.Add(EngineComponent.CylinderChest, new CylinderChest(model, Diameter, StrokeLength, Volume));
+				model.Components.Add(EngineComponent.CylinderChest, new CylinderChest(model, Diameter, StrokeLength, Volume, TotalNumber));
 			}
 			else
 			{

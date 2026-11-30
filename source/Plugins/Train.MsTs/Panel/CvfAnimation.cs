@@ -83,6 +83,7 @@ namespace Train.MsTs
 			Minimum = 0;
 			Maximum = FrameMapping.Length;
 			Digit = -1;
+			UnitConversionFactor = 1.0;
 		}
 
 		internal CvfAnimation(HostInterface host, PanelSubject subject, Units unit, int digit)
@@ -100,6 +101,9 @@ namespace Train.MsTs
 				case Units.PSI:
 					UnitConversionFactor = 0.000145038;
 					break;
+				default:
+					UnitConversionFactor = 1.0;
+					break;
 			}
 			Digit = digit;
 		}
@@ -115,6 +119,9 @@ namespace Train.MsTs
 					break;
 				case Units.Kilometers_Per_Hour:
 					UnitConversionFactor = 3.6;
+					break;
+				default:
+					UnitConversionFactor = 1.0;
 					break;
 			}
 

@@ -20,6 +20,7 @@
 //(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+using System;
 using OpenBveApi;
 using OpenBveApi.Motor;
 using TrainManager.Motor;
@@ -42,6 +43,8 @@ namespace TrainManager.SteamEngine
 		/// <summary>The total internal boiler volume</summary>
 		/// <remarks>150 cubic feet</remarks>
 		public const double Volume = 4247.53;
+		/// <summary>The ideal water level in the boiler</summary>
+		public const double IdealWaterLevel = 2548.518;
 
 		public Boiler(TractionModel engine, double length, double maxPressure, double maxOutput, double startingWaterLevel, double startingPressure) : base(engine)
 		{
@@ -68,7 +71,10 @@ namespace TrainManager.SteamEngine
 				return;
 			}
 			
-			double steamConverted = MaxOutput * firebox.HeatOutput * timeElapsed;
+			// optimal boiler water level for steam production is approx 60%
+			// use the Max as otherwise water level exactly at ideal produces division by zero
+			double waterLevelMultiplier = 1.0 - Math.Max(1.0, Math.Abs(WaterLevel - IdealWaterLevel)) / IdealWaterLevel;
+			double steamConverted = MaxOutput * firebox.HeatOutput * timeElapsed * waterLevelMultiplier;
 			// NOTE: MSTS steam simulation bug- boiler volume fixed at 150 cubic feet (See 'Manual 2.0e.doc')
 			// for the minute, we'll run with that as this is the most likely to produce 'expected' results
 			CurrentSteamMass += steamConverted;
