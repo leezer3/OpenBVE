@@ -738,6 +738,8 @@ namespace OpenBveApi.Objects
 				{
 					color = (int)ColorFunction.ExecuteScript(Train, CarIndex, Position, TrackPosition, SectionIndex, IsPartOfTrain, TimeElapsed, CurrentState);
 				}
+
+				color = System.Math.Min(Colors.Length - 1, color);
 				internalObject.Prototype.Mesh.Materials[0].Color = Colors[color];
 			}
 			// visibility changed
