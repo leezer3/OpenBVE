@@ -725,7 +725,8 @@ namespace OpenBve
 						string[] Files = Directory.GetFiles(selectedFolder);
 						Array.Sort(Folders);
 						Array.Sort(Files);
-						bool checkDirectories = selectedFolder.StartsWith(Program.FileSystem.MSTSDirectory);
+						bool checkDirectories = !string.IsNullOrEmpty(Program.FileSystem.MSTSDirectory) &&
+						                        selectedFolder.StartsWith(Program.FileSystem.MSTSDirectory, StringComparison.OrdinalIgnoreCase);
 						for (int i = 0; i < Folders.Length; i++)
 						{
 							try
