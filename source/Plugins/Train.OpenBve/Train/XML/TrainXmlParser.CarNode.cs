@@ -33,7 +33,6 @@ using OpenBveApi.Math;
 using OpenBveApi.Motor;
 using OpenBveApi.Objects;
 using OpenBveApi.Textures;
-using OpenBveApi.World;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,7 +49,7 @@ using TrainManager.Trains;
 
 namespace Train.OpenBve
 {
-	partial class TrainXmlParser
+	internal partial class TrainXmlParser
 	{
 		private void ParseCarBlock(Block<TrainXMLSection, TrainXMLKey> block, int Car, ref TrainBase Train, ref UnifiedObject[] CarObjects, ref UnifiedObject[] BogieObjects, ref bool visibleFromInterior)
 		{
@@ -159,7 +158,7 @@ namespace Train.OpenBve
 						throw new System.IO.InvalidDataException();
 					}
 					List<XElement> DocumentElements = CurrentXML.Root.Elements("PanelAnimated").ToList();
-					if (DocumentElements != null && DocumentElements.Count != 0)
+					if (DocumentElements.Count != 0)
 					{
 						string t = Train.TrainFolder;
 						Train.TrainFolder = currentXMLPath;
@@ -171,7 +170,7 @@ namespace Train.OpenBve
 						}
 					}
 					DocumentElements = CurrentXML.Root.Elements("Panel").ToList();
-					if (DocumentElements != null && DocumentElements.Count != 0)
+					if (DocumentElements.Count != 0)
 					{
 						string t = Train.TrainFolder;
 						Train.TrainFolder = currentXMLPath;

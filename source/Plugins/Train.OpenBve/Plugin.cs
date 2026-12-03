@@ -107,7 +107,7 @@ namespace Train.OpenBve
 			}
 		}
 
-		private static readonly string[] BlockedDirectories = new[]
+		private static readonly string[] BlockedDirectories = 
 		{
 			"Application Data",
 			"Documents and Settings",

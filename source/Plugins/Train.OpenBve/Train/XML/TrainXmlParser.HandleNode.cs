@@ -30,7 +30,7 @@ using TrainManager.Trains;
 
 namespace Train.OpenBve
 {
-	partial class TrainXmlParser
+	internal partial class TrainXmlParser
 	{
 		private void ParseHandleBlock(Block<TrainXMLSection, TrainXMLKey> block, ref AbstractHandle Handle, int Car, TrainBase Train)
 		{

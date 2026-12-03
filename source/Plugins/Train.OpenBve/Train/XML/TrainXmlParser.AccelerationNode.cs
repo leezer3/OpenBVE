@@ -29,7 +29,7 @@ using TrainManager.Power;
 
 namespace Train.OpenBve
 {
-	partial class TrainXmlParser
+	internal partial class TrainXmlParser
 	{
 		private AccelerationCurve[] ParseAccelerationBlock(Block<TrainXMLSection, TrainXMLKey> block)
 		{

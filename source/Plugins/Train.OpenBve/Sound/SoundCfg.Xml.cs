@@ -11,7 +11,6 @@ using System.Collections.Generic;
 using TrainManager.BrakeSystems;
 using TrainManager.Car;
 using TrainManager.Car.Systems;
-using TrainManager.Handles;
 using TrainManager.Motor;
 using TrainManager.SafetySystems;
 using TrainManager.Trains;
@@ -24,7 +23,7 @@ namespace Train.OpenBve
 
 		internal SoundXmlParser(Plugin plugin)
 		{
-			this.Plugin = plugin;
+			Plugin = plugin;
 		}
 
 		internal bool ParseTrain(string fileName, TrainBase train)
@@ -317,7 +316,6 @@ namespace Train.OpenBve
 						while (subBlock.RemainingSubBlocks > 0)
 						{
 							Block<SoundXMLSection, SoundXMLKey> reverserSubBlock = subBlock.ReadNextBlock();
-							ReverserHandle rH = Train.Handles.Reverser as ReverserHandle;
 							switch (reverserSubBlock.Key)
 							{
 								case SoundXMLSection.On:
@@ -645,7 +643,7 @@ namespace Train.OpenBve
 		/// <param name="Radius">The default radius of the sound (May be overriden by any block)</param>
 		private void ParseArrayBlock(Block<SoundXMLSection, SoundXMLKey> block, out CarSound[] Sounds, Vector3 Position, double Radius)
 		{
-			Sounds = new CarSound[0];
+			Sounds = Array.Empty<CarSound>();
 			while (block.RemainingSubBlocks > 0)
 			{
 				Block<SoundXMLSection, SoundXMLKey> subBlock = block.ReadNextBlock();

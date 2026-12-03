@@ -50,6 +50,6 @@ namespace Train.OpenBve
 		Image = 22,
 		画像 = 22,
 		Width = 23,
-		幅 = 23,
+		幅 = 23
 	}
 }

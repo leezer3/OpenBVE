@@ -30,11 +30,11 @@ using TrainManager.Trains;
 
 namespace Train.OpenBve
 {
-	partial class TrainXmlParser
+	internal partial class TrainXmlParser
 	{
 		private void ParseBrakeBlock(Block<TrainXMLSection, TrainXMLKey> block, int carIndex, ref TrainBase Train)
 		{
-			double compressorRate = 5000.0, compressorMinimumPressure = 690000.0, compressorMaximumPressure = 780000.0, compressorRestartPressure = 690000.0; ;
+			double compressorRate = 5000.0, compressorMinimumPressure = 690000.0, compressorMaximumPressure = 780000.0, compressorRestartPressure = 690000.0;
 			double auxiliaryReservoirChargeRate = 200000.0;
 			double equalizingReservoirChargeRate = 200000.0, equalizingReservoirServiceRate = 50000.0, equalizingReservoirEmergencyRate = 250000.0;
 			double brakePipeNormalPressure = 0.0, brakePipeChargeRate = 10000000.0, brakePipeServiceRate = 1500000.0, brakePipeEmergencyRate = 5000000.0;

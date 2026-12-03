@@ -20,6 +20,6 @@ namespace Train.OpenBve
 		Watch = 7,
 		時計 = 7,
 		BrakeIndicator = 8,
-		ハンドルの段表示 = 8,
+		ハンドルの段表示 = 8
 	}
 }

@@ -120,7 +120,7 @@ namespace Train.OpenBve
 						double UnitFactor = 1000;
 						
 
-						if (Type != 0 & Type != 1)
+						if (Type != 0 && Type != 1)
 						{
 							Plugin.CurrentHost.AddMessage(MessageType.Error, false, "Type must be either 0 or 1 in " + Block.Key + " in " + fileName);
 							Type = 0;
@@ -308,7 +308,7 @@ namespace Train.OpenBve
 						
 						Block.GetValue(PanelKey.Type, out Type);
 
-						if (Type != 0 & Type != 1)
+						if (Type != 0 && Type != 1)
 						{
 							Plugin.CurrentHost.AddMessage(MessageType.Error, false, "Type must be either 0 or 1 in " + Block.Key + " in " + fileName);
 							Type = 0;
@@ -356,7 +356,7 @@ namespace Train.OpenBve
 						{
 							// atc
 							Plugin.CurrentHost.QueryTextureDimensions(ATCPath, out var atcWidth, out var atcHeight);
-							if (atcWidth > 0 & atcHeight > 0)
+							if (atcWidth > 0 && atcHeight > 0)
 							{
 								int n = atcWidth / atcHeight;
 								int k = -1;
@@ -528,23 +528,23 @@ namespace Train.OpenBve
 							}
 						}
 
-						if (Units < 0 | Units > 2)
+						if (Units < 0 || Units > 2)
 						{
 							Plugin.CurrentHost.AddMessage(MessageType.Error, false, "Value must be between 0 and 2 in " + Block.Key + " in " + fileName);
 							Units = 0;
 						}
 
-						if (Units == 1)
+						switch (Units)
 						{
-							UnitFactor = 2.2369362920544;
-						}
-						else if (Units == 2)
-						{
-							UnitFactor = 1.0;
-						}
-						else
-						{
-							UnitFactor = 3.6;
+							case 1:
+								UnitFactor = 2.2369362920544;
+								break;
+							case 2:
+								UnitFactor = 1.0;
+								break;
+							default:
+								UnitFactor = 3.6;
+								break;
 						}
 
 						if (Size.X <= 0)
@@ -560,7 +560,7 @@ namespace Train.OpenBve
 						}
 
 						Plugin.CurrentHost.QueryTextureDimensions(digitalNumber, out var digitalNumberWidth, out var digitalNumberHeight);
-						if (digitalNumberWidth > 0 & digitalNumberHeight > 0)
+						if (digitalNumberWidth > 0 && digitalNumberHeight > 0)
 						{
 							//Generate an error message rather than crashing if the clip region is invalid
 							if (Size.X > digitalNumberWidth)
@@ -708,7 +708,7 @@ namespace Train.OpenBve
 						}
 
 						Plugin.CurrentHost.QueryTextureDimensions(brakeIndicatorPath, out var w, out var h);
-						if (w > 0 & h > 0)
+						if (w > 0 && h > 0)
 						{
 							int n = w / indicatorWidth;
 							int k = -1;

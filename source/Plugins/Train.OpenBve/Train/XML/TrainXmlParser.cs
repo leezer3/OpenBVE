@@ -35,7 +35,7 @@ using Path = OpenBveApi.Path;
 
 namespace Train.OpenBve
 {
-	partial class TrainXmlParser
+	internal partial class TrainXmlParser
 	{
 		private readonly Plugin Plugin;
 

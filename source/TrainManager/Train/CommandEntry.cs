@@ -9,5 +9,10 @@ namespace TrainManager.Trains
 		public Translations.Command Command;
 		/// <summary>The option to supply to the command</summary>
 		public int Option;
+
+		public CommandEntry(Translations.Command command)
+		{
+			Command = command;
+		}
 	}
 }

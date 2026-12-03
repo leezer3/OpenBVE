@@ -10,7 +10,7 @@ using TrainManager.Motor;
 
 namespace Train.OpenBve
 {
-	class Bve5MotorSoundTableParser
+	internal class Bve5MotorSoundTableParser
 	{
 		/// <summary>Parses a set of BVE5 motor sound tables</summary>
 		/// <param name="car">The car</param>

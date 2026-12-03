@@ -30,11 +30,11 @@ namespace Train.OpenBve
 		/// <remarks>EyeDistance is required to be 1.0 by UpdateCarSectionElement and by UpdateCameraRestriction, thus cannot be easily changed.</remarks>
 		private const double EyeDistance = 1.0;
 
-		double PanelResolution = 1024.0;
-		double PanelLeft = 0.0, PanelRight = 1024.0;
-		double PanelTop = 0.0, PanelBottom = 1024.0;
-		Vector2 PanelCenter = new Vector2(0, 512);
-		Vector2 PanelOrigin = new Vector2(0, 512);
+		private double PanelResolution = 1024.0;
+		private double PanelLeft = 0.0, PanelRight = 1024.0;
+		private double PanelTop = 0.0, PanelBottom = 1024.0;
+		private Vector2 PanelCenter = new Vector2(0, 512);
+		private Vector2 PanelOrigin = new Vector2(0, 512);
 		
 		private string trainName;
 
@@ -205,7 +205,7 @@ namespace Train.OpenBve
 							}
 							double ox = Origin.X / tday.Width;
 							double oy = Origin.Y / tday.Height;
-							double n = Radius == 0.0 | Origin.Y == 0.0 ? 1.0 : Radius / Origin.Y;
+							double n = Radius == 0.0 || Origin.Y == 0.0 ? 1.0 : Radius / Origin.Y;
 							double nx = n * tday.Width;
 							double ny = n * tday.Height;
 							int j = CreateElement(ref Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], Location.X - ox * nx, Location.Y - oy * ny, nx, ny, new Vector2(ox, oy), Layer * StackDistance, PanelResolution, PanelBottom, PanelCenter, Car.Driver, tday, tnight, Color);
@@ -232,7 +232,7 @@ namespace Train.OpenBve
 							double a0 = (InitialAngle * Maximum - LastAngle * Minimum) / (Maximum - Minimum);
 							double a1 = (LastAngle - InitialAngle) / (Maximum - Minimum);
 							f += " " + a1.ToString(Culture) + " * " + a0.ToString(Culture) + " +";
-							if (NaturalFrequency >= 0.0 & DampingRatio >= 0.0)
+							if (NaturalFrequency >= 0.0 && DampingRatio >= 0.0)
 							{
 								Car.CarSections[CarSectionType.Interior].Groups[GroupIndex].Elements[j].RotateZDamping = new Damping(NaturalFrequency, DampingRatio);
 							}
@@ -306,7 +306,7 @@ namespace Train.OpenBve
 							Block.GetVector2(Panel2Key.Location, ',', out Vector2 Location);
 							Block.GetValue(Panel2Key.Interval, out int Interval);							
 							Plugin.CurrentHost.QueryTextureDimensions(DaytimeImage, out var wday, out var hday);
-							if (wday > 0 & hday > 0)
+							if (wday > 0 && hday > 0)
 							{
 								int numFrames = hday / Interval;
 								if (Plugin.CurrentOptions.EnableBveTsHacks)
@@ -415,20 +415,20 @@ namespace Train.OpenBve
 									{
 										if (Subject == Panel2Subject.Power)
 										{
-											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y), new Vector2(wday, Interval / 2.0), GroupIndex - 1, new int[0], new[] { new CommandEntry { Command = Translations.Command.PowerDecrease } }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
-											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y + Interval / 2.0), new Vector2(wday, Interval / 2.0), GroupIndex - 1, new int[0], new[] { new CommandEntry { Command = Translations.Command.PowerIncrease } }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
+											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y), new Vector2(wday, Interval / 2.0), GroupIndex - 1, Array.Empty<int>(), new[] { new CommandEntry(Translations.Command.PowerDecrease) }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
+											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y + Interval / 2.0), new Vector2(wday, Interval / 2.0), GroupIndex - 1, Array.Empty<int>(), new[] { new CommandEntry (Translations.Command.PowerIncrease) }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
 										}
 
 										if (Subject == Panel2Subject.Brake)
 										{
-											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y), new Vector2(wday, Interval / 2.0), GroupIndex - 1, new int[0], new[] { new CommandEntry { Command = Translations.Command.BrakeIncrease } }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
-											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y + Interval / 2.0), new Vector2(wday, Interval / 2.0), GroupIndex - 1, new int[0], new[] { new CommandEntry { Command = Translations.Command.BrakeDecrease } }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
+											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y), new Vector2(wday, Interval / 2.0), GroupIndex - 1, Array.Empty<int>(), new[] { new CommandEntry (Translations.Command.BrakeIncrease) }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
+											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y + Interval / 2.0), new Vector2(wday, Interval / 2.0), GroupIndex - 1, Array.Empty<int>(), new[] { new CommandEntry (Translations.Command.BrakeDecrease) }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
 										}
 
 										if (Subject == Panel2Subject.Reverser)
 										{
-											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y), new Vector2(wday, Interval / 2.0), GroupIndex - 1, new int[0], new[] { new CommandEntry { Command = Translations.Command.ReverserForward } }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
-											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y + Interval / 2.0), new Vector2(wday, Interval / 2.0), GroupIndex - 1, new int[0], new[] { new CommandEntry { Command = Translations.Command.ReverserBackward } }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
+											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y), new Vector2(wday, Interval / 2.0), GroupIndex - 1, Array.Empty<int>(), new[] { new CommandEntry (Translations.Command.ReverserForward) }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
+											Plugin.PanelXmlParser.CreateTouchElement(Car.CarSections[CarSectionType.Interior].Groups[GroupIndex], new Vector2(Location.X, Location.Y + Interval / 2.0), new Vector2(wday, Interval / 2.0), GroupIndex - 1, Array.Empty<int>(), new[] { new CommandEntry (Translations.Command.ReverserBackward) }, new Vector2(0.5, 0.5), 0, PanelResolution, PanelBottom, PanelCenter, Car.Driver);
 										}
 									}
 								}

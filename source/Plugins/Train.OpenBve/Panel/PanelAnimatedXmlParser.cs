@@ -16,7 +16,7 @@ using Path = OpenBveApi.Path;
 
 namespace Train.OpenBve
 {
-	class PanelAnimatedXmlParser
+	internal class PanelAnimatedXmlParser
 	{
 
 		internal Plugin Plugin;
@@ -87,7 +87,7 @@ namespace Train.OpenBve
 					int JumpScreen = GroupIndex - 1;
 					List<int> SoundIndices = new List<int>();
 					List<CommandEntry> CommandEntries = new List<CommandEntry>();
-					CommandEntry CommandEntry = new CommandEntry();
+					CommandEntry CommandEntry = new CommandEntry(Translations.Command.None);
 					Bitmap cursorTexture = null;
 					panelAnimatedBlock.TryGetVector3(Panel2Key.Position, ',', ref Position);
 					panelAnimatedBlock.TryGetVector3(Panel2Key.Size, ',', ref Size);
@@ -201,8 +201,7 @@ namespace Train.OpenBve
 
 				if (commandEntryBlock.GetEnumValue(Panel2Key.Name, out Translations.Command command))
 				{
-					CommandEntry entry = new CommandEntry();
-					entry.Command = command;
+					CommandEntry entry = new CommandEntry(command);
 					commandEntriesBlock.GetValue(Panel2Key.Option, out entry.Option);
 					entries.Add(entry);
 				}
@@ -238,7 +237,7 @@ namespace Train.OpenBve
 			Object.Dynamic = true;
 			if (Group.TouchElements == null)
 			{
-				Group.TouchElements = new TouchElement[0];
+				Group.TouchElements = Array.Empty<TouchElement>();
 			}
 			int n = Group.TouchElements.Length;
 			int m = Plugin.CurrentControls.Length;

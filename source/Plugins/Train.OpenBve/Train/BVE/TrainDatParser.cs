@@ -601,7 +601,7 @@ namespace Train.OpenBve
 								{
 									case 0:
 										b = (int) Math.Round(a);
-										if (b >= 0 & b <= 2)
+										if (b >= 0 && b <= 2)
 										{
 											trainBrakeType = (BrakeSystemType) b;
 										}
@@ -613,7 +613,7 @@ namespace Train.OpenBve
 										break;
 									case 1:
 										b = (int) Math.Round(a);
-										if (b >= 0 & b <= 2)
+										if (b >= 0 && b <= 2)
 										{
 											ElectropneumaticType = (EletropneumaticBrakeType) b;
 										}
@@ -918,7 +918,7 @@ namespace Train.OpenBve
 										}
 										break;
 									case 1:
-										if (a == 1.0 | a == 2.0) {
+										if (a == 1.0 || a == 2.0) {
 											Train.Specs.DefaultSafetySystems |= DefaultSafetySystems.Atc;
 										}
 										break;
@@ -946,7 +946,7 @@ namespace Train.OpenBve
 									case 7:
 										{
 											int b = (int)Math.Round(a);
-											if (b >= 0 & b <= 2) {
+											if (b >= 0 && b <= 2) {
 												passAlarm = (PassAlarmType)b;
 											} else {
 												Plugin.CurrentHost.AddMessage(MessageType.Error, false, "PassAlarm is invalid" + At(i + 1, FileName));
@@ -955,7 +955,7 @@ namespace Train.OpenBve
 									case 8:
 										{
 											int b = (int)Math.Round(a);
-											if (b >= 0 & b <= 2) {
+											if (b >= 0 && b <= 2) {
 												Train.Specs.DoorOpenMode = (DoorMode)b;
 											} else {
 												Plugin.CurrentHost.AddMessage(MessageType.Error, false, "DoorOpenMode is invalid" + At(i + 1, FileName));
@@ -964,7 +964,7 @@ namespace Train.OpenBve
 									case 9:
 										{
 											int b = (int)Math.Round(a);
-											if (b >= 0 & b <= 2) {
+											if (b >= 0 && b <= 2) {
 												Train.Specs.DoorCloseMode = (DoorMode)b;
 											} else {
 												Plugin.CurrentHost.AddMessage(MessageType.Error, false, "DoorCloseMode is invalid" + At(i + 1, FileName));
@@ -1048,7 +1048,7 @@ namespace Train.OpenBve
 				}
 			}
 			
-			if (TrailerCars > 0 & TrailerCarMass <= 0.0) {
+			if (TrailerCars > 0 && TrailerCarMass <= 0.0) {
 				if (currentFormat < TrainDatFormats.openBVE && Plugin.CurrentOptions.EnableBveTsHacks && TrailerCars == 1 && TrailerCarMass == 0)
 				{
 					/*
@@ -1129,7 +1129,7 @@ namespace Train.OpenBve
 			}
 			double DistanceBetweenTheCars = 0.3;
 			
-			if (DriverCar < 0 | DriverCar >= Cars) {
+			if (DriverCar < 0 || DriverCar >= Cars) {
 				Plugin.CurrentHost.AddMessage(MessageType.Error, false, "DriverCar must point to an existing car in " + FileName);
 				DriverCar = 0;
 
@@ -1144,7 +1144,7 @@ namespace Train.OpenBve
 						OperatingPressure = MainReservoirMinimumPressure;
 					}
 				} else {
-					if (BrakeCylinderEmergencyMaximumPressure < 480000.0 & MainReservoirMinimumPressure > 500000.0) {
+					if (BrakeCylinderEmergencyMaximumPressure < 480000.0 && MainReservoirMinimumPressure > 500000.0) {
 						OperatingPressure = 490000.0;
 					} else {
 						OperatingPressure = BrakeCylinderEmergencyMaximumPressure + 0.75 * (MainReservoirMinimumPressure - BrakeCylinderEmergencyMaximumPressure);
@@ -1201,13 +1201,13 @@ namespace Train.OpenBve
 
 			// assign motor cars
 			if (MotorCars == 1) {
-				if (FrontCarIsMotorCar | TrailerCars == 0) {
+				if (FrontCarIsMotorCar || TrailerCars == 0) {
 					motorCars[0] = true;
 				} else {
 					motorCars[Cars - 1] = true;
 				}
 			} else if (MotorCars == 2) {
-				if (FrontCarIsMotorCar | TrailerCars == 0) {
+				if (FrontCarIsMotorCar || TrailerCars == 0) {
 					motorCars[0] = true;
 					motorCars[Cars - 1] = true;
 				} else if (TrailerCars == 1) {
@@ -1253,7 +1253,7 @@ namespace Train.OpenBve
 			for (int i = 0; i < Cars; i++) {
 				AccelerationCurve[] DecelerationCurves = 
 				{
-					new BveDecelerationCurve(BrakeDeceleration), 
+					new BveDecelerationCurve(BrakeDeceleration)
 				};
 				if (i == Train.DriverCar && Train.Handles.HasLocoBrake)
 				{
@@ -1329,7 +1329,7 @@ namespace Train.OpenBve
 				Train.Cars[i].CarBrake.JerkDown = JerkBrakeDown;
 				Train.Cars[i].CarBrake.Initialize(Plugin.CurrentOptions.TrainStart);
 			}
-			if (Train.Handles.HasHoldBrake & Train.Handles.Brake.MaximumNotch > 1) {
+			if (Train.Handles.HasHoldBrake && Train.Handles.Brake.MaximumNotch > 1) {
 				Train.Handles.Brake.MaximumNotch--;
 			}
 			// apply train attributes

@@ -330,7 +330,7 @@ namespace Train.OpenBve
 							int JumpScreen = GroupIndex - 1;
 							List<int> SoundIndices = new List<int>();
 							List<CommandEntry> CommandEntries = new List<CommandEntry>();
-							CommandEntry CommandEntry = new CommandEntry();
+							CommandEntry CommandEntry = new CommandEntry(Translations.Command.None);
 							Bitmap cursorTexture = null;
 							int Layer = 0;
 
@@ -663,13 +663,13 @@ namespace Train.OpenBve
 										}
 										break;
 									case Panel2Key.Backstop:
-										if (Value.Length != 0 && Value.ToLowerInvariant() == "true" || Value == "1")
+										if (Value.ToLowerInvariant() == "true" || Value == "1")
 										{
 											Backstop = true;
 										}
 										break;
 									case Panel2Key.Smoothed:
-										if (Value.Length != 0 && Value.ToLowerInvariant() == "true" || Value == "1")
+										if (Value.ToLowerInvariant() == "true" || Value == "1")
 										{
 											Smoothed = true;
 										}
@@ -697,7 +697,7 @@ namespace Train.OpenBve
 								}
 								double ox = OriginX / tday.Width;
 								double oy = OriginY / tday.Height;
-								double n = Radius == 0.0 | OriginY == 0.0 ? 1.0 : Radius / OriginY;
+								double n = Radius == 0.0 || OriginY == 0.0 ? 1.0 : Radius / OriginY;
 								double nx = n * tday.Width;
 								double ny = n * tday.Height;
 								int j = Plugin.Panel2CfgParser.CreateElement(ref CarSection.Groups[GroupIndex], LocationX - ox * nx, LocationY - oy * ny, nx, ny, new Vector2(ox, oy), (OffsetLayer + Layer) * StackDistance, PanelResolution, PanelBottom, PanelCenter, Train.Cars[Car].Driver, tday, tnight, Color);
@@ -725,7 +725,7 @@ namespace Train.OpenBve
 								double a0 = (InitialAngle * Maximum - LastAngle * Minimum) / (Maximum - Minimum);
 								double a1 = (LastAngle - InitialAngle) / (Maximum - Minimum);
 								f += " " + a1.ToString(Culture) + " * " + a0.ToString(Culture) + " +";
-								if (NaturalFrequency >= 0.0 & DampingRatio >= 0.0)
+								if (NaturalFrequency >= 0.0 && DampingRatio >= 0.0)
 								{
 									CarSection.Groups[GroupIndex].Elements[j].RotateZDamping = new Damping(NaturalFrequency, DampingRatio);
 								}
@@ -953,10 +953,10 @@ namespace Train.OpenBve
 								Plugin.CurrentHost.AddMessage(MessageType.Error, false, "Interval is required to be specified in " + Section + " in " + FileName);
 							}
 							// create element
-							if (DaytimeImage != null & Interval > 0)
+							if (DaytimeImage != null && Interval > 0)
 							{
 								Plugin.CurrentHost.QueryTextureDimensions(DaytimeImage, out var wday, out var hday);
-								if (wday > 0 & hday > 0)
+								if (wday > 0 && hday > 0)
 								{
 									int numFrames = hday / Interval;
 									Texture[] tday = new Texture[numFrames];
@@ -1165,7 +1165,7 @@ namespace Train.OpenBve
 								{
 									vertices[v] = new Vertex();
 								}
-								int[][] faces = new int[][]
+								int[][] faces = 
 								{
 									new[] { 0, 1, 2 },
 									new[] { 0, 3, 4 },
@@ -1282,7 +1282,7 @@ namespace Train.OpenBve
 							{
 								Plugin.CurrentHost.AddMessage(MessageType.Error, false, "Height is required to be specified in " + Section + " in " + FileName);
 							}
-							if (Width > 0.0 & Height > 0.0)
+							if (Width > 0.0 && Height > 0.0)
 							{
 								int j = Plugin.Panel2CfgParser.CreateElement(ref CarSection.Groups[GroupIndex], LocationX, LocationY, Width, Height, new Vector2(0.5, 0.5), (OffsetLayer + Layer) * StackDistance, PanelResolution, PanelBottom, PanelCenter, Train.Cars[Car].Driver, null, null, Color32.White);
 								CarSection.Groups[GroupIndex].Elements[j].StateFunction = new FunctionScript(Plugin.CurrentHost, "panel2timetable", false);
@@ -1536,7 +1536,7 @@ namespace Train.OpenBve
 				}
 				else
 				{
-					CommandEntry entry = new CommandEntry();
+					CommandEntry entry = new CommandEntry(Translations.Command.None);
 					System.Globalization.CultureInfo culture = System.Globalization.CultureInfo.InvariantCulture;
 
 					string section = childNode.Name.LocalName;
@@ -1625,11 +1625,11 @@ namespace Train.OpenBve
 				for (i = Subject.Length - 1; i >= 0; i--)
 				{
 					int a = char.ConvertToUtf32(Subject, i);
-					if (a < 48 | a > 57) break;
+					if (a < 48 || a > 57) break;
 				}
-				if (i >= 0 & i < Subject.Length - 1)
+				if (i >= 0 && i < Subject.Length - 1)
 				{
-					if (Subject[i] == 'd' | Subject[i] == 'D')
+					if (Subject[i] == 'd' || Subject[i] == 'D')
 					{
 						if (int.TryParse(Subject.Substring(i + 1), System.Globalization.NumberStyles.Integer, Culture, out var n))
 						{
@@ -1852,7 +1852,7 @@ namespace Train.OpenBve
 			o.Z = EyeDistance - Distance + Driver.Z;
 			if (Group.TouchElements == null)
 			{
-				Group.TouchElements = new TouchElement[0];
+				Group.TouchElements = Array.Empty<TouchElement>();
 			}
 			int n = Group.TouchElements.Length;
 			Array.Resize(ref Group.TouchElements, n + 1);

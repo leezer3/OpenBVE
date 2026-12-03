@@ -6,7 +6,6 @@ using OpenBveApi.Interface;
 using OpenBveApi.Math;
 using SoundManager;
 using TrainManager.BrakeSystems;
-using TrainManager.Handles;
 using TrainManager.Motor;
 using TrainManager.Trains;
 
@@ -327,7 +326,7 @@ namespace Train.OpenBve
 						train.SafetySystems.PassAlarm.Sound = new CarSound(Plugin.CurrentHost, halt, SoundCfgParser.tinyRadius, panel);
 						for (int c = 0; c < train.Cars.Length; c++)
 						{
-							if (train.Cars[c].TractionModel.ProvidesPower | c == train.DriverCar)
+							if (train.Cars[c].TractionModel.ProvidesPower || c == train.DriverCar)
 							{
 								train.Cars[c].Sounds.Loop = new CarSound(Plugin.CurrentHost, noise, SoundCfgParser.mediumRadius, center);
 							}
