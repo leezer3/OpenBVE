@@ -78,7 +78,7 @@ namespace OpenBve
             this.textBoxMain.ReadOnly = true;
             this.textBoxMain.Size = new System.Drawing.Size(315, 80);
             this.textBoxMain.TabIndex = 1;
-            this.textBoxMain.TabStop = false;
+            this.textBoxMain.TabStop = true;
             this.textBoxMain.Text = resources.GetString("textBoxMain.Text");
             // 
             // label1
@@ -108,7 +108,7 @@ namespace OpenBve
             this.textBoxOpenSourceLicences.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.textBoxOpenSourceLicences.Size = new System.Drawing.Size(454, 160);
             this.textBoxOpenSourceLicences.TabIndex = 4;
-            this.textBoxOpenSourceLicences.TabStop = false;
+            this.textBoxOpenSourceLicences.TabStop = true;
             // 
             // labelOpenSourceHeader
             // 
