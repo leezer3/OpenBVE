@@ -753,7 +753,72 @@ namespace OpenBve {
 			return closestTrain;
 		}
 
-		public Host() : base(HostApplication.OpenBve)
+		public override AbstractTrain ClosestTFO(AbstractTrain referenceTrain)
+		{
+			AbstractTrain closestTrain = null;
+			double bestLocation = double.MaxValue;
+
+			/*
+			 * Eventually this should take into account the player path.
+			 * This would mean itinerating backwards / forwards through the elements collection and any resulting switches, so that we ignore trains on the other tracks etc.
+			 * 
+			 * However, this is likely to be a performance issue in this case (a 100km route could have ~400,000 elements)
+			 * Possibly we could update the cached train when a switch is changed (??)
+			 * 
+			 * Sort of thing that will probably want a spinning thread to deal with it possibly
+			 */
+
+			if (referenceTrain is TrainBase baseTrain)
+			{
+				for (int i = 0; i < Program.TrainManager.TFOs.Count; i++)
+				{
+					if (Program.TrainManager.TFOs[i].State == TrainState.Available & baseTrain.Cars.Length > 0)
+					{
+						TrainBase train = (TrainBase)Program.TrainManager.TFOs[i];
+						int c = train.Cars.Length - 1;
+						double z = train.Cars[c].RearAxle.Follower.TrackPosition - train.Cars[c].RearAxle.Position - 0.5 * train.Cars[c].Length;
+						if (z >= baseTrain.FrontCarTrackPosition && z < bestLocation && train.Cars[train.Cars.Length - 1].RearAxle.Follower.TrackIndex == 0)
+						{
+							bestLocation = z;
+							closestTrain = Program.TrainManager.TFOs[i];
+						}
+					}
+				}
+			}
+			return closestTrain;
+		}
+		public override AbstractTrain ClosestTFO(Vector3 worldPosition)
+		{
+			// NOTE: It appears to be possible to produce zero-length trains via poorly written XML
+			//		 Add appropriate guards against this here
+			AbstractTrain closestTrain = null;
+			double trainDistance = double.MaxValue;
+			foreach (AbstractTrain tfo in Program.TrainManager.TFOs)
+			{
+				if (tfo is TrainBase tfoTrain)
+				{
+					for (int j = 0; j < tfoTrain.Cars.Length; j++)
+					{
+						Vector3 frontAxlePosition = tfoTrain.Cars[0].FrontAxle.Follower.WorldPosition;
+						Vector3 rearAxlePosition = tfoTrain.Cars[tfoTrain.Cars.Length - 1].RearAxle.Follower.WorldPosition;
+						double frontAxleDistance = Math.Abs(Math.Sqrt(((worldPosition.X - frontAxlePosition.X) * (worldPosition.X - frontAxlePosition.X)) + ((worldPosition.Y - frontAxlePosition.Y) * (worldPosition.Y - frontAxlePosition.Y))));
+						double rearAxleDistance = Math.Abs(Math.Sqrt(((worldPosition.X - rearAxlePosition.X) * (worldPosition.X - rearAxlePosition.X)) + ((worldPosition.Y - rearAxlePosition.Y) * (worldPosition.Y - rearAxlePosition.Y))));
+						double distance = Math.Min(frontAxleDistance, rearAxleDistance);
+
+						if (distance < trainDistance && tfoTrain.Cars[tfoTrain.Cars.Length - 1].RearAxle.Follower.TrackIndex == 0)
+						{
+							closestTrain = Program.TrainManager.TFOs[j];
+							trainDistance = distance;
+						}
+					}
+				}
+			}
+			return closestTrain;
+		}
+
+
+
+public Host() : base(HostApplication.OpenBve)
 		{
 		}
 	}
