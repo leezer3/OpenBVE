@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using DavyKager;
 using LibRender2.Overlays;
 using LibRender2.Screens;
@@ -57,6 +57,9 @@ namespace OpenBve.Graphics.Renderers
 
 					//Route info overlay (if selected)
 					Game.RouteInfoOverlay.Show();
+
+					//Accessibility station stop tempo cue (once per frame, not per HUD element)
+					UpdateStationAdjustPulse(timeElapsed);
 
 					//HUD
 					foreach (HUD.Element element in HUD.CurrentHudElements)

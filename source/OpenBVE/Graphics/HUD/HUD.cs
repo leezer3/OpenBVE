@@ -1,4 +1,4 @@
-﻿using Formats.OpenBve;
+using Formats.OpenBve;
 using OpenBveApi.Interface;
 using SoundManager;
 using System;
@@ -14,6 +14,10 @@ namespace OpenBve
 		internal static SoundSource StationAdjustBeepSource;
 		/// <summary>Station adjust beep sound used by accessibility</summary>
 		internal static SoundBuffer StationAdjustBeep;
+		/// <summary>Station adjust pulse sound used by the accessibility tempo cue</summary>
+		internal static SoundBuffer StationAdjustPulse;
+		/// <summary>Time remaining until the next station adjust pulse</summary>
+		internal static double StationAdjustPulsePhase;
 
 		/// <summary>Loads the current HUD</summary>
 		internal static void LoadHUD()
@@ -23,6 +27,8 @@ namespace OpenBve
 			ConfigFile<HUDSection, HUDKey> cfg = new ConfigFile<HUDSection, HUDKey>(cfgFile, Program.CurrentHost);
 			Program.CurrentHost.RegisterSound(OpenBveApi.Path.CombineFile(Program.FileSystem.GetDataFolder("In-game"), "beep.wav"), 50, out var beep);
 			StationAdjustBeep = beep as SoundBuffer;
+			Program.CurrentHost.RegisterSound(OpenBveApi.Path.CombineFile(Program.FileSystem.GetDataFolder("In-game"), "beep_pulse.wav"), 50, out var pulse);
+			StationAdjustPulse = pulse as SoundBuffer;
 			CurrentHudElements = new Element[16];
 			int Length = 0;
 			string[] texturePath = null;

@@ -16,6 +16,48 @@ namespace OpenBve.Graphics.Renderers
 {
 	internal partial class Overlays
 	{
+		/// <summary>Drives the accessibility station stop tempo cue once per frame, independently of any HUD element</summary>
+		/// <param name="TimeElapsed">The time elapsed since the last call</param>
+		private void UpdateStationAdjustPulse(double TimeElapsed)
+		{
+			if (!Interface.CurrentOptions.Accessibility || PlayerTrain == null)
+			{
+				HUD.StationAdjustPulsePhase = 0;
+				return;
+			}
+			int s = PlayerTrain.Station;
+			if (s < 0 || !Program.CurrentRoute.Stations[s].PlayerStops() || Program.CurrentRoute.Stations[s].Dummy || PlayerTrain.StationState != TrainStopState.Pending)
+			{
+				HUD.StationAdjustPulsePhase = 0;
+				return;
+			}
+			double d = PlayerTrain.StationDistanceToStopPoint;
+			if (d > 25.0 || d < -2.0)
+			{
+				// Outside the cue window: from 25 metres out to just past the stop point
+				HUD.StationAdjustPulsePhase = 0;
+				return;
+			}
+			int c = Program.CurrentRoute.Stations[s].GetStopIndex(PlayerTrain);
+			if (c >= 0)
+			{
+				double tolerance = d > 0.0 ? Program.CurrentRoute.Stations[s].Stops[c].BackwardTolerance : Program.CurrentRoute.Stations[s].Stops[c].ForwardTolerance;
+				if (tolerance > 0.0 && Math.Abs(d) < tolerance * 0.01)
+				{
+					// On the stop point itself the cue falls silent, as the original tone did
+					HUD.StationAdjustPulsePhase = 0;
+					return;
+				}
+			}
+			HUD.StationAdjustPulsePhase -= TimeElapsed;
+			if (HUD.StationAdjustPulsePhase <= 0)
+			{
+				Program.CurrentHost.PlaySound(HUD.StationAdjustPulse, 1.0, 0.5, Program.Renderer.Camera.AbsolutePosition, null, false);
+				double f = Math.Min(Math.Abs(d) / 25.0, 1.0);
+				HUD.StationAdjustPulsePhase = 0.10 + 0.40 * f;
+			}
+		}
+
 		/// <summary>Renders all default HUD elements</summary>
 		/// <param name="Element">The HUD element these are to be rendered onto</param>
 		/// <param name="TimeElapsed">The time elapsed</param>
@@ -223,46 +265,6 @@ namespace OpenBve.Graphics.Renderers
 							if (r < -1.0) r = -1.0;
 							if (r > 1.0) r = 1.0;
 							y -= r * Element.Value1;
-							if (Interface.CurrentOptions.Accessibility)
-							{
-								double beepSpeed = Math.Abs(r);
-								if (beepSpeed < 0.01)
-								{
-									beepSpeed = 0;
-								}
-								else
-								{
-									beepSpeed = 1.0 / beepSpeed;
-								}
-
-
-								if (PlayerTrain.StationState != TrainStopState.Pending || beepSpeed == 0)
-								{
-									// We're stopped or beep is not required
-									HUD.StationAdjustBeepSource?.Stop();
-								}
-								else
-								{
-									if (Element.TransitionState == 0.0)
-									{
-										HUD.StationAdjustBeepSource?.Stop();
-									}
-									else
-									{
-										if (HUD.StationAdjustBeepSource != null && HUD.StationAdjustBeepSource.IsPlaying())
-										{
-											HUD.StationAdjustBeepSource.Volume = beepSpeed * 0.25;
-											HUD.StationAdjustBeepSource.Position = Program.Renderer.Camera.AbsolutePosition;
-										}
-										else
-										{
-											HUD.StationAdjustBeepSource = (SoundSource)Program.CurrentHost.PlaySound(HUD.StationAdjustBeep, 2.0, beepSpeed * 0.25, Program.Renderer.Camera.AbsolutePosition, null, true);
-										}	
-									}
-									
-								}
-								
-							}
 						}
 						else
 						{
