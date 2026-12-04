@@ -14,6 +14,7 @@ namespace OpenBveApi
 		KioskMode,
 		KioskModeTimer,
 		Accessibility,
+		AccessibilityTempoStopCue,
 		Font,
 		DailyBuildUpdates,
 		// Display

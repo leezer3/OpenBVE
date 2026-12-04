@@ -20,7 +20,7 @@ namespace OpenBve.Graphics.Renderers
 		/// <param name="TimeElapsed">The time elapsed since the last call</param>
 		private void UpdateStationAdjustPulse(double TimeElapsed)
 		{
-			if (!Interface.CurrentOptions.Accessibility || PlayerTrain == null)
+			if (!Interface.CurrentOptions.Accessibility || !Interface.CurrentOptions.AccessibilityTempoStopCue || PlayerTrain == null)
 			{
 				HUD.StationAdjustPulsePhase = 0;
 				return;
@@ -265,6 +265,46 @@ namespace OpenBve.Graphics.Renderers
 							if (r < -1.0) r = -1.0;
 							if (r > 1.0) r = 1.0;
 							y -= r * Element.Value1;
+							if (Interface.CurrentOptions.Accessibility && !Interface.CurrentOptions.AccessibilityTempoStopCue)
+							{
+								double beepSpeed = Math.Abs(r);
+								if (beepSpeed < 0.01)
+								{
+									beepSpeed = 0;
+								}
+								else
+								{
+									beepSpeed = 1.0 / beepSpeed;
+								}
+
+
+								if (PlayerTrain.StationState != TrainStopState.Pending || beepSpeed == 0)
+								{
+									// We're stopped or beep is not required
+									HUD.StationAdjustBeepSource?.Stop();
+								}
+								else
+								{
+									if (Element.TransitionState == 0.0)
+									{
+										HUD.StationAdjustBeepSource?.Stop();
+									}
+									else
+									{
+										if (HUD.StationAdjustBeepSource != null && HUD.StationAdjustBeepSource.IsPlaying())
+										{
+											HUD.StationAdjustBeepSource.Volume = beepSpeed * 0.25;
+											HUD.StationAdjustBeepSource.Position = Program.Renderer.Camera.AbsolutePosition;
+										}
+										else
+										{
+											HUD.StationAdjustBeepSource = (SoundSource)Program.CurrentHost.PlaySound(HUD.StationAdjustBeep, 2.0, beepSpeed * 0.25, Program.Renderer.Camera.AbsolutePosition, null, true);
+										}	
+									}
+									
+								}
+								
+							}
 						}
 						else
 						{

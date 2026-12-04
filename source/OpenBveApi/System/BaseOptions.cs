@@ -118,6 +118,8 @@ namespace OpenBveApi
 		public int Panel2ExtendedMinSize;
 		/// <summary>Whether various accessibility helpers are enabled</summary>
 		public bool Accessibility;
+		/// <summary>Whether the accessibility station stop cue is carried by tempo rather than volume</summary>
+		public bool AccessibilityTempoStopCue;
 		/// <summary>The font to use</summary>
 		public string Font;
 		/// <summary>The object disposal mode in use</summary>

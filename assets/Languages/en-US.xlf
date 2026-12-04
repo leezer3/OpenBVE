@@ -1282,6 +1282,10 @@
 					<trans-unit id="verbosity_accessibilityaids">
 						<source>Accessibility Aids</source>
 					</trans-unit>
+					<trans-unit id="verbosity_accessibilitytempostopcue">
+						<source>Use tempo-based stop cue</source>
+						<target>Use tempo-based stop cue</target>
+					</trans-unit>
 					<trans-unit id="advanced">
 						<source>Advanced Options</source>
 					</trans-unit>

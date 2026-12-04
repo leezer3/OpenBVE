@@ -1,4 +1,4 @@
-using Formats.OpenBve;
+﻿using Formats.OpenBve;
 using OpenBveApi.Interface;
 using SoundManager;
 using System;
