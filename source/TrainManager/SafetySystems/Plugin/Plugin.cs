@@ -179,6 +179,17 @@ namespace TrainManager.SafetySystems
 				precedingVehicle = null;
 			}
 
+			PrecedingTFOState precedingTFO;
+			try
+			{
+				AbstractTrain closestTFO = TrainManagerBase.currentHost.ClosestTFO(this.Train);
+				precedingTFO = closestTFO != null ? new PrecedingTFOState(closestTFO.RearCarTrackPosition, closestTFO.RearCarTrackPosition - location, new Speed(closestTFO.CurrentSpeed)) : new PrecedingTFOState(double.MaxValue, double.MaxValue - location, new Speed(0.0));
+			}
+			catch
+			{
+				precedingTFO = null;
+			}
+
 			/*
 			 * Get the driver handles.
 			 * */
@@ -189,7 +200,7 @@ namespace TrainManager.SafetySystems
 			double totalTime = TrainManagerBase.currentHost.InGameTime;
 			double elapsedTime = TrainManagerBase.currentHost.InGameTime - LastTime;
 
-			ElapseData data = new ElapseData(vehicle, precedingVehicle, handles, this.Train.SafetySystems.DoorInterlockState, this.Train.SafetySystems.Headlights.CurrentState, new Time(totalTime), new Time(elapsedTime), currentRouteStations, TrainManagerBase.Renderer.Camera.CurrentMode, Translations.CurrentLanguageCode, this.Train.Destination);
+			ElapseData data = new ElapseData(vehicle, precedingVehicle, precedingTFO, handles, this.Train.SafetySystems.DoorInterlockState, this.Train.SafetySystems.Headlights.CurrentState, new Time(totalTime), new Time(elapsedTime), currentRouteStations, TrainManagerBase.Renderer.Camera.CurrentMode, Translations.CurrentLanguageCode, this.Train.Destination);
 			ElapseData inputDevicePluginData = data;
 			LastTime = TrainManagerBase.currentHost.InGameTime;
 			Elapse(ref data);
@@ -271,7 +282,7 @@ namespace TrainManager.SafetySystems
 			{
 				if (virtualHandles)
 				{
-					this.Train.Handles.Reverser.Actual = handles.Reverser;
+					this.Train.Handles.Reverser.Actual = (ReverserPosition) handles.Reverser;
 				}
 				else
 				{
@@ -586,8 +597,6 @@ namespace TrainManager.SafetySystems
 		}
 
 		/// <summary>Called when a touch event occurs.</summary>
-		/// <remarks>This method is not used (broken), but part of a shipped API so cannot be removed</remarks>
-		[Obsolete]
 		public virtual void TouchEvent(int groupIndex, int commandIndex)
 		{
 			// Ignored other than by .Net plugins
