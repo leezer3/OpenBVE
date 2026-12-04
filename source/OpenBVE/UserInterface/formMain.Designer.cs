@@ -345,9 +345,9 @@ namespace OpenBve {
             this.radiobuttonJoystick = new System.Windows.Forms.RadioButton();
             this.radiobuttonKeyboard = new System.Windows.Forms.RadioButton();
             this.panelInfo = new System.Windows.Forms.Panel();
-            this.linkLabelReportBug = new System.Windows.Forms.LinkLabel();
-            this.linkLabelCheckUpdates = new System.Windows.Forms.LinkLabel();
-            this.aboutLabel = new System.Windows.Forms.LinkLabel();
+            this.linkLabelReportBug = new System.Windows.Forms.Button();
+            this.linkLabelCheckUpdates = new System.Windows.Forms.Button();
+            this.aboutLabel = new System.Windows.Forms.Button();
             this.linkHomepage = new System.Windows.Forms.LinkLabel();
             this.labelVersion = new System.Windows.Forms.Label();
             this.labelInfoBottom = new System.Windows.Forms.Label();
@@ -4643,11 +4643,7 @@ namespace OpenBve {
             // 
             // linkLabelReportBug
             // 
-            this.linkLabelReportBug.ActiveLinkColor = System.Drawing.Color.Crimson;
             this.linkLabelReportBug.AutoEllipsis = true;
-            this.linkLabelReportBug.DisabledLinkColor = System.Drawing.Color.Silver;
-            this.linkLabelReportBug.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
-            this.linkLabelReportBug.LinkColor = System.Drawing.Color.Gold;
             this.linkLabelReportBug.Location = new System.Drawing.Point(8, 56);
             this.linkLabelReportBug.Name = "linkLabelReportBug";
             this.linkLabelReportBug.Size = new System.Drawing.Size(128, 18);
@@ -4655,16 +4651,11 @@ namespace OpenBve {
             this.linkLabelReportBug.TabStop = true;
             this.linkLabelReportBug.Text = "Report Problem";
             this.linkLabelReportBug.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.linkLabelReportBug.VisitedLinkColor = System.Drawing.Color.Gold;
-            this.linkLabelReportBug.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelReportBug_LinkClicked);
+            this.linkLabelReportBug.Click += new System.EventHandler(this.linkLabelReportBug_Click);
             // 
             // linkLabelCheckUpdates
             // 
-            this.linkLabelCheckUpdates.ActiveLinkColor = System.Drawing.Color.Crimson;
             this.linkLabelCheckUpdates.AutoEllipsis = true;
-            this.linkLabelCheckUpdates.DisabledLinkColor = System.Drawing.Color.Silver;
-            this.linkLabelCheckUpdates.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
-            this.linkLabelCheckUpdates.LinkColor = System.Drawing.Color.Gold;
             this.linkLabelCheckUpdates.Location = new System.Drawing.Point(8, 40);
             this.linkLabelCheckUpdates.Name = "linkLabelCheckUpdates";
             this.linkLabelCheckUpdates.Size = new System.Drawing.Size(128, 18);
@@ -4672,16 +4663,11 @@ namespace OpenBve {
             this.linkLabelCheckUpdates.TabStop = true;
             this.linkLabelCheckUpdates.Text = "Check for updates";
             this.linkLabelCheckUpdates.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.linkLabelCheckUpdates.VisitedLinkColor = System.Drawing.Color.Gold;
             this.linkLabelCheckUpdates.Click += new System.EventHandler(this.linkLabelCheckUpdates_Click);
             // 
             // aboutLabel
             // 
-            this.aboutLabel.ActiveLinkColor = System.Drawing.Color.Crimson;
             this.aboutLabel.AutoEllipsis = true;
-            this.aboutLabel.DisabledLinkColor = System.Drawing.Color.Silver;
-            this.aboutLabel.LinkBehavior = System.Windows.Forms.LinkBehavior.AlwaysUnderline;
-            this.aboutLabel.LinkColor = System.Drawing.Color.Gold;
             this.aboutLabel.Location = new System.Drawing.Point(8, 72);
             this.aboutLabel.Name = "aboutLabel";
             this.aboutLabel.Size = new System.Drawing.Size(128, 18);
@@ -4689,8 +4675,7 @@ namespace OpenBve {
             this.aboutLabel.TabStop = true;
             this.aboutLabel.Text = "About";
             this.aboutLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.aboutLabel.VisitedLinkColor = System.Drawing.Color.Gold;
-            this.aboutLabel.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.aboutLabel_LinkClicked);
+            this.aboutLabel.Click += new System.EventHandler(this.aboutLabel_Click);
             // 
             // linkHomepage
             // 
@@ -4929,7 +4914,7 @@ namespace OpenBve {
             this.linkLabelPackageWebsite.TabIndex = 11;
             this.linkLabelPackageWebsite.TabStop = true;
             this.linkLabelPackageWebsite.Text = "No package selected.";
-            this.linkLabelPackageWebsite.Click += new System.EventHandler(this.linkLabelPackageWebsite_Click);
+            this.linkLabelPackageWebsite.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelPackageWebsite_LinkClicked);
             // 
             // labelPackageWebsite
             // 
@@ -6918,7 +6903,7 @@ namespace OpenBve {
         private System.Windows.Forms.Label labelPackagesTitleBackground;
         private System.Windows.Forms.CheckBox checkBoxEBAxis;
         private System.Windows.Forms.Button buttonControlReset;
-        private System.Windows.Forms.LinkLabel aboutLabel;
+        private System.Windows.Forms.Button aboutLabel;
 		private System.Windows.Forms.Panel panelPackageList;
         private System.Windows.Forms.Button buttonUninstallPackage;
         private System.Windows.Forms.Button buttonInstallPackage;
@@ -7023,7 +7008,7 @@ namespace OpenBve {
 		private System.Windows.Forms.RadioButton radioButtonOverwrite;
 		private System.Windows.Forms.Label labelProgressFile;
 		private System.Windows.Forms.Label labelProgressPercent;
-		private System.Windows.Forms.LinkLabel linkLabelCheckUpdates;
+		private System.Windows.Forms.Button linkLabelCheckUpdates;
 		private System.Windows.Forms.Button buttonOptionsPrevious;
 		private System.Windows.Forms.Button buttonOptionsNext;
 		private System.Windows.Forms.Panel panelOptionsPage3;
@@ -7039,7 +7024,7 @@ namespace OpenBve {
 		private System.Windows.Forms.Button buttonSetRouteDirectory;
 		private System.Windows.Forms.Label labelRouteInstallDirectory;
 		private System.Windows.Forms.TextBox textBoxRouteDirectory;
-		private System.Windows.Forms.LinkLabel linkLabelReportBug;
+		private System.Windows.Forms.Button linkLabelReportBug;
         private System.Windows.Forms.Label labelPackagesTitleSeparator;
         private System.Windows.Forms.SplitContainer splitContainerDependancies;
         private System.Windows.Forms.Label labelSelectedDependencies;

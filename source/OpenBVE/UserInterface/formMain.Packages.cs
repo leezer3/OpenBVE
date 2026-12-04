@@ -1207,7 +1207,7 @@ namespace OpenBve
 			else replacePackageButton.Enabled = false;
 		}
 
-		private void linkLabelPackageWebsite_Click(object sender, EventArgs e)
+		private void linkLabelPackageWebsite_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 		{
 			if (currentOperation == PackageOperation.Creating)
 			{

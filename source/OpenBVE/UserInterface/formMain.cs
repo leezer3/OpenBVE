@@ -2151,7 +2151,7 @@ namespace OpenBve {
 			
 		}
 
-		private void aboutLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+		private void aboutLabel_Click(object sender, EventArgs e)
 		{
 			using (FormAbout f = new FormAbout()) {
 				f.ShowDialog();
@@ -2262,7 +2262,7 @@ namespace OpenBve {
 			}
 		}
 
-		private void linkLabelReportBug_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+		private void linkLabelReportBug_Click(object sender, EventArgs e)
 		{
 			var bugReportForm = new formBugReport();
 			bugReportForm.ShowDialog();
