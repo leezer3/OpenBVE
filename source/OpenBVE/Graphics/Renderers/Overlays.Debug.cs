@@ -187,8 +187,9 @@ namespace OpenBve.Graphics.Renderers
 					"=traction messages"
 				};
 				int l = cachedDebugLines.Length;
-				Array.Resize(ref cachedDebugLines, l + TrainManager.PlayerTrain.Cars[TrainManager.PlayerTrain.DriverCar].TractionModel.Message.Length);
-				Array.Copy(TrainManager.PlayerTrain.Cars[TrainManager.PlayerTrain.DriverCar].TractionModel.Message, 0, cachedDebugLines, l, TrainManager.PlayerTrain.Cars[TrainManager.PlayerTrain.DriverCar].TractionModel.Message.Length);
+				string[] messages = TrainManager.PlayerTrain.Cars[TrainManager.PlayerTrain.DriverCar].TractionModel?.Message ?? Array.Empty<string>();
+				Array.Resize(ref cachedDebugLines, l + messages.Length);
+				Array.Copy(messages, 0, cachedDebugLines, l, messages.Length);
 				nextDebugLinesUpdate = Stopwatch.GetTimestamp() + Stopwatch.Frequency / 5;
 			}
 

@@ -9,6 +9,8 @@ using OpenBveApi.Motor;
 using OpenBveApi.Routes;
 using OpenBveApi.Runtime;
 using OpenBveApi.Trains;
+using RouteManager2;
+using RouteManager2.Events;
 using RouteManager2.MessageManager;
 using RouteManager2.SignalManager;
 using RouteManager2.Stations;
@@ -30,6 +32,10 @@ namespace TrainManager.Trains
 	 */
 	public partial class TrainBase : AbstractTrain
 	{
+		private CurrentRoute routeLimitRoute;
+		private KeyValuePair<double, double>[] routeLimitCache = Array.Empty<KeyValuePair<double, double>>();
+		private int routeLimitIndex = -1;
+
 		/// <inheritdoc/>
 		public override void Update(double timeElapsed)
 		{
@@ -254,6 +260,8 @@ namespace TrainManager.Trains
 				Cars[i].Cargo.Update(Specs.CurrentAverageAcceleration, timeElapsed);
 			}
 
+			UpdateRouteLimit();
+
 			// update station and doors
 			UpdateStation(timeElapsed);
 			UpdateDoors(timeElapsed);
@@ -333,6 +341,79 @@ namespace TrainManager.Trains
 				InternalTimerTimeElapsed -= 10.0;
 				Synchronize();
 			}
+		}
+
+		private void BuildRouteLimitCache()
+		{
+			routeLimitRoute = TrainManagerBase.CurrentRoute;
+			routeLimitIndex = -1;
+			if (!routeLimitRoute.Tracks.TryGetValue(0, out Track track) || track.Elements == null)
+			{
+				routeLimitCache = Array.Empty<KeyValuePair<double, double>>();
+				return;
+			}
+
+			List<KeyValuePair<double, double>> limits = new List<KeyValuePair<double, double>>();
+			for (int i = 0; i < track.Elements.Length; i++)
+			{
+				var element = track.Elements[i];
+				if (element.Events == null)
+				{
+					continue;
+				}
+
+				for (int j = 0; j < element.Events.Count; j++)
+				{
+					if (element.Events[j] is LimitChangeEvent change)
+					{
+						limits.Add(new KeyValuePair<double, double>(element.StartingTrackPosition + change.TrackPositionDelta, change.NextSpeedLimit));
+					}
+				}
+			}
+
+			limits.Sort((a, b) => a.Key.CompareTo(b.Key));
+			routeLimitCache = limits.ToArray();
+		}
+
+		private void UpdateRouteLimit()
+		{
+			if (Cars.Length == 0)
+			{
+				return;
+			}
+
+			if (routeLimitRoute != TrainManagerBase.CurrentRoute)
+			{
+				BuildRouteLimitCache();
+			}
+
+			double low = Cars[0].FrontAxle.Follower.TrackPosition;
+			double high = Cars[Cars.Length - 1].RearAxle.Follower.TrackPosition;
+			if (low > high)
+			{
+				(low, high) = (high, low);
+			}
+
+			while (routeLimitIndex + 1 < routeLimitCache.Length && routeLimitCache[routeLimitIndex + 1].Key <= high)
+			{
+				routeLimitIndex++;
+			}
+			while (routeLimitIndex >= 0 && routeLimitCache[routeLimitIndex].Key > high)
+			{
+				routeLimitIndex--;
+			}
+
+			double limit = double.PositiveInfinity;
+			for (int i = routeLimitIndex; i >= 0; i--)
+			{
+				limit = Math.Min(limit, routeLimitCache[i].Value);
+				if (routeLimitCache[i].Key < low)
+				{
+					break;
+				}
+			}
+
+			CurrentRouteLimit = limit;
 		}
 	}
 }

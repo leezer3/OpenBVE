@@ -489,9 +489,9 @@ namespace OpenBve
 							// ensure viewing distance is greater than the near clipping plane to avoid rendering issues
 							double maxNearClip = Math.Max(Interface.CurrentOptions.NearClipScenery, Math.Max(Interface.CurrentOptions.NearClipCab, Interface.CurrentOptions.NearClipBase));
 
-							if (Interface.CurrentOptions.ViewingDistance <= maxNearClip)
+							if (Interface.CurrentOptions.ViewingDistance <= maxNearClip || Interface.CurrentOptions.ViewingDistance < 200)
 							{
-								Interface.CurrentOptions.ViewingDistance = (int)Math.Ceiling(maxNearClip) + 1;
+								Interface.CurrentOptions.ViewingDistance = Math.Max(200, (int)Math.Ceiling(maxNearClip) + 1);
 							}
 
 							block.TryGetValue(OptionsKey.UIScaleFactor, ref CurrentOptions.UserInterfaceScaleFactor);
@@ -525,9 +525,9 @@ namespace OpenBve
 							// ensure viewing distance is greater than the near clipping plane to avoid rendering issues
 							double maxNearClip = Math.Max(Interface.CurrentOptions.NearClipScenery, Math.Max(Interface.CurrentOptions.NearClipCab, Interface.CurrentOptions.NearClipBase));
 
-							if (Interface.CurrentOptions.ViewingDistance <= maxNearClip)
+							if (Interface.CurrentOptions.ViewingDistance <= maxNearClip || Interface.CurrentOptions.ViewingDistance < 200)
 							{
-								Interface.CurrentOptions.ViewingDistance = (int)Math.Ceiling(maxNearClip) + 1;
+								Interface.CurrentOptions.ViewingDistance = Math.Max(200, (int)Math.Ceiling(maxNearClip) + 1);
 							}
 							block.GetEnumValue(OptionsKey.MotionBlur, out CurrentOptions.MotionBlur);
 							block.TryGetEnumValue(OptionsKey.ShadowResolution, ref Interface.CurrentOptions.ShadowResolution);
