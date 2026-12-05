@@ -1275,9 +1275,9 @@ namespace OpenBve {
 			double maxNearClip = Math.Max(Interface.CurrentOptions.NearClipScenery, Math.Max(Interface.CurrentOptions.NearClipCab, Interface.CurrentOptions.NearClipBase));
 
 
-			if (newViewingDistance <= maxNearClip)
+			if (newViewingDistance <= maxNearClip || newViewingDistance < 200)
 			{
-				newViewingDistance = (int)Math.Ceiling(maxNearClip) + 1;
+				newViewingDistance = Math.Max(200, (int)Math.Ceiling(maxNearClip) + 1);
 			}
 			if (newViewingDistance != Interface.CurrentOptions.ViewingDistance)
 			{
