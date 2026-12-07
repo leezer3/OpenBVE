@@ -3,7 +3,6 @@ using OpenBveApi.Colors;
 using OpenBveApi.Interface;
 using OpenBveApi.Routes;
 using RouteManager2.MessageManager;
-using SoundManager;
 using TrainManager.Trains;
 
 namespace TrainManager.Handles
