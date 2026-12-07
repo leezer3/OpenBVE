@@ -547,6 +547,7 @@ namespace OpenBve {
 			checkBoxEnableKiosk.Checked = Interface.CurrentOptions.KioskMode;
 			numericUpDownKioskTimeout.Value = (decimal)Interface.CurrentOptions.KioskModeTimer;
 			checkBoxAccessibility.Checked = Interface.CurrentOptions.Accessibility;
+			checkBoxAccessibilityTempoStopCue.Checked = Interface.CurrentOptions.AccessibilityTempoStopCue;
 			checkboxCameraInteriorTransition.Checked = Interface.CurrentOptions.CameraInteriorTransition;
 			checkboxCameraExteriorTransition.Checked = Interface.CurrentOptions.CameraExteriorTransition;
 			updownCameraTransitionSpeed.Value = (decimal)Interface.CurrentOptions.CameraTransitionSpeed;
@@ -824,6 +825,7 @@ namespace OpenBve {
 			checkboxWarningMessages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_warningmessages"});
 			checkboxErrorMessages.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_errormessages"});
 			checkBoxAccessibility.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_accessibilityaids"});
+			checkBoxAccessibilityTempoStopCue.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","verbosity_accessibilitytempostopcue"});
 			//Advanced Options
 			groupBoxAdvancedOptions.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced"});
 			checkBoxLoadInAdvance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","advanced_load_advance"});
@@ -1347,6 +1349,7 @@ namespace OpenBve {
 			Interface.CurrentOptions.CurrentObjParser = (ObjParsers)comboBoxObjparser.SelectedIndex;
 			Interface.CurrentOptions.Panel2ExtendedMode = checkBoxPanel2Extended.Checked;
 			Interface.CurrentOptions.Accessibility = checkBoxAccessibility.Checked;
+			Interface.CurrentOptions.AccessibilityTempoStopCue = checkBoxAccessibilityTempoStopCue.Checked;
 			Interface.CurrentOptions.CameraInteriorTransition = checkboxCameraInteriorTransition.Checked;
 			Interface.CurrentOptions.CameraExteriorTransition = checkboxCameraExteriorTransition.Checked;
 			Interface.CurrentOptions.CameraTransitionSpeed = (double)updownCameraTransitionSpeed.Value;

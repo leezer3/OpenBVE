@@ -153,6 +153,7 @@ namespace OpenBve {
             this.labelJoystickAxisThreshold = new System.Windows.Forms.Label();
             this.groupboxVerbosity = new System.Windows.Forms.GroupBox();
             this.checkBoxAccessibility = new System.Windows.Forms.CheckBox();
+            this.checkBoxAccessibilityTempoStopCue = new System.Windows.Forms.CheckBox();
             this.checkboxErrorMessages = new System.Windows.Forms.CheckBox();
             this.checkboxWarningMessages = new System.Windows.Forms.CheckBox();
             this.groupboxSimulation = new System.Windows.Forms.GroupBox();
@@ -2281,6 +2282,7 @@ namespace OpenBve {
             this.groupboxVerbosity.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupboxVerbosity.Controls.Add(this.checkBoxAccessibility);
+            this.groupboxVerbosity.Controls.Add(this.checkBoxAccessibilityTempoStopCue);
             this.groupboxVerbosity.Controls.Add(this.checkboxErrorMessages);
             this.groupboxVerbosity.Controls.Add(this.checkboxWarningMessages);
             this.groupboxVerbosity.ForeColor = System.Drawing.Color.Black;
@@ -2300,6 +2302,16 @@ namespace OpenBve {
             this.checkBoxAccessibility.TabIndex = 2;
             this.checkBoxAccessibility.Text = "Accessibility Aids";
             this.checkBoxAccessibility.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxAccessibilityTempoStopCue
+            // 
+            this.checkBoxAccessibilityTempoStopCue.AutoSize = true;
+            this.checkBoxAccessibilityTempoStopCue.Location = new System.Drawing.Point(176, 38);
+            this.checkBoxAccessibilityTempoStopCue.Name = "checkBoxAccessibilityTempoStopCue";
+            this.checkBoxAccessibilityTempoStopCue.Size = new System.Drawing.Size(106, 17);
+            this.checkBoxAccessibilityTempoStopCue.TabIndex = 3;
+            this.checkBoxAccessibilityTempoStopCue.Text = "Use tempo-based stop cue";
+            this.checkBoxAccessibilityTempoStopCue.UseVisualStyleBackColor = true;
             // 
             // checkboxErrorMessages
             // 
@@ -7127,6 +7139,7 @@ namespace OpenBve {
 		private System.Windows.Forms.Label labelCompatibilitySignalSet;
 		private System.Windows.Forms.ComboBox comboBoxCompatibilitySignals;
 		private System.Windows.Forms.CheckBox checkBoxAccessibility;
+		private System.Windows.Forms.CheckBox checkBoxAccessibilityTempoStopCue;
 		private System.Windows.Forms.ContextMenuStrip pictureBoxContextMenu;
 		private System.Windows.Forms.ToolStripMenuItem toolStripExport;
 		private System.Windows.Forms.TabPage tabPageRoutePackages;

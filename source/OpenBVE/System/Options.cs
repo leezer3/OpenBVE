@@ -175,6 +175,7 @@ namespace OpenBve
 				CurrentObjParser = ObjParsers.Original; //Set to original Obj parser by default
 				CursorHideDelay = 10;
 				Accessibility = false;
+				AccessibilityTempoStopCue = false;
 				ScreenReaderAvailable = false;
 				ForceForwardsCompatibleContext = false;
 				DailyBuildUpdates = false;
@@ -278,6 +279,7 @@ namespace OpenBve
 				Builder.AppendLine("kioskMode = " + (KioskMode ? "true" : "false"));
 				Builder.AppendLine("kioskModeTimer = " + KioskModeTimer);
 				Builder.AppendLine("accessibility = " + (Accessibility ? "true" : "false"));
+				Builder.AppendLine("accessibilitytempostopcue = " + (AccessibilityTempoStopCue ? "true" : "false"));
 				Builder.AppendLine("font = " + Font);
 				Builder.AppendLine("dailybuildupdates = " + (DailyBuildUpdates ? "true" : "false"));
 				Builder.AppendLine();
@@ -462,6 +464,7 @@ namespace OpenBve
 							}
 
 							block.GetValue(OptionsKey.Accessibility, out Interface.CurrentOptions.Accessibility);
+							block.GetValue(OptionsKey.AccessibilityTempoStopCue, out Interface.CurrentOptions.AccessibilityTempoStopCue);
 							block.TryGetValue(OptionsKey.Font, ref CurrentOptions.Font);
 							block.GetValue(OptionsKey.DailyBuildUpdates, out Interface.CurrentOptions.DailyBuildUpdates);
 							break;
