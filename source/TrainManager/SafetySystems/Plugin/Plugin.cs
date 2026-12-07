@@ -112,7 +112,7 @@ namespace TrainManager.SafetySystems
 					double forwardTolerance = -1;
 					double backwardTolerance = -1;
 					int stopIdx = TrainManagerBase.CurrentRoute.Stations[s].GetStopIndex(Train);
-					if (selectedStation.Stops.Length != 0)
+					if (selectedStation.Stops.Length != 0 && stopIdx != -1)
 					{
 						stopPosition = selectedStation.Stops[stopIdx].TrackPosition;
 						forwardTolerance = selectedStation.Stops[stopIdx].ForwardTolerance;

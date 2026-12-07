@@ -263,6 +263,7 @@ namespace OpenBve
 								Reset();
 								TrainManagerBase.PlayerTrain.Jump((int)menuItem.Data, 0);
 								Program.TrainManager.JumpTFO();
+								Program.Renderer.CurrentInterface = InterfaceType.Normal;
 								break;
 							case MenuTag.ExitToMainMenu:        // BACK TO MAIN MENU
 								Reset();
