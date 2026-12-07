@@ -19,6 +19,7 @@ using OpenBveApi.Runtime;
 using OpenBveApi.Textures;
 using OpenTK.Graphics.OpenGL;
 using RouteManager2.Events;
+using RouteManager2.SignalManager;
 using RouteManager2.Tracks;
 using Vector2 = OpenBveApi.Math.Vector2;
 using Vector3 = OpenBveApi.Math.Vector3;
@@ -500,7 +501,6 @@ namespace RouteViewer
 				if (d >= da && d <= db)
 				{
 					const double dy = 2.5;
-					const double s = 0.25;
 					TrackFollower f = new TrackFollower(Program.CurrentHost)
 					{
 						TriggerType = EventTriggerType.None,
@@ -648,6 +648,8 @@ namespace RouteViewer
 					OpenGlString.Draw(Fonts.SmallFont, $"Position: {GetLengthString(Camera.Alignment.TrackPosition)} (X={GetLengthString(Camera.Alignment.Position.X)}, Y={GetLengthString(Camera.Alignment.Position.Y)}), Orientation: (Yaw={Yaw.ToString("0.00", culture)}°, Pitch={(Camera.Alignment.Pitch * 57.2957795130824).ToString("0.00", culture)}°, Roll={(Camera.Alignment.Roll * 57.2957795130824).ToString("0.00", culture)}°)", new Vector2((int)x, 4), TextAlignment.TopLeft, Color128.White, true);
 					OpenGlString.Draw(Fonts.SmallFont, $"Radius: {GetLengthString(CameraTrackFollower.CurveRadius)}, Cant: {(1000.0 * CameraTrackFollower.CurveCant).ToString("0", culture)} mm, Pitch: {CameraTrackFollower.Pitch.ToString("0", culture)} ‰, Adhesion={(100.0 * CameraTrackFollower.AdhesionMultiplier).ToString("0", culture)}" + " , Rain intensity= " + CameraTrackFollower.RainIntensity +"%", new Vector2((int)x, 20), TextAlignment.TopLeft, Color128.White, true);
 					OpenGlString.Draw(Fonts.SmallFont, "Renderer: New (GL 4)", new Vector2((int)x, 40), TextAlignment.TopLeft, Color128.White, true);
+					OpenGlString.Draw(Fonts.SmallFont, $"Signal limit: {FormatLimit(GetCurrentSignalLimit())}", new Vector2((int)x, 60), TextAlignment.TopLeft, Color128.White, true);
+					OpenGlString.Draw(Fonts.SmallFont, $"Track limit: {FormatLimit(GetCurrentTrackLimit())}", new Vector2((int)x, 80), TextAlignment.TopLeft, Color128.White, true);
 
 
 					int stationIndex = Program.Renderer.CameraTrackFollower.StationIndex;
@@ -711,7 +713,7 @@ namespace RouteViewer
 
 						s += ", Ratio=" + (100.0 * Program.CurrentRoute.Stations[stationIndex].PassengerRatio).ToString("0", culture) + "%";
 
-						OpenGlString.Draw(Fonts.SmallFont, s, new Vector2((int)x, 60), TextAlignment.TopLeft, Color128.White, true);
+						OpenGlString.Draw(Fonts.SmallFont, s, new Vector2((int)x, 100), TextAlignment.TopLeft, Color128.White, true);
 					}
 
 					var logSnapshot = Interface.GetLogSnapshot();
@@ -773,6 +775,64 @@ namespace RouteViewer
 			// finalize
 			PopMatrix(MatrixMode.Projection);
 			PopMatrix(MatrixMode.Modelview);
+		}
+
+		/// <summary>Gets the signal speed limit for the section containing the camera</summary>
+		private double GetCurrentSignalLimit()
+		{
+			Section[] sections = Program.CurrentRoute.Sections;
+			if (sections == null)
+			{
+				return double.PositiveInfinity;
+			}
+
+			double p = CameraTrackFollower.TrackPosition;
+			for (int i = sections.Length - 1; i >= 0; i--)
+			{
+				Section s = sections[i];
+				if (s == null || s.Invisible || s.TrackPosition > p)
+				{
+					continue;
+				}
+
+				return s.Aspects == null || s.CurrentAspect < 0 || s.CurrentAspect >= s.Aspects.Length
+					? double.PositiveInfinity
+					: s.Aspects[s.CurrentAspect].Speed;
+			}
+
+			return double.PositiveInfinity;
+		}
+
+		private static string FormatLimit(double speed) => double.IsPositiveInfinity(speed)
+			? "unlimited"
+			: (speed * 3.6).ToString("0.0", CultureInfo.InvariantCulture) + " km/h | " + (speed * 2.2369362920544).ToString("0.0", CultureInfo.InvariantCulture) + " mph";
+
+		private double GetCurrentTrackLimit()
+		{
+			if (!Program.CurrentRoute.Tracks.TryGetValue(0, out Track track) || track.Elements == null)
+			{
+				return double.PositiveInfinity;
+			}
+
+			double p = CameraTrackFollower.TrackPosition;
+			for (int i = track.Elements.Length - 1; i >= 0; i--)
+			{
+				var element = track.Elements[i];
+				if (element.Events == null)
+				{
+					continue;
+				}
+
+				for (int j = element.Events.Count - 1; j >= 0; j--)
+				{
+					if (element.Events[j] is LimitChangeEvent change && element.StartingTrackPosition + change.TrackPositionDelta <= p)
+					{
+						return change.NextSpeedLimit;
+					}
+				}
+			}
+
+			return double.PositiveInfinity;
 		}
 
 		private static string GetTime(double Time)

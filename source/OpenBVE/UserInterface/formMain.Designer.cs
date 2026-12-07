@@ -2640,7 +2640,7 @@ namespace OpenBve {
             0,
             0});
             this.updownDistance.Minimum = new decimal(new int[] {
-            100,
+            200,
             0,
             0,
             0});
