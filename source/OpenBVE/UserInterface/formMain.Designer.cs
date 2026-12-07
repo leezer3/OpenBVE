@@ -4673,7 +4673,7 @@ namespace OpenBve {
             this.linkLabelCheckUpdates.Text = "Check for updates";
             this.linkLabelCheckUpdates.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.linkLabelCheckUpdates.VisitedLinkColor = System.Drawing.Color.Gold;
-            this.linkLabelCheckUpdates.Click += new System.EventHandler(this.linkLabelCheckUpdates_Click);
+            this.linkLabelCheckUpdates.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelCheckUpdates_LinkClicked);
             // 
             // aboutLabel
             // 
@@ -4929,7 +4929,7 @@ namespace OpenBve {
             this.linkLabelPackageWebsite.TabIndex = 11;
             this.linkLabelPackageWebsite.TabStop = true;
             this.linkLabelPackageWebsite.Text = "No package selected.";
-            this.linkLabelPackageWebsite.Click += new System.EventHandler(this.linkLabelPackageWebsite_Click);
+            this.linkLabelPackageWebsite.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelPackageWebsite_LinkClicked);
             // 
             // labelPackageWebsite
             // 

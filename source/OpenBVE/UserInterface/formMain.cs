@@ -2158,7 +2158,7 @@ namespace OpenBve {
 			}
 		}
 
-		private void linkLabelCheckUpdates_Click(object sender, EventArgs e)
+		private void linkLabelCheckUpdates_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 		{
 			CheckForUpdate();
 		}
