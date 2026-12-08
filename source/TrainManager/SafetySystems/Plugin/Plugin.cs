@@ -112,7 +112,7 @@ namespace TrainManager.SafetySystems
 					double forwardTolerance = -1;
 					double backwardTolerance = -1;
 					int stopIdx = TrainManagerBase.CurrentRoute.Stations[s].GetStopIndex(Train);
-					if (selectedStation.Stops.Length != 0)
+					if (selectedStation.Stops.Length != 0 && stopIdx != -1)
 					{
 						stopPosition = selectedStation.Stops[stopIdx].TrackPosition;
 						forwardTolerance = selectedStation.Stops[stopIdx].ForwardTolerance;
@@ -179,21 +179,22 @@ namespace TrainManager.SafetySystems
 				precedingVehicle = null;
 			}
 
-			PrecedingTFOState precedingTFO;
-			try
-			{
-				AbstractTrain closestTFO = TrainManagerBase.currentHost.ClosestTFO(this.Train);
-				precedingTFO = closestTFO != null ? new PrecedingTFOState(closestTFO.RearCarTrackPosition, closestTFO.RearCarTrackPosition - location, new Speed(closestTFO.CurrentSpeed)) : new PrecedingTFOState(double.MaxValue, double.MaxValue - location, new Speed(0.0));
-			}
-			catch
-			{
-				precedingTFO = null;
-			}
+            PrecedingTFOState precedingTFO;
+            try
+            {
+                AbstractTrain closestTFO = TrainManagerBase.currentHost.ClosestTFO(this.Train);
+                precedingTFO = closestTFO != null ? new PrecedingTFOState(closestTFO.RearCarTrackPosition, closestTFO.RearCarTrackPosition - location, new Speed(closestTFO.CurrentSpeed)) : new PrecedingTFOState(double.MaxValue, double.MaxValue - location, new Speed(0.0));
+            }
 
-			/*
+            catch
+            {
+                precedingTFO = null;
+            }
+
+            /*
 			 * Get the driver handles.
 			 * */
-			OpenBveApi.Runtime.Handles handles = GetHandles();
+            OpenBveApi.Runtime.Handles handles = GetHandles();
 			/*
 			 * Update the plugin.
 			 * */
@@ -282,7 +283,7 @@ namespace TrainManager.SafetySystems
 			{
 				if (virtualHandles)
 				{
-					this.Train.Handles.Reverser.Actual = (ReverserPosition) handles.Reverser;
+					this.Train.Handles.Reverser.Actual = handles.Reverser;
 				}
 				else
 				{
@@ -597,6 +598,8 @@ namespace TrainManager.SafetySystems
 		}
 
 		/// <summary>Called when a touch event occurs.</summary>
+		/// <remarks>This method is not used (broken), but part of a shipped API so cannot be removed</remarks>
+		[Obsolete]
 		public virtual void TouchEvent(int groupIndex, int commandIndex)
 		{
 			// Ignored other than by .Net plugins
