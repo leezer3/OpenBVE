@@ -330,7 +330,7 @@ namespace OpenBveApi.Hosts {
 		/// <returns>Whether the extension could be determined</returns>
 		public bool DetermineStaticObjectExtension(ref string FilePath)
 		{
-			if (System.IO.File.Exists(FilePath) || Path.HasExtension(FilePath))
+			if (File.Exists(FilePath) || Path.HasExtension(FilePath))
 			{
 				return true;
 			}
@@ -340,7 +340,7 @@ namespace OpenBveApi.Hosts {
 			{
 				string testPath = Path.CombineFile(Path.GetDirectoryName(FilePath), $"{Path.GetFileName(FilePath)}{extension}");
 
-				if (System.IO.File.Exists(testPath))
+				if (File.Exists(testPath))
 				{
 					FilePath = testPath;
 					return true;
@@ -384,6 +384,47 @@ namespace OpenBveApi.Hosts {
 			return false;
 		}
 
+		/// <summary>Loads a static object, sharing the prototype with every other reference to the same file</summary>
+		/// <param name="Path">The absolute on-disk path to the object</param>
+		/// <param name="Encoding">The detected text encoding</param>
+		/// <param name="Object">The handle to the object</param>
+		/// <returns>Whether loading the object was successful</returns>
+		/// <remarks>The returned object is the cached prototype rather than a private copy, so that repeated
+		/// references to the same file share a single mesh (and therefore a single set of GPU buffers).
+		/// This allows the renderer to draw such references using instancing.
+		/// The mesh must not be modified, as any change would affect every reference to the file.</remarks>
+		public virtual bool LoadSharedStaticObject(string Path, System.Text.Encoding Encoding, out StaticObject Object)
+		{
+			ValueTuple<string, bool, DateTime> key = ValueTuple.Create(Path.ToLowerInvariant(), false, File.GetLastWriteTime(Path));
+			lock (cacheLock)
+			{
+				if (StaticObjectCache.TryGetValue(key, out StaticObject proto))
+				{
+					Object = proto;
+					return true;
+				}
+			}
+
+			// Not yet cached: load the object normally, which populates the cache.
+			if (!LoadObject(Path, Encoding, out UnifiedObject loaded) || !(loaded is StaticObject staticObject))
+			{
+				Object = null;
+				return false;
+			}
+
+			lock (cacheLock)
+			{
+				if (StaticObjectCache.TryGetValue(key, out StaticObject proto))
+				{
+					Object = proto;
+					return true;
+				}
+			}
+
+			Object = staticObject;
+			return true;
+		}
+
 		/// <summary>Loads a static object</summary>
 		/// <param name="Path">The absolute on-disk path to the object</param>
 		/// <param name="Encoding">The detected text encoding</param>
@@ -411,6 +452,9 @@ namespace OpenBveApi.Hosts {
 			return false;
 		}
 
+		/// <summary>Stores a Static Object in the cache</summary>
+		/// <param name="key">The filesystem path and last modified time</param>
+		/// <param name="obj">The Static Object</param>
 		protected void StoreStaticObject(ValueTuple<string, bool, DateTime> key, StaticObject obj)
 		{
 			lock (cacheLock)
@@ -419,6 +463,9 @@ namespace OpenBveApi.Hosts {
 			}
 		}
 
+		/// <summary>Stores an Animated Object in the cache</summary>
+		/// <param name="lowerPath">The case invariant filesystem path</param>
+		/// <param name="obj">The Animated Object</param>
 		protected void StoreAnimatedObject(string lowerPath, AnimatedObjectCollection obj)
 		{
 			lock (cacheLock)
@@ -427,6 +474,10 @@ namespace OpenBveApi.Hosts {
 			}
 		}
 
+		/// <summary>Reports a failure adding an object to the path</summary>
+		/// <param name="set">The failure list</param>
+		/// <param name="path">The object path</param>
+		/// <returns>True if this is the first unique failure for this file</returns>
 		protected bool ReportFailure(HashSet<string> set, string path)
 		{
 			lock (cacheLock)
@@ -435,6 +486,9 @@ namespace OpenBveApi.Hosts {
 			}
 		}
 
+		/// <summary>Reports that a file is missing</summary>
+		/// <param name="path">The file path</param>
+		/// <returns>True if this is the first unique failure for this file</returns>
 		protected bool ReportMissingFile(string path)
 		{
 			lock (cacheLock)
@@ -774,29 +828,29 @@ namespace OpenBveApi.Hosts {
 			return null;
 		}
 
-		/// <summary>Gets the closest TFO to the specified train</summary>
-		/// <param name="Train">The specified train</param>
-		/// <returns>The closest train, or null if no other trains</returns>
-		public virtual AbstractTrain ClosestTFO(AbstractTrain Train)
-		{
-			// NOTE: This copy of the method is used in determining plugin data only
-			return null;
-		}
+        /// <summary>Gets the closest TFO to the specified train</summary>
+        /// <param name="Train">The specified train</param>
+        /// <returns>The closest train, or null if no other trains</returns>
+        public virtual AbstractTrain ClosestTFO(AbstractTrain Train)
+        {
+            // NOTE: This copy of the method is used in determining plugin data only
+            return null;
+        }
 
-		/// <summary>Gets the closest TFO to the world location</summary>
-		/// <param name="worldPosition">The specified track position</param>
-		/// <returns>The closest train, or null if no other trains</returns>
-		public virtual AbstractTrain ClosestTFO(Vector3 worldPosition)
-		{
-			// NOTE: This copy of the method is used by animated objects
-			return null;
-		}
+        /// <summary>Gets the closest TFO to the world location</summary>
+        /// <param name="worldPosition">The specified track position</param>
+        /// <returns>The closest train, or null if no other trains</returns>
+        public virtual AbstractTrain ClosestTFO(Vector3 worldPosition)
+        {
+            // NOTE: This copy of the method is used by animated objects
+            return null;
+        }
 
-		/// <summary>Adds a new train</summary>
-		/// <param name="ReferenceTrain">The reference train, or a null reference to add the train at the end of the queue</param>
-		/// <param name="NewTrain">The new train</param>
-		/// <param name="Preceedes">Whether this train precedes or follows the reference train</param>
-		public virtual void AddTrain(AbstractTrain ReferenceTrain, AbstractTrain NewTrain, bool Preceedes)
+        /// <summary>Adds a new train</summary>
+        /// <param name="ReferenceTrain">The reference train, or a null reference to add the train at the end of the queue</param>
+        /// <param name="NewTrain">The new train</param>
+        /// <param name="Preceedes">Whether this train precedes or follows the reference train</param>
+        public virtual void AddTrain(AbstractTrain ReferenceTrain, AbstractTrain NewTrain, bool Preceedes)
 		{
 
 		}
