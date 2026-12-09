@@ -566,8 +566,9 @@ namespace RouteManager2
 				}
 				p[totalElements + 1] = new PointF((float)(LeftPad + (totalElements - 1) * nd), (float)(TopPad + h));
 				g.FillPolygon(mapColors[mode].elevFill, p);
-				for (int i = 1; i < totalElements; i++)
-					g.DrawLine(mapColors[mode].elevBrdr, p[i], p[i + 1]);
+				PointF[] line = new PointF[totalElements];
+				Array.Copy(p, 1, line, 0, totalElements);
+				g.DrawLines(mapColors[mode].elevBrdr, line);
 				g.DrawLine(mapColors[mode].elevBrdr, 0.0f, (float)(TopPad + h), (float)Width, (float)(TopPad + h));
 			}
 			// STATION NAMES

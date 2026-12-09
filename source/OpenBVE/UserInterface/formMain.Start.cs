@@ -482,6 +482,63 @@ namespace OpenBve
 			}
 		}
 
+		private void pictureboxRouteMap_Click(object sender, EventArgs e)
+		{
+			if (!routeMapDrawn)
+			{
+				return;
+			}
+			// Re-render at full size so the enlarged view is sharp, not an upscale of the preview.
+			try
+			{
+				Bitmap image;
+				lock (BaseRenderer.GdiPlusLock)
+				{
+					Font normalFont = Program.Renderer.Fonts.NormalFont.Font;
+					using (Font largeFont = new Font(normalFont.FontFamily, normalFont.Size * 2.0f))
+					{
+						image = Illustrations.CreateRouteMap(1280, 720, false, out _, font: largeFont);
+					}
+				}
+				using (image)
+				{
+					FormImage.ShowImageDialog(image);
+				}
+			}
+			catch
+			{
+				FormImage.ShowImageDialog(pictureboxRouteMap.Image);
+			}
+		}
+
+		private void pictureboxRouteGradient_Click(object sender, EventArgs e)
+		{
+			if (!routeGradientDrawn)
+			{
+				return;
+			}
+			try
+			{
+				Bitmap image;
+				lock (BaseRenderer.GdiPlusLock)
+				{
+					Font normalFont = Program.Renderer.Fonts.NormalFont.Font;
+					using (Font largeFont = new Font(normalFont.FontFamily, normalFont.Size * 2.0f))
+					{
+						image = Illustrations.CreateRouteGradientProfile(1280, 720, false, font: largeFont);
+					}
+				}
+				using (image)
+				{
+					FormImage.ShowImageDialog(image);
+				}
+			}
+			catch
+			{
+				FormImage.ShowImageDialog(pictureboxRouteGradient.Image);
+			}
+		}
+
 		// route encoding
 		private void comboboxRouteEncoding_SelectedIndexChanged(object sender, EventArgs e)
 		{

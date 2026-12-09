@@ -32,15 +32,26 @@ namespace OpenBve
 				string finalPath = Path.Combine(textBoxPath.Text) + (IsMap ? Path.GetFileNameWithoutExtension(routeFileName) + " - Map.png" : Path.GetFileNameWithoutExtension(routeFileName) + " - Gradient Profile.png");
 				try
 				{
-					if (IsMap)
+					// Scale the font with the export width so text stays readable at any size
+					// (the drawing code uses a fixed font size regardless of canvas size).
+					float scale = (float)numericUpDownWidth.Value / 640.0f;
+					Font normalFont = Program.Renderer.Fonts.NormalFont.Font;
+					using (Font font = new Font(normalFont.FontFamily, normalFont.Size * scale))
 					{
-						Image map = Illustrations.CreateRouteMap((int)numericUpDownWidth.Value, (int)numericUpDownHeight.Value, false, out _, font: Program.Renderer.Fonts.NormalFont.Font);
-						map.Save(finalPath);
-					}
-					else 
-					{
-						Image gradient = Illustrations.CreateRouteGradientProfile((int)numericUpDownWidth.Value, (int)numericUpDownHeight.Value, false, font: Program.Renderer.Fonts.NormalFont.Font);
-						gradient.Save(finalPath);
+						if (IsMap)
+						{
+							using (Image map = Illustrations.CreateRouteMap((int)numericUpDownWidth.Value, (int)numericUpDownHeight.Value, false, out _, font: font))
+							{
+								map.Save(finalPath);
+							}
+						}
+						else
+						{
+							using (Image gradient = Illustrations.CreateRouteGradientProfile((int)numericUpDownWidth.Value, (int)numericUpDownHeight.Value, false, font: font))
+							{
+								gradient.Save(finalPath);
+							}
+						}
 					}
 				}
 				catch
