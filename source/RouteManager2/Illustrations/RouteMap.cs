@@ -109,7 +109,7 @@ namespace RouteManager2
 		/// <param name="switchPositions">The list of switch positions on the map</param>
 		/// <param name="follower">The TrackFollower used for drawing</param>
 		/// <param name="drawRadius">The draw radius</param>
-		public static Bitmap CreateRouteMap(int Width, int Height, bool inGame, out Dictionary<Guid, Vector2> switchPositions, TrackFollower follower = null, int drawRadius = 500, Font font = null)
+		public static Bitmap CreateRouteMap(int Width, int Height, bool inGame, out Dictionary<Guid, Vector2> switchPositions, TrackFollower follower = null, int drawRadius = 500, Font font = null, bool transparent = false)
 		{
 			switchPositions = null;
 			if (CurrentRoute.Tracks[0].Elements == null)
@@ -185,12 +185,12 @@ namespace RouteManager2
 			{
 				mode = MapMode.SecondaryTrack;
 			}
-			Bitmap b = new Bitmap(Width, Height, inGame ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
+			Bitmap b = new Bitmap(Width, Height, (inGame || transparent) ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
 				: System.Drawing.Imaging.PixelFormat.Format24bppRgb);
 			Graphics g = Graphics.FromImage(b);
 			g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 			g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-			g.Clear(mapColors[(int)mode].background);
+			g.Clear(transparent ? Color.Transparent : mapColors[(int)mode].background);
 
 			for (int i = 0; i < CurrentRoute.Tracks.Count; i++)
 			{
@@ -482,7 +482,7 @@ namespace RouteManager2
 		/// <param name="Width">The width of the bitmap to create.</param>
 		/// <param name="Height">The height of the bitmap to create.</param>
 		/// <param name="inGame"><c>true</c> = bitmap for in-game overlay | <c>false</c> = for standard window.</param>
-		public static Bitmap CreateRouteGradientProfile(int Width, int Height, bool inGame, Font font = null)
+		public static Bitmap CreateRouteGradientProfile(int Width, int Height, bool inGame, Font font = null, bool transparent = false)
 		{
 			if (CurrentRoute.Tracks[0].Elements == null)
 			{
@@ -537,13 +537,13 @@ namespace RouteManager2
 
 			// BITMAP (in-game display needs transparency)
 			Bitmap b = new Bitmap(Width, Height,
-					inGame ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
+					(inGame || transparent) ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
 					: System.Drawing.Imaging.PixelFormat.Format24bppRgb);
 			Graphics g = Graphics.FromImage(b);
 			g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 			g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 			int mode = inGame ? 1 : 0;
-			g.Clear(mapColors[mode].background);
+			g.Clear(transparent ? Color.Transparent : mapColors[mode].background);
 
 			// BELOW SEA LEVEL
 			{

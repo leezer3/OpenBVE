@@ -484,7 +484,18 @@ namespace OpenBve
 
 		private void pictureboxRouteMap_Click(object sender, EventArgs e)
 		{
-			if (!routeMapDrawn)
+			ShowEnlargedRouteImage(true);
+		}
+
+		private void pictureboxRouteGradient_Click(object sender, EventArgs e)
+		{
+			ShowEnlargedRouteImage(false);
+		}
+
+		// Opens the enlarged map / gradient view, which also contains the export settings.
+		private void ShowEnlargedRouteImage(bool isMap)
+		{
+			if (isMap ? !routeMapDrawn : !routeGradientDrawn)
 			{
 				return;
 			}
@@ -497,45 +508,19 @@ namespace OpenBve
 					Font normalFont = Program.Renderer.Fonts.NormalFont.Font;
 					using (Font largeFont = new Font(normalFont.FontFamily, normalFont.Size * 2.0f))
 					{
-						image = Illustrations.CreateRouteMap(1280, 720, false, out _, font: largeFont);
+						image = isMap
+							? Illustrations.CreateRouteMap(1280, 720, false, out _, font: largeFont)
+							: Illustrations.CreateRouteGradientProfile(1280, 720, false, font: largeFont);
 					}
 				}
 				using (image)
 				{
-					FormImage.ShowImageDialog(image);
+					FormImage.ShowImageDialog(image, isMap, Result.RouteFile);
 				}
 			}
 			catch
 			{
-				FormImage.ShowImageDialog(pictureboxRouteMap.Image);
-			}
-		}
-
-		private void pictureboxRouteGradient_Click(object sender, EventArgs e)
-		{
-			if (!routeGradientDrawn)
-			{
-				return;
-			}
-			try
-			{
-				Bitmap image;
-				lock (BaseRenderer.GdiPlusLock)
-				{
-					Font normalFont = Program.Renderer.Fonts.NormalFont.Font;
-					using (Font largeFont = new Font(normalFont.FontFamily, normalFont.Size * 2.0f))
-					{
-						image = Illustrations.CreateRouteGradientProfile(1280, 720, false, font: largeFont);
-					}
-				}
-				using (image)
-				{
-					FormImage.ShowImageDialog(image);
-				}
-			}
-			catch
-			{
-				FormImage.ShowImageDialog(pictureboxRouteGradient.Image);
+				FormImage.ShowImageDialog(isMap ? pictureboxRouteMap.Image : pictureboxRouteGradient.Image, isMap, Result.RouteFile);
 			}
 		}
 
