@@ -2325,12 +2325,26 @@ namespace OpenBve {
 			}
 		}
 		
+		private void ExportRouteImage(bool isMap)
+		{
+			FormImageExport exporter = new FormImageExport(isMap, Result.RouteFile);
+			exporter.ShowDialog();
+		}
+
 		private void toolStripExport_Click(object sender, EventArgs e)
 		{
 			Control sourceControl = ((ContextMenuStrip)((ToolStripItem)sender).Owner).SourceControl;
-			FormImageExport exporter = sourceControl == pictureboxRouteMap ? new FormImageExport(true, Result.RouteFile) : new FormImageExport(false, Result.RouteFile);
-			
-			exporter.ShowDialog();
+			ExportRouteImage(sourceControl == pictureboxRouteMap);
+		}
+
+		private void buttonRouteMapExport_Click(object sender, EventArgs e)
+		{
+			ExportRouteImage(true);
+		}
+
+		private void buttonRouteGradientExport_Click(object sender, EventArgs e)
+		{
+			ExportRouteImage(false);
 		}
 
 		private void panelPackageInstall_DragEnter(object sender, DragEventArgs e)

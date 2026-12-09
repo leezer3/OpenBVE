@@ -77,10 +77,12 @@ namespace OpenBve {
             this.pictureboxRouteImage = new System.Windows.Forms.PictureBox();
             this.tabpageRouteMap = new System.Windows.Forms.TabPage();
             this.pictureboxRouteMap = new System.Windows.Forms.PictureBox();
+            this.buttonRouteMapExport = new System.Windows.Forms.Button();
             this.pictureBoxContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripExport = new System.Windows.Forms.ToolStripMenuItem();
             this.tabpageRouteGradient = new System.Windows.Forms.TabPage();
             this.pictureboxRouteGradient = new System.Windows.Forms.PictureBox();
+            this.buttonRouteGradientExport = new System.Windows.Forms.Button();
             this.tabpageRouteSettings = new System.Windows.Forms.TabPage();
             this.labelCompatibilitySignalSet = new System.Windows.Forms.Label();
             this.comboBoxCompatibilitySignals = new System.Windows.Forms.ComboBox();
@@ -1305,6 +1307,7 @@ namespace OpenBve {
             // tabpageRouteMap
             // 
             this.tabpageRouteMap.Controls.Add(this.pictureboxRouteMap);
+            this.tabpageRouteMap.Controls.Add(this.buttonRouteMapExport);
             this.tabpageRouteMap.Location = new System.Drawing.Point(4, 22);
             this.tabpageRouteMap.Name = "tabpageRouteMap";
             this.tabpageRouteMap.Padding = new System.Windows.Forms.Padding(3);
@@ -1319,12 +1322,25 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureboxRouteMap.ContextMenuStrip = this.pictureBoxContextMenu;
+            this.pictureboxRouteMap.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureboxRouteMap.Location = new System.Drawing.Point(8, 8);
             this.pictureboxRouteMap.Name = "pictureboxRouteMap";
             this.pictureboxRouteMap.Size = new System.Drawing.Size(276, 136);
             this.pictureboxRouteMap.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureboxRouteMap.TabIndex = 0;
             this.pictureboxRouteMap.TabStop = false;
+            this.pictureboxRouteMap.Click += new System.EventHandler(this.pictureboxRouteMap_Click);
+            // 
+            // buttonRouteMapExport
+            // 
+            this.buttonRouteMapExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.buttonRouteMapExport.Location = new System.Drawing.Point(8, 196);
+            this.buttonRouteMapExport.Name = "buttonRouteMapExport";
+            this.buttonRouteMapExport.Size = new System.Drawing.Size(90, 23);
+            this.buttonRouteMapExport.TabIndex = 1;
+            this.buttonRouteMapExport.Text = "Export";
+            this.buttonRouteMapExport.UseVisualStyleBackColor = true;
+            this.buttonRouteMapExport.Click += new System.EventHandler(this.buttonRouteMapExport_Click);
             // 
             // pictureBoxContextMenu
             // 
@@ -1343,6 +1359,7 @@ namespace OpenBve {
             // tabpageRouteGradient
             // 
             this.tabpageRouteGradient.Controls.Add(this.pictureboxRouteGradient);
+            this.tabpageRouteGradient.Controls.Add(this.buttonRouteGradientExport);
             this.tabpageRouteGradient.Location = new System.Drawing.Point(4, 22);
             this.tabpageRouteGradient.Name = "tabpageRouteGradient";
             this.tabpageRouteGradient.Padding = new System.Windows.Forms.Padding(3);
@@ -1357,12 +1374,25 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureboxRouteGradient.ContextMenuStrip = this.pictureBoxContextMenu;
+            this.pictureboxRouteGradient.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureboxRouteGradient.Location = new System.Drawing.Point(8, 7);
             this.pictureboxRouteGradient.Name = "pictureboxRouteGradient";
             this.pictureboxRouteGradient.Size = new System.Drawing.Size(276, 136);
             this.pictureboxRouteGradient.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureboxRouteGradient.TabIndex = 1;
             this.pictureboxRouteGradient.TabStop = false;
+            this.pictureboxRouteGradient.Click += new System.EventHandler(this.pictureboxRouteGradient_Click);
+            // 
+            // buttonRouteGradientExport
+            // 
+            this.buttonRouteGradientExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.buttonRouteGradientExport.Location = new System.Drawing.Point(8, 196);
+            this.buttonRouteGradientExport.Name = "buttonRouteGradientExport";
+            this.buttonRouteGradientExport.Size = new System.Drawing.Size(90, 23);
+            this.buttonRouteGradientExport.TabIndex = 2;
+            this.buttonRouteGradientExport.Text = "Export";
+            this.buttonRouteGradientExport.UseVisualStyleBackColor = true;
+            this.buttonRouteGradientExport.Click += new System.EventHandler(this.buttonRouteGradientExport_Click);
             // 
             // tabpageRouteSettings
             // 
@@ -6827,6 +6857,8 @@ namespace OpenBve {
         private System.Windows.Forms.PictureBox pictureboxTrainImage;
         private System.Windows.Forms.TabPage tabpageTrainSettings;
         private System.Windows.Forms.PictureBox pictureboxRouteMap;
+        private System.Windows.Forms.Button buttonRouteMapExport;
+        private System.Windows.Forms.Button buttonRouteGradientExport;
         private System.Windows.Forms.ComboBox comboboxRouteEncoding;
         private System.Windows.Forms.Label labelRouteVariant;
         private System.Windows.Forms.ComboBox comboboxRouteVariant;
