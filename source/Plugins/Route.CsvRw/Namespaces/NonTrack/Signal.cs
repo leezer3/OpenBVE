@@ -36,10 +36,10 @@ namespace CsvRwRouteParser
 										Plugin.CurrentHost.AddMessage(MessageType.Warning, false, Command + " is expected to have exactly 1 argument when using animated objects at line " + Expression.Line.ToString(Culture) + ", column " + Expression.Column.ToString(Culture) + " in file " + Expression.File);
 									}
 
-									string f = Path.CombineFile(ObjectPath, Arguments[0]);
-									if (!System.IO.File.Exists(f))
+									string f = Arguments[0];
+									if (!LocateObject(ref f, ObjectPath))
 									{
-										Plugin.CurrentHost.AddMessage(MessageType.Error, true, "SignalFileWithoutExtension " + f + " not found in " + Command + " at line " + Expression.Line.ToString(Culture) + ", column " + Expression.Column.ToString(Culture) + " in file " + Expression.File);
+										Plugin.CurrentHost.AddMessage(MessageType.Error, true, "SignalFileWithoutExtension " + Path.CombineFile(ObjectPath, Arguments[0]) + " not found in " + Command + " at line " + Expression.Line.ToString(Culture) + ", column " + Expression.Column.ToString(Culture) + " in file " + Expression.File);
 									}
 									else
 									{

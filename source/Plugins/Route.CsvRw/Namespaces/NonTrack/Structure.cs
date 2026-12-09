@@ -77,8 +77,8 @@ namespace CsvRwRouteParser
 							}
 							else
 							{
-								string f = Path.CombineFile(ObjectPath, Arguments[0]);
-								if (!File.Exists(f))
+								string f = Arguments[0];
+								if (!LocateObject(ref f, ObjectPath))
 								{
 									Plugin.CurrentHost.AddMessage(MessageType.Error, true, "FileName " + Arguments[0] + " not found in " + Command + " at line " + Expression.Line.ToString(Culture) + ", column " + Expression.Column.ToString(Culture) + " in file " + Expression.File);
 								}
@@ -791,14 +791,19 @@ namespace CsvRwRouteParser
 									Data.Backgrounds.Add(commandIndices[0], new StaticBackground(null, 6, false, Plugin.CurrentOptions.ViewingDistance));
 								}
 
-								string f = Path.CombineFile(ObjectPath, Arguments[0]);
-								if (!File.Exists(f) && (Arguments[0].ToLowerInvariant() == "back_mt.bmp" || Arguments[0].ToLowerInvariant() == "back_mthigh.bmp" || Arguments[0].ToLowerInvariant() == "bg_fine.bmp"))
+								string f = Arguments[0];
+								bool located = LocateObject(ref f, ObjectPath);
+								if (!located)
+								{
+									f = Path.CombineFile(ObjectPath, Arguments[0]);
+								}
+								if (!located && !File.Exists(f) && (Arguments[0].ToLowerInvariant() == "back_mt.bmp" || Arguments[0].ToLowerInvariant() == "back_mthigh.bmp" || Arguments[0].ToLowerInvariant() == "bg_fine.bmp"))
 								{
 									//Default background textures supplied with Uchibo for BVE1 / BVE2, so map to something that's not totally black
 									f = Path.CombineFile(Plugin.FileSystem.GetDataFolder("Compatibility"), "Uchibo\\Back_Mt.png");
 								}
 
-								if (!File.Exists(f) && Plugin.CurrentOptions.EnableBveTsHacks)
+								if (!located && !File.Exists(f) && Plugin.CurrentOptions.EnableBveTsHacks)
 								{
 									if (Arguments[0].StartsWith("Midland Suburban Line", StringComparison.InvariantCultureIgnoreCase))
 									{
