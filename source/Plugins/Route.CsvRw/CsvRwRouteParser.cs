@@ -684,6 +684,17 @@ namespace CsvRwRouteParser {
 						continue;
 					}
 
+					if (line.StartsWith("Route.Comment", StringComparison.OrdinalIgnoreCase))
+					{
+						string rest = line.Substring("Route.Comment".Length).Trim();
+						if (rest.StartsWith("(") && rest.EndsWith(")"))
+						{
+							rest = rest.Substring(1, rest.Length - 2);
+						}
+						CurrentRoute.Comment = ExpandChrCodes(rest);
+						continue;
+					}
+
 					int paren = line.IndexOf('(');
 					string command = paren >= 0 ? line.Substring(0, paren).Trim() : line;
 					string[] arguments = new string[0];
@@ -712,7 +723,7 @@ namespace CsvRwRouteParser {
 						case "route.comment":
 							if (arguments.Length > 0)
 							{
-								CurrentRoute.Comment = arguments[0];
+								CurrentRoute.Comment = ExpandChrCodes(arguments[0]);
 							}
 							break;
 						case "route.image":
@@ -770,6 +781,7 @@ namespace CsvRwRouteParser {
 							}
 							break;
 						case "track.station":
+						case "track.sta":
 							if (fullPreview)
 							{
 								RouteStation station = new RouteStation();
@@ -778,15 +790,15 @@ namespace CsvRwRouteParser {
 								if (arguments.Length > 1)
 								{
 									string mode = arguments[1];
-									if (mode.StartsWith("P", StringComparison.OrdinalIgnoreCase) || mode.StartsWith("L", StringComparison.OrdinalIgnoreCase))
+									if (string.Equals(mode, "P", StringComparison.OrdinalIgnoreCase) || string.Equals(mode, "L", StringComparison.OrdinalIgnoreCase))
 									{
 										station.StopMode = StationStopMode.AllPass;
 									}
-									else if (mode.StartsWith("B", StringComparison.OrdinalIgnoreCase))
+									else if (string.Equals(mode, "B", StringComparison.OrdinalIgnoreCase) || mode.StartsWith("B:", StringComparison.OrdinalIgnoreCase))
 									{
 										station.StopMode = StationStopMode.PlayerPass;
 									}
-									else if (mode.StartsWith("S", StringComparison.OrdinalIgnoreCase))
+									else if (string.Equals(mode, "S", StringComparison.OrdinalIgnoreCase) || mode.StartsWith("S:", StringComparison.OrdinalIgnoreCase))
 									{
 										station.StopMode = StationStopMode.PlayerStop;
 									}
@@ -820,6 +832,11 @@ namespace CsvRwRouteParser {
 			CurrentRoute.Stations = stations.ToArray();
 			Illustrations.BuildPreviewTrack(CurrentRoute, firstPosition, trackPosition, curveChanges, pitchChanges, turnChanges, stationPositions);
 			return true;
+		}
+
+		private static string ExpandChrCodes(string text)
+		{
+			return text.Replace("$chr(13)$chr(10)", "\r\n").Replace("$chr(13)", "\r").Replace("$chr(10)", "\n").Replace("$chr(9)", "\t");
 		}
 
 		private void AddPreviewStationFromXml(string routeFile, string stationFile, double position, List<RouteStation> stations, List<double> stationPositions)
