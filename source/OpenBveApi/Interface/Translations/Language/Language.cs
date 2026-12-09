@@ -33,7 +33,7 @@ using OpenBveApi.Input;
 namespace OpenBveApi.Interface
 {
 	/// <summary>A language file</summary>
-	public class NewLanguage
+	public partial class NewLanguage
 	{
 		/// <summary>The display name of the language</summary>
 		internal string Name;
@@ -221,6 +221,7 @@ namespace OpenBveApi.Interface
 		/// <remarks>If the translated string does not exist in the current language, this may return a result from a fallback language file</remarks>
 		public string GetInterfaceString(HostApplication hostApplication, string[] parameters)
 		{
+			EnsureFullyLoaded();
 			string interfaceString = GetInterfaceString(hostApplication, parameters, out bool exists);
 
 			if (exists)

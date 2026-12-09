@@ -13,8 +13,10 @@ namespace OpenBveApi.Interface
 		{
 			if (AvailableNewLanguages.ContainsKey(Language))
 			{
-				TranslatedKeys = AvailableNewLanguages[Language].KeyInfos;
-				QuickReferences = AvailableNewLanguages[Language].QuickReferences;
+				NewLanguage language = AvailableNewLanguages[Language];
+				language.EnsureFullyLoaded();
+				TranslatedKeys = language.KeyInfos;
+				QuickReferences = language.QuickReferences;
 			}
 		}
 

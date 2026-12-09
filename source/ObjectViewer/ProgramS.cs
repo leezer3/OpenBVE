@@ -185,7 +185,7 @@ namespace ObjectViewer {
 	        
 	        // --- load language ---
 	        string folder = FileSystem.GetDataFolder("Languages");
-	        Translations.LoadLanguageFiles(folder);
+	        Translations.LoadLanguageFiles(folder, Interface.CurrentOptions?.LanguageCode);
 			GameMenu.Instance = new GameMenu();
 			// initialize camera
 			Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8,Interface.CurrentOptions.AntiAliasingLevel);

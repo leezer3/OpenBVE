@@ -65,6 +65,10 @@ namespace OpenBve {
 		// load
 		/// <summary>Initializes loading the route and train asynchronously. Set the Loading.Cancel member to cancel loading. Check the Loading.Complete member to see when loading has finished.</summary>
 		internal static void LoadAsynchronously(string routeFile, Encoding routeEncoding, string trainFolder, Encoding trainEncoding) {
+			// Loading-screen and HUD resources are only needed once a route load starts,
+			// so skip decoding them when the game opens straight into the menu.
+			HUD.LoadHUD();
+			Program.Renderer.Loading.InitLoading(Program.FileSystem.GetDataFolder("In-game"), typeof(OpenBve.Graphics.NewRenderer).Assembly.GetName().Version.ToString());
 			// members
 			Cancel = false;
 			Complete = false;
