@@ -509,12 +509,11 @@ namespace CsvRwRouteParser
 					}
 				}
 				// stop
-				if (!PreviewOnly)
+				// Must also run in preview: otherwise Stations[].Stops stays empty and the
+				// finalize loop below flips every station to AllPass (all grey on the map).
+				for (int j = 0; j < Data.Blocks[i].StopPositions.Length; j++)
 				{
-					for (int j = 0; j < Data.Blocks[i].StopPositions.Length; j++)
-					{
-						Data.Blocks[i].StopPositions[j].CreateEvent(ref CurrentRoute.Stations, Position, CurrentRoute.Tracks[0].Elements[n].WorldUp, CurrentRoute.Tracks[0].Elements[n].WorldSide);
-					}
+					Data.Blocks[i].StopPositions[j].CreateEvent(ref CurrentRoute.Stations, Position, CurrentRoute.Tracks[0].Elements[n].WorldUp, CurrentRoute.Tracks[0].Elements[n].WorldSide);
 				}
 				// limit
 				if (!PreviewOnly)
