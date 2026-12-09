@@ -32,7 +32,12 @@ using OpenBveApi.Textures;
 using System;
 using System.Globalization;
 using System.IO;
+using OpenBveApi.Motor;
+using OpenBveApi.Objects;
 using TrainManager.Car;
+using TrainManager.SteamEngine;
+using OpenBveApi;
+using Path = OpenBveApi.Path;
 
 namespace Train.MsTs
 {
@@ -41,6 +46,8 @@ namespace Train.MsTs
 		private CabComponentType Type = CabComponentType.None;
 		private Texture DaytimeTexture;
 		private Texture NightTimeTexture;
+		private Texture OverlayTexture;
+		private Texture NightTimeOverlayTexture;
 		private PanelSubject panelSubject;
 		private Units Units;
 		private Vector2 Position = new Vector2(0, 0);
@@ -163,6 +170,7 @@ namespace Train.MsTs
 					// backstop by default e.g. ammeter when using dynamic brakes
 					currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].RotateZFunction.Minimum = InitialAngle;
 					currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].RotateZFunction.Maximum = LastAngle;
+					currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].RotateZDamping = new Damping(21, 1);
 					break;
 				case CabComponentType.Lever:
 					/*
@@ -478,6 +486,13 @@ namespace Train.MsTs
 						worldHeight = 2.0 * Math.Tan(0.5 * Plugin.Renderer.Camera.VerticalViewingAngle) * 1.0 / Plugin.Renderer.Screen.AspectRatio;
 						worldWidth = worldHeight * Plugin.Renderer.Screen.AspectRatio;
 					}
+
+					if (CabviewFileParser.FileName.ToLowerInvariant().EndsWith("scotsman.cvf") && panelSubject == PanelSubject.Boiler_Water && Orientation == 0 && DirIncrease == true)
+					{
+						// MSTS default Scotsman has bug in CVF, causing boiler water gauge to go L-R rather than D-U as intended
+						Orientation = 1;
+					}
+
 					if (Orientation == 1)
 					{
 						
@@ -486,13 +501,12 @@ namespace Train.MsTs
 						double y0 = (Position.Y / 240) - 0.5 * worldHeight; // half of reference 480px panel height...
 						double y1 = ((Position.Y + Size.Y) / 240) - 0.5 * worldHeight;
 						double translationTotal = (y1 - y0) * 0.2; // FIXME: why do we need this??
-						double minSizeMultiplier = 1.0;
 						double maxSizeMultiplier = (Size.Y / AreaSize.Y) * 0.9;
 						
 						switch(Style)
 						{
 							case CabComponentStyle.Pointer:
-								int e = CabviewFileParser.CreateElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], new Vector2(Position.X, Position.Y - AreaSize.Y), AreaSize, Vector2.Null, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White);
+								elementIndex = CabviewFileParser.CreateElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], new Vector2(Position.X, Position.Y - AreaSize.Y), AreaSize, Vector2.Null, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White);
 								f = CabviewFileParser.GetStackLanguageFromSubject(currentCar, panelSubject, Units);
 								double t0 = (0 * Maximum - translationTotal * Minimum) / (Maximum - Minimum);
 								double t1 = (translationTotal - 0) / (Maximum - Minimum);
@@ -502,21 +516,24 @@ namespace Train.MsTs
 									(t0, t1) = (t1, t0);
 								}
 								f += " " + t1.ToString(culture) + " * " + t0.ToString(culture) + " +"; 
-								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[e].TranslateYFunction = new FunctionScript(Plugin.CurrentHost, f, false);
+								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].TranslateYFunction = new FunctionScript(Plugin.CurrentHost, f, false);
 								// FIXME: Panel overall direction seems to be slightly off from vertical (so element 'drops' under the panel on down translation if we don't pull forwards)
-								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[e].TranslateYDirection = new Vector3(0, 1, 0.1);
+								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].TranslateYDirection = new Vector3(0, 1, 0.1);
 								break;                       
 							case CabComponentStyle.Solid:
+							case CabComponentStyle.Liquid:
 								Vector2 v = new Vector2(Position);
 								// ignore area position for the minute, move Y
 								v.Y += Size.Y - AreaSize.Y;
-								e = CabviewFileParser.CreateScalableYElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], v, Size, AreaSize, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White, DirIncrease);
+								elementIndex = CabviewFileParser.CreateScalableYElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], v, Size, AreaSize, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White, DirIncrease);
 								f = CabviewFileParser.GetStackLanguageFromSubject(currentCar, panelSubject, Units);
-								double s0 = (minSizeMultiplier * Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
-								double s1 = (maxSizeMultiplier - minSizeMultiplier) / (Maximum - Minimum);
+								double s0 = (Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
+								double s1 = (maxSizeMultiplier - 1.0) / (Maximum - Minimum);
 								f += " " + s1.ToString(culture) + " * " + s0.ToString(culture) + " +";
-								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[e].ScaleYFunction = new FunctionScript(Plugin.CurrentHost, f, false);
+								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].ScaleYFunction = new FunctionScript(Plugin.CurrentHost, f, false);
 								break;
+							default:
+								throw new Exception(Style + " is not valid for a " + Type);
 						}
 						
 					}
@@ -525,19 +542,75 @@ namespace Train.MsTs
 						// horizontal
 						double x0 = (Position.X / 320 - 0.5) * worldWidth; // half of reference 640px panel width...
 						double x1 = ((Position.X + Size.Y) / 320 - 0.5) * worldWidth;
-						double translationTotal = x1 - x0;
+						double translationTotal = (x1 - x0) * 0.2; // FIXME: why do we need this??
+						double maxSizeMultiplier = (Size.X / AreaSize.X) * 0.9;
 						switch (Style)
 						{
 							case CabComponentStyle.Pointer:
-								int e = CabviewFileParser.CreateElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], Position + AreaPosition, AreaSize, Vector2.Null, componentLayer * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White);
+								elementIndex = CabviewFileParser.CreateElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], Position + AreaPosition, AreaSize, Vector2.Null, componentLayer * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White);
 								f = CabviewFileParser.GetStackLanguageFromSubject(currentCar, panelSubject, Units);
 								f += " " + translationTotal.ToString(culture) + " * 0.5 *";
-								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[e].TranslateXFunction = new FunctionScript(Plugin.CurrentHost, f, false);
-								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[e].TranslateXDirection = new Vector3(1, 0, 0);
+								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].TranslateXFunction = new FunctionScript(Plugin.CurrentHost, f, false);
+								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].TranslateXDirection = new Vector3(1, 0, 0);
 								break;
+							case CabComponentStyle.Liquid:
+							case CabComponentStyle.Solid:
+								Vector2 v = new Vector2(Position);
+								// ignore area position for the minute, move X
+								v.X += Size.X - AreaSize.X;
+								elementIndex = CabviewFileParser.CreateScalableYElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], v, Size, AreaSize, (componentLayer + 200) * CabviewFileParser.StackDistance, PanelPosition, DaytimeTexture, NightTimeTexture, Color32.White, DirIncrease);
+								f = CabviewFileParser.GetStackLanguageFromSubject(currentCar, panelSubject, Units);
+								double s0 = (Maximum - maxSizeMultiplier * Minimum) / (Maximum - Minimum);
+								double s1 = (maxSizeMultiplier - 1.0) / (Maximum - Minimum);
+								f += " " + s1.ToString(culture) + " * " + s0.ToString(culture) + " +";
+								currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].ScaleXFunction = new FunctionScript(Plugin.CurrentHost, f, false);
+								break;
+							default:
+								throw new Exception(Style + " is not valid for a " + Type);
 						}
 					}
 
+					// build color arrays and mappings
+					currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].Colors = new Color24[NegativeColors.Length + PositiveColors.Length];
+					FrameMappings = new FrameMapping[PositiveColors.Length + NegativeColors.Length];
+					int colorMappingIndex = 0;
+					for (int i = 0; i < NegativeColors.Length; i++)
+					{
+						if (NegativeColors[i] != null)
+						{
+							FrameMappings[colorMappingIndex].MappingValue = NegativeColors[i].Item1;
+							FrameMappings[colorMappingIndex].FrameKey = i;
+							currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].Colors[i] = NegativeColors[i].Item2;
+							colorMappingIndex++;
+						}
+					}
+
+
+					for (int i = 0; i < PositiveColors.Length; i++)
+					{
+						if (PositiveColors[i] != null)
+						{
+							FrameMappings[i + NegativeColors.Length].MappingValue = PositiveColors[i].Item1;
+							FrameMappings[i + NegativeColors.Length].FrameKey = i + NegativeColors.Length;
+							currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].Colors[i + NegativeColors.Length] = PositiveColors[i].Item2;
+						}
+					}
+
+					Array.Resize(ref FrameMappings, colorMappingIndex + 1);
+
+					// create color functions
+					currentCar.CarSections[CarSectionType.Interior].Groups[0].Elements[elementIndex].ColorFunction = new CvfAnimation(Plugin.CurrentHost, panelSubject, Units, FrameMappings);
+					break;
+				case CabComponentType.Firebox:
+					Position.X *= rW;
+					Position.Y *= rH;
+
+					Size.X *= rW;
+					Size.Y *= rH;
+					// Approximation for the minute- The overlay texture is a generic coal graphic, and should I think shift in the Y-axis with regards to level in firebox
+					// Unclear as to what the other texture (Fire.ace for the default cabs) does- This is just a pure white block
+					// As a suspicion, something to do with blending more into white at higher fire temperatures...
+					CabviewFileParser.CreateElement(ref currentCar.CarSections[CarSectionType.Interior].Groups[0], Position, Size, Vector2.Null, componentLayer * CabviewFileParser.StackDistance, PanelPosition, OverlayTexture, NightTimeOverlayTexture, new Color32(255,255,255,150));
 					break;
 			}
 		}
@@ -663,6 +736,52 @@ namespace Train.MsTs
 					else
 					{
 						Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: A texture file was not specified in CabComponent " + Type);
+					}
+					break;
+				case KujuTokenID.FuelCoal:
+				case KujuTokenID.FuelDiesel:
+				case KujuTokenID.FuelWater:
+					s = block.ReadString();
+					if (!string.IsNullOrEmpty(s))
+					{
+						string texturePath = string.Empty;
+						try
+						{
+							texturePath = OpenBveApi.Path.CombineFile(CabviewFileParser.CurrentFolder, s);
+						}
+						catch
+						{
+							Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: The overlay texture path contains invalid characters in CabComponent " + Type);
+						}
+
+						if (!File.Exists(texturePath))
+						{
+							Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: The overlay texture file " + s + " was not found in CabComponent " + Type);
+						}
+						else
+						{
+							Plugin.CurrentHost.RegisterTexture(texturePath, new TextureParameters(null, null), out OverlayTexture, true);
+						}
+
+						try
+						{
+							string fileName = Path.GetFileName(texturePath);
+							string textureDirectory = Path.GetDirectoryName(texturePath);
+							textureDirectory = OpenBveApi.Path.CombineDirectory(textureDirectory, "NIGHT");
+							texturePath = OpenBveApi.Path.CombineFile(textureDirectory, fileName);
+							if (File.Exists(texturePath))
+							{
+								Plugin.CurrentHost.RegisterTexture(texturePath, new TextureParameters(null, null), out NightTimeOverlayTexture, true);
+							}
+						}
+						catch
+						{
+							// ignored
+						}
+					}
+					else
+					{
+						Plugin.CurrentHost.AddMessage(MessageType.Error, true, "MSTS CVF Parser: An overlay texture file was not specified in CabComponent " + Type);
 					}
 					break;
 				case KujuTokenID.Position:
