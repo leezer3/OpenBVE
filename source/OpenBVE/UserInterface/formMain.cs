@@ -2327,8 +2327,8 @@ namespace OpenBve {
 		
 		private void ExportRouteImage(bool isMap)
 		{
-			FormImageExport exporter = new FormImageExport(isMap, Result.RouteFile);
-			exporter.ShowDialog();
+			// Export settings live in the enlarged view.
+			ShowEnlargedRouteImage(isMap);
 		}
 
 		private void toolStripExport_Click(object sender, EventArgs e)
