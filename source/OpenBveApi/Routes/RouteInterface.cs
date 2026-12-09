@@ -30,6 +30,22 @@ namespace OpenBveApi.Routes
 		/// <returns>Whether loading the route was successful.</returns>
 		public abstract bool LoadRoute(string path, System.Text.Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool PreviewOnly, ref object route);
 
+		/// <summary>Loads a route for the selection preview.</summary>
+		/// <param name="path">The path to the file or folder that contains the route.</param>
+		/// <param name="textEncoding">The user-selected encoding (if appropriate)</param>
+		/// <param name="trainPath">The path to the selected train</param>
+		/// <param name="objectPath">The base object folder path</param>
+		/// <param name="soundPath">The base sound folder path</param>
+		/// <param name="fullPreview">Whether the full route data is required, rather than just the details</param>
+		/// <param name="route">Receives the route.</param>
+		/// <returns>Whether loading the route was successful.</returns>
+		public virtual bool LoadRoutePreview(string path, System.Text.Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool fullPreview, ref object route)
+		{
+			// Plugins that can produce the details cheaply override this method.
+			// The default is the normal preview parse, used for both detail modes.
+			return LoadRoute(path, textEncoding, trainPath, objectPath, soundPath, true, ref route);
+		}
+
 		/// <summary>Holds whether loading is currently in progress</summary>
 		public bool IsLoading;
 

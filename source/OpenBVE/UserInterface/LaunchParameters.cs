@@ -5,6 +5,8 @@
 	{
 		/// <summary>Whether to start the simulation</summary>
 		internal bool Start;
+		/// <summary>Whether the full route data is required for the preview</summary>
+		internal bool FullPreview;
 		/// <summary>The absolute on-disk path of the route file to start the simulation with</summary>
 		internal string RouteFile;
 		/// <summary>The last file an error was encountered on (Used for changing character encodings)</summary>

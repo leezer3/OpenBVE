@@ -83,7 +83,7 @@ namespace Route.Bve5
 			
 		}
 
-		internal static void ParseScenario(string fileName, bool previewOnly)
+		internal static void ParseScenario(string fileName, bool previewOnly, bool fullPreview)
 		{
 			Encoding Encoding = Text.DetermineBVE5FileEncoding(fileName);
 
@@ -96,6 +96,11 @@ namespace Route.Bve5
 			if (!string.IsNullOrEmpty(Data.Image))
 			{
 				Plugin.CurrentRoute.Image = Path.CombineFile(System.IO.Path.GetDirectoryName(fileName), Data.Image);
+			}
+			if (!fullPreview)
+			{
+				// The route map can be parsed later if the player opens the map or gradient tab.
+				return;
 			}
 			string RouteFile = string.Empty;
 

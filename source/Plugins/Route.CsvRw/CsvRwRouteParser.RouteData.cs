@@ -10,6 +10,8 @@ namespace CsvRwRouteParser
 	{
 		internal double TrackPosition;
 		internal double BlockInterval;
+		/// <summary>Whether this route is being parsed for the selection preview</summary>
+		internal readonly bool PreviewOnly;
 		/// <summary>OpenBVE runs internally in meters per second
 		/// This value is used to convert between the speed set by Options.UnitsOfSpeed and m/s
 		/// </summary>
@@ -50,11 +52,13 @@ namespace CsvRwRouteParser
 			Plugin.CurrentOptions.ObjectDisposalMode = ObjectDisposalMode.Accurate;
 			Plugin.CurrentOptions.ObjectOptimizationBasicThreshold = 2000;
 			// from observation
-			if (BlockInterval == 25)
+			if (BlockInterval == 25 && !PreviewOnly)
 			{
 				// only set block interval if it's the default- I'm sure someone has probably
 				// mixed the BlockInterval command and Hmmsim properties....
 				// Note that Hmmsim doesn't really use the BlockInterval (only for railtypes)
+				// The preview keeps the coarser interval so that huge Hmmsim routes do not
+				// expand into five times as many blocks just to draw the route map.
 				BlockInterval = 5;
 			}
 
@@ -66,6 +70,7 @@ namespace CsvRwRouteParser
 
 		internal RouteData(bool previewOnly, bool isRw)
 		{
+			PreviewOnly = previewOnly;
 			BlockInterval = 25.0;
 			FirstUsedBlock = -1;
 			Blocks = new List<Block>();

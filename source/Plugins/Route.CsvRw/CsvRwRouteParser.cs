@@ -3,8 +3,10 @@ using OpenBveApi.Interface;
 using OpenBveApi.Math;
 using OpenBveApi.Objects;
 using OpenBveApi.Routes;
+using OpenBveApi.Runtime;
 using RouteManager2;
 using RouteManager2.Climate;
+using RouteManager2.Events;
 using RouteManager2.SignalManager;
 using RouteManager2.Stations;
 using System;
@@ -12,6 +14,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Xml;
 using OpenBveApi;
 using Path = OpenBveApi.Path;
 
@@ -579,11 +582,277 @@ namespace CsvRwRouteParser {
 									Plugin.CurrentHost.AddMessage(MessageType.Warning, false, "The command " + Command + " is not supported at line " + Expressions[j].Line.ToString(Culture) + ", column " + Expressions[j].Column.ToString(Culture) + " in file " + Expressions[j].File);
 									break;
 							}
-							
+
 						}
 					}
 				}
 			}
 		}
+
+		// ================================
+		// Lightweight selection preview
+		// ================================
+		// Streams the route file once and keeps only what the menu needs:
+		// the description details, plus (for the map tabs) curve / pitch / turn
+		// changes and station positions. No expressions, blocks or objects
+		// are built, so selecting a huge route stays cheap.
+
+		internal bool ParseRoutePreview(string fileName, System.Text.Encoding encoding, bool fullPreview)
+		{
+			CurrentRoute = Plugin.CurrentRoute;
+			if (fileName.EndsWith(".rw", StringComparison.InvariantCultureIgnoreCase))
+			{
+				// RW syntax needs the full preprocessor, fall back to the normal preview parse
+				return false;
+			}
+
+			List<Illustrations.PreviewTrackChange> curveChanges = fullPreview ? new List<Illustrations.PreviewTrackChange>() : null;
+			List<Illustrations.PreviewTrackChange> pitchChanges = fullPreview ? new List<Illustrations.PreviewTrackChange>() : null;
+			List<Illustrations.PreviewTrackChange> turnChanges = fullPreview ? new List<Illustrations.PreviewTrackChange>() : null;
+			List<double> stationPositions = fullPreview ? new List<double>() : null;
+			List<RouteStation> stations = fullPreview ? new List<RouteStation>() : null;
+
+			double[] unitOfLength = { 1.0 };
+			string section = string.Empty;
+			bool sectionAlwaysPrefix = false;
+
+			double trackPosition = 0.0;
+			bool trackPositionSet = false;
+			double firstPosition = 0.0;
+			bool haveFirstPosition = false;
+
+			using (StreamReader reader = new StreamReader(fileName, encoding))
+			{
+				string rawLine;
+				while ((rawLine = reader.ReadLine()) != null)
+				{
+					if (Plugin.Cancel)
+					{
+						return false;
+					}
+					string line = rawLine.Trim();
+					if (line.Length == 0)
+					{
+						continue;
+					}
+					if (line[0] == '[' && line.EndsWith("]"))
+					{
+						section = line.Substring(1, line.Length - 2).Trim().ToLowerInvariant();
+						if (section == "railway")
+						{
+							section = "track";
+						}
+						else if (section == "object")
+						{
+							section = "structure";
+						}
+						sectionAlwaysPrefix = true;
+						continue;
+					}
+					if (line.StartsWith("With ", StringComparison.OrdinalIgnoreCase))
+					{
+						section = line.Substring(5).Trim().ToLowerInvariant();
+						if (section == "railway")
+						{
+							section = "track";
+						}
+						else if (section == "object")
+						{
+							section = "structure";
+						}
+						sectionAlwaysPrefix = false;
+						continue;
+					}
+
+					double newPosition;
+					if (NumberFormats.TryParseDouble(line, unitOfLength, out newPosition))
+					{
+						trackPosition = newPosition;
+						if (!trackPositionSet)
+						{
+							firstPosition = trackPosition;
+							haveFirstPosition = true;
+						}
+						trackPositionSet = true;
+						if (!fullPreview && !string.IsNullOrEmpty(CurrentRoute.Comment) && !string.IsNullOrEmpty(Plugin.CurrentOptions.TrainName))
+						{
+							// Header details found, no need to read the rest of the file
+							break;
+						}
+						continue;
+					}
+
+					int paren = line.IndexOf('(');
+					string command = paren >= 0 ? line.Substring(0, paren).Trim() : line;
+					string[] arguments = new string[0];
+					if (paren >= 0)
+					{
+						int close = line.LastIndexOf(')');
+						string inside = close > paren ? line.Substring(paren + 1, close - paren - 1) : line.Substring(paren + 1);
+						arguments = inside.Split(';');
+						for (int i = 0; i < arguments.Length; i++)
+						{
+							arguments[i] = arguments[i].Trim();
+						}
+					}
+					if (command.StartsWith("."))
+					{
+						command = section + command;
+					}
+					else if (sectionAlwaysPrefix && command.IndexOf('.') < 0)
+					{
+						command = section + "." + command;
+					}
+					command = command.ToLowerInvariant();
+
+					switch (command)
+					{
+						case "route.comment":
+							if (arguments.Length > 0)
+							{
+								CurrentRoute.Comment = arguments[0];
+							}
+							break;
+						case "route.image":
+							if (arguments.Length > 0)
+							{
+								string imageFile = Path.CombineFile(Path.GetDirectoryName(fileName), arguments[0]);
+								if (File.Exists(imageFile))
+								{
+									CurrentRoute.Image = imageFile;
+								}
+							}
+							break;
+						case "route.elevation":
+							double elevation;
+							if (arguments.Length > 0 && NumberFormats.TryParseDouble(arguments[0], unitOfLength, out elevation))
+							{
+								CurrentRoute.Atmosphere.InitialElevation = elevation;
+							}
+							break;
+						case "train.folder":
+						case "train.file":
+							if (arguments.Length > 0 && arguments[0].Length > 0)
+							{
+								Plugin.CurrentOptions.TrainName = arguments[0];
+							}
+							break;
+						case "track.curve":
+							if (fullPreview)
+							{
+								double value;
+								if (arguments.Length > 0 && NumberFormats.TryParseDouble(arguments[0], unitOfLength, out value))
+								{
+									curveChanges.Add(new Illustrations.PreviewTrackChange(trackPosition, value));
+								}
+							}
+							break;
+						case "track.pitch":
+							if (fullPreview)
+							{
+								double value;
+								if (arguments.Length > 0 && NumberFormats.TryParseDouble(arguments[0], unitOfLength, out value))
+								{
+									pitchChanges.Add(new Illustrations.PreviewTrackChange(trackPosition, value / 1000.0));
+								}
+							}
+							break;
+						case "track.turn":
+							if (fullPreview)
+							{
+								double value;
+								if (arguments.Length > 0 && NumberFormats.TryParseDoubleVb6(arguments[0], out value))
+								{
+									turnChanges.Add(new Illustrations.PreviewTrackChange(trackPosition, value));
+								}
+							}
+							break;
+						case "track.station":
+							if (fullPreview)
+							{
+								RouteStation station = new RouteStation();
+								station.Name = arguments.Length > 0 ? arguments[0] : string.Empty;
+								station.StopMode = StationStopMode.AllStop;
+								if (arguments.Length > 1)
+								{
+									string mode = arguments[1];
+									if (mode.StartsWith("P", StringComparison.OrdinalIgnoreCase) || mode.StartsWith("L", StringComparison.OrdinalIgnoreCase))
+									{
+										station.StopMode = StationStopMode.AllPass;
+									}
+									else if (mode.StartsWith("B", StringComparison.OrdinalIgnoreCase))
+									{
+										station.StopMode = StationStopMode.PlayerPass;
+									}
+									else if (mode.StartsWith("S", StringComparison.OrdinalIgnoreCase))
+									{
+										station.StopMode = StationStopMode.PlayerStop;
+									}
+								}
+								station.Stops = new StationStop[1];
+								station.Stops[0].TrackPosition = trackPositionSet ? trackPosition : 0.0;
+								station.DefaultTrackPosition = trackPositionSet ? trackPosition : 0.0;
+								stations.Add(station);
+								stationPositions.Add(trackPositionSet ? trackPosition : 0.0);
+							}
+							break;
+						case "track.stationxml":
+							if (fullPreview && arguments.Length > 0)
+							{
+								AddPreviewStationFromXml(fileName, arguments[0], trackPositionSet ? trackPosition : 0.0, stations, stationPositions);
+							}
+							break;
+					}
+				}
+			}
+
+			if (!fullPreview)
+			{
+				return true;
+			}
+			if (!haveFirstPosition || trackPosition <= firstPosition || stations.Count == 0)
+			{
+				return false;
+			}
+
+			CurrentRoute.Stations = stations.ToArray();
+			Illustrations.BuildPreviewTrack(CurrentRoute, firstPosition, trackPosition, curveChanges, pitchChanges, turnChanges, stationPositions);
+			return true;
+		}
+
+		private void AddPreviewStationFromXml(string routeFile, string stationFile, double position, List<RouteStation> stations, List<double> stationPositions)
+		{
+			RouteStation station = new RouteStation();
+			station.Name = string.Empty;
+			station.StopMode = StationStopMode.AllStop;
+			string path = Path.CombineFile(Path.GetDirectoryName(routeFile), stationFile);
+			try
+			{
+				if (File.Exists(path))
+				{
+					using (XmlReader reader = XmlReader.Create(path))
+					{
+						while (reader.Read())
+						{
+							if (reader.NodeType == XmlNodeType.Element && reader.LocalName == "Name")
+							{
+								station.Name = reader.ReadElementContentAsString().Trim();
+								break;
+							}
+						}
+					}
+				}
+			}
+			catch
+			{
+				// Keep the empty name, the station marker will simply be skipped when drawing
+			}
+			station.Stops = new StationStop[1];
+			station.Stops[0].TrackPosition = position;
+			station.DefaultTrackPosition = position;
+			stations.Add(station);
+			stationPositions.Add(position);
+		}
+
 	}
 }

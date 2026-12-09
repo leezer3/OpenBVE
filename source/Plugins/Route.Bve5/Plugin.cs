@@ -72,6 +72,16 @@ namespace Route.Bve5
 		
 	    public override bool LoadRoute(string path, Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool previewOnly, ref object route)
 	    {
+		    return LoadRouteInternal(path, trainPath, objectPath, soundPath, previewOnly, true, ref route);
+	    }
+
+	    public override bool LoadRoutePreview(string path, Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool fullPreview, ref object route)
+	    {
+		    return LoadRouteInternal(path, trainPath, objectPath, soundPath, true, fullPreview, ref route);
+	    }
+
+	    private bool LoadRouteInternal(string path, string trainPath, string objectPath, string soundPath, bool previewOnly, bool fullPreview, ref object route)
+	    {
 		    LastException = null;
 		    Cancel = false;
 		    CurrentProgress = 0.0;
@@ -95,7 +105,7 @@ namespace Route.Bve5
 
 			try
 		    {
-			    Bve5ScenarioParser.ParseScenario(path, previewOnly);
+			    Bve5ScenarioParser.ParseScenario(path, previewOnly, fullPreview);
 			    route = CurrentRoute;
 		    }
 		    catch(Exception ex)
