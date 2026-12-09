@@ -54,6 +54,7 @@ namespace CsvRwRouteParser
 			patchBlock.GetValue(PatchDatabaseKey.AccurateObjectDisposal, out currentPatch.AccurateObjectDisposal);
 			patchBlock.GetValue(PatchDatabaseKey.SplitLineHack, out currentPatch.SplitLineHack);
 			patchBlock.GetValue(PatchDatabaseKey.AllowTrackPositionArguments, out currentPatch.AllowTrackPositionArguments);
+			patchBlock.GetValue(PatchDatabaseKey.AllowArgumentsAfterClosingBracket, out currentPatch.AllowArgumentsAfterClosingBracket);
 			patchBlock.GetValue(PatchDatabaseKey.DisableSemiTransparentFaces, out currentPatch.DisableSemiTransparentFaces);
 			patchBlock.GetValue(PatchDatabaseKey.ReducedColorTransparency, out currentPatch.ReducedColorTransparency);
 			patchBlock.TryGetValue(PatchDatabaseKey.ViewingDistance, ref currentPatch.ViewingDistance, NumberRange.Positive);

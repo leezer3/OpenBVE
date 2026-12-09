@@ -57,6 +57,8 @@ namespace CsvRwRouteParser
 				Plugin.CurrentOptions.AdhesionHack = patch.AdhesionHack;
 				SplitLineHack = patch.SplitLineHack;
 				AllowTrackPositionArguments = patch.AllowTrackPositionArguments;
+				EnabledHacks.AllowArgumentsAfterClosingBracket = patch.AllowArgumentsAfterClosingBracket;
+
 				foreach (int i in patch.DummyRailTypes)
 				{
 					if (Data.Structure.RailObjects == null)
@@ -149,6 +151,8 @@ namespace CsvRwRouteParser
 		/// <summary>Allows arguments after track positions</summary>
 		/// <remarks>Some files use these as comments</remarks>
 		internal bool AllowTrackPositionArguments;
+		/// <summary>Allows arguments after an (incorrect) closing bracket</summary>
+		internal bool AllowArgumentsAfterClosingBracket;
 		/// <summary>Disables semi-transparent faces</summary>
 		internal bool DisableSemiTransparentFaces;
 		/// <summary>Whether reduced color transparency should be used</summary>

@@ -86,5 +86,7 @@ namespace OpenBveApi.Objects
 		/// <summary>Whether the RailEnded object behaviour is reproduced</summary>
 		/// <remarks>If an object is placed on an ended Rail in BVE2, it actually appears at the start of the last valid block</remarks>
 		public bool RailEndedObject;
+		/// <summary>Allows arguments after an (incorrect) closing bracket</summary>
+		public bool AllowArgumentsAfterClosingBracket;
 	}
 }

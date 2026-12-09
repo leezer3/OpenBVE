@@ -20,6 +20,7 @@
 		AccurateObjectDisposal,
 		SplitLineHack,
 		AllowTrackPositionArguments,
+		AllowArgumentsAfterClosingBracket,
 		DisableSemiTransparentFaces,
 		ReducedColorTransparency,
 		ViewingDistance,

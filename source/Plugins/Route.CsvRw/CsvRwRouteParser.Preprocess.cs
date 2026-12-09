@@ -555,6 +555,14 @@ namespace CsvRwRouteParser
 											}
 										} else {
 											if (NumberFormats.TryParseIntVb6(s, out int x)) {
+												if (Plugin.CurrentOptions.EnableBveTsHacks && EnabledHacks.AllowArgumentsAfterClosingBracket)
+													if (j > 1 && Expressions[i].Text[j - 1] == ')' && Expressions[i].Text[j - 2] == ';')
+													{
+														// consume incorrect closing bracket
+														j--;
+													}
+
+
 												if (x >= 0 && x < Subs.Length && Subs[x] != null) {
 													Expressions[i].Text = Expressions[i].Text.Substring(0, j) + Subs[x] + Expressions[i].Text.Substring(h + 1);
 												} else {
