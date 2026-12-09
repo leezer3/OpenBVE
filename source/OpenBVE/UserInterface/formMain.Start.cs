@@ -535,6 +535,59 @@ namespace OpenBve
 			}
 		}
 
+		private string[] GetCurrentRouteVariants()
+		{
+			if (Result.RouteFile == null || !File.Exists(Result.RouteFile))
+			{
+				return Array.Empty<string>();
+			}
+			if (Program.CurrentHost.Plugins == null)
+			{
+				Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer);
+			}
+			if (Program.CurrentHost.Plugins == null)
+			{
+				return Array.Empty<string>();
+			}
+			RouteInterface routeInterface = Program.CurrentHost.Plugins.Select(x => x.Route).FirstOrDefault(x => x != null && x.CanLoadRoute(Result.RouteFile));
+			return routeInterface?.GetRouteVariants(Result.RouteFile) ?? Array.Empty<string>();
+		}
+
+		private void UpdateRouteVariantDropdown()
+		{
+			string[] variants = GetCurrentRouteVariants();
+
+			comboboxRouteVariant.Tag = new object();
+			comboboxRouteVariant.Items.Clear();
+			comboboxRouteVariant.Items.Add(Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_variant_auto"}));
+			comboboxRouteVariant.Items.AddRange(variants);
+			int selected = Result.RouteVariant + 1;
+			if (selected < 0 || selected >= comboboxRouteVariant.Items.Count)
+			{
+				selected = 0;
+			}
+			comboboxRouteVariant.SelectedIndex = selected;
+			comboboxRouteVariant.Tag = null;
+
+			labelRouteVariant.Visible = variants.Length > 0;
+			comboboxRouteVariant.Visible = variants.Length > 0;
+
+			// Make room for the dropdown at the bottom of the Description tab.
+			int imageHeight = variants.Length > 0 ? 184 : 213;
+			pictureboxRouteImage.Height = imageHeight;
+			textboxRouteDescription.Height = imageHeight;
+		}
+
+		private void comboboxRouteVariant_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (comboboxRouteVariant.Tag != null || comboboxRouteVariant.SelectedIndex < 0)
+			{
+				return;
+			}
+			Result.RouteVariant = comboboxRouteVariant.SelectedIndex - 1;
+			ShowRoute(true);
+		}
+
 		private void buttonRouteEncodingLatin1_Click(object sender, EventArgs e)
 		{
 			for (int i = 1; i < EncodingCodepages.Length; i++)
@@ -1280,6 +1333,7 @@ namespace OpenBve
 			string objectFolder = Path.CombineDirectory(railwayFolder, "Object");
 			string soundFolder = Path.CombineDirectory(railwayFolder, "Sound");
 
+			routeInterface.RouteVariantIndex = result.RouteVariant;
 			if (routeInterface.LoadRoutePreview(result.RouteFile, result.RouteEncoding, null, objectFolder, soundFolder, result.FullPreview, ref route))
 			{
 				Program.CurrentRoute = (CurrentRoute)route;
@@ -1471,6 +1525,10 @@ namespace OpenBve
 					routeDetailsReady = false;
 					routeTrackReady = false;
 					routeTrackLoading = false;
+					labelRouteVariant.Visible = false;
+					comboboxRouteVariant.Visible = false;
+					pictureboxRouteImage.Height = 213;
+					textboxRouteDescription.Height = 213;
 					ClearRouteIllustrations();
 					Result.ErrorFile = Result.RouteFile;
 					Result.RouteFile = null;
@@ -1536,6 +1594,12 @@ namespace OpenBve
 			routeTrackLoading = false;
 			Result.FullPreview = false;
 			ClearRouteIllustrations();
+			if (!userSelectedEncoding)
+			{
+				// A freshly selected route starts on automatic variant selection.
+				Result.RouteVariant = -1;
+			}
+			UpdateRouteVariantDropdown();
 
 			// determine encoding
 			if (!userSelectedEncoding)

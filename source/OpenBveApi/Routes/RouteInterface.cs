@@ -46,6 +46,18 @@ namespace OpenBveApi.Routes
 			return LoadRoute(path, textEncoding, trainPath, objectPath, soundPath, true, ref route);
 		}
 
+		/// <summary>Returns the names of the route variants declared by the route file, or an empty array if it has none</summary>
+		/// <param name="path">The path to the file or folder that contains the route.</param>
+		/// <returns>The variant names, in declaration order.</returns>
+		public virtual string[] GetRouteVariants(string path)
+		{
+			// Plugins whose route files can declare alternative variants override this method.
+			return Array.Empty<string>();
+		}
+
+		/// <summary>The index of the route variant to load, as reported by GetRouteVariants, or -1 for the plugin default (random if variants carry weights)</summary>
+		public int RouteVariantIndex = -1;
+
 		/// <summary>Holds whether loading is currently in progress</summary>
 		public bool IsLoading;
 

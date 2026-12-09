@@ -917,6 +917,7 @@ namespace OpenBve {
 			labelRouteEncoding.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_encoding"});
 			comboboxRouteEncoding.Items[0] = @"(UTF-8)";
 			labelRouteEncodingPreview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_encoding_preview"});
+			labelRouteVariant.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_variant"});
 			labelTrain.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train"});
 			groupboxTrainSelection.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_selection"});
 			tabpageTrainBrowse.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_browse"});

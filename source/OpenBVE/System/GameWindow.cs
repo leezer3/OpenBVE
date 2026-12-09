@@ -495,7 +495,7 @@ namespace OpenBve
 			}
 			else
 			{
-				Loading.LoadAsynchronously(MainLoop.currentResult.RouteFile, MainLoop.currentResult.RouteEncoding, MainLoop.currentResult.TrainFolder, MainLoop.currentResult.TrainEncoding);
+				Loading.LoadAsynchronously(MainLoop.currentResult.RouteFile, MainLoop.currentResult.RouteEncoding, MainLoop.currentResult.TrainFolder, MainLoop.currentResult.TrainEncoding, MainLoop.currentResult.RouteVariant);
 				LoadingScreenLoop();
 			}
 			//Add event handler hooks for keyboard and mouse buttons

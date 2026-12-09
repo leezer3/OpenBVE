@@ -84,6 +84,8 @@ namespace OpenBve {
             this.tabpageRouteSettings = new System.Windows.Forms.TabPage();
             this.labelCompatibilitySignalSet = new System.Windows.Forms.Label();
             this.comboBoxCompatibilitySignals = new System.Windows.Forms.ComboBox();
+            this.labelRouteVariant = new System.Windows.Forms.Label();
+            this.comboboxRouteVariant = new System.Windows.Forms.ComboBox();
             this.panelRouteEncoding = new System.Windows.Forms.Panel();
             this.buttonRouteEncodingLatin1 = new System.Windows.Forms.Button();
             this.buttonRouteEncodingBig5 = new System.Windows.Forms.Button();
@@ -1264,6 +1266,8 @@ namespace OpenBve {
             // 
             this.tabpageRouteDescription.Controls.Add(this.textboxRouteDescription);
             this.tabpageRouteDescription.Controls.Add(this.pictureboxRouteImage);
+            this.tabpageRouteDescription.Controls.Add(this.labelRouteVariant);
+            this.tabpageRouteDescription.Controls.Add(this.comboboxRouteVariant);
             this.tabpageRouteDescription.Location = new System.Drawing.Point(4, 22);
             this.tabpageRouteDescription.Name = "tabpageRouteDescription";
             this.tabpageRouteDescription.Padding = new System.Windows.Forms.Padding(3);
@@ -1281,7 +1285,7 @@ namespace OpenBve {
             this.textboxRouteDescription.Location = new System.Drawing.Point(168, 8);
             this.textboxRouteDescription.Name = "textboxRouteDescription";
             this.textboxRouteDescription.ReadOnly = true;
-            this.textboxRouteDescription.Size = new System.Drawing.Size(119, 213);
+            this.textboxRouteDescription.Size = new System.Drawing.Size(119, 184);
             this.textboxRouteDescription.TabIndex = 0;
             this.textboxRouteDescription.Text = "";
             // 
@@ -1292,7 +1296,7 @@ namespace OpenBve {
             this.pictureboxRouteImage.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pictureboxRouteImage.Location = new System.Drawing.Point(8, 8);
             this.pictureboxRouteImage.Name = "pictureboxRouteImage";
-            this.pictureboxRouteImage.Size = new System.Drawing.Size(152, 213);
+            this.pictureboxRouteImage.Size = new System.Drawing.Size(152, 184);
             this.pictureboxRouteImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureboxRouteImage.TabIndex = 0;
             this.pictureboxRouteImage.TabStop = false;
@@ -1398,6 +1402,32 @@ namespace OpenBve {
             this.comboBoxCompatibilitySignals.Size = new System.Drawing.Size(180, 21);
             this.comboBoxCompatibilitySignals.TabIndex = 9;
             this.comboBoxCompatibilitySignals.SelectedIndexChanged += new System.EventHandler(this.comboBoxCompatibilitySignals_SelectedIndexChanged);
+            // 
+            // labelRouteVariant
+            // 
+            this.labelRouteVariant.AutoEllipsis = true;
+            this.labelRouteVariant.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.labelRouteVariant.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelRouteVariant.Location = new System.Drawing.Point(11, 197);
+            this.labelRouteVariant.Name = "labelRouteVariant";
+            this.labelRouteVariant.Size = new System.Drawing.Size(96, 18);
+            this.labelRouteVariant.TabIndex = 10;
+            this.labelRouteVariant.Text = "Route variant:";
+            this.labelRouteVariant.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.labelRouteVariant.Visible = false;
+            // 
+            // comboboxRouteVariant
+            // 
+            this.comboboxRouteVariant.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboboxRouteVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboboxRouteVariant.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.comboboxRouteVariant.FormattingEnabled = true;
+            this.comboboxRouteVariant.Location = new System.Drawing.Point(107, 195);
+            this.comboboxRouteVariant.Name = "comboboxRouteVariant";
+            this.comboboxRouteVariant.Size = new System.Drawing.Size(180, 21);
+            this.comboboxRouteVariant.TabIndex = 11;
+            this.comboboxRouteVariant.Visible = false;
+            this.comboboxRouteVariant.SelectedIndexChanged += new System.EventHandler(this.comboboxRouteVariant_SelectedIndexChanged);
             // 
             // panelRouteEncoding
             // 
@@ -6798,6 +6828,8 @@ namespace OpenBve {
         private System.Windows.Forms.TabPage tabpageTrainSettings;
         private System.Windows.Forms.PictureBox pictureboxRouteMap;
         private System.Windows.Forms.ComboBox comboboxRouteEncoding;
+        private System.Windows.Forms.Label labelRouteVariant;
+        private System.Windows.Forms.ComboBox comboboxRouteVariant;
         private System.Windows.Forms.Label labelRouteEncoding;
         private System.Windows.Forms.TextBox textboxRouteEncodingPreview;
         private System.Windows.Forms.Label labelRouteEncodingPreview;

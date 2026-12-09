@@ -23,6 +23,7 @@
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -83,12 +84,75 @@ namespace Route.Bve5
 			
 		}
 
-		internal static void ParseScenario(string fileName, bool previewOnly, bool fullPreview)
+		private static ScenarioData ParseScenarioFile(string fileName)
 		{
 			Encoding Encoding = Text.DetermineBVE5FileEncoding(fileName);
-
 			ScenarioGrammarParser Parser = new ScenarioGrammarParser();
-			ScenarioData Data = Parser.Parse(File.ReadAllText(fileName, Encoding));
+			return Parser.Parse(File.ReadAllText(fileName, Encoding));
+		}
+
+		/// <summary>Builds the list of route maps for a scenario: the Route line entries, plus any existing map files listed in the Comment</summary>
+		private static void BuildRouteFiles(ScenarioData data, string scenarioFolder, out string[] routeFiles, out double[] routeWeights)
+		{
+			List<string> files = new List<string>();
+			List<double> weights = new List<double>();
+			for (int i = 0; i < data.Route.Count; i++)
+			{
+				files.Add(data.Route[i].Value);
+				weights.Add(data.Route[i].Weight);
+			}
+			// Some authors list additional maps in the Comment instead of on the Route line,
+			// e.g. Comment = SF10 | maps\MapB.txt | maps\MapC.txt. Accept those that exist on disk.
+			if (!string.IsNullOrEmpty(data.Comment))
+			{
+				string[] parts = data.Comment.Split('|');
+				for (int i = 0; i < parts.Length; i++)
+				{
+					string candidate = parts[i].Trim();
+					if (!candidate.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+					{
+						continue;
+					}
+					if (files.Exists(f => string.Equals(f, candidate, StringComparison.OrdinalIgnoreCase)))
+					{
+						continue;
+					}
+					if (!File.Exists(System.IO.Path.Combine(scenarioFolder, candidate)))
+					{
+						continue;
+					}
+					files.Add(candidate);
+					weights.Add(1.0);
+				}
+			}
+			routeFiles = files.ToArray();
+			routeWeights = weights.ToArray();
+		}
+
+		/// <summary>Returns the names of the scenario's route maps, or an empty array if there is only one</summary>
+		internal static string[] GetRouteVariants(string fileName)
+		{
+			try
+			{
+				ScenarioData Data = ParseScenarioFile(fileName);
+				string[] routeFiles;
+				double[] routeWeights;
+				BuildRouteFiles(Data, System.IO.Path.GetDirectoryName(fileName), out routeFiles, out routeWeights);
+				if (routeFiles.Length <= 1)
+				{
+					return Array.Empty<string>();
+				}
+				return routeFiles.Select(f => System.IO.Path.GetFileNameWithoutExtension(f)).ToArray();
+			}
+			catch
+			{
+				return Array.Empty<string>();
+			}
+		}
+
+		internal static void ParseScenario(string fileName, bool previewOnly, bool fullPreview, int routeVariantIndex)
+		{
+			ScenarioData Data = ParseScenarioFile(fileName);
 
 			Plugin.CurrentRoute.Comment = Data.Comment ?? string.Empty;
 			Plugin.CurrentRoute.Stations = Array.Empty<RouteStation>();
@@ -102,25 +166,27 @@ namespace Route.Bve5
 				// The route map can be parsed later if the player opens the map or gradient tab.
 				return;
 			}
-			string RouteFile = string.Empty;
+			string scenarioFolder = System.IO.Path.GetDirectoryName(fileName);
+			string[] routeFiles;
+			double[] routeWeights;
+			BuildRouteFiles(Data, scenarioFolder, out routeFiles, out routeWeights);
 
-			if (!Data.Route.Any())
+			if (routeFiles.Length == 0)
 			{
 				throw new Exception("The BVE5 scenario did not define a route map");
 			}
 
-			double[] RouteFileWeightTable = new double[Data.Route.Count];
-
-			for (int i = 0; i < Data.Route.Count; i++)
+			// A chosen variant wins; otherwise pick one at random by weight, as before.
+			int RouteFileIndex = GetRandomIndex(routeWeights);
+			if (routeVariantIndex >= 0 && routeVariantIndex < routeFiles.Length)
 			{
-				RouteFileWeightTable[i] = Data.Route[i].Weight;
+				RouteFileIndex = routeVariantIndex;
 			}
 
-			int RouteFileIndex = GetRandomIndex(RouteFileWeightTable);
-
+			string RouteFile = string.Empty;
 			if (RouteFileIndex != -1)
 			{
-				RouteFile = Path.CombineFile(System.IO.Path.GetDirectoryName(fileName), Data.Route[RouteFileIndex].Value);
+				RouteFile = Path.CombineFile(scenarioFolder, routeFiles[RouteFileIndex]);
 			}
 
 			ParseMap(RouteFile, previewOnly);
