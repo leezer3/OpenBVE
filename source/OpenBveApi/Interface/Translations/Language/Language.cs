@@ -256,19 +256,25 @@ namespace OpenBveApi.Interface
 		{
 			translatedStringExists = false;
 			TranslationGroup translationGroup;
+			string groupKey;
 			switch (hostApplication)
 			{
 				case HostApplication.OpenBve:
-					translationGroup = TranslationGroups["openbve"];
+					groupKey = "openbve";
 					break;
 				case HostApplication.TrainEditor:
-					translationGroup = TranslationGroups["train_editor"];
+					groupKey = "train_editor";
 					break;
 				case HostApplication.TrainEditor2:
-					translationGroup = TranslationGroups["train_editor2"];
+					groupKey = "train_editor2";
 					break;
 				default:
 					throw new Exception("Untranslated program");
+			}
+			if (!TranslationGroups.TryGetValue(groupKey, out translationGroup))
+			{
+				// The language may still be loading (or may be missing this program's strings)
+				return string.Empty;
 			}
 			for (int i = 0; i < parameters.Length - 1; i++)
 			{

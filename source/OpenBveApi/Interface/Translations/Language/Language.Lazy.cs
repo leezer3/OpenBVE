@@ -14,6 +14,7 @@ namespace OpenBveApi.Interface
 		private readonly object loadLock = new object();
 		private string lazyFile;
 		private bool fullyLoaded;
+		private bool loading;
 
 		/// <summary>Creates a language with metadata only. The full translation tables are loaded on first use.</summary>
 		internal NewLanguage(Stream languageStream, string fileName, bool lazyLoad)
@@ -37,10 +38,11 @@ namespace OpenBveApi.Interface
 			}
 			lock (loadLock)
 			{
-				if (fullyLoaded)
+				if (fullyLoaded || loading)
 				{
 					return;
 				}
+				loading = true;
 				try
 				{
 					NewLanguage full;
@@ -58,12 +60,17 @@ namespace OpenBveApi.Interface
 					Contributors = full.Contributors;
 					QuickReferences = full.QuickReferences;
 					KeyInfos = full.KeyInfos;
+					fullyLoaded = true;
 				}
 				catch
 				{
 					// Same behaviour as the original constructor: a broken language file yields an empty language.
+					fullyLoaded = true;
 				}
-				fullyLoaded = true;
+				finally
+				{
+					loading = false;
+				}
 			}
 		}
 
