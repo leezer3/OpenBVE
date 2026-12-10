@@ -505,6 +505,251 @@ namespace OpenBve {
 							Function.Stack[s] = 0.0;
 						}
 						s++; break;
+					case Instructions.ClosestTrainDistance:
+						{
+							int trackIndex = (int)Math.Round(Function.Stack[s - 1]);
+							double minDistanceSquared = double.MaxValue;
+
+							// Search all ordinary trains.
+							foreach (TrainBase train in Program.TrainManager.Trains)
+							{
+								for (int j = 0; j < train.Cars.Length; j++)
+								{
+									var front = train.Cars[j].FrontAxle.Follower;
+									var rear = train.Cars[j].RearAxle.Follower;
+
+									if (front.TrackIndex == trackIndex)
+									{
+
+										double d = Math.Abs(TrackPosition - front.TrackPosition);
+										if (d < minDistanceSquared)
+											minDistanceSquared = d;
+									}
+
+									if (rear.TrackIndex == trackIndex)
+									{
+										double d = Math.Abs(TrackPosition - rear.TrackPosition);
+										if (d < minDistanceSquared)
+											minDistanceSquared = d;
+									}
+								}
+							}
+
+							// Search all TFOs.
+							foreach (AbstractTrain tfo in Program.TrainManager.TFOs)
+							{
+								if (tfo is TrainBase tfoTrain)
+								{
+									for (int j = 0; j < tfoTrain.Cars.Length; j++)
+									{
+										var front = tfoTrain.Cars[j].FrontAxle.Follower;
+										var rear = tfoTrain.Cars[j].RearAxle.Follower;
+
+										if (front.TrackIndex == trackIndex)
+										{
+											double d = Math.Abs(TrackPosition - front.TrackPosition);
+											if (d < minDistanceSquared)
+												minDistanceSquared = d;
+										}
+
+										if (rear.TrackIndex == trackIndex)
+										{
+											double d = Math.Abs(TrackPosition - rear.TrackPosition);
+											if (d < minDistanceSquared)
+												minDistanceSquared = d;
+										}
+									}
+								}
+							}
+
+							if (Train == null)
+							{
+								Function.Stack[s] = 0.0;
+							}
+							else
+							{
+								Function.Stack[s - 1] = minDistanceSquared;
+							}
+							break;
+						}
+					case Instructions.ClosestTrainLeftDoors:
+						{
+							int trackIndex = (int)Function.Stack[s - 1];
+							double minDistanceSquared = double.MaxValue;
+							double LeftDoors = 0.0;
+
+							// Search all ordinary trains.
+							foreach (TrainBase train in Program.TrainManager.Trains)
+							{
+								for (int j = 0; j < train.Cars.Length; j++)
+								{
+									var front = train.Cars[j].FrontAxle.Follower;
+									var rear = train.Cars[j].RearAxle.Follower;
+
+									if ((front.TrackIndex == trackIndex) && (rear.TrackIndex == trackIndex))
+									{
+										double d = Math.Abs(TrackPosition - 0.5 * front.TrackPosition - 0.5 * rear.TrackPosition);
+										if (d < minDistanceSquared)
+										{
+											minDistanceSquared = d;
+											for (int k = 0; k < train.Cars[j].Doors.Length; k++)
+											{
+												if (train.Cars[j].Doors[k].Direction == -1)
+												{
+													LeftDoors = train.Cars[j].Doors[k].State;
+												}
+											}
+									    }
+									}
+								}
+							}
+
+							// Search all TFOs.
+							foreach (AbstractTrain tfo in Program.TrainManager.TFOs)
+							{
+								if (tfo is TrainBase tfoTrain)
+								{
+									for (int j = 0; j < tfoTrain.Cars.Length; j++)
+									{
+										var front = tfoTrain.Cars[j].FrontAxle.Follower;
+										var rear = tfoTrain.Cars[j].RearAxle.Follower;
+
+										if ((front.TrackIndex == trackIndex) && (rear.TrackIndex == trackIndex))
+										{
+											double d = Math.Abs(TrackPosition - 0.5 * front.TrackPosition - 0.5 * rear.TrackPosition);
+											if (d < minDistanceSquared)
+											{
+												minDistanceSquared = d;
+												for (int k = 0; k < tfoTrain.Cars[j].Doors.Length; k++)
+												{
+													if (tfoTrain.Cars[j].Doors[k].Direction == -1)
+													{
+														LeftDoors = tfoTrain.Cars[j].Doors[k].State;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+
+							if (Train == null)
+							{
+								Function.Stack[s] = 0.0;
+							}
+							else if ((LeftDoors > 1.0) || (LeftDoors < 0.0))
+							{
+								Function.Stack[s - 1] = 0.0;
+							}
+							else
+							{
+								Function.Stack[s - 1] = LeftDoors;
+							}
+							break;
+						}
+					case Instructions.ClosestTrainRightDoors:
+						{
+							int trackIndex = (int)Function.Stack[s - 1];
+							double minDistanceSquared = double.MaxValue;
+							double RightDoors = 0.0;
+							// Search all ordinary trains.
+							foreach (TrainBase train in Program.TrainManager.Trains)
+							{
+								for (int j = 0; j < train.Cars.Length; j++)
+								{
+									var front = train.Cars[j].FrontAxle.Follower;
+									var rear = train.Cars[j].RearAxle.Follower;
+
+									if (front.TrackIndex == trackIndex)
+									{
+										double d = Math.Abs(TrackPosition - front.TrackPosition);
+										if (d < minDistanceSquared)
+										{
+											minDistanceSquared = d;
+											for (int k = 0; k < train.Cars[j].Doors.Length; k++)
+											{
+												if (train.Cars[j].Doors[k].Direction == 1)
+												{
+													RightDoors = train.Cars[j].Doors[k].State;
+												}
+											}
+										}
+									}
+
+									if (rear.TrackIndex == trackIndex)
+									{
+										double d = Math.Abs(TrackPosition - rear.TrackPosition);
+										if (d < minDistanceSquared)
+										{
+											minDistanceSquared = d;
+											for (int k = 0; k < train.Cars[j].Doors.Length; k++)
+											{
+												if (train.Cars[j].Doors[k].Direction == 1)
+												{
+													RightDoors = train.Cars[j].Doors[k].State;
+												}
+											}
+										}
+									}
+								}
+							}
+
+							// Search all TFOs.
+							foreach (AbstractTrain tfo in Program.TrainManager.TFOs)
+							{
+								if (tfo is TrainBase tfoTrain)
+								{
+									for (int j = 0; j < tfoTrain.Cars.Length; j++)
+									{
+										var front = tfoTrain.Cars[j].FrontAxle.Follower;
+										var rear = tfoTrain.Cars[j].RearAxle.Follower;
+
+										if (front.TrackIndex == trackIndex)
+										{
+											double d = Math.Abs(TrackPosition - front.TrackPosition);
+											if (d < minDistanceSquared)
+											{
+												minDistanceSquared = d;
+												for (int k = 0; k < tfoTrain.Cars[j].Doors.Length; k++)
+												{
+													if (tfoTrain.Cars[j].Doors[k].Direction == 1)
+													{
+														RightDoors = tfoTrain.Cars[j].Doors[k].State;
+													}
+												}
+											}
+										}
+
+										if (rear.TrackIndex == trackIndex)
+										{
+											double d = Math.Abs(TrackPosition - rear.TrackPosition);
+											if (d < minDistanceSquared)
+											{
+												minDistanceSquared = d;
+												for (int k = 0; k < tfoTrain.Cars[j].Doors.Length; k++)
+												{
+													if (tfoTrain.Cars[j].Doors[k].Direction == 1)
+													{
+														RightDoors = tfoTrain.Cars[j].Doors[k].State;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+
+
+							if (Train == null)
+							{
+								Function.Stack[s] = 0.0;
+							}
+							else
+							{
+								Function.Stack[s - 1] = Math.Min(RightDoors, 1.0);
+							}
+							break;
+						}
 					case Instructions.CurveRadius:
 						if (Train == null)
 						{

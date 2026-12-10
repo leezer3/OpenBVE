@@ -340,6 +340,9 @@ namespace OpenBveApi.FunctionScripting
 				case "pluginstate":
 				case "raindrop":
 				case "snowflake":
+				case "closesttraindistance":
+				case "closesttrainleftdoors":
+				case "closesttrainrightdoors":
 					if (n == 1) {
 						return a[0] + " " + f;
 					} 

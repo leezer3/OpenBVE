@@ -1224,6 +1224,9 @@ namespace RouteViewer {
 					case Instructions.FourthRailAmpsTarget:
 					case Instructions.Amps:
 					case Instructions.AmpsCar:
+					case Instructions.ClosestTrainDistance:
+					case Instructions.ClosestTrainLeftDoors:
+					case Instructions.ClosestTrainRightDoors:
 						throw new NotImplementedException(Function.InstructionSet[i] + " is not currently supported in Route Viewer. Please test using the main game.");
 					case Instructions.TrackNumber:
 						Function.Stack[s] = 0.0;
