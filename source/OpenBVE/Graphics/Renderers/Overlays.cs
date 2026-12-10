@@ -99,7 +99,7 @@ namespace OpenBve.Graphics.Renderers
 							renderer.Rectangle.Draw(Timetable.DefaultTimetableTexture, new Vector2(renderer.Screen.Width - w, Timetable.DefaultTimetablePosition), new Vector2(w, h), Color128.White);
 						}
 					}
-					else if (Program.Renderer.CurrentTimetable == DisplayedTimetable.Custom & Timetable.CustomObjectsUsed == 0)
+					else if (Program.Renderer.CurrentTimetable == DisplayedTimetable.Custom && Timetable.CustomObjectsUsed == 0)
 					{
 						// custom
 						if (Program.CurrentHost.LoadTexture(ref Timetable.CurrentCustomTimetableDaytimeTexture, OpenGlTextureWrapMode.ClampClamp))
@@ -138,7 +138,7 @@ namespace OpenBve.Graphics.Renderers
 			}
 
 			// air brake debug output
-			if (Interface.CurrentOptions.GameMode != GameMode.Expert & renderer.OptionBrakeSystems)
+			if (Interface.CurrentOptions.GameMode != GameMode.Expert && renderer.OptionBrakeSystems)
 			{
 				RenderBrakeSystemDebug();
 			}

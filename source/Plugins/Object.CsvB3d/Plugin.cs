@@ -56,8 +56,8 @@ namespace Object.CsvB3d
 				    {
 					    for (int i = 0; i < currentHost.Plugins.Length; i++)
 					    {
-						    if (currentHost.Plugins[i].Route != null && currentHost.Plugins[i].Route.IsLoading ||
-						        currentHost.Plugins[i].Train != null && currentHost.Plugins[i].Train.IsLoading)
+						    if ((currentHost.Plugins[i].Route != null && currentHost.Plugins[i].Route.IsLoading) ||
+						        (currentHost.Plugins[i].Train != null && currentHost.Plugins[i].Train.IsLoading))
 						    {
 							    currentlyLoading = true;
 							    break;

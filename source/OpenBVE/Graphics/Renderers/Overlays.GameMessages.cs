@@ -139,7 +139,7 @@ namespace OpenBve.Graphics.Renderers
 				}
 				else if (mm.Timeout < 0)
 				{
-					if (Math.Abs(mm.RendererPosition.X - tx) < 0.1 & Math.Abs(mm.RendererPosition.Y - ty) < 0.1)
+					if (Math.Abs(mm.RendererPosition.X - tx) < 0.1 && Math.Abs(mm.RendererPosition.Y - ty) < 0.1)
 					{
 						mm.RendererAlpha = 0.0;
 					}

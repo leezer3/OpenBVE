@@ -138,7 +138,7 @@ namespace OpenBve
 				for (int j = 0; j < Columns; j++) {
 					if (j != 0) Builder.Append('│');
 					Builder.Append(' ');
-					if (i != 0 & j <= 3) {
+					if (i != 0 && j <= 3) {
 						Builder.Append(Lines[i][j].PadLeft(Widths[j], ' '));
 					} else {
 						Builder.Append(Lines[i][j].PadRight(Widths[j], ' '));

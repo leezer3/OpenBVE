@@ -152,7 +152,7 @@ namespace OpenBve.Graphics.Renderers
 				case HUDSubject.DoorsLeft:
 				case HUDSubject.DoorsRight:
 				{
-					if ((LeftDoors & TrainDoorState.AllClosed) == 0 | (RightDoors & TrainDoorState.AllClosed) == 0)
+					if ((LeftDoors & TrainDoorState.AllClosed) == 0 || (RightDoors & TrainDoorState.AllClosed) == 0)
 					{
 						Element.TransitionState -= speed * TimeElapsed;
 						if (Element.TransitionState < 0.0) Element.TransitionState = 0.0;
@@ -201,7 +201,7 @@ namespace OpenBve.Graphics.Renderers
 								cond = !Program.CurrentRoute.Stations[s].OpenLeftDoors & !Program.CurrentRoute.Stations[s].OpenRightDoors;
 								break;
 						}
-						if (PlayerTrain.StationState == TrainStopState.Pending & cond)
+						if (PlayerTrain.StationState == TrainStopState.Pending && cond)
 						{
 							Element.TransitionState -= speed * TimeElapsed;
 							if (Element.TransitionState < 0.0) Element.TransitionState = 0.0;
@@ -242,7 +242,7 @@ namespace OpenBve.Graphics.Renderers
 									cond = !Program.CurrentRoute.Stations[s].OpenLeftDoors & !Program.CurrentRoute.Stations[s].OpenRightDoors;
 									break;
 							}
-							if (PlayerTrain.StationState == TrainStopState.Pending & cond)
+							if (PlayerTrain.StationState == TrainStopState.Pending && cond)
 							{
 								Element.TransitionState -= speed * TimeElapsed;
 								if (Element.TransitionState < 0.0) Element.TransitionState = 0.0;

@@ -375,7 +375,7 @@ namespace OpenBve {
 									if (Train.Cars[j].TractionModel.CurrentAcceleration < 0.0) {
 										Function.Stack[s] = Train.Cars[j].TractionModel.CurrentAcceleration * Math.Sign(Train.Cars[j].CurrentSpeed);
 									} else if (Train.Cars[j].TractionModel.CurrentAcceleration > 0.0) {
-										Function.Stack[s] = Train.Cars[j].TractionModel.CurrentAcceleration * (double)Train.Handles.Reverser.Actual;
+										Function.Stack[s] = Train.Cars[j].TractionModel.CurrentAcceleration * Train.Handles.Reverser.Actual;
 									} else {
 										Function.Stack[s] = 0.0;
 									}
@@ -393,7 +393,7 @@ namespace OpenBve {
 								if (Train.Cars[j].TractionModel.CurrentAcceleration < 0.0) {
 									Function.Stack[s - 1] = Train.Cars[j].TractionModel.CurrentAcceleration * Math.Sign(Train.Cars[j].CurrentSpeed);
 								} else if (Train.Cars[j].TractionModel.CurrentAcceleration > 0.0) {
-									Function.Stack[s - 1] = Train.Cars[j].TractionModel.CurrentAcceleration * (double)Train.Handles.Reverser.Actual;
+									Function.Stack[s - 1] = Train.Cars[j].TractionModel.CurrentAcceleration * Train.Handles.Reverser.Actual;
 								} else {
 									Function.Stack[s - 1] = 0.0;
 								}
@@ -928,7 +928,7 @@ namespace OpenBve {
 						// handles
 					case Instructions.ReverserNotch:
 						if (Train != null) {
-							Function.Stack[s] = (double)Train.Handles.Reverser.Driver;
+							Function.Stack[s] = Train.Handles.Reverser.Driver;
 						} else {
 							Function.Stack[s] = 0.0;
 						}
@@ -1433,7 +1433,7 @@ namespace OpenBve {
 						}
 						else
 						{
-							if (Train.CurrentRouteLimit == double.PositiveInfinity)
+							if (double.IsPositiveInfinity(Train.CurrentRouteLimit))
 							{
 								Function.Stack[s] = -1;
 							}
@@ -1450,7 +1450,7 @@ namespace OpenBve {
 						}
 						else
 						{
-							if (Train.CurrentSectionLimit == double.PositiveInfinity)
+							if (double.IsPositiveInfinity(Train.CurrentSectionLimit))
 							{
 								Function.Stack[s] = -1;
 							}

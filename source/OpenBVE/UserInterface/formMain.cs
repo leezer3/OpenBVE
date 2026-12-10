@@ -302,7 +302,7 @@ namespace OpenBve {
 						EncodingDescriptions[i + 1] = Info[i].Name;
 					}
 				}
-				Array.Sort(EncodingDescriptions, EncodingCodepages, 1, Info.Length);
+				Array.Sort(EncodingDescriptions, EncodingCodepages, 1, Info.Length, StringComparer.InvariantCultureIgnoreCase);
 				comboboxRouteEncoding.Items.Clear();
 				comboboxTrainEncoding.Items.Clear();
 				for (int i = 0; i < Info.Length + 1; i++)

@@ -131,8 +131,7 @@ namespace OpenBve
                         }
                         if (Train.Cars[j].TractionModel.CurrentAcceleration > 0.0)
                         {
-                            return Train.Cars[j].TractionModel.CurrentAcceleration*
-                                   (double) Train.Handles.Reverser.Actual;
+                            return Train.Cars[j].TractionModel.CurrentAcceleration * Train.Handles.Reverser.Actual;
                         }
                     }
                 }
@@ -155,7 +154,7 @@ namespace OpenBve
                     }
                     if (Train.Cars[CarIndex].TractionModel.CurrentAcceleration > 0.0)
                     {
-                        return Train.Cars[CarIndex].TractionModel.CurrentAcceleration * (double)Train.Handles.Reverser.Actual;
+                        return Train.Cars[CarIndex].TractionModel.CurrentAcceleration * Train.Handles.Reverser.Actual;
                     }
                 }
                 return 0.0;
@@ -500,7 +499,7 @@ namespace OpenBve
             public static int reverserNotch(TrainBase Train)
             {
                 if (Train == null) return 0;
-                return (int)Train.Handles.Reverser.Driver;
+                return Train.Handles.Reverser.Driver;
             }
 
             /// <summary>Returns the driver's selected power notch for the selected train</summary>

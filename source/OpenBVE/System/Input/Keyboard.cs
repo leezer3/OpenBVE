@@ -55,10 +55,10 @@ namespace OpenBve
 					//Key repeats should not be added in non-game interface modes, unless they are Menu Up/ Menu Down commands
 					if (Program.Renderer.CurrentInterface == InterfaceType.Normal || Interface.CurrentControls[i].Command == Translations.Command.MenuUp || Interface.CurrentControls[i].Command == Translations.Command.MenuDown)
 					{
-						if (Interface.CurrentControls[i].Command == Translations.Command.CameraInterior |
-						    Interface.CurrentControls[i].Command == Translations.Command.CameraExterior |
-						    Interface.CurrentControls[i].Command == Translations.Command.CameraFlyBy |
-						    Interface.CurrentControls[i].Command == Translations.Command.CameraTrack |
+						if (Interface.CurrentControls[i].Command == Translations.Command.CameraInterior ||
+						    Interface.CurrentControls[i].Command == Translations.Command.CameraExterior ||
+						    Interface.CurrentControls[i].Command == Translations.Command.CameraFlyBy ||
+						    Interface.CurrentControls[i].Command == Translations.Command.CameraTrack ||
 						    Interface.CurrentControls[i].Command == Translations.Command.MiscFullscreen)
 						{
 							//HACK: We don't want to bounce between camera modes when holding down the mode switch key
@@ -91,7 +91,7 @@ namespace OpenBve
 				kioskModeTimer = 0;
 				TrainManager.PlayerTrain.AI = null;
 			}
-			if (Program.Renderer.PreviousInterface >= InterfaceType.Menu & Program.Renderer.CurrentInterface == InterfaceType.Normal)
+			if (Program.Renderer.PreviousInterface >= InterfaceType.Menu && Program.Renderer.CurrentInterface == InterfaceType.Normal)
 			{
 				//Set again to block the first keyup event after the menu has been closed, as this may produce unwanted effects
 				//if the menu select key is also mapped in-game

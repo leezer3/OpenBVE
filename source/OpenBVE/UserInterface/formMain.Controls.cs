@@ -324,7 +324,7 @@ namespace OpenBve {
 
 		// command
 		private void comboboxCommand_SelectedIndexChanged(object sender, EventArgs e) {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int i = listviewControls.SelectedIndices[0];
 				int j = comboboxCommand.SelectedIndex;
 				if (j >= 0)
@@ -342,7 +342,7 @@ namespace OpenBve {
 
 		// command option
 		private void updownCommandOption_ValueChanged(object sender, EventArgs e) {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int i = listviewControls.SelectedIndices[0];
 				int j = comboboxCommand.SelectedIndex;
 				if (j >= 0) {

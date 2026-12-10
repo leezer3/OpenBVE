@@ -191,7 +191,7 @@ namespace OpenBve {
 				}
 			}
 			// --- if a route was provided but no train, try to use the route default ---
-			if (result.RouteFile != null & result.TrainFolder == null)
+			if (result.RouteFile != null && result.TrainFolder == null)
 			{
 				if (!CurrentHost.LoadPlugins(FileSystem, Interface.CurrentOptions, out string error, TrainManager, Renderer))
 				{

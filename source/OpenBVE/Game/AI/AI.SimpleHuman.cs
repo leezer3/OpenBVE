@@ -52,7 +52,7 @@ namespace OpenBve
 				PersonalitySpeedFactor = 0.90 + 0.10 * Program.CurrentHost.Random.NextDouble();
 				CurrentSpeedFactor = PersonalitySpeedFactor;
 				PowerNotchAtWhichWheelSlipIsObserved = Train.Handles.Power.MaximumNotch + 1;
-				if (Train.Station >= 0 & Train.StationState == TrainStopState.Boarding)
+				if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
 				{
 					LastStation = Train.Station;
 				}
@@ -116,7 +116,7 @@ namespace OpenBve
 					return;
 				}
 				// personality
-				if (Train.Station >= 0 & Train.StationState == TrainStopState.Boarding)
+				if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
 				{
 					if (Train.Station != LastStation)
 					{

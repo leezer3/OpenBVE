@@ -12,7 +12,6 @@ using OpenBveApi.FileSystem;
 using OpenBveApi.Graphics;
 using OpenBveApi.Hosts;
 using OpenBveApi.Math;
-using OpenBveApi.Objects;
 using OpenBveApi.Routes;
 using OpenBveApi.Textures;
 using OpenTK.Graphics.OpenGL;
@@ -172,7 +171,7 @@ namespace OpenBve.Graphics
 			float aa = Program.CurrentRoute.CurrentFog.Start;
 			float bb = Program.CurrentRoute.CurrentFog.End;
 
-			if (aa < bb & aa < Program.CurrentRoute.CurrentBackground.BackgroundImageDistance)
+			if (aa < bb && aa < Program.CurrentRoute.CurrentBackground.BackgroundImageDistance)
 			{
 				Fog.Enabled = true;
 				Fog.Start = aa;

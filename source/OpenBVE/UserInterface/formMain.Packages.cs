@@ -720,57 +720,19 @@ namespace OpenBve
 
 		private void buttonDepends_Click(object sender, EventArgs e)
 		{
-			switch (dependantPackage.PackageType)
+			if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_dependancies_add" })) == DialogResult.OK)
 			{
-				case PackageType.Route:
-					if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_add"})) == DialogResult.OK)
-					{
-						AddDependendsReccomends(dependantPackage, ref currentPackage.Dependancies, false);
-						dependantPackage = null;
-					}
-					break;
-				case PackageType.Train:
-					if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_add"})) == DialogResult.OK)
-					{
-						AddDependendsReccomends(dependantPackage, ref currentPackage.Dependancies, false);
-						dependantPackage = null;
-					}
-					break;
-				case PackageType.Other:
-					if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_dependancies_add"})) == DialogResult.OK)
-					{
-						AddDependendsReccomends(dependantPackage, ref currentPackage.Dependancies, false);
-						dependantPackage = null;
-					}
-					break;
+				AddDependendsReccomends(dependantPackage, ref currentPackage.Dependancies, false);
+				dependantPackage = null;
 			}
 		}
 
 		private void buttonReccomends_Click(object sender, EventArgs e)
 		{
-			switch (dependantPackage.PackageType)
+			if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "packages", "creation_reccomends_add" })) == DialogResult.OK)
 			{
-				case PackageType.Route:
-					if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_reccomends_add"})) == DialogResult.OK)
-					{
-						AddDependendsReccomends(dependantPackage, ref currentPackage.Reccomendations, true);
-						dependantPackage = null;
-					}
-					break;
-				case PackageType.Train:
-					if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_reccomends_add"})) == DialogResult.OK)
-					{
-						AddDependendsReccomends(dependantPackage, ref currentPackage.Reccomendations, true);
-						dependantPackage = null;
-					}
-					break;
-				case PackageType.Other:
-					if (ShowVersionDialog(ref dependantPackage.MinimumVersion, ref dependantPackage.MaximumVersion, dependantPackage.Version, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"packages","creation_reccomends_add"})) == DialogResult.OK)
-					{
-						AddDependendsReccomends(dependantPackage, ref currentPackage.Reccomendations, true);
-						dependantPackage = null;
-					}
-					break;
+				AddDependendsReccomends(dependantPackage, ref currentPackage.Reccomendations, true);
+				dependantPackage = null;
 			}
 		}
 

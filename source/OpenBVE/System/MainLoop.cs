@@ -242,7 +242,7 @@ namespace OpenBve
 			if (MainLoop.MouseGrabEnabled)
 			{
 				double factor;
-				if (Program.Renderer.Camera.CurrentMode == CameraViewMode.Interior | Program.Renderer.Camera.CurrentMode == CameraViewMode.InteriorLookAhead)
+				if (Program.Renderer.Camera.CurrentMode == CameraViewMode.Interior || Program.Renderer.Camera.CurrentMode == CameraViewMode.InteriorLookAhead)
 				{
 					factor = 1.0;
 				}

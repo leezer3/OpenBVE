@@ -203,7 +203,7 @@ namespace OpenBve
 					try
 					{
 						string[] Folders = Directory.GetDirectories(routeFolder);
-						Array.Sort(Folders);
+						Array.Sort(Folders, StringComparer.InvariantCultureIgnoreCase);
 						for (int i = 0; i < Folders.Length; i++)
 						{
 							DirectoryInfo info = new DirectoryInfo(Folders[i]);
@@ -227,7 +227,7 @@ namespace OpenBve
 					try
 					{
 						string[] Files = Directory.GetFiles(routeFolder);
-						Array.Sort(Files);
+						Array.Sort(Files, StringComparer.InvariantCultureIgnoreCase);
 						for (int i = 0; i < Files.Length; i++)
 						{
 							string fileName;
@@ -249,8 +249,8 @@ namespace OpenBve
 												using (StreamReader sr = new StreamReader(Files[i], Encoding.UTF8))
 												{
 													string text = sr.ReadToEnd();
-													if (text.IndexOf("With Track", StringComparison.OrdinalIgnoreCase) >= 0 |
-													text.IndexOf("Track.", StringComparison.OrdinalIgnoreCase) >= 0 |
+													if (text.IndexOf("With Track", StringComparison.OrdinalIgnoreCase) >= 0 ||
+													text.IndexOf("Track.", StringComparison.OrdinalIgnoreCase) >= 0 ||
 													text.IndexOf("$Include", StringComparison.OrdinalIgnoreCase) >= 0)
 													{
 														Item.ImageKey = @"csvroute";
@@ -723,8 +723,8 @@ namespace OpenBve
 					{
 						string[] Folders = Directory.GetDirectories(selectedFolder);
 						string[] Files = Directory.GetFiles(selectedFolder);
-						Array.Sort(Folders);
-						Array.Sort(Files);
+						Array.Sort(Folders, StringComparer.InvariantCultureIgnoreCase);
+						Array.Sort(Files, StringComparer.InvariantCultureIgnoreCase);
 						bool checkDirectories = !string.IsNullOrEmpty(Program.FileSystem.MSTSDirectory) &&
 						                        selectedFolder.StartsWith(Program.FileSystem.MSTSDirectory, StringComparison.OrdinalIgnoreCase);
 						for (int i = 0; i < Folders.Length; i++)

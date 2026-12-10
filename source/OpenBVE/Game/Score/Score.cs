@@ -64,7 +64,7 @@ namespace OpenBve
 					}
 				}
 				bool bad;
-				if (leftopen | rightopen)
+				if (leftopen || rightopen)
 				{
 					bad = true;
 					int j = TrainManager.PlayerTrain.Station;
@@ -74,7 +74,7 @@ namespace OpenBve
 						{
 							if (Math.Abs(TrainManager.PlayerTrain.CurrentSpeed) < 0.1)
 							{
-								if (leftopen == Program.CurrentRoute.Stations[j].OpenLeftDoors & rightopen == Program.CurrentRoute.Stations[j].OpenRightDoors)
+								if (leftopen == Program.CurrentRoute.Stations[j].OpenLeftDoors && rightopen == Program.CurrentRoute.Stations[j].OpenRightDoors)
 								{
 									bad = false;
 								}
@@ -179,9 +179,9 @@ namespace OpenBve
 				// arrival
 				{
 					int j = TrainManager.PlayerTrain.Station;
-					if (j >= 0 & j < Program.CurrentRoute.Stations.Length)
+					if (j >= 0 && j < Program.CurrentRoute.Stations.Length)
 					{
-						if (j >= ArrivalStation & TrainManager.PlayerTrain.StationState == TrainStopState.Boarding)
+						if (j >= ArrivalStation && TrainManager.PlayerTrain.StationState == TrainStopState.Boarding)
 						{
 							if (j == 0 || Program.CurrentRoute.Stations[j - 1].Type != StationType.ChangeEnds && Program.CurrentRoute.Stations[j - 1].Type != StationType.Jump)
 							{
@@ -193,7 +193,7 @@ namespace OpenBve
 								if (Program.CurrentRoute.Stations[j].ArrivalTime >= 0)
 								{
 									double d = Program.CurrentRoute.SecondsSinceMidnight - Program.CurrentRoute.Stations[j].ArrivalTime;
-									if (d >= -5.0 & d <= 0.0)
+									if (d >= -5.0 && d <= 0.0)
 									{
 										xb = ScoreValueStationPerfectTime;
 										CurrentValue += xb;
@@ -286,16 +286,16 @@ namespace OpenBve
 					}
 				}
 				// departure
-				if (TrainManager.PlayerTrain.Station >= 0 & TrainManager.PlayerTrain.Station < Program.CurrentRoute.Stations.Length & TrainManager.PlayerTrain.Station == DepartureStation)
+				if (TrainManager.PlayerTrain.Station >= 0 && TrainManager.PlayerTrain.Station < Program.CurrentRoute.Stations.Length && TrainManager.PlayerTrain.Station == DepartureStation)
 				{
 					bool q;
-					if (Program.CurrentRoute.Stations[TrainManager.PlayerTrain.Station].OpenLeftDoors | Program.CurrentRoute.Stations[TrainManager.PlayerTrain.Station].OpenRightDoors)
+					if (Program.CurrentRoute.Stations[TrainManager.PlayerTrain.Station].OpenLeftDoors || Program.CurrentRoute.Stations[TrainManager.PlayerTrain.Station].OpenRightDoors)
 					{
 						q = TrainManager.PlayerTrain.StationState == TrainStopState.Completed;
 					}
 					else
 					{
-						q = TrainManager.PlayerTrain.StationState != TrainStopState.Pending & (TrainManager.PlayerTrain.CurrentSpeed < -1.5 | TrainManager.PlayerTrain.CurrentSpeed > 1.5);
+						q = TrainManager.PlayerTrain.StationState != TrainStopState.Pending && (TrainManager.PlayerTrain.CurrentSpeed < -1.5 || TrainManager.PlayerTrain.CurrentSpeed > 1.5);
 					}
 					if (q)
 					{

@@ -196,7 +196,7 @@ namespace Object.CsvB3d
 				 *
 				 * With this hack, the lighting may be off but the Z-fighting is gone
 				 * (BVE2 / BVE4 operate in a strict draw-order, so the most recent face is always on top,
-				 * wheras OpenBVE has no fixed draw order)
+				 * whereas OpenBVE has no fixed draw order)
 				 */
 				MeshFace currentFace = currentMeshBuilder.Faces[k];
 				if (!isFace2 || (currentFace.Flags & FaceFlags.Face2Mask) == 0)

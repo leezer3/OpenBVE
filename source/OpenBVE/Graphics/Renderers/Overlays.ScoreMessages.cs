@@ -131,7 +131,7 @@ namespace OpenBve.Graphics.Renderers
 				}
 				else if (Game.ScoreMessages[j].Timeout < 0)
 				{
-					if (Math.Abs(Game.ScoreMessages[j].RendererPosition.X - tx) < 0.1 & Math.Abs(Game.ScoreMessages[j].RendererPosition.Y - ty) < 0.1)
+					if (Math.Abs(Game.ScoreMessages[j].RendererPosition.X - tx) < 0.1 && Math.Abs(Game.ScoreMessages[j].RendererPosition.Y - ty) < 0.1)
 					{
 						Game.ScoreMessages[j].RendererAlpha = 0.0;
 					}

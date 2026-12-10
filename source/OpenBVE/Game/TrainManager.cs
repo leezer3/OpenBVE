@@ -70,7 +70,7 @@ namespace OpenBve
 						Trains[i].Cars[j].RearAxle.Follower.UpdateWorldCoordinates(true);
 						Trains[i].Cars[j].RearBogie.FrontAxle.Follower.UpdateWorldCoordinates(true);
 						Trains[i].Cars[j].RearBogie.RearAxle.Follower.UpdateWorldCoordinates(true);
-						if (TimeElapsed == 0.0 | TimeElapsed > 0.5)
+						if (TimeElapsed == 0.0 || TimeElapsed > 0.5)
 						{
 							//Don't update the toppling etc. with excessive or no time
 							continue;
@@ -95,7 +95,7 @@ namespace OpenBve
 						Car.RearAxle.Follower.UpdateWorldCoordinates(true);
 						Car.RearBogie.FrontAxle.Follower.UpdateWorldCoordinates(true);
 						Car.RearBogie.RearAxle.Follower.UpdateWorldCoordinates(true);
-						if (TimeElapsed == 0.0 | TimeElapsed > 0.5)
+						if (TimeElapsed == 0.0 || TimeElapsed > 0.5)
 						{
 							//Don't update the toppling etc. with excessive or no time
 							continue;

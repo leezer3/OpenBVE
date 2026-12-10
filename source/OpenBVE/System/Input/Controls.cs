@@ -124,7 +124,7 @@ namespace OpenBve
 							Array.Resize(ref Controls, Controls.Length << 1);
 						}
 
-						// note: to get rid of the underscore in the saved commmand file would require a format change, and this isn't a performance sensitive area hence don't bother....
+						// note: to get rid of the underscore in the saved command file would require a format change, and this isn't a performance sensitive area hence don't bother....
 						if (!Enum.TryParse(Terms[0].Replace("_", string.Empty), true, out Translations.Command parsedCommand))
 						{
 							Controls[Length].Command = Translations.Command.None;
@@ -143,7 +143,7 @@ namespace OpenBve
 							Controls[Length].InheritedType = Translations.CommandInfos[parsedCommand].Type;
 							Enum.TryParse(Terms[1], true, out ControlMethod Method);
 							bool Valid = false;
-							if (Method == ControlMethod.Keyboard & Terms.Length >= 4)
+							if (Method == ControlMethod.Keyboard && Terms.Length >= 4)
 							{
 								if (int.TryParse(Terms[2], out _))
 								{
@@ -216,7 +216,7 @@ namespace OpenBve
 									}
 								}
 							}
-							else if (Method == ControlMethod.Joystick & Terms.Length >= 4)
+							else if (Method == ControlMethod.Joystick && Terms.Length >= 4)
 							{
 								Guid Device = Guid.Empty;
 								if (int.TryParse(Terms[2], NumberStyles.Integer, Culture, out int oldDevice))
@@ -229,7 +229,7 @@ namespace OpenBve
 								if (Device != Guid.Empty || Guid.TryParse(Terms[2], out Device))
 								{
 									
-									if (Component == JoystickComponent.Axis & Terms.Length >= 6)
+									if (Component == JoystickComponent.Axis && Terms.Length >= 6)
 									{
 										if (int.TryParse(Terms[4], out int CurrentAxis))
 										{
@@ -251,7 +251,7 @@ namespace OpenBve
 											}
 										}
 									}
-									else if (Component == JoystickComponent.Hat & Terms.Length >= 6)
+									else if (Component == JoystickComponent.Hat && Terms.Length >= 6)
 									{
 										if (int.TryParse(Terms[4], out int CurrentHat))
 										{
@@ -273,7 +273,7 @@ namespace OpenBve
 
 										}
 									}
-									else if (Component == JoystickComponent.Button & Terms.Length >= 5)
+									else if (Component == JoystickComponent.Button && Terms.Length >= 5)
 									{
 										if (int.TryParse(Terms[4], out int CurrentButton))
 										{
@@ -294,7 +294,7 @@ namespace OpenBve
 
 								}
 							}
-							else if (Method == ControlMethod.RailDriver & Terms.Length >= 4)
+							else if (Method == ControlMethod.RailDriver && Terms.Length >= 4)
 							{
 								Guid Device = Guid.Empty;
 								if (int.TryParse(Terms[2], NumberStyles.Integer, Culture, out int oldDevice))
@@ -305,7 +305,7 @@ namespace OpenBve
 								if (Device != Guid.Empty || Guid.TryParse(Terms[2], out Device))
 								{
 									Enum.TryParse(Terms[3], true, out JoystickComponent Component);
-									if (Component == JoystickComponent.Axis & Terms.Length >= 6)
+									if (Component == JoystickComponent.Axis && Terms.Length >= 6)
 									{
 										if (int.TryParse(Terms[4], out int CurrentAxis))
 										{
@@ -327,7 +327,7 @@ namespace OpenBve
 											}
 										}
 									}
-									else if (Component == JoystickComponent.Button & Terms.Length >= 5)
+									else if (Component == JoystickComponent.Button && Terms.Length >= 5)
 									{
 										if (int.TryParse(Terms[4], out int CurrentButton))
 										{

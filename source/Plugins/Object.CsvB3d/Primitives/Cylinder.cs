@@ -89,7 +89,7 @@ namespace Object.CsvB3d
 						vertices.Add(vertices[0]);
 						vertices.Add(vertices[vertices.Count - 2]);
 					}
-					if (i == 0 & lowerCap)
+					if (i == 0 && lowerCap)
 					{
 						// lower cap
 						vertices.Add(new MeshFaceVertex(v + 2 * j + 1));
