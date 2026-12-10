@@ -11,6 +11,7 @@ namespace OpenBve
 		internal static LaunchParameters ParseArguments(string[] Arguments)
 		{
 			LaunchParameters Result = new LaunchParameters();
+			Result.RouteVariant = -1;
 			if (Arguments.Length == 0)
 			{
 				return Result;

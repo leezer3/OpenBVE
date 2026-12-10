@@ -57,6 +57,8 @@ namespace OpenBve {
 		private static string CurrentRouteFile;
 		/// <summary>The character encoding of this route file</summary>
 		private static Encoding CurrentRouteEncoding;
+		/// <summary>The index of the selected route variant, or -1 for automatic selection</summary>
+		private static int CurrentRouteVariant;
 		/// <summary>The current train folder</summary>
 		internal static string CurrentTrainFolder;
 		/// <summary>The character encoding of this train</summary>
@@ -64,12 +66,17 @@ namespace OpenBve {
 		
 		// load
 		/// <summary>Initializes loading the route and train asynchronously. Set the Loading.Cancel member to cancel loading. Check the Loading.Complete member to see when loading has finished.</summary>
-		internal static void LoadAsynchronously(string routeFile, Encoding routeEncoding, string trainFolder, Encoding trainEncoding) {
+		internal static void LoadAsynchronously(string routeFile, Encoding routeEncoding, string trainFolder, Encoding trainEncoding, int routeVariant) {
+			// Loading-screen and HUD resources are only needed once a route load starts,
+			// so skip decoding them when the game opens straight into the menu.
+			HUD.LoadHUD();
+			Program.Renderer.Loading.InitLoading(Program.FileSystem.GetDataFolder("In-game"), typeof(OpenBve.Graphics.NewRenderer).Assembly.GetName().Version.ToString());
 			// members
 			Cancel = false;
 			Complete = false;
 			CurrentRouteFile = routeFile;
 			CurrentRouteEncoding = routeEncoding;
+			CurrentRouteVariant = routeVariant;
 			CurrentTrainFolder = trainFolder;
 			CurrentTrainEncoding = trainEncoding;
 			//Set the route and train folders in the info class
@@ -261,6 +268,7 @@ namespace OpenBve {
 				if (Program.CurrentHost.Plugins[i].Route != null && Program.CurrentHost.Plugins[i].Route.CanLoadRoute(CurrentRouteFile))
 				{
 					object currentRoute = (object)Program.CurrentRoute; //must cast to allow us to use the ref keyword.
+					Program.CurrentHost.Plugins[i].Route.RouteVariantIndex = CurrentRouteVariant;
 					if (Program.CurrentHost.Plugins[i].Route.LoadRoute(CurrentRouteFile, CurrentRouteEncoding, CurrentTrainFolder, objectFolder, soundFolder, false, ref currentRoute))
 					{
 						Program.CurrentRoute = (CurrentRoute) currentRoute;

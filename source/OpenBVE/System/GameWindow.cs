@@ -473,10 +473,16 @@ namespace OpenBve
 			Program.FileSystem.AppendToLogFile("Game window initialised successfully.");
 			//Initialise the loader thread queues
 			Program.Renderer.Initialize();
+			int afMaxBefore = Interface.CurrentOptions.AnisotropicFilteringMaximum;
+			int afLevelBefore = Interface.CurrentOptions.AnisotropicFilteringLevel;
 			Program.Renderer.DetermineMaxAFLevel();
-			Interface.CurrentOptions.Save(OpenBveApi.Path.CombineFile(Program.FileSystem.SettingsFolder, "1.5.0/options.cfg"));
-			HUD.LoadHUD();
-			Program.Renderer.Loading.InitLoading(Program.FileSystem.GetDataFolder("In-game"), typeof(NewRenderer).Assembly.GetName().Version.ToString());
+			string optionsFile = OpenBveApi.Path.CombineFile(Program.FileSystem.SettingsFolder, "1.5.0/options.cfg");
+			if (!System.IO.File.Exists(optionsFile) ||
+			    afMaxBefore != Interface.CurrentOptions.AnisotropicFilteringMaximum ||
+			    afLevelBefore != Interface.CurrentOptions.AnisotropicFilteringLevel)
+			{
+				Interface.CurrentOptions.Save(optionsFile);
+			}
 			Program.Renderer.UpdateViewport(ViewportChangeMode.NoChange);
 			Program.Renderer.MotionBlur.Initialize(Interface.CurrentOptions.MotionBlur);
 			if (string.IsNullOrEmpty(MainLoop.currentResult.RouteFile))
@@ -489,7 +495,7 @@ namespace OpenBve
 			}
 			else
 			{
-				Loading.LoadAsynchronously(MainLoop.currentResult.RouteFile, MainLoop.currentResult.RouteEncoding, MainLoop.currentResult.TrainFolder, MainLoop.currentResult.TrainEncoding);
+				Loading.LoadAsynchronously(MainLoop.currentResult.RouteFile, MainLoop.currentResult.RouteEncoding, MainLoop.currentResult.TrainFolder, MainLoop.currentResult.TrainEncoding, MainLoop.currentResult.RouteVariant);
 				LoadingScreenLoop();
 			}
 			//Add event handler hooks for keyboard and mouse buttons

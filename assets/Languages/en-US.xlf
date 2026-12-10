@@ -264,6 +264,12 @@
 					<trans-unit id="route_settings_encoding_preview">
 						<source>Preview:</source>
 					</trans-unit>
+					<trans-unit id="route_settings_variant">
+						<source>Route variant:</source>
+					</trans-unit>
+					<trans-unit id="route_settings_variant_auto">
+						<source>Auto (random)</source>
+					</trans-unit>
 					<trans-unit id="route_processing">
 						<source>Processing route, please wait.....</source>
 					</trans-unit>

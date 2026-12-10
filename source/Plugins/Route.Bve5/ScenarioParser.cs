@@ -83,12 +83,34 @@ namespace Route.Bve5
 			
 		}
 
-		internal static void ParseScenario(string fileName, bool previewOnly)
+		private static ScenarioData ParseScenarioFile(string fileName)
 		{
 			Encoding Encoding = Text.DetermineBVE5FileEncoding(fileName);
-
 			ScenarioGrammarParser Parser = new ScenarioGrammarParser();
-			ScenarioData Data = Parser.Parse(File.ReadAllText(fileName, Encoding));
+			return Parser.Parse(File.ReadAllText(fileName, Encoding));
+		}
+
+		/// <summary>Returns the names of the maps declared on the scenario's Route line, or an empty array if there is only one</summary>
+		internal static string[] GetRouteVariants(string fileName)
+		{
+			try
+			{
+				ScenarioData Data = ParseScenarioFile(fileName);
+				if (Data.Route.Count <= 1)
+				{
+					return Array.Empty<string>();
+				}
+				return Data.Route.Select(route => System.IO.Path.GetFileNameWithoutExtension(route.Value)).ToArray();
+			}
+			catch
+			{
+				return Array.Empty<string>();
+			}
+		}
+
+		internal static void ParseScenario(string fileName, bool previewOnly, bool fullPreview, int routeVariantIndex)
+		{
+			ScenarioData Data = ParseScenarioFile(fileName);
 
 			Plugin.CurrentRoute.Comment = Data.Comment ?? string.Empty;
 			Plugin.CurrentRoute.Stations = Array.Empty<RouteStation>();
@@ -97,22 +119,26 @@ namespace Route.Bve5
 			{
 				Plugin.CurrentRoute.Image = Path.CombineFile(System.IO.Path.GetDirectoryName(fileName), Data.Image);
 			}
-			string RouteFile = string.Empty;
-
+			if (!fullPreview)
+			{
+				// The route map can be parsed later if the player opens the map or gradient tab.
+				return;
+			}
 			if (!Data.Route.Any())
 			{
 				throw new Exception("The BVE5 scenario did not define a route map");
 			}
 
-			double[] RouteFileWeightTable = new double[Data.Route.Count];
+			double[] RouteFileWeightTable = Data.Route.Select(route => route.Weight).ToArray();
 
-			for (int i = 0; i < Data.Route.Count; i++)
+			// A chosen variant wins; otherwise pick one at random by weight, as before.
+			int RouteFileIndex = GetRandomIndex(RouteFileWeightTable);
+			if (routeVariantIndex >= 0 && routeVariantIndex < Data.Route.Count)
 			{
-				RouteFileWeightTable[i] = Data.Route[i].Weight;
+				RouteFileIndex = routeVariantIndex;
 			}
 
-			int RouteFileIndex = GetRandomIndex(RouteFileWeightTable);
-
+			string RouteFile = string.Empty;
 			if (RouteFileIndex != -1)
 			{
 				RouteFile = Path.CombineFile(System.IO.Path.GetDirectoryName(fileName), Data.Route[RouteFileIndex].Value);

@@ -482,6 +482,48 @@ namespace OpenBve
 			}
 		}
 
+		private void pictureboxRouteMap_Click(object sender, EventArgs e)
+		{
+			ShowEnlargedRouteImage(true);
+		}
+
+		private void pictureboxRouteGradient_Click(object sender, EventArgs e)
+		{
+			ShowEnlargedRouteImage(false);
+		}
+
+		// Opens the enlarged map / gradient view, which also contains the export settings.
+		private void ShowEnlargedRouteImage(bool isMap)
+		{
+			if (isMap ? !routeMapDrawn : !routeGradientDrawn)
+			{
+				return;
+			}
+			// Re-render at full size so the enlarged view is sharp, not an upscale of the preview.
+			try
+			{
+				Bitmap image;
+				lock (BaseRenderer.GdiPlusLock)
+				{
+					Font normalFont = Program.Renderer.Fonts.NormalFont.Font;
+					using (Font largeFont = new Font(normalFont.FontFamily, normalFont.Size * 2.0f))
+					{
+						image = isMap
+							? Illustrations.CreateRouteMap(1280, 720, false, out _, font: largeFont)
+							: Illustrations.CreateRouteGradientProfile(1280, 720, false, font: largeFont);
+					}
+				}
+				using (image)
+				{
+					FormImage.ShowImageDialog(image, isMap, Result.RouteFile);
+				}
+			}
+			catch
+			{
+				FormImage.ShowImageDialog(isMap ? pictureboxRouteMap.Image : pictureboxRouteGradient.Image, isMap, Result.RouteFile);
+			}
+		}
+
 		// route encoding
 		private void comboboxRouteEncoding_SelectedIndexChanged(object sender, EventArgs e)
 		{
@@ -533,6 +575,59 @@ namespace OpenBve
 				}
 				ShowRoute(true);
 			}
+		}
+
+		private string[] GetCurrentRouteVariants()
+		{
+			if (Result.RouteFile == null || !File.Exists(Result.RouteFile))
+			{
+				return Array.Empty<string>();
+			}
+			if (Program.CurrentHost.Plugins == null)
+			{
+				Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer);
+			}
+			if (Program.CurrentHost.Plugins == null)
+			{
+				return Array.Empty<string>();
+			}
+			RouteInterface routeInterface = Program.CurrentHost.Plugins.Select(x => x.Route).FirstOrDefault(x => x != null && x.CanLoadRoute(Result.RouteFile));
+			return routeInterface?.GetRouteVariants(Result.RouteFile) ?? Array.Empty<string>();
+		}
+
+		private void UpdateRouteVariantDropdown()
+		{
+			string[] variants = GetCurrentRouteVariants();
+
+			comboboxRouteVariant.Tag = new object();
+			comboboxRouteVariant.Items.Clear();
+			comboboxRouteVariant.Items.Add(Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_variant_auto"}));
+			comboboxRouteVariant.Items.AddRange(variants);
+			int selected = Result.RouteVariant + 1;
+			if (selected < 0 || selected >= comboboxRouteVariant.Items.Count)
+			{
+				selected = 0;
+			}
+			comboboxRouteVariant.SelectedIndex = selected;
+			comboboxRouteVariant.Tag = null;
+
+			labelRouteVariant.Visible = variants.Length > 0;
+			comboboxRouteVariant.Visible = variants.Length > 0;
+
+			// Make room for the dropdown at the bottom of the Description tab.
+			int imageHeight = variants.Length > 0 ? 184 : 213;
+			pictureboxRouteImage.Height = imageHeight;
+			textboxRouteDescription.Height = imageHeight;
+		}
+
+		private void comboboxRouteVariant_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (comboboxRouteVariant.Tag != null || comboboxRouteVariant.SelectedIndex < 0)
+			{
+				return;
+			}
+			Result.RouteVariant = comboboxRouteVariant.SelectedIndex - 1;
+			ShowRoute(true);
 		}
 
 		private void buttonRouteEncodingLatin1_Click(object sender, EventArgs e)
@@ -1245,7 +1340,7 @@ namespace OpenBve
 				{
 					Invoke((MethodInvoker) delegate
 					{
-						ShowRouteInformation(ex);
+						ShowRouteInformation(ex, result.FullPreview);
 					});
 				}
 				else
@@ -1280,7 +1375,8 @@ namespace OpenBve
 			string objectFolder = Path.CombineDirectory(railwayFolder, "Object");
 			string soundFolder = Path.CombineDirectory(railwayFolder, "Sound");
 
-			if (routeInterface.LoadRoute(result.RouteFile, result.RouteEncoding, null, objectFolder, soundFolder, true, ref route))
+			routeInterface.RouteVariantIndex = result.RouteVariant;
+			if (routeInterface.LoadRoutePreview(result.RouteFile, result.RouteEncoding, null, objectFolder, soundFolder, result.FullPreview, ref route))
 			{
 				Program.CurrentRoute = (CurrentRoute)route;
 				return;
@@ -1296,8 +1392,111 @@ namespace OpenBve
 
 		/// <summary>Lock to be held when the route / train details are being updated</summary>
 		private readonly object previewLock = new object();
+		/// <summary>Whether the current route has finished loading and can be used to draw the route illustrations</summary>
+		private bool routeDetailsReady;
+		/// <summary>Whether the full route data needed for the map and gradient is available</summary>
+		private bool routeTrackReady;
+		/// <summary>Whether a full route preview is already queued or loading</summary>
+		private bool routeTrackLoading;
+		/// <summary>Whether the route map has been drawn for the current preview</summary>
+		private bool routeMapDrawn;
+		/// <summary>Whether the route gradient has been drawn for the current preview</summary>
+		private bool routeGradientDrawn;
 
-		private void ShowRouteInformation(Exception e)
+		private void ClearRouteIllustrations()
+		{
+			pictureboxRouteMap.Image = null;
+			pictureboxRouteGradient.Image = null;
+			routeMapDrawn = false;
+			routeGradientDrawn = false;
+		}
+
+		private void ShowLoadingIcon(PictureBox pictureBox)
+		{
+			string file = Path.CombineFile(Program.FileSystem.GetDataFolder("Menu"), "loading.png");
+			try
+			{
+				pictureBox.Image = new Bitmap(file);
+			}
+			catch
+			{
+				pictureBox.Image = null;
+			}
+		}
+
+		private void LoadTrackPreview()
+		{
+			if (tabcontrolRouteDetails.SelectedTab == tabpageRouteMap)
+			{
+				ShowLoadingIcon(pictureboxRouteMap);
+			}
+			else if (tabcontrolRouteDetails.SelectedTab == tabpageRouteGradient)
+			{
+				ShowLoadingIcon(pictureboxRouteGradient);
+			}
+
+			if (routeTrackLoading || previewRouteResultQueue == null)
+			{
+				return;
+			}
+			routeTrackLoading = true;
+			Result.FullPreview = true;
+			previewRouteResultQueue.Add(Result);
+			Result.FullPreview = false;
+			Cursor = System.Windows.Forms.Cursors.WaitCursor;
+		}
+
+		private void UpdateRouteIllustrations()
+		{
+			if (!routeDetailsReady)
+			{
+				return;
+			}
+
+			bool mapSelected = tabcontrolRouteDetails.SelectedTab == tabpageRouteMap;
+			bool gradientSelected = tabcontrolRouteDetails.SelectedTab == tabpageRouteGradient;
+			if (!mapSelected && !gradientSelected)
+			{
+				return;
+			}
+			if (!routeTrackReady)
+			{
+				LoadTrackPreview();
+				return;
+			}
+
+			try
+			{
+				lock (BaseRenderer.GdiPlusLock)
+				{
+					if (mapSelected)
+					{
+						if (routeMapDrawn)
+						{
+							return;
+						}
+						pictureboxRouteMap.Image = Illustrations.CreateRouteMap(pictureboxRouteMap.Width, pictureboxRouteMap.Height, false, out _, font: Program.Renderer.Fonts.NormalFont.Font);
+						routeMapDrawn = true;
+					}
+					else if (gradientSelected)
+					{
+						if (routeGradientDrawn)
+						{
+							return;
+						}
+						pictureboxRouteGradient.Image = Illustrations.CreateRouteGradientProfile(pictureboxRouteGradient.Width, pictureboxRouteGradient.Height, false, font: Program.Renderer.Fonts.NormalFont.Font);
+						routeGradientDrawn = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				textboxRouteDescription.Text = ex.Message;
+				tabcontrolRouteDetails.SelectedTab = tabpageRouteDescription;
+			}
+		}
+
+		private void ShowRouteInformation(Exception e, bool fullPreview)
 		{
 			lock (previewLock)
 			{
@@ -1306,13 +1505,6 @@ namespace OpenBve
 					if (e != null)
 					{
 						throw e;
-					}
-
-					lock (BaseRenderer.GdiPlusLock)
-					{
-						pictureboxRouteMap.Image = Illustrations.CreateRouteMap(pictureboxRouteMap.Width, pictureboxRouteMap.Height, false, out _, font: Program.Renderer.Fonts.NormalFont.Font);
-						pictureboxRouteGradient.Image = Illustrations.CreateRouteGradientProfile(pictureboxRouteGradient.Width,
-							pictureboxRouteGradient.Height, false, font: Program.Renderer.Fonts.NormalFont.Font);
 					}
 
 					// image
@@ -1372,8 +1564,14 @@ namespace OpenBve
 					TryLoadImage(pictureboxRouteImage, "route_error.png");
 					textboxRouteDescription.Text = ex.Message;
 					textboxRouteEncodingPreview.Text = "";
-					pictureboxRouteMap.Image = null;
-					pictureboxRouteGradient.Image = null;
+					routeDetailsReady = false;
+					routeTrackReady = false;
+					routeTrackLoading = false;
+					labelRouteVariant.Visible = false;
+					comboboxRouteVariant.Visible = false;
+					pictureboxRouteImage.Height = 213;
+					textboxRouteDescription.Height = 213;
+					ClearRouteIllustrations();
 					Result.ErrorFile = Result.RouteFile;
 					Result.RouteFile = null;
 					checkboxTrainDefault.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_usedefault"});
@@ -1385,10 +1583,16 @@ namespace OpenBve
 				}
 
 				Cursor = System.Windows.Forms.Cursors.Default;
-				//Deliberately select the tab when the process is complete
-				//This hopefully fixes another instance of the 'grey tabs' bug
-
-				tabcontrolRouteDetails.SelectedTab = tabpageRouteDescription;
+				routeDetailsReady = Result.RouteFile != null;
+				routeTrackLoading = false;
+				routeTrackReady = routeDetailsReady && fullPreview;
+				if (!fullPreview)
+				{
+					//Deliberately select the tab when the process is complete
+					//This hopefully fixes another instance of the 'grey tabs' bug
+					tabcontrolRouteDetails.SelectedTab = tabpageRouteDescription;
+				}
+				UpdateRouteIllustrations();
 
 				buttonStart.Enabled = Result.RouteFile != null & Result.TrainFolder != null;
 			}
@@ -1427,6 +1631,17 @@ namespace OpenBve
 			TryLoadImage(pictureboxRouteImage, "loading.png");
 			groupboxRouteDetails.Visible = true;
 			textboxRouteDescription.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_processing"});
+			routeDetailsReady = false;
+			routeTrackReady = false;
+			routeTrackLoading = false;
+			Result.FullPreview = false;
+			ClearRouteIllustrations();
+			if (!userSelectedEncoding)
+			{
+				// A freshly selected route starts on automatic variant selection.
+				Result.RouteVariant = -1;
+			}
+			UpdateRouteVariantDropdown();
 
 			// determine encoding
 			if (!userSelectedEncoding)

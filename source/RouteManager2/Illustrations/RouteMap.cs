@@ -109,7 +109,7 @@ namespace RouteManager2
 		/// <param name="switchPositions">The list of switch positions on the map</param>
 		/// <param name="follower">The TrackFollower used for drawing</param>
 		/// <param name="drawRadius">The draw radius</param>
-		public static Bitmap CreateRouteMap(int Width, int Height, bool inGame, out Dictionary<Guid, Vector2> switchPositions, TrackFollower follower = null, int drawRadius = 500, Font font = null)
+		public static Bitmap CreateRouteMap(int Width, int Height, bool inGame, out Dictionary<Guid, Vector2> switchPositions, TrackFollower follower = null, int drawRadius = 500, Font font = null, bool transparent = false)
 		{
 			switchPositions = null;
 			if (CurrentRoute.Tracks[0].Elements == null)
@@ -185,12 +185,12 @@ namespace RouteManager2
 			{
 				mode = MapMode.SecondaryTrack;
 			}
-			Bitmap b = new Bitmap(Width, Height, inGame ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
+			Bitmap b = new Bitmap(Width, Height, (inGame || transparent) ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
 				: System.Drawing.Imaging.PixelFormat.Format24bppRgb);
 			Graphics g = Graphics.FromImage(b);
 			g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 			g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-			g.Clear(mapColors[(int)mode].background);
+			g.Clear(transparent ? Color.Transparent : mapColors[(int)mode].background);
 
 			for (int i = 0; i < CurrentRoute.Tracks.Count; i++)
 			{
@@ -272,6 +272,10 @@ namespace RouteManager2
 			
 			for (int i = firstUsedElement; i <= lastUsedElement; i++)
 			{
+				if (CurrentRoute.Tracks[0].Elements[i].Events == null)
+				{
+					continue;
+				}
 				for (int j = 0; j < CurrentRoute.Tracks[0].Elements[i].Events.Count; j++)
 				{
 					if (CurrentRoute.Tracks[0].Elements[i].Events[j] is StationStartEvent e)
@@ -305,6 +309,10 @@ namespace RouteManager2
 			// STATION ICONS
 			for (int i = firstUsedElement; i <= lastUsedElement; i++)
 			{
+				if (CurrentRoute.Tracks[0].Elements[i].Events == null)
+				{
+					continue;
+				}
 				for (int j = 0; j < CurrentRoute.Tracks[0].Elements[i].Events.Count; j++)
 				{
 					if (CurrentRoute.Tracks[0].Elements[i].Events[j] is StationStartEvent e)
@@ -341,6 +349,10 @@ namespace RouteManager2
 				Font f = new Font(fontFamily, wh < 65536.0 ? 9.0f : 10.0f, GraphicsUnit.Pixel);
 				for (int i = firstUsedElement; i <= lastUsedElement; i++)
 				{
+					if (CurrentRoute.Tracks[0].Elements[i].Events == null)
+					{
+						continue;
+					}
 					for (int j = 0; j < CurrentRoute.Tracks[0].Elements[i].Events.Count; j++)
 					{
 						if (CurrentRoute.Tracks[0].Elements[i].Events[j] is StationStartEvent e)
@@ -470,7 +482,7 @@ namespace RouteManager2
 		/// <param name="Width">The width of the bitmap to create.</param>
 		/// <param name="Height">The height of the bitmap to create.</param>
 		/// <param name="inGame"><c>true</c> = bitmap for in-game overlay | <c>false</c> = for standard window.</param>
-		public static Bitmap CreateRouteGradientProfile(int Width, int Height, bool inGame, Font font = null)
+		public static Bitmap CreateRouteGradientProfile(int Width, int Height, bool inGame, Font font = null, bool transparent = false)
 		{
 			if (CurrentRoute.Tracks[0].Elements == null)
 			{
@@ -525,13 +537,13 @@ namespace RouteManager2
 
 			// BITMAP (in-game display needs transparency)
 			Bitmap b = new Bitmap(Width, Height,
-					inGame ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
+					(inGame || transparent) ? System.Drawing.Imaging.PixelFormat.Format32bppArgb
 					: System.Drawing.Imaging.PixelFormat.Format24bppRgb);
 			Graphics g = Graphics.FromImage(b);
 			g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 			g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 			int mode = inGame ? 1 : 0;
-			g.Clear(mapColors[mode].background);
+			g.Clear(transparent ? Color.Transparent : mapColors[mode].background);
 
 			// BELOW SEA LEVEL
 			{
@@ -554,8 +566,9 @@ namespace RouteManager2
 				}
 				p[totalElements + 1] = new PointF((float)(LeftPad + (totalElements - 1) * nd), (float)(TopPad + h));
 				g.FillPolygon(mapColors[mode].elevFill, p);
-				for (int i = 1; i < totalElements; i++)
-					g.DrawLine(mapColors[mode].elevBrdr, p[i], p[i + 1]);
+				PointF[] line = new PointF[totalElements];
+				Array.Copy(p, 1, line, 0, totalElements);
+				g.DrawLines(mapColors[mode].elevBrdr, line);
 				g.DrawLine(mapColors[mode].elevBrdr, 0.0f, (float)(TopPad + h), (float)Width, (float)(TopPad + h));
 			}
 			// STATION NAMES
@@ -564,6 +577,10 @@ namespace RouteManager2
 				StringFormat m = new StringFormat();
 				for (int i = firstUsedElement; i <= lastUsedElement; i++)
 				{
+					if (CurrentRoute.Tracks[0].Elements[i].Events == null)
+					{
+						continue;
+					}
 					for (int j = 0; j < CurrentRoute.Tracks[0].Elements[i].Events.Count; j++)
 					{
 						if (CurrentRoute.Tracks[0].Elements[i].Events[j] is StationStartEvent e)
@@ -673,6 +690,199 @@ namespace RouteManager2
 			return b;
 		}
 
+		/// <summary>A single curve / pitch / turn change at a track position, used by the light preview builders</summary>
+		public struct PreviewTrackChange
+		{
+			/// <summary>The track position of the change</summary>
+			public double Position;
+			/// <summary>The new value (radius, pitch or turn rate)</summary>
+			public double Value;
+
+			public PreviewTrackChange(double position, double value)
+			{
+				Position = position;
+				Value = value;
+			}
+		}
+
+		/// <summary>
+		/// Builds a sampled track (every 25m) for the selection preview map and gradient.
+		/// Only world positions and station events are created, no game objects.
+		/// The route's Stations array must already be set, matching stationPositions order.
+		/// </summary>
+		public static void BuildPreviewTrack(CurrentRoute route, double firstPosition, double lastPosition,
+			List<PreviewTrackChange> curveChanges, List<PreviewTrackChange> pitchChanges,
+			List<PreviewTrackChange> turnChanges, List<double> stationPositions)
+		{
+			curveChanges.Sort((a, b) => a.Position.CompareTo(b.Position));
+			pitchChanges.Sort((a, b) => a.Position.CompareTo(b.Position));
+			turnChanges.Sort((a, b) => a.Position.CompareTo(b.Position));
+
+			List<double> points = new List<double>();
+			points.Add(firstPosition);
+			AddPreviewPoints(points, curveChanges, firstPosition, lastPosition);
+			AddPreviewPoints(points, pitchChanges, firstPosition, lastPosition);
+			AddPreviewPoints(points, turnChanges, firstPosition, lastPosition);
+			AddPreviewPoints(points, stationPositions, firstPosition, lastPosition);
+			points.Add(lastPosition);
+			points.Sort();
+
+			List<TrackElement> elements = new List<TrackElement>();
+			Vector3 worldPosition = Vector3.Zero;
+			Vector2 direction = new Vector2(0.0, 1.0);
+			double radius = 0.0;
+			double pitch = 0.0;
+			int curveIndex = 0;
+			int pitchIndex = 0;
+			int turnIndex = 0;
+
+			for (int segment = 0; segment < points.Count - 1; segment++)
+			{
+				double segmentStart = points[segment];
+				double segmentEnd = points[segment + 1];
+				while (curveIndex < curveChanges.Count && curveChanges[curveIndex].Position <= segmentStart)
+				{
+					radius = curveChanges[curveIndex].Value;
+					curveIndex++;
+				}
+				while (pitchIndex < pitchChanges.Count && pitchChanges[pitchIndex].Position <= segmentStart)
+				{
+					pitch = pitchChanges[pitchIndex].Value;
+					pitchIndex++;
+				}
+				double pendingTurn = 0.0;
+				while (turnIndex < turnChanges.Count && turnChanges[turnIndex].Position <= segmentStart)
+				{
+					pendingTurn = turnChanges[turnIndex].Value;
+					turnIndex++;
+				}
+				double length = segmentEnd - segmentStart;
+				if (length <= 0.0)
+				{
+					continue;
+				}
+				int steps = (int)Math.Ceiling(length / 25.0);
+				if (steps < 1)
+				{
+					steps = 1;
+				}
+				double stepLength = length / steps;
+				for (int step = 0; step < steps; step++)
+				{
+					double stepPosition = segmentStart + step * stepLength;
+					TrackElement element = new TrackElement(stepPosition);
+					element.WorldPosition = worldPosition;
+					element.WorldDirection = Vector3.GetVector3(direction, pitch);
+					element.WorldSide = new Vector3(direction.Y, 0.0, -direction.X);
+					element.WorldUp = Vector3.Cross(element.WorldDirection, element.WorldSide);
+					element.Pitch = pitch;
+					element.CurveRadius = radius;
+					element.Events = null;
+					element.PowerSupplies = null;
+					element.IsDriveable = true;
+					elements.Add(element);
+
+					if (step == 0 && pendingTurn != 0.0)
+					{
+						direction.Rotate(-Math.Atan(pendingTurn));
+						pendingTurn = 0.0;
+					}
+
+					double a = 0.0;
+					double c = stepLength;
+					double h = 0.0;
+					if (radius != 0.0 && pitch != 0.0)
+					{
+						double s = stepLength / Math.Sqrt(1.0 + pitch * pitch);
+						h = s * pitch;
+						double b = s / Math.Abs(radius);
+						c = 2.0 * Math.Abs(radius) * Math.Sin(b / 2.0);
+						a = 0.5 * Math.Sign(radius) * b;
+					}
+					else if (radius != 0.0)
+					{
+						double b = stepLength / Math.Abs(radius);
+						c = 2.0 * Math.Abs(radius) * Math.Sin(b / 2.0);
+						a = 0.5 * Math.Sign(radius) * b;
+					}
+					else if (pitch != 0.0)
+					{
+						c = stepLength / Math.Sqrt(1.0 + pitch * pitch);
+						h = c * pitch;
+					}
+					if (a != 0.0)
+					{
+						direction.Rotate(Math.Cos(-a), Math.Sin(-a));
+					}
+					worldPosition.X += direction.X * c;
+					worldPosition.Y += h;
+					worldPosition.Z += direction.Y * c;
+					if (a != 0.0)
+					{
+						direction.Rotate(Math.Cos(-a), Math.Sin(-a));
+					}
+				}
+			}
+
+			TrackElement lastElement = new TrackElement(lastPosition);
+			lastElement.WorldPosition = worldPosition;
+			lastElement.Pitch = pitch;
+			lastElement.CurveRadius = radius;
+			lastElement.Events = null;
+			lastElement.PowerSupplies = null;
+			lastElement.IsDriveable = true;
+			elements.Add(lastElement);
+
+			for (int station = 0; station < stationPositions.Count; station++)
+			{
+				double stationPosition = stationPositions[station];
+				int elementIndex = 0;
+				for (int i = elements.Count - 1; i >= 0; i--)
+				{
+					if (elements[i].StartingTrackPosition <= stationPosition)
+					{
+						elementIndex = i;
+						break;
+					}
+				}
+				TrackElement element = elements[elementIndex];
+				if (element.Events == null)
+				{
+					element.Events = new List<GeneralEvent>();
+				}
+				element.Events.Add(new StationStartEvent(route, 0.0, station));
+				elements[elementIndex] = element;
+			}
+
+			route.Tracks[0].Elements = elements.ToArray();
+			route.Tracks[0].Direction = TrackDirection.Forwards;
+			route.BlockLength = 25.0;
+		}
+
+		private static void AddPreviewPoints(List<double> points, List<PreviewTrackChange> changes, double firstPosition, double lastPosition)
+		{
+			for (int i = 0; i < changes.Count; i++)
+			{
+				double position = changes[i].Position;
+				if (position > firstPosition && position < lastPosition && !points.Contains(position))
+				{
+					points.Add(position);
+				}
+			}
+		}
+
+		private static void AddPreviewPoints(List<double> points, List<double> positions, double firstPosition, double lastPosition)
+		{
+			for (int i = 0; i < positions.Count; i++)
+			{
+				double position = positions[i];
+				if (position > firstPosition && position < lastPosition && !points.Contains(position))
+				{
+					points.Add(position);
+				}
+			}
+		}
+
 		private static void DrawPlayerPath(Graphics g, TrackFollower follower, int firstUsedElement, int lastUsedElement, Vector2 imageOrigin, Vector2 imageSize, Vector2 imageScale, double x0, double z0, FontFamily fontFamily = null)
 		{
 			// Font check
@@ -693,7 +903,7 @@ namespace RouteManager2
 				x = imageOrigin.X + (x - x0) * imageScale.X;
 				z = imageOrigin.Y + (z0 - z) * imageScale.Y + imageSize.Y;
 				p[i] = new PointF((float)x, (float)z);
-				if (currentTrack.Elements[i].Events == null)
+				if (currentTrack.Elements[i + firstUsedElement].Events == null)
 				{
 					continue;
 				}
@@ -764,7 +974,7 @@ namespace RouteManager2
 				x = imageOrigin.X + (x - x0) * imageScale.X;
 				z = imageOrigin.Y + (z0 - z) * imageScale.Y + imageSize.Y;
 				p[i] = new PointF((float)x, (float)z);
-				if (currentTrack.Elements[i].Events == null)
+				if (currentTrack.Elements[i + firstUsedElement].Events == null)
 				{
 					continue;
 				}
@@ -846,6 +1056,10 @@ namespace RouteManager2
 			lastUsedElement	= 0;
 			for (int i = 0; i < CurrentRoute.Tracks[0].Elements.Length; i++)
 			{
+				if (CurrentRoute.Tracks[0].Elements[i].Events == null)
+				{
+					continue;
+				}
 				for (int j = 0; j < CurrentRoute.Tracks[0].Elements[i].Events.Count; j++)
 				{
 					if (CurrentRoute.Tracks[0].Elements[i].Events[j] is StationStartEvent)

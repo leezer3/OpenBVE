@@ -33,7 +33,9 @@ using Bve5_Parsing.MapGrammar;
 using Bve5_Parsing.MapGrammar.EvaluateData;
 using OpenBveApi.Colors;
 using OpenBveApi.Interface;
+using RouteManager2;
 using RouteManager2.Climate;
+using RouteManager2.Stations;
 using static Bve5_Parsing.MapGrammar.MapGrammarParser;
 // ReSharper disable SwitchStatementMissingSomeEnumCasesNoDefault
 
@@ -41,7 +43,10 @@ namespace Route.Bve5
 {
 	internal static partial class Bve5ScenarioParser
 	{
-		private const int InterpolateInterval = 5;
+		private const int FullInterpolateInterval = 5;
+		private const int PreviewInterpolateInterval = 25;
+		private static bool previewMode;
+		private static int InterpolateInterval => previewMode ? PreviewInterpolateInterval : FullInterpolateInterval;
 		private const double StationNoticeDistance = -200.0;
 
 		internal class MapParser
@@ -230,6 +235,7 @@ namespace Route.Bve5
 
 		private static void ParseMap(string FileName, bool PreviewOnly)
 		{
+			previewMode = PreviewOnly;
 			if (string.IsNullOrEmpty(FileName))
 			{
 				throw new Exception("The BVE5 scenario did not define a route map");
@@ -249,6 +255,11 @@ namespace Route.Bve5
 			System.Threading.Thread.Sleep(1);
 			if (plugin.Cancel) return;
 
+			if (PreviewOnly && BuildPreviewElements(FileName, RootData))
+			{
+				return;
+			}
+
 			ConvertToBlock(FileName, PreviewOnly, RootData, out RouteData RouteData);
 
 			System.Threading.Thread.Sleep(1);
@@ -256,6 +267,135 @@ namespace Route.Bve5
 
 			ApplyRouteData(FileName, PreviewOnly, RouteData);
 		}
+
+		// ================================
+		// Lightweight selection preview
+		// ================================
+		// Walks the evaluated statements once, keeping only curve / gradient /
+		// station changes, then integrates a sampled track (every 25m) for the
+		// map and gradient tabs. No blocks or game objects are built.
+		// Returns false when nothing usable was found, so the caller can fall
+		// back to the normal preview parse.
+
+		private static bool BuildPreviewElements(string FileName, MapData ParseData)
+		{
+			List<Illustrations.PreviewTrackChange> curveChanges = new List<Illustrations.PreviewTrackChange>();
+			List<Illustrations.PreviewTrackChange> pitchChanges = new List<Illustrations.PreviewTrackChange>();
+			List<Illustrations.PreviewTrackChange> turnChanges = new List<Illustrations.PreviewTrackChange>();
+			List<RouteStation> stations = new List<RouteStation>();
+			List<double> stationPositions = new List<double>();
+			double maxDistance = 0.0;
+
+			RouteData stationData = new RouteData(ParseData.TrackKeys);
+			foreach (string stationListPath in ParseData.StationListPaths)
+			{
+				LoadStationList(FileName, stationListPath, stationData);
+			}
+			if (stationData.StationList == null)
+			{
+				stationData.StationList = new Dictionary<string, Station>();
+			}
+
+			for (int i = 0; i < ParseData.Statements.Count; i++)
+			{
+				Statement statement = ParseData.Statements[i];
+				if (statement.Distance > maxDistance)
+				{
+					maxDistance = statement.Distance;
+				}
+				dynamic d = statement;
+				switch (statement.ElementName)
+				{
+					case MapElementName.Curve:
+					case MapElementName.Legacy:
+						switch (statement.FunctionName)
+						{
+							case MapFunctionName.Begin:
+							case MapFunctionName.BeginCircular:
+							case MapFunctionName.Change:
+							case MapFunctionName.Curve:
+								AddPreviewChange(curveChanges, statement.Distance, Convert.ToDouble(d.Radius));
+								break;
+							case MapFunctionName.End:
+								AddPreviewChange(curveChanges, statement.Distance, 0.0);
+								break;
+							case MapFunctionName.Interpolate:
+								if (d.Radius != null)
+								{
+									AddPreviewChange(curveChanges, statement.Distance, Convert.ToDouble(d.Radius));
+								}
+								break;
+							case MapFunctionName.Turn:
+								AddPreviewChange(turnChanges, statement.Distance, Convert.ToDouble(d.Slope));
+								break;
+						}
+						break;
+					case MapElementName.Gradient:
+						switch (statement.FunctionName)
+						{
+							case MapFunctionName.Begin:
+							case MapFunctionName.BeginConst:
+								AddPreviewChange(pitchChanges, statement.Distance, Convert.ToDouble(d.Gradient) / 1000.0);
+								break;
+							case MapFunctionName.Interpolate:
+								if (d.Gradient != null)
+								{
+									AddPreviewChange(pitchChanges, statement.Distance, Convert.ToDouble(d.Gradient) / 1000.0);
+								}
+								break;
+						}
+						break;
+					case MapElementName.Station:
+						if (statement.FunctionName == MapFunctionName.Put && statement.Key != null)
+						{
+							string stationKey = statement.Key.ToLowerInvariant();
+							Station stationListEntry;
+							if (stationData.StationList.TryGetValue(stationKey, out stationListEntry))
+							{
+								RouteStation newStation = new RouteStation(stationKey);
+								stationListEntry.Create(ref newStation);
+								try
+								{
+									double doors = Convert.ToDouble(d.Door);
+									newStation.OpenLeftDoors = doors < 0.0;
+									newStation.OpenRightDoors = doors > 0.0;
+								}
+								catch
+								{
+									newStation.OpenLeftDoors = true;
+									newStation.OpenRightDoors = true;
+								}
+								newStation.Stops = new StationStop[1];
+								newStation.Stops[0].TrackPosition = statement.Distance;
+								double defaultPosition = statement.Distance + StationNoticeDistance;
+								newStation.DefaultTrackPosition = defaultPosition < 0.0 ? 0.0 : defaultPosition;
+								stations.Add(newStation);
+								stationPositions.Add(statement.Distance);
+							}
+						}
+						break;
+				}
+				if (statement.ElementName == MapElementName.Legacy && statement.FunctionName == MapFunctionName.Pitch)
+				{
+					AddPreviewChange(pitchChanges, statement.Distance, Convert.ToDouble(d.Rate) / 1000.0);
+				}
+			}
+
+			if (maxDistance <= 0.0 || stations.Count == 0)
+			{
+				return false;
+			}
+
+			Plugin.CurrentRoute.Stations = stations.ToArray();
+			Illustrations.BuildPreviewTrack(Plugin.CurrentRoute, 0.0, maxDistance, curveChanges, pitchChanges, turnChanges, stationPositions);
+			return true;
+		}
+
+		private static void AddPreviewChange(List<Illustrations.PreviewTrackChange> changes, double position, double value)
+		{
+			changes.Add(new Illustrations.PreviewTrackChange(position, value));
+		}
+
 
 		private static void ConvertToBlock(string FileName, bool PreviewOnly, MapData ParseData, out RouteData RouteData)
 		{

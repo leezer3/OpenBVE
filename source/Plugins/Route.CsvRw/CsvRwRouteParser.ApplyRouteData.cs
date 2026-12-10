@@ -185,6 +185,10 @@ namespace CsvRwRouteParser
 			{
 				foreach (var item in Data.Blocks[i].Rails)
 				{
+					if (PreviewOnly && item.Key != 0)
+					{
+						continue;
+					}
 					if (!CurrentRoute.Tracks.ContainsKey(item.Key))
 					{
 						CurrentRoute.Tracks.Add(item.Key, new Track());
@@ -228,6 +232,10 @@ namespace CsvRwRouteParser
 				int n = CurrentTrackLength;
 				foreach (var track in CurrentRoute.Tracks)
 				{
+					if (PreviewOnly && track.Key != 0)
+					{
+						continue;
+					}
 					if (n >= track.Value.Elements.Length)
 					{
 						Array.Resize(ref track.Value.Elements, track.Value.Elements.Length << 1);
@@ -244,7 +252,7 @@ namespace CsvRwRouteParser
 				CurrentRoute.Tracks[0].Elements[n].RainIntensity = Data.Blocks[i].RainIntensity;
 				CurrentRoute.Tracks[0].Elements[n].SnowIntensity = Data.Blocks[i].SnowIntensity;
 				CurrentRoute.Tracks[0].Elements[n].IsDriveable = true; // Current CSV / RW route limitation: Rail 0 is always the player path
-				if (Data.Blocks[i].RainIntensity != lastRainIntensity)
+				if (!PreviewOnly && Data.Blocks[i].RainIntensity != lastRainIntensity)
 				{
 					//Insert compatibility beacon for OS_ATS et. al
 					CurrentRoute.Tracks[0].Elements[n].Events.Add(new TransponderEvent(Plugin.CurrentRoute, 0.0, 21, Data.Blocks[i].RainIntensity, -1, false));
@@ -501,6 +509,8 @@ namespace CsvRwRouteParser
 					}
 				}
 				// stop
+				// Must also run in preview: otherwise Stations[].Stops stays empty and the
+				// finalize loop below flips every station to AllPass (all grey on the map).
 				for (int j = 0; j < Data.Blocks[i].StopPositions.Length; j++)
 				{
 					Data.Blocks[i].StopPositions[j].CreateEvent(ref CurrentRoute.Stations, Position, CurrentRoute.Tracks[0].Elements[n].WorldUp, CurrentRoute.Tracks[0].Elements[n].WorldSide);
@@ -677,6 +687,7 @@ namespace CsvRwRouteParser
 					obj.CreateObject(Position, GroundTransformation, new ObjectCreationParameters(StartingDistance, EndingDistance));
 				}
 				// rail-aligned objects
+				if (!PreviewOnly)
 				{
 					foreach (var railKvp in Data.Blocks[i].Rails)
 					{
@@ -1075,30 +1086,33 @@ namespace CsvRwRouteParser
 				}
 			}
 			// insert station end events
-			for (int i = 0; i < CurrentRoute.Stations.Length; i++)
+			if (!PreviewOnly)
 			{
-				int j = CurrentRoute.Stations[i].Stops.Length - 1;
-				if (j >= 0)
+				for (int i = 0; i < CurrentRoute.Stations.Length; i++)
 				{
-					double p = CurrentRoute.Stations[i].Stops[j].TrackPosition + CurrentRoute.Stations[i].Stops[j].ForwardTolerance + Data.BlockInterval;
-					int k = (int)Math.Floor(p / Data.BlockInterval) - Data.FirstUsedBlock;
-					if (k >= 0 && k < Data.Blocks.Count)
+					int j = CurrentRoute.Stations[i].Stops.Length - 1;
+					if (j >= 0)
 					{
-						double d = p - (k + Data.FirstUsedBlock) * Data.BlockInterval;
-						if (CurrentRoute.Tracks[0].Direction == TrackDirection.Reverse)
+						double p = CurrentRoute.Stations[i].Stops[j].TrackPosition + CurrentRoute.Stations[i].Stops[j].ForwardTolerance + Data.BlockInterval;
+						int k = (int)Math.Floor(p / Data.BlockInterval) - Data.FirstUsedBlock;
+						if (k >= 0 && k < Data.Blocks.Count)
 						{
-							CurrentRoute.Tracks[0].Elements[k].Events.Add(new StationStartEvent(CurrentRoute, d, i));
-						}
-						else
-						{
-							CurrentRoute.Tracks[0].Elements[k].Events.Add(new StationEndEvent(Plugin.CurrentHost, CurrentRoute, d, i));
-						}
+							double d = p - (k + Data.FirstUsedBlock) * Data.BlockInterval;
+							if (CurrentRoute.Tracks[0].Direction == TrackDirection.Reverse)
+							{
+								CurrentRoute.Tracks[0].Elements[k].Events.Add(new StationStartEvent(CurrentRoute, d, i));
+							}
+							else
+							{
+								CurrentRoute.Tracks[0].Elements[k].Events.Add(new StationEndEvent(Plugin.CurrentHost, CurrentRoute, d, i));
+							}
 						
+						}
 					}
 				}
 			}
 			// create default point of interests
-			if (CurrentRoute.PointsOfInterest.Length == 0)
+			if (!PreviewOnly && CurrentRoute.PointsOfInterest.Length == 0)
 			{
 				CurrentRoute.PointsOfInterest = new RouteManager2.PointOfInterest[CurrentRoute.Stations.Length];
 				int n = 0;
@@ -1128,27 +1142,30 @@ namespace CsvRwRouteParser
 				Array.Resize(ref CurrentRoute.PointsOfInterest, n);
 			}
 			// convert block-based cant into point-based cant
-			foreach (var track in CurrentRoute.Tracks)
+			if (!PreviewOnly)
 			{
-				int i = track.Key;
-				for (int j = CurrentTrackLength - 1; j >= 1; j--)
+				foreach (var track in CurrentRoute.Tracks)
 				{
-					if (CurrentRoute.Tracks[i].Elements[j].CurveCant == 0.0)
+					int i = track.Key;
+					for (int j = CurrentTrackLength - 1; j >= 1; j--)
 					{
-						CurrentRoute.Tracks[i].Elements[j].CurveCant = CurrentRoute.Tracks[i].Elements[j - 1].CurveCant;
-					}
-					else if (CurrentRoute.Tracks[i].Elements[j - 1].CurveCant != 0.0)
-					{
-						if (Math.Sign(CurrentRoute.Tracks[i].Elements[j - 1].CurveCant) == Math.Sign(CurrentRoute.Tracks[i].Elements[j].CurveCant))
+						if (CurrentRoute.Tracks[i].Elements[j].CurveCant == 0.0)
 						{
-							if (Math.Abs(CurrentRoute.Tracks[i].Elements[j - 1].CurveCant) > Math.Abs(CurrentRoute.Tracks[i].Elements[j].CurveCant))
-							{
-								CurrentRoute.Tracks[i].Elements[j].CurveCant = CurrentRoute.Tracks[i].Elements[j - 1].CurveCant;
-							}
+							CurrentRoute.Tracks[i].Elements[j].CurveCant = CurrentRoute.Tracks[i].Elements[j - 1].CurveCant;
 						}
-						else
+						else if (CurrentRoute.Tracks[i].Elements[j - 1].CurveCant != 0.0)
 						{
-							CurrentRoute.Tracks[i].Elements[j].CurveCant = 0.5 * (CurrentRoute.Tracks[i].Elements[j].CurveCant + CurrentRoute.Tracks[i].Elements[j - 1].CurveCant);
+							if (Math.Sign(CurrentRoute.Tracks[i].Elements[j - 1].CurveCant) == Math.Sign(CurrentRoute.Tracks[i].Elements[j].CurveCant))
+							{
+								if (Math.Abs(CurrentRoute.Tracks[i].Elements[j - 1].CurveCant) > Math.Abs(CurrentRoute.Tracks[i].Elements[j].CurveCant))
+								{
+									CurrentRoute.Tracks[i].Elements[j].CurveCant = CurrentRoute.Tracks[i].Elements[j - 1].CurveCant;
+								}
+							}
+							else
+							{
+								CurrentRoute.Tracks[i].Elements[j].CurveCant = 0.5 * (CurrentRoute.Tracks[i].Elements[j].CurveCant + CurrentRoute.Tracks[i].Elements[j - 1].CurveCant);
+							}
 						}
 					}
 				}
@@ -1156,6 +1173,10 @@ namespace CsvRwRouteParser
 			// finalize
 			foreach (var track in CurrentRoute.Tracks)
 			{
+				if (PreviewOnly && track.Key != 0)
+				{
+					continue;
+				}
 				Array.Resize(ref track.Value.Elements, CurrentTrackLength);
 			}
 			for (int i = 0; i < CurrentRoute.Stations.Length; i++)
@@ -1236,7 +1257,7 @@ namespace CsvRwRouteParser
 				
 			}
 			
-			if (CurrentRoute.Tracks[0].Elements.Length != 0)
+			if (!PreviewOnly && CurrentRoute.Tracks[0].Elements.Length != 0)
 			{
 				int n = CurrentRoute.Tracks[0].Elements.Length - 1;
 				CurrentRoute.Tracks[0].Elements[n].Events.Add(new TrackEndEvent(Plugin.CurrentHost, Data.BlockInterval));

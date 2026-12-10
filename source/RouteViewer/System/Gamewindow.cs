@@ -61,6 +61,7 @@ namespace RouteViewer
 
         //Default Properties
         private static bool currentlyLoading;
+        private bool pendingInitialRouteLoad;
 
         protected override void OnUpdateFrame(FrameEventArgs e)
         {
@@ -166,7 +167,14 @@ namespace RouteViewer
             Program.Renderer.RenderScene(TimeElapsed);
             MessageManager.UpdateMessages(TimeElapsed);
             TrySwapBuffers();
-            
+
+            if (pendingInitialRouteLoad)
+            {
+                pendingInitialRouteLoad = false;
+                Program.UpdateCaption();
+                Program.LoadRoute();
+                Program.UpdateCaption();
+            }
         }
 
         private void TrySwapBuffers()
@@ -216,10 +224,9 @@ namespace RouteViewer
             Program.Renderer.Camera.ExtraViewingDistance = 50.0;
 
             Program.Renderer.Initialize();
-            Program.Renderer.Lighting.Initialize();
 			try
 			{
-				Program.Sounds.Initialize(SoundRange.Low);
+				Program.Sounds.Initialize(SoundRange.Low, false);
 			}
 			catch (DllNotFoundException ex)
 			{
@@ -245,9 +252,8 @@ namespace RouteViewer
             if (Program.processCommandLineArgs)
             {
                 Program.processCommandLineArgs = false;
-                Program.UpdateCaption();
-				Program.LoadRoute();
-                Program.UpdateCaption();
+                // Paint the empty scene first, then parse the route on the first rendered frame.
+                pendingInitialRouteLoad = true;
             }
 
             if (Width == DisplayDevice.Default.Width && Height == DisplayDevice.Default.Height)
