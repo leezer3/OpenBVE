@@ -94,6 +94,45 @@ namespace CsvRwRouteParser
 		    return false;
 	    }
 
+	    public override bool LoadRoutePreview(string path, Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool fullPreview, ref object route)
+	    {
+		    if (textEncoding == null)
+		    {
+			    textEncoding = Encoding.UTF8;
+		    }
+		    CurrentOptions.TrainDownloadLocation = string.Empty;
+		    LastException = null;
+		    Cancel = false;
+		    CurrentProgress = 0.0;
+		    IsLoading = true;
+		    CurrentRoute = (CurrentRoute)route;
+		    try
+		    {
+			    Parser parser = new Parser(this);
+			    bool ok = parser.ParseRoutePreview(path, textEncoding, fullPreview);
+			    IsLoading = false;
+			    if (!fullPreview)
+			    {
+				    return true;
+			    }
+			    if (ok)
+			    {
+				    route = CurrentRoute;
+				    return true;
+			    }
+			    // The light preview could not handle this file, use the normal preview parse
+			    return LoadRoute(path, textEncoding, trainPath, objectPath, soundPath, true, ref route);
+		    }
+		    catch (Exception ex)
+		    {
+			    route = null;
+			    CurrentHost.AddMessage(MessageType.Error, false, "An unexpected error occured whilst attempting to load the following routefile: " + path);
+			    IsLoading = false;
+			    LastException = ex;
+			    return false;
+		    }
+	    }
+
 	    /// <summary>Loads the specified route.</summary>
 	    /// <param name="path">The path to the file or folder that contains the route.</param>
 	    /// <param name="textEncoding">The user-selected encoding (if appropriate)</param>

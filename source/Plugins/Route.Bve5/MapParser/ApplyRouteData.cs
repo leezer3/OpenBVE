@@ -143,6 +143,10 @@ namespace Route.Bve5
 			Plugin.CurrentRoute.Tracks[0].Direction = TrackDirection.Forwards;
 			for (int j = 0; j < Data.TrackKeyList.Count; j++)
 			{
+				if (PreviewOnly && j != 0)
+				{
+					continue;
+				}
 				if (!Plugin.CurrentRoute.Tracks.ContainsKey(j))
 				{
 					Plugin.CurrentRoute.Tracks.Add(j, new Track(Data.TrackKeyList[j]));
@@ -177,6 +181,10 @@ namespace Route.Bve5
 				for (int k = 0; k < Plugin.CurrentRoute.Tracks.Count; k++)
 				{
 					int j = Plugin.CurrentRoute.Tracks.ElementAt(k).Key;
+					if (PreviewOnly && j != 0)
+					{
+						continue;
+					}
 					if (n >= Plugin.CurrentRoute.Tracks[j].Elements.Length)
 					{
 						Array.Resize(ref Plugin.CurrentRoute.Tracks[j].Elements, Plugin.CurrentRoute.Tracks[j].Elements.Length << 1);
@@ -198,6 +206,10 @@ namespace Route.Bve5
 				for (int k = 0; k < Plugin.CurrentRoute.Tracks.Count; k++)
 				{
 					int j = Plugin.CurrentRoute.Tracks.ElementAt(k).Key;
+					if (PreviewOnly && j != 0)
+					{
+						continue;
+					}
 					Plugin.CurrentRoute.Tracks[j].Elements[n].Events = new List<GeneralEvent>();
 				}
 
@@ -542,9 +554,12 @@ namespace Route.Bve5
 				}
 
 				// world sounds
-				for (int k = 0; k < Data.Blocks[i].SoundEvents.Count; k++)
+				if (!PreviewOnly)
 				{
-					Data.Blocks[i].SoundEvents[k].Create(Data, n, StartingDistance, Position, Direction);
+					for (int k = 0; k < Data.Blocks[i].SoundEvents.Count; k++)
+					{
+						Data.Blocks[i].SoundEvents[k].Create(Data, n, StartingDistance, Position, Direction);
+					}
 				}
 
 				// finalize block
@@ -577,17 +592,20 @@ namespace Route.Bve5
 			}
 
 			// insert station end events
-			for (int i = 0; i < Plugin.CurrentRoute.Stations.Length; i++)
+			if (!PreviewOnly)
 			{
-				int j = Plugin.CurrentRoute.Stations[i].Stops.Length - 1;
-				if (j >= 0)
+				for (int i = 0; i < Plugin.CurrentRoute.Stations.Length; i++)
 				{
-					double p = Plugin.CurrentRoute.Stations[i].Stops[j].TrackPosition + Plugin.CurrentRoute.Stations[i].Stops[j].ForwardTolerance;
-					int k = Data.sortedBlocks.FindBlockIndex(p);
-					if (k != -1)
+					int j = Plugin.CurrentRoute.Stations[i].Stops.Length - 1;
+					if (j >= 0)
 					{
-						double d = p - Data.Blocks[k].StartingDistance;
-						Plugin.CurrentRoute.Tracks[0].Elements[k].Events.Add(new StationEndEvent(Plugin.CurrentHost, Plugin.CurrentRoute, d, i));
+						double p = Plugin.CurrentRoute.Stations[i].Stops[j].TrackPosition + Plugin.CurrentRoute.Stations[i].Stops[j].ForwardTolerance;
+						int k = Data.sortedBlocks.FindBlockIndex(p);
+						if (k != -1)
+						{
+							double d = p - Data.Blocks[k].StartingDistance;
+							Plugin.CurrentRoute.Tracks[0].Elements[k].Events.Add(new StationEndEvent(Plugin.CurrentHost, Plugin.CurrentRoute, d, i));
+						}
 					}
 				}
 			}
@@ -661,6 +679,10 @@ namespace Route.Bve5
 			for (int j = 0; j < Plugin.CurrentRoute.Tracks.Count; j++)
 			{
 				int i = Plugin.CurrentRoute.Tracks.ElementAt(j).Key;
+				if (PreviewOnly && i != 0)
+				{
+					continue;
+				}
 				Array.Resize(ref Plugin.CurrentRoute.Tracks[i].Elements, CurrentTrackLength);
 			}
 			for (int i = 0; i < Plugin.CurrentRoute.Stations.Length; i++)
@@ -675,7 +697,7 @@ namespace Route.Bve5
 			{
 				Plugin.CurrentRoute.Stations.Last().Type = StationType.Terminal;
 			}
-			if (Plugin.CurrentRoute.Tracks[0].Elements.Any())
+			if (!PreviewOnly && Plugin.CurrentRoute.Tracks[0].Elements.Any())
 			{
 				int n = Plugin.CurrentRoute.Tracks[0].Elements.Length - 1;
 				Plugin.CurrentRoute.Tracks[0].Elements[n].Events.Add(new TrackEndEvent(Plugin.CurrentHost, InterpolateInterval));

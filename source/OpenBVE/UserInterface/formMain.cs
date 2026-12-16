@@ -917,6 +917,7 @@ namespace OpenBve {
 			labelRouteEncoding.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_encoding"});
 			comboboxRouteEncoding.Items[0] = @"(UTF-8)";
 			labelRouteEncodingPreview.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_encoding_preview"});
+			labelRouteVariant.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","route_settings_variant"});
 			labelTrain.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train"});
 			groupboxTrainSelection.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_selection"});
 			tabpageTrainBrowse.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"start","train_browse"});
@@ -2304,6 +2305,7 @@ namespace OpenBve {
 
 		private void tabControlRouteDetails_SelectedIndexChanged(object sender, EventArgs e)
 		{
+			UpdateRouteIllustrations();
 			if (Program.CurrentHost.MonoRuntime) {
 				// MONO issue on some systems means that the map may not draw initially, so force redraw
 				pictureboxRouteMap.Invalidate();
@@ -2323,12 +2325,26 @@ namespace OpenBve {
 			}
 		}
 		
+		private void ExportRouteImage(bool isMap)
+		{
+			// Export settings live in the enlarged view.
+			ShowEnlargedRouteImage(isMap);
+		}
+
 		private void toolStripExport_Click(object sender, EventArgs e)
 		{
 			Control sourceControl = ((ContextMenuStrip)((ToolStripItem)sender).Owner).SourceControl;
-			FormImageExport exporter = sourceControl == pictureboxRouteMap ? new FormImageExport(true, Result.RouteFile) : new FormImageExport(false, Result.RouteFile);
-			
-			exporter.ShowDialog();
+			ExportRouteImage(sourceControl == pictureboxRouteMap);
+		}
+
+		private void buttonRouteMapExport_Click(object sender, EventArgs e)
+		{
+			ExportRouteImage(true);
+		}
+
+		private void buttonRouteGradientExport_Click(object sender, EventArgs e)
+		{
+			ExportRouteImage(false);
 		}
 
 		private void panelPackageInstall_DragEnter(object sender, DragEventArgs e)

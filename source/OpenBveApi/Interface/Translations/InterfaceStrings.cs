@@ -13,8 +13,10 @@ namespace OpenBveApi.Interface
 		{
 			if (AvailableNewLanguages.ContainsKey(Language))
 			{
-				TranslatedKeys = AvailableNewLanguages[Language].KeyInfos;
-				QuickReferences = AvailableNewLanguages[Language].QuickReferences;
+				NewLanguage language = AvailableNewLanguages[Language];
+				language.EnsureFullyLoaded();
+				TranslatedKeys = language.KeyInfos;
+				QuickReferences = language.QuickReferences;
 			}
 		}
 
@@ -25,9 +27,14 @@ namespace OpenBveApi.Interface
 		public static string GetInterfaceString(HostApplication Application, string[] parameters)
 		{
 			// note: languages may be zero at startup before things have spun up- winforms....
-			if (AvailableNewLanguages.Count != 0)
+			if (AvailableNewLanguages.TryGetValue(CurrentLanguageCode, out NewLanguage language))
 			{
-				return AvailableNewLanguages[CurrentLanguageCode].GetInterfaceString(Application, parameters);
+				return language.GetInterfaceString(Application, parameters);
+			}
+
+			if (AvailableNewLanguages.TryGetValue("en-US", out language))
+			{
+				return language.GetInterfaceString(Application, parameters);
 			}
 
 			return string.Empty;

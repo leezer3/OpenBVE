@@ -252,12 +252,6 @@
     <Compile Include="UserInterface\formViewLog.Designer.cs">
       <DependentUpon>formViewLog.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserInterface\formImageExport.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UserInterface\formImageExport.Designer.cs">
-      <DependentUpon>formImageExport.cs</DependentUpon>
-    </Compile>
     <Compile Include="UserInterface\formRaildriverCalibration.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -288,9 +282,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UserInterface\formAbout.resx">
       <DependentUpon>formAbout.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserInterface\formImageExport.resx">
-      <DependentUpon>formImageExport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserInterface\formRaildriverCalibration.resx">
       <DependentUpon>formRaildriverCalibration.cs</DependentUpon>

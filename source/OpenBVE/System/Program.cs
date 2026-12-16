@@ -165,7 +165,7 @@ namespace OpenBve {
 			
 			// --- load language ---
 			string folder = Program.FileSystem.GetDataFolder("Languages");
-			Translations.LoadLanguageFiles(folder);
+			Translations.LoadLanguageFiles(folder, Interface.CurrentOptions?.LanguageCode);
 			
 			folder = Program.FileSystem.GetDataFolder("Cursors");
 			LibRender2.AvailableCursors.LoadCursorImages(Program.Renderer, folder);

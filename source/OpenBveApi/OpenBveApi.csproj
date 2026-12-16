@@ -133,6 +133,7 @@
     <Compile Include="Interface\Time.cs" />
     <Compile Include="Interface\Translations\Language\InterfaceQuickReference.cs" />
     <Compile Include="Interface\Translations\Language\Language.cs" />
+    <Compile Include="Interface\Translations\Language\Language.Lazy.cs" />
     <Compile Include="Interface\Translations\Language\TranslationGroup.cs" />
     <Compile Include="Interface\Translations\Language\TranslationString.cs" />
     <Compile Include="Math\Endianness.cs" />

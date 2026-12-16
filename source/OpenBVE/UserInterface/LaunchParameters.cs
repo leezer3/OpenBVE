@@ -5,12 +5,16 @@
 	{
 		/// <summary>Whether to start the simulation</summary>
 		internal bool Start;
+		/// <summary>Whether the full route data is required for the preview</summary>
+		internal bool FullPreview;
 		/// <summary>The absolute on-disk path of the route file to start the simulation with</summary>
 		internal string RouteFile;
 		/// <summary>The last file an error was encountered on (Used for changing character encodings)</summary>
 		internal string ErrorFile;
 		/// <summary>The text encoding of the selected route file</summary>
 		internal System.Text.Encoding RouteEncoding;
+		/// <summary>The index of the selected route variant, or -1 for automatic (random) selection</summary>
+		internal int RouteVariant;
 		/// <summary>The absolute on-disk path of the train folder to start the simulation with</summary>
 		internal string TrainFolder;
 		/// <summary>The text encoding of the selected train</summary>

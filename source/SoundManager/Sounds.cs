@@ -92,9 +92,11 @@ namespace SoundManager
 		}
 
 		/// <summary>Initializes audio.</summary>
+		/// <param name="range">The sound range to use.</param>
+		/// <param name="initializeCapture">Whether to open the default audio capture device. Viewers do not need this.</param>
 		/// <returns>Whether initializing audio was successful.</returns>
 		/// <remarks>A call to DeInitialize should be made when closing the program to release any held resources</remarks>
-		public void Initialize(SoundRange range)
+		public void Initialize(SoundRange range, bool initializeCapture = true)
 		{
 			if (CurrentHost.Platform == HostPlatform.MicrosoftWindows)
 			{
@@ -144,13 +146,16 @@ namespace SoundManager
 				 */
 				SystemMaxSounds = 16;
 			}
-			try
+			if (initializeCapture)
 			{
-				OpenAlMic = new AudioCapture(AudioCapture.DefaultDevice, SamplingRate, ALFormat.Mono16, BufferSize);
-			}
-			catch
-			{
-				OpenAlMic = null;
+				try
+				{
+					OpenAlMic = new AudioCapture(AudioCapture.DefaultDevice, SamplingRate, ALFormat.Mono16, BufferSize);
+				}
+				catch
+				{
+					OpenAlMic = null;
+				}
 			}
 			SoundLoaderThread.Start();
 			if (OpenAlDevice != IntPtr.Zero)

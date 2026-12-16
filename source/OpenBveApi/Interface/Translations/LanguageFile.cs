@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -8,7 +9,13 @@ namespace OpenBveApi.Interface {
 	public static partial class Translations {
 
 		/// <summary>Loads all available language files from the specified folder</summary>
-        public static void LoadLanguageFiles(string languageFolder) {
+        public static void LoadLanguageFiles(string languageFolder)
+        {
+            LoadLanguageFiles(languageFolder, null);
+        }
+
+        /// <summary>Loads all available language files, fully loading the fallback and selected language.</summary>
+        public static void LoadLanguageFiles(string languageFolder, string selectedLanguageCode) {
 			if (AvailableNewLanguages.Count > 2)
 			{
 				// Don't re-load languages if already present, e.g. restart
@@ -33,13 +40,27 @@ namespace OpenBveApi.Interface {
 	                {
 		                using (FileStream stream = new FileStream(language, FileMode.Open, FileAccess.Read))
 		                {
-			                AvailableNewLanguages.Add(System.IO.Path.GetFileNameWithoutExtension(language), new NewLanguage(stream, language));
+			                string code = System.IO.Path.GetFileNameWithoutExtension(language);
+			                AvailableNewLanguages.Add(code, new NewLanguage(stream, language, true));
 		                }
 	                }
 	                catch
 	                {
 						//Corrupt language file? Just ignore
 	                }
+                }
+	            // Priority order for the expensive full parse: en-US is always the fallback,
+	            // then the player's selected language. Everything else loads on first use.
+                NewLanguage fallbackLanguage;
+                if (AvailableNewLanguages.TryGetValue("en-US", out fallbackLanguage))
+                {
+	                fallbackLanguage.EnsureFullyLoaded();
+                }
+                NewLanguage selectedLanguage;
+                if (!string.IsNullOrEmpty(selectedLanguageCode) &&
+                    AvailableNewLanguages.TryGetValue(selectedLanguageCode, out selectedLanguage))
+                {
+	                selectedLanguage.EnsureFullyLoaded();
                 }
             } catch {
                 MessageBox.Show(@"An error occured whilst attempting to load the default language files.");

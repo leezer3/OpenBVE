@@ -69,8 +69,23 @@ namespace Route.Bve5
 	    {
 		    return Bve5ScenarioParser.IsBve5(path);
 	    }
+
+	    public override string[] GetRouteVariants(string path)
+	    {
+		    return Bve5ScenarioParser.GetRouteVariants(path);
+	    }
 		
 	    public override bool LoadRoute(string path, Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool previewOnly, ref object route)
+	    {
+		    return LoadRouteInternal(path, trainPath, objectPath, soundPath, previewOnly, true, ref route);
+	    }
+
+	    public override bool LoadRoutePreview(string path, Encoding textEncoding, string trainPath, string objectPath, string soundPath, bool fullPreview, ref object route)
+	    {
+		    return LoadRouteInternal(path, trainPath, objectPath, soundPath, true, fullPreview, ref route);
+	    }
+
+	    private bool LoadRouteInternal(string path, string trainPath, string objectPath, string soundPath, bool previewOnly, bool fullPreview, ref object route)
 	    {
 		    LastException = null;
 		    Cancel = false;
@@ -95,7 +110,7 @@ namespace Route.Bve5
 
 			try
 		    {
-			    Bve5ScenarioParser.ParseScenario(path, previewOnly);
+			    Bve5ScenarioParser.ParseScenario(path, previewOnly, fullPreview, RouteVariantIndex);
 			    route = CurrentRoute;
 		    }
 		    catch(Exception ex)

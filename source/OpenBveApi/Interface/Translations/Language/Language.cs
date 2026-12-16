@@ -33,7 +33,7 @@ using OpenBveApi.Input;
 namespace OpenBveApi.Interface
 {
 	/// <summary>A language file</summary>
-	public class NewLanguage
+	public partial class NewLanguage
 	{
 		/// <summary>The display name of the language</summary>
 		internal string Name;
@@ -221,6 +221,7 @@ namespace OpenBveApi.Interface
 		/// <remarks>If the translated string does not exist in the current language, this may return a result from a fallback language file</remarks>
 		public string GetInterfaceString(HostApplication hostApplication, string[] parameters)
 		{
+			EnsureFullyLoaded();
 			string interfaceString = GetInterfaceString(hostApplication, parameters, out bool exists);
 
 			if (exists)
@@ -255,19 +256,25 @@ namespace OpenBveApi.Interface
 		{
 			translatedStringExists = false;
 			TranslationGroup translationGroup;
+			string groupKey;
 			switch (hostApplication)
 			{
 				case HostApplication.OpenBve:
-					translationGroup = TranslationGroups["openbve"];
+					groupKey = "openbve";
 					break;
 				case HostApplication.TrainEditor:
-					translationGroup = TranslationGroups["train_editor"];
+					groupKey = "train_editor";
 					break;
 				case HostApplication.TrainEditor2:
-					translationGroup = TranslationGroups["train_editor2"];
+					groupKey = "train_editor2";
 					break;
 				default:
 					throw new Exception("Untranslated program");
+			}
+			if (!TranslationGroups.TryGetValue(groupKey, out translationGroup))
+			{
+				// The language may still be loading (or may be missing this program's strings)
+				return string.Empty;
 			}
 			for (int i = 0; i < parameters.Length - 1; i++)
 			{

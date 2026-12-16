@@ -96,7 +96,7 @@ namespace OpenBve
 					Loading.Complete = false;
 					MainLoop.currentResult.RouteFile = currentFile;
 					MainLoop.currentResult.TrainFolder = Interface.CurrentOptions.TrainFolder;
-					Loading.LoadAsynchronously(currentFile, Encoding.UTF8, Interface.CurrentOptions.TrainFolder, Encoding.UTF8);
+					Loading.LoadAsynchronously(currentFile, Encoding.UTF8, Interface.CurrentOptions.TrainFolder, Encoding.UTF8, -1);
 					OpenBVEGame g = Program.Renderer.GameWindow as OpenBVEGame;
 					// ReSharper disable once PossibleNullReferenceException
 					g.LoadingScreenLoop();
