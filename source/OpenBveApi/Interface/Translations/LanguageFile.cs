@@ -83,7 +83,11 @@ namespace OpenBveApi.Interface {
 			blockComboBox = true;
             comboboxLanguages.Items.Clear();
 
-            comboboxLanguages.DataSource = new BindingSource(AvailableNewLanguages, null);
+            foreach (KeyValuePair<string, NewLanguage> kvp in AvailableNewLanguages)
+            {
+	            comboboxLanguages.Items.Add(new KeyValuePair<string, string>(kvp.Key, kvp.Value.ToString()));
+            }
+            
             comboboxLanguages.DisplayMember = "Value";
             comboboxLanguages.ValueMember = "Key";
             //Load all available languages
@@ -121,14 +125,14 @@ namespace OpenBveApi.Interface {
 			{
 				return false;
 			}
-			KeyValuePair<string, NewLanguage> kvp = (KeyValuePair<string, NewLanguage>)comboboxLanguages.SelectedItem;
+			KeyValuePair<string, string> kvp = (KeyValuePair<string, string>)comboboxLanguages.SelectedItem;
 			if (!blockComboBox)
 			{
-				CurrentLanguageCode = kvp.Value.Code;
-				currentLanguageCodeArgument = kvp.Value.Code;
+				CurrentLanguageCode = kvp.Key;
+				currentLanguageCodeArgument = kvp.Key;
 			}
 			
-			languageImage = Path.CombineFile(flagFolder, kvp.Value.Flag);
+			languageImage = Path.CombineFile(flagFolder, AvailableNewLanguages[kvp.Key].Flag);
 			if (!File.Exists(languageImage)) 
 			{
 				languageImage = Path.CombineFile(flagFolder, "unknown.png");
@@ -145,11 +149,11 @@ namespace OpenBveApi.Interface {
 			{
 				return false;
 			}
-			KeyValuePair<string, NewLanguage> kvp = (KeyValuePair<string, NewLanguage>)comboboxLanguages.SelectedItem;
+			KeyValuePair<string, string> kvp = (KeyValuePair<string, string>)comboboxLanguages.SelectedItem;
 			if (!blockComboBox)
 			{
-				CurrentLanguageCode = kvp.Value.Code;
-				currentLanguageCodeArgument = kvp.Value.Code;
+				CurrentLanguageCode = kvp.Key;
+				currentLanguageCodeArgument = kvp.Key;
 			}
 			
 			return true;

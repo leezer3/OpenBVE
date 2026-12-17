@@ -310,6 +310,10 @@ namespace OpenBveApi.Interface
 		/// <summary>Returns the name of the language</summary>
 		public override string ToString()
 		{
+			if (string.IsNullOrEmpty(Name))
+			{
+				return Code;
+			}
 			return Name;
 		}
 	}
