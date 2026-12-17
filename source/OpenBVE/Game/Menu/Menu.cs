@@ -44,9 +44,9 @@ namespace OpenBve
 
 		
 
-		/********************
-			MENU SYSTEM SINGLETON C'TOR
-		*********************/
+		/***********************************
+			MENU SYSTEM SINGLETON CONSTRUCTOR
+		************************************/
 
 		private GameMenu() : base(Program.Renderer, Interface.CurrentOptions)
 		{

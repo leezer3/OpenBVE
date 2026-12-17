@@ -204,7 +204,7 @@ namespace OpenBve
 					// normal
 					for (int i = 0; i < Interface.CurrentControls.Length; i++)
 					{
-						if (Interface.CurrentControls[i].InheritedType == Translations.CommandType.AnalogHalf |
+						if (Interface.CurrentControls[i].InheritedType == Translations.CommandType.AnalogHalf ||
 							Interface.CurrentControls[i].InheritedType == Translations.CommandType.AnalogFull)
 						{
 							ProcessAnalogControl(TimeElapsed, ref Interface.CurrentControls[i]);

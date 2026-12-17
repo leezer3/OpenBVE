@@ -270,7 +270,7 @@ namespace OpenBve {
 			}
 			
 			// --- show the main WinForms menu if necessary ---
-			if (result.RouteFile == null | result.TrainFolder == null) {
+			if (result.RouteFile == null || result.TrainFolder == null) {
 				Joysticks.RefreshJoysticks();
 
 				if (CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)

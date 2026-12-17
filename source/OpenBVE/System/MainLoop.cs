@@ -437,7 +437,7 @@ namespace OpenBve
 										{
 											axisState = 1.0f;
 										}
-										if (Interface.CurrentControls[i].DigitalState == DigitalControlState.Released | Interface.CurrentControls[i].DigitalState == DigitalControlState.ReleasedAcknowledged)
+										if (Interface.CurrentControls[i].DigitalState == DigitalControlState.Released || Interface.CurrentControls[i].DigitalState == DigitalControlState.ReleasedAcknowledged)
 										{
 											if (axisState > 0.67) Interface.CurrentControls[i].DigitalState = DigitalControlState.Pressed;
 										}

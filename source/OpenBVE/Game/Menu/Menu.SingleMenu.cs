@@ -448,7 +448,7 @@ namespace OpenBve
 							}
 						}
 						for (i = 0; i < Program.CurrentRoute.Stations.Length; i++)
-							if (Program.CurrentRoute.Stations[i].PlayerStops() & Program.CurrentRoute.Stations[i].Stops.Length > 0)
+							if (Program.CurrentRoute.Stations[i].PlayerStops() && Program.CurrentRoute.Stations[i].Stops.Length > 0)
 							{
 								jump = 1;
 								break;
@@ -473,7 +473,7 @@ namespace OpenBve
 													// count the number of available stations
 						int menuItem = 0;
 						for (i = 0; i < Program.CurrentRoute.Stations.Length; i++)
-							if (Program.CurrentRoute.Stations[i].PlayerStops() & Program.CurrentRoute.Stations[i].Stops.Length > 0)
+							if (Program.CurrentRoute.Stations[i].PlayerStops() && Program.CurrentRoute.Stations[i].Stops.Length > 0)
 								menuItem++;
 						// list available stations, selecting the next station as predefined choice
 						jump = 0;                           // no jump found yet

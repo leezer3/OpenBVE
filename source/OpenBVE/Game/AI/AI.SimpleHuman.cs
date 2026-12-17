@@ -265,7 +265,7 @@ namespace OpenBve
 					Train.Handles.Power.ApplyState(-1, true);
 					CurrentInterval = 0.5;
 				}
-				else if (doorsOpen | Train.StationState == TrainStopState.Boarding)
+				else if (doorsOpen || Train.StationState == TrainStopState.Boarding)
 				{
 					// door opened or boarding at station
 					PowerNotchAtWhichWheelSlipIsObserved = Train.Handles.Power.MaximumNotch + 1;
@@ -282,7 +282,7 @@ namespace OpenBve
 						{
 							Train.Handles.EmergencyBrake.Apply();
 						}
-						if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) & (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors | Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) & Math.Abs(Train.CurrentSpeed) < 0.25 & Train.StationState == TrainStopState.Pending))
+						if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) && (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors | Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) && Math.Abs(Train.CurrentSpeed) < 0.25 && Train.StationState == TrainStopState.Pending))
 						{
 							// doors not fully open at station - open doors
 							if (Train.Specs.DoorOpenMode != DoorMode.Automatic)
@@ -337,7 +337,7 @@ namespace OpenBve
 							}
 						}
 						Train.Handles.EmergencyBrake.Release();
-						if (Train.Station >= 0 & Train.StationState == TrainStopState.Completed)
+						if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed)
 						{
 							// ready for departure - close doors
 							if (Train.Specs.DoorOpenMode != DoorMode.Automatic)
@@ -346,10 +346,10 @@ namespace OpenBve
 								Train.CloseDoors(true, true);
 							}
 						}
-						else if (Train.Station >= 0 & Train.StationState == TrainStopState.Boarding)
+						else if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
 						{
 						}
-						else if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) & (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors | Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) & Math.Abs(Train.CurrentSpeed) < 0.25 & Train.StationState == TrainStopState.Pending))
+						else if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) && (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors || Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) && Math.Abs(Train.CurrentSpeed) < 0.25 && Train.StationState == TrainStopState.Pending))
 						{
 							// doors not fully open at station - open doors
 							if (Train.Specs.DoorOpenMode != DoorMode.Automatic)
@@ -369,7 +369,7 @@ namespace OpenBve
 						}
 					}
 				}
-				else if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) & (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors | Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) & Math.Abs(Train.CurrentSpeed) < 0.25 & Train.StationState == TrainStopState.Pending))
+				else if (Train.Station >= 0 && stopIndex >= 0 && Train.StationDistanceToStopPoint < Program.CurrentRoute.Stations[Train.Station].Stops[stopIndex].BackwardTolerance && (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train) & (Program.CurrentRoute.Stations[Train.Station].OpenLeftDoors | Program.CurrentRoute.Stations[Train.Station].OpenRightDoors) && Math.Abs(Train.CurrentSpeed) < 0.25 && Train.StationState == TrainStopState.Pending))
 				{
 					// arrived at station - open doors
 					if (Train.Specs.DoorOpenMode != DoorMode.Automatic)
@@ -483,7 +483,7 @@ namespace OpenBve
 							break;
 						}
 					}
-					if (Train.Handles.Brake is AirBrakeHandle | Train.Handles.Brake.MaximumNotch <= 0)
+					if (Train.Handles.Brake is AirBrakeHandle || Train.Handles.Brake.MaximumNotch <= 0)
 					{
 						decelerationCruise = 0.3 * brakeDeceleration;
 						decelerationStart = 0.5 * brakeDeceleration;
@@ -508,7 +508,7 @@ namespace OpenBve
 						decelerationStep *= 1.25;
 					}
 
-					if (Train.CurrentSpeed > 0.0 & Train.CurrentSpeed > brakeStart)
+					if (Train.CurrentSpeed > 0.0 && Train.CurrentSpeed > brakeStart)
 					{
 						dec = decelerationStep + 0.1 * (Train.CurrentSpeed - brakeStart);
 					}
@@ -525,7 +525,7 @@ namespace OpenBve
 					
 					Train.Handles.EmergencyBrake.Release();
 					// current station
-					if (Train.Station >= 0 & Train.StationState == TrainStopState.Pending)
+					if (Train.Station >= 0 && Train.StationState == TrainStopState.Pending)
 					{
 						if (Program.CurrentRoute.Stations[Train.Station].StopsHere(Train))
 						{
@@ -597,7 +597,7 @@ namespace OpenBve
 							CurrentInterval *= 1.2;
 							if (CurrentInterval > 1.0) CurrentInterval = 1.0;
 						}
-						if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+						if (Train.Handles.Power.Driver == 0 && Train.Handles.Brake.Driver == 0)
 						{
 							Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
 						}
@@ -628,7 +628,7 @@ namespace OpenBve
 
 						Train.Handles.Power.ApplyState(-1, true);
 						
-						if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+						if (Train.Handles.Power.Driver == 0 && Train.Handles.Brake.Driver == 0)
 						{
 							Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
 						}
@@ -726,7 +726,7 @@ namespace OpenBve
 							{
 								Train.Specs.CurrentConstSpeed = Train.Specs.HasConstSpeed;
 							}
-							if (Train.Handles.Power.Driver == 0 & Train.Handles.Brake.Driver == 0)
+							if (Train.Handles.Power.Driver == 0 && Train.Handles.Brake.Driver == 0)
 							{
 								Train.Handles.HoldBrake.ApplyState(Train.Handles.HasHoldBrake);
 							}
@@ -792,13 +792,13 @@ namespace OpenBve
 							{
 								continue;
 							}
-							if (Program.CurrentRoute.Stations[stationEvent.StationIndex].StopsHere(Train) & Train.LastStation != stationEvent.StationIndex)
+							if (Program.CurrentRoute.Stations[stationEvent.StationIndex].StopsHere(Train) && Train.LastStation != stationEvent.StationIndex)
 							{
 								int s = Program.CurrentRoute.Stations[stationEvent.StationIndex].GetStopIndex(Train);
 								if (s >= 0)
 								{
 									double dist = Program.CurrentRoute.Stations[stationEvent.StationIndex].Stops[s].TrackPosition - Train.FrontCarTrackPosition;
-									if (dist > 0.0 & dist < stopDistance)
+									if (dist > 0.0 && dist < stopDistance)
 									{
 										stopDistance = dist;
 									}
@@ -832,17 +832,17 @@ namespace OpenBve
 								// section
 								if (stp + sectionEvent.TrackPositionDelta > Train.FrontCarTrackPosition)
 								{
-									if (!Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].Invisible & Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].CurrentAspect >= 0)
+									if (!Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].Invisible && Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].CurrentAspect >= 0)
 									{
 										double elim = Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].Aspects[Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].CurrentAspect].Speed * CurrentSpeedFactor;
-										if (elim < Train.CurrentSpeed | Train.CurrentSpeed <= 0.0)
+										if (elim < Train.CurrentSpeed || Train.CurrentSpeed <= 0.0)
 										{
 											double dist = stp + sectionEvent.TrackPositionDelta - Train.FrontCarTrackPosition;
 											double expectedDeceleration;
 											if (elim == 0.0)
 											{
 												double redSignalStopDistance;
-												if (Train.Station >= 0 & Train.StationState == TrainStopState.Completed)
+												if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed)
 												{
 													redSignalStopDistance = dist > 120 ? 35 : 25;
 													if (dist <= redSignalStopDistance)
@@ -851,7 +851,7 @@ namespace OpenBve
 														redSignalStopDistance = dist - 1;
 													}
 												}
-												else if (Train.Station >= 0 & Train.StationState == TrainStopState.Pending | stopDistance < dist)
+												else if (Train.Station >= 0 && Train.StationState == TrainStopState.Pending || stopDistance < dist)
 												{
 													redSignalStopDistance = 1.0;
 												}
@@ -900,7 +900,7 @@ namespace OpenBve
 								// station start
 								if (Train.Station == -1)
 								{
-									if (Program.CurrentRoute.Stations[e.StationIndex].StopsHere(Train) & Train.LastStation != e.StationIndex)
+									if (Program.CurrentRoute.Stations[e.StationIndex].StopsHere(Train) && Train.LastStation != e.StationIndex)
 									{
 										int s = Program.CurrentRoute.Stations[e.StationIndex].GetStopIndex(Train);
 										if (s >= 0)
@@ -929,7 +929,7 @@ namespace OpenBve
 								// Brakes the train when passing through a request stop, which is not to be passed at linespeed
 								if (Train.Station == -1)
 								{
-									if (Program.CurrentRoute.Stations[stationEvent.StationIndex].StopsHere(Train) & Train.LastStation != stationEvent.StationIndex)
+									if (Program.CurrentRoute.Stations[stationEvent.StationIndex].StopsHere(Train) && Train.LastStation != stationEvent.StationIndex)
 									{
 										int s = Program.CurrentRoute.Stations[stationEvent.StationIndex].GetStopIndex(Train);
 										if (s >= 0)
@@ -962,7 +962,7 @@ namespace OpenBve
 								// station end
 								if (Train.Station == -1)
 								{
-									if (Program.CurrentRoute.Stations[stationEndEvent.StationIndex].StopsHere(Train) & Train.LastStation != stationEndEvent.StationIndex)
+									if (Program.CurrentRoute.Stations[stationEndEvent.StationIndex].StopsHere(Train) && Train.LastStation != stationEndEvent.StationIndex)
 									{
 										int s = Program.CurrentRoute.Stations[stationEndEvent.StationIndex].GetStopIndex(Train);
 										if (s >= 0)
@@ -1055,7 +1055,7 @@ namespace OpenBve
 					if (Program.TrainManager.Trains[i] != Train && Program.TrainManager.Trains[i].State == TrainState.Available)
 					{
 						double dist = Train.RearCarTrackPosition - Train.FrontCarTrackPosition;
-						if (dist > -10.0 & dist < lookahead)
+						if (dist > -10.0 && dist < lookahead)
 						{
 							const double minDistance = 10.0;
 							const double maxDistance = 100.0;
@@ -1110,13 +1110,13 @@ namespace OpenBve
 						{
 							if (Program.CurrentRoute.Tracks[currentTrack].Elements[i].Events[j] is StationStartEvent e && Train.NextStopSkipped == StopSkipMode.None)
 							{
-								if (Program.CurrentRoute.Stations[e.StationIndex].StopsHere(Train) & Train.LastStation != e.StationIndex)
+								if (Program.CurrentRoute.Stations[e.StationIndex].StopsHere(Train) && Train.LastStation != e.StationIndex)
 								{
 									int s = Program.CurrentRoute.Stations[e.StationIndex].GetStopIndex(Train);
 									if (s >= 0)
 									{
 										double dist = Train.FrontCarTrackPosition - Program.CurrentRoute.Stations[e.StationIndex].Stops[s].TrackPosition;
-										if (dist > 0.0 & dist < stopDistance)
+										if (dist > 0.0 && dist < stopDistance)
 										{
 											stopDistance = dist;
 										}
@@ -1151,17 +1151,17 @@ namespace OpenBve
 								// section
 								if (stp + Train.FrontCarTrackPosition > sectionEvent.TrackPositionDelta)
 								{
-									if (!Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].Invisible & Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].CurrentAspect >= 0)
+									if (!Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].Invisible && Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].CurrentAspect >= 0)
 									{
 										double elim = Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].Aspects[Program.CurrentRoute.Sections[sectionEvent.NextSectionIndex].CurrentAspect].Speed * CurrentSpeedFactor;
-										if (elim < Train.CurrentSpeed | Train.CurrentSpeed <= 0.0)
+										if (elim < Train.CurrentSpeed || Train.CurrentSpeed <= 0.0)
 										{
 											double dist = stp + Train.FrontCarTrackPosition - sectionEvent.TrackPositionDelta;
 											double expectedDeceleration;
 											if (elim == 0.0)
 											{
 												double redSignalStopDistance;
-												if (Train.Station >= 0 & Train.StationState == TrainStopState.Completed)
+												if (Train.Station >= 0 && Train.StationState == TrainStopState.Completed)
 												{
 													redSignalStopDistance = dist > 120 ? 35 : 25;
 													if (dist <= redSignalStopDistance)
@@ -1170,7 +1170,7 @@ namespace OpenBve
 														redSignalStopDistance = dist - 1;
 													}
 												}
-												else if (Train.Station >= 0 & Train.StationState == TrainStopState.Pending | stopDistance < dist)
+												else if (Train.Station >= 0 && Train.StationState == TrainStopState.Pending || stopDistance < dist)
 												{
 													redSignalStopDistance = 1.0;
 												}
@@ -1219,7 +1219,7 @@ namespace OpenBve
 								// station start
 								if (Train.Station == -1)
 								{
-									if (Program.CurrentRoute.Stations[stationStartEvent.StationIndex].StopsHere(Train) & Train.LastStation != stationStartEvent.StationIndex)
+									if (Program.CurrentRoute.Stations[stationStartEvent.StationIndex].StopsHere(Train) && Train.LastStation != stationStartEvent.StationIndex)
 									{
 										int s = Program.CurrentRoute.Stations[stationStartEvent.StationIndex].GetStopIndex(Train);
 										if (s >= 0)
@@ -1248,7 +1248,7 @@ namespace OpenBve
 								// Brakes the train when passing through a request stop, which is not to be passed at linespeed
 								if (Train.Station == -1)
 								{
-									if (Program.CurrentRoute.Stations[e.StationIndex].StopsHere(Train) & Train.LastStation != e.StationIndex)
+									if (Program.CurrentRoute.Stations[e.StationIndex].StopsHere(Train) && Train.LastStation != e.StationIndex)
 									{
 										int s = Program.CurrentRoute.Stations[e.StationIndex].GetStopIndex(Train);
 										if (s >= 0)
@@ -1281,7 +1281,7 @@ namespace OpenBve
 								// station end
 								if (Train.Station == -1)
 								{
-									if (Program.CurrentRoute.Stations[stationEndEvent.StationIndex].StopsHere(Train) & Train.LastStation != stationEndEvent.StationIndex)
+									if (Program.CurrentRoute.Stations[stationEndEvent.StationIndex].StopsHere(Train) && Train.LastStation != stationEndEvent.StationIndex)
 									{
 										int s = Program.CurrentRoute.Stations[stationEndEvent.StationIndex].GetStopIndex(Train);
 										if (s >= 0)
@@ -1371,7 +1371,7 @@ namespace OpenBve
 					if (Program.TrainManager.Trains[i] != Train && Program.TrainManager.Trains[i].State == TrainState.Available)
 					{
 						double dist = Train.FrontCarTrackPosition - Train.RearCarTrackPosition;
-						if (dist > -10.0 & dist < lookahead)
+						if (dist > -10.0 && dist < lookahead)
 						{
 							const double minDistance = 10.0;
 							const double maxDistance = 100.0;

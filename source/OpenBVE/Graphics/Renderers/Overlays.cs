@@ -191,7 +191,7 @@ namespace OpenBve.Graphics.Renderers
 					FadeToBlackDueToChangeEnds = 0.0;
 				}
 			}
-			if (FadeToBlackDueToChangeEnds > 0.0 & (renderer.Camera.CurrentMode == CameraViewMode.Interior | renderer.Camera.CurrentMode == CameraViewMode.InteriorLookAhead))
+			if (FadeToBlackDueToChangeEnds > 0.0 && (renderer.Camera.CurrentMode == CameraViewMode.Interior || renderer.Camera.CurrentMode == CameraViewMode.InteriorLookAhead))
 			{
 				renderer.Rectangle.Draw(null, Vector2.Null, new Vector2(renderer.Screen.Width, renderer.Screen.Height), new Color128(0.0f, 0.0f, 0.0f, (float)FadeToBlackDueToChangeEnds));
 			}

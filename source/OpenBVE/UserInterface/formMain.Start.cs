@@ -1241,7 +1241,7 @@ namespace OpenBve
 		private readonly object StartGame = new object();
 
 		private void buttonStart_Click(object sender, EventArgs e) {
-			if (Result.RouteFile != null & Result.TrainFolder != null)
+			if (Result.RouteFile != null && Result.TrainFolder != null)
 			{
 				bool canLoadRoute = false, canLoadTrain = false;
 				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++)
@@ -1594,7 +1594,7 @@ namespace OpenBve
 				}
 				UpdateRouteIllustrations();
 
-				buttonStart.Enabled = Result.RouteFile != null & Result.TrainFolder != null;
+				buttonStart.Enabled = Result.RouteFile != null && Result.TrainFolder != null;
 			}
 		}
 
@@ -1794,7 +1794,7 @@ namespace OpenBve
 				labelTrainEncoding.Enabled = true;
 				labelTrainEncodingPreview.Enabled = true;
 				textboxTrainEncodingPreview.Enabled = true;
-				buttonStart.Enabled = Result.RouteFile != null & Result.TrainFolder != null;
+				buttonStart.Enabled = Result.RouteFile != null && Result.TrainFolder != null;
 			}
 		}
 

@@ -210,7 +210,6 @@ namespace OpenBve.Graphics.Renderers
 					for (int j = 0; j < Program.CurrentRoute.Stations[i].Stops.Length; j++)
 					{
 						const double dy = 1.4;
-						const double s = 0.2;
 						double p = Program.CurrentRoute.Stations[i].Stops[j].TrackPosition;
 						TrackFollower f = new TrackFollower(Program.CurrentHost)
 						{
@@ -240,7 +239,6 @@ namespace OpenBve.Graphics.Renderers
 				if (d >= da && d <= db)
 				{
 					const double dy = 2.5;
-					const double s = 0.25;
 					TrackFollower f = new TrackFollower(Program.CurrentHost)
 					{
 						TriggerType = EventTriggerType.None,

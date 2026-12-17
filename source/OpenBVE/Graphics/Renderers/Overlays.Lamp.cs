@@ -180,7 +180,7 @@ namespace OpenBve.Graphics.Renderers
 
 		        if (Train.Plugin != null && Train.Plugin.IsDefault)
 		        {
-			        if (Count != 0 & (eb | Train.Specs.HasConstSpeed))
+			        if (Count != 0 && (eb | Train.Specs.HasConstSpeed))
 			        {
 				        Lamps[Count] = new Lamp(LampType.None);
 				        Count++;

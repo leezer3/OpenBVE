@@ -345,7 +345,7 @@ namespace OpenBve {
 					}
 					else {
 						Color[] Colors = { Color.PaleVioletRed, Color.IndianRed, Color.Peru, Color.Goldenrod, Color.DarkKhaki, Color.YellowGreen, Color.MediumSeaGreen, Color.MediumAquamarine, Color.SkyBlue, Color.CornflowerBlue };
-						if (index >= 0 & index < Colors.Length)
+						if (index >= 0 && index < Colors.Length)
 						{
 							labelRatingColor.BackColor = Colors[index];
 						}
@@ -449,7 +449,7 @@ namespace OpenBve {
 			else {
 				updownAnisotropic.Minimum = 1;
 				updownAnisotropic.Maximum = Interface.CurrentOptions.AnisotropicFilteringMaximum;
-				if (Interface.CurrentOptions.AnisotropicFilteringLevel >= updownAnisotropic.Minimum & Interface.CurrentOptions.AnisotropicFilteringLevel <= updownAnisotropic.Maximum)
+				if (Interface.CurrentOptions.AnisotropicFilteringLevel >= updownAnisotropic.Minimum && Interface.CurrentOptions.AnisotropicFilteringLevel <= updownAnisotropic.Maximum)
 				{
 					updownAnisotropic.Value = Interface.CurrentOptions.AnisotropicFilteringLevel;
 				}

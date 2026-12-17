@@ -327,7 +327,7 @@ namespace OpenBve
 						break;
 					}
 				}
-				if (fallenOver & PassengerTimer == 0.0)
+				if (fallenOver && PassengerTimer == 0.0)
 				{
 					CurrentValue += ScoreValuePassengerDiscomfort;
 					AddScore(ScoreValuePassengerDiscomfort, ScoreTextToken.PassengerDiscomfort, 5.0);
@@ -354,7 +354,7 @@ namespace OpenBve
 				{
 					ScoreMessages.Add(new ScoreMessage(Value, TextToken, Duration));
 				}
-				if (Value != 0 & Count)
+				if (Value != 0 && Count)
 				{
 					ScoreLogs.Add(new ScoreLog(Program.CurrentRoute.SecondsSinceMidnight, TrainManager.PlayerTrain.Cars[0].TrackPosition, Value, TextToken));
 				}
@@ -383,7 +383,7 @@ namespace OpenBve
 			for (int i = ScoreMessages.Count - 1; i > 0; i--)
 			{
 				ScoreMessages[i].Timeout -= timeElapsed;
-				if (ScoreMessages[i].Timeout <= 0 & ScoreMessages[i].RendererAlpha == 0.0)
+				if (ScoreMessages[i].Timeout <= 0 && ScoreMessages[i].RendererAlpha == 0.0)
 				{
 					ScoreMessages.RemoveAt(i);
 				}

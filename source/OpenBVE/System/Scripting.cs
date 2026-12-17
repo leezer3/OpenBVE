@@ -342,7 +342,7 @@ namespace OpenBve
                 {
                     for (int k = 0; k < Train.Cars[j].Doors.Length; k++)
                     {
-                        if (Train.Cars[j].Doors[k].Direction == -1 &
+                        if (Train.Cars[j].Doors[k].Direction == -1 &&
                             Train.Cars[j].Doors[k].State > doorsState)
                         {
                             doorsState = Train.Cars[j].Doors[k].State;
@@ -364,7 +364,7 @@ namespace OpenBve
                     double doorsState = 0.0;
                     for (int k = 0; k < Train.Cars[CarIndex].Doors.Length; k++)
                     {
-                        if (Train.Cars[CarIndex].Doors[k].Direction == -1 &
+                        if (Train.Cars[CarIndex].Doors[k].Direction == -1 &&
                             Train.Cars[CarIndex].Doors[k].State > doorsState)
                         {
                             doorsState = Train.Cars[CarIndex].Doors[k].State;
@@ -386,7 +386,7 @@ namespace OpenBve
                 {
                     for (int k = 0; k < Train.Cars[j].Doors.Length; k++)
                     {
-                        if (Train.Cars[j].Doors[k].Direction == 1 &
+                        if (Train.Cars[j].Doors[k].Direction == 1 &&
                             Train.Cars[j].Doors[k].State > doorsState)
                         {
                             doorsState = Train.Cars[j].Doors[k].State;
@@ -408,7 +408,7 @@ namespace OpenBve
                     double doorsState = 0.0;
                     for (int k = 0; k < Train.Cars[CarIndex].Doors.Length; k++)
                     {
-                        if (Train.Cars[CarIndex].Doors[k].Direction == 1 &
+                        if (Train.Cars[CarIndex].Doors[k].Direction == 1 &&
                             Train.Cars[CarIndex].Doors[k].State > doorsState)
                         {
                             doorsState = Train.Cars[CarIndex].Doors[k].State;
@@ -666,7 +666,7 @@ namespace OpenBve
                     return 0;
                 }
 
-                if (pluginState >= 0 & pluginState < Train.Plugin.Panel.Length)
+                if (pluginState >= 0 && pluginState < Train.Plugin.Panel.Length)
                 {
                     return Train.Plugin.Panel[pluginState];
                 }

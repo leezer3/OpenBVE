@@ -385,7 +385,7 @@ namespace OpenBve {
 
 		// modifiers
 		private void checkboxKeyboardShift_CheckedChanged(object sender, EventArgs e) {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int i = listviewControls.SelectedIndices[0];
 				Interface.CurrentControls[i].Modifier = (checkboxKeyboardShift.Checked ? KeyboardModifier.Shift : KeyboardModifier.None) |
 					(checkboxKeyboardCtrl.Checked ? KeyboardModifier.Ctrl : KeyboardModifier.None) |
@@ -394,7 +394,7 @@ namespace OpenBve {
 			}
 		}
 		private void checkboxKeyboardCtrl_CheckedChanged(object sender, EventArgs e) {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int i = listviewControls.SelectedIndices[0];
 				Interface.CurrentControls[i].Modifier = (checkboxKeyboardShift.Checked ? KeyboardModifier.Shift : KeyboardModifier.None) |
 					(checkboxKeyboardCtrl.Checked ? KeyboardModifier.Ctrl : KeyboardModifier.None) |
@@ -403,7 +403,7 @@ namespace OpenBve {
 			}
 		}
 		private void checkboxKeyboardAlt_CheckedChanged(object sender, EventArgs e) {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int i = listviewControls.SelectedIndices[0];
 				Interface.CurrentControls[i].Modifier = (checkboxKeyboardShift.Checked ? KeyboardModifier.Shift : KeyboardModifier.None) |
 					(checkboxKeyboardCtrl.Checked ? KeyboardModifier.Ctrl : KeyboardModifier.None) |
@@ -420,7 +420,7 @@ namespace OpenBve {
 
 		// joystick
 		private void radiobuttonJoystick_CheckedChanged(object sender, EventArgs e) {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int i = listviewControls.SelectedIndices[0];
 				Interface.CurrentControls[i].Method = ControlMethod.Joystick;
 				UpdateControlListElement(listviewControls.Items[i], i, true);
@@ -440,7 +440,7 @@ namespace OpenBve {
 
 		// details
 		private void UpdateJoystickDetails() {
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int j = listviewControls.SelectedIndices[0];
 				labelJoystickAssignmentValue.Text = GetControlDetails(j);
 
@@ -535,7 +535,7 @@ namespace OpenBve {
 
 			}
 			bool FullAxis = false;
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int j = listviewControls.SelectedIndices[0];
 				if (Interface.CurrentControls[j].InheritedType == Translations.CommandType.AnalogFull) {
 					FullAxis = true;
@@ -596,7 +596,7 @@ namespace OpenBve {
 			int element = -1;
 			int direction = -1;
 			Translations.CommandType type = Translations.CommandType.Digital;
-			if (Tag == null & listviewControls.SelectedIndices.Count == 1) {
+			if (Tag == null && listviewControls.SelectedIndices.Count == 1) {
 				int j = listviewControls.SelectedIndices[0];
 				if (Interface.CurrentControls[j].Method == ControlMethod.Joystick && Program.Joysticks.AttachedJoysticks.ContainsKey(Interface.CurrentControls[j].Device)) {
 					device = Program.Joysticks.AttachedJoysticks[Interface.CurrentControls[j].Device].Handle;
@@ -684,7 +684,7 @@ namespace OpenBve {
 					// hats
 					for (int j = 0; j < Program.Joysticks.AttachedJoysticks[guid].HatCount(); j++)
 					{
-						if (device == i & component == JoystickComponent.Hat & element == j)
+						if (device == i && component == JoystickComponent.Hat && element == j)
 						{
 							e.Graphics.DrawEllipse(ps, u, v, g, g);
 						}
@@ -744,7 +744,7 @@ namespace OpenBve {
 							e.Graphics.FillEllipse(Brushes.White, u + 0.5f * g + dx - 4.0f, v + 0.5f * g + dy - 4.0f, 8.0f, 8.0f);
 							e.Graphics.DrawEllipse(new Pen(Color.Firebrick, 2.0f), u + 0.5f * g + dx - 4.0f, v + 0.5f * g + dy - 4.0f, 8.0f, 8.0f);
 						}
-						if (device == i & component == JoystickComponent.Hat & element == j)
+						if (device == i && component == JoystickComponent.Hat && element == j)
 						{
 							double rx = ((HatPosition)direction & HatPosition.Left) != 0 ? -1.0 : ((HatPosition)direction & HatPosition.Right) != 0 ? 1.0 : 0.0;
 							double ry = ((HatPosition)direction & HatPosition.Up) != 0 ? -1.0 : ((HatPosition)direction & HatPosition.Down) != 0 ? 1.0 : 0.0;
@@ -772,7 +772,7 @@ namespace OpenBve {
 						e.Graphics.FillRectangle((float)Math.Abs((double)r) < threshold ? Brushes.RosyBrown : Brushes.Firebrick, u, v + 0.5f * g - 0.5f * r1 * g, 16.0f, 0.5f * g * (r1 - r0));
 						if (device == i & component == JoystickComponent.Axis & element == j)
 						{
-							if (direction == -1 & type != Translations.CommandType.AnalogFull)
+							if (direction == -1 && type != Translations.CommandType.AnalogFull)
 							{
 								e.Graphics.DrawRectangle(p, u, v, 16.0f, g);
 								e.Graphics.DrawRectangle(ps, u, v + 0.5f * g, 16.0f, 0.5f * g);
@@ -806,7 +806,7 @@ namespace OpenBve {
 						bool q = Program.Joysticks.AttachedJoysticks[guid].GetButton(j) != 0;
 						float dv = (j & 1) * (g + 8.0f);
 						if (q) e.Graphics.FillRectangle(Brushes.Firebrick, u, v + dv, g, g);
-						if (device == i & component == JoystickComponent.Button & element == j)
+						if (device == i && component == JoystickComponent.Button && element == j)
 						{
 							e.Graphics.DrawRectangle(ps, u, v + dv, g, g);
 						}
@@ -817,7 +817,7 @@ namespace OpenBve {
 						string t = "B" + (j + 1).ToString(Culture);
 						SizeF s = e.Graphics.MeasureString(t, f);
 						e.Graphics.DrawString(t, f, Brushes.Black, u + 0.5f * (g - s.Width), v + dv + 0.5f * (g - s.Height));
-						if ((j & 1) != 0 | j == Program.Joysticks.AttachedJoysticks[guid].ButtonCount() - 1) u += g + 8.0f;
+						if ((j & 1) != 0 || j == Program.Joysticks.AttachedJoysticks[guid].ButtonCount() - 1) u += g + 8.0f;
 					}
 					if (u > m) m = u;
 				} else {
