@@ -104,11 +104,11 @@ namespace OpenBveApi.Interface
 							using (XmlReader unit = reader.ReadSubtree())
 							{
 								unit.Read();
-								if (unit.ReadToFollowing("source"))
+								if (unit.ReadToFollowing("source") || unit.ReadToFollowing("ns0:source"))
 								{
 									source = unit.ReadElementContentAsString();
 								}
-								if (unit.ReadToFollowing("target"))
+								if (unit.ReadToFollowing("target") || unit.ReadToFollowing("ns0:target"))
 								{
 									target = unit.ReadElementContentAsString();
 								}
