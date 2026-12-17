@@ -131,8 +131,16 @@ namespace OpenBveApi.Interface {
 				CurrentLanguageCode = kvp.Key;
 				currentLanguageCodeArgument = kvp.Key;
 			}
+
+			try
+			{
+				languageImage = Path.CombineFile(flagFolder, AvailableNewLanguages[kvp.Key].Flag);
+			}
+			catch
+			{
+				// ignored
+			}
 			
-			languageImage = Path.CombineFile(flagFolder, AvailableNewLanguages[kvp.Key].Flag);
 			if (!File.Exists(languageImage)) 
 			{
 				languageImage = Path.CombineFile(flagFolder, "unknown.png");
