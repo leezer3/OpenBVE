@@ -828,11 +828,29 @@ namespace OpenBveApi.Hosts {
 			return null;
 		}
 
-		/// <summary>Adds a new train</summary>
-		/// <param name="ReferenceTrain">The reference train, or a null reference to add the train at the end of the queue</param>
-		/// <param name="NewTrain">The new train</param>
-		/// <param name="Preceedes">Whether this train precedes or follows the reference train</param>
-		public virtual void AddTrain(AbstractTrain ReferenceTrain, AbstractTrain NewTrain, bool Preceedes)
+        /// <summary>Gets the closest TFO to the specified train</summary>
+        /// <param name="Train">The specified train</param>
+        /// <returns>The closest train, or null if no other trains</returns>
+        public virtual AbstractTrain ClosestTFO(AbstractTrain Train)
+        {
+            // NOTE: This copy of the method is used in determining plugin data only
+            return null;
+        }
+
+        /// <summary>Gets the closest TFO to the world location</summary>
+        /// <param name="worldPosition">The specified track position</param>
+        /// <returns>The closest train, or null if no other trains</returns>
+        public virtual AbstractTrain ClosestTFO(Vector3 worldPosition)
+        {
+            // NOTE: This copy of the method is used by animated objects
+            return null;
+        }
+
+        /// <summary>Adds a new train</summary>
+        /// <param name="ReferenceTrain">The reference train, or a null reference to add the train at the end of the queue</param>
+        /// <param name="NewTrain">The new train</param>
+        /// <param name="Preceedes">Whether this train precedes or follows the reference train</param>
+        public virtual void AddTrain(AbstractTrain ReferenceTrain, AbstractTrain NewTrain, bool Preceedes)
 		{
 
 		}

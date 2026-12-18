@@ -459,6 +459,9 @@ namespace ObjectViewer {
 					// OBJECT VIEWER: Track is not simulated, so these return zero
 					case Instructions.PlayerTrackDistance:
 					case Instructions.TrainTrackDistance:
+					case Instructions.ClosestTrainDistance:
+					case Instructions.ClosestTrainLeftDoors:
+					case Instructions.ClosestTrainRightDoors:
 					case Instructions.CurveRadius:
 					case Instructions.FrontAxleCurveRadius:
 					case Instructions.RearAxleCurveRadius:
