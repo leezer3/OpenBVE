@@ -45,7 +45,18 @@ namespace OpenBve
 					case MessageDependency.RouteLimit:
 					{
 						double spd = Math.Abs(TrainManager.PlayerTrain.CurrentSpeed);
-						double nextLim = TrainManager.CurrentRoute.NextLimit(TrainManager.PlayerTrain.Cars[0].FrontAxle.Follower.LastTrackElement, out double nextLimPos);
+						int currentElement = TrainManager.PlayerTrain.Cars[0].FrontAxle.Follower.LastTrackElement;
+						double nextLim = TrainManager.CurrentRoute.NextLimit(ref currentElement, out double nextLimPos);
+						double followingLim = TrainManager.CurrentRoute.NextLimit(ref currentElement, out double followingLimPos);
+
+						if (followingLimPos - nextLimPos <= 150 && followingLim < nextLim)
+						{
+							// two limits in close succession
+							// as our following limit is lower, return that instead
+							// this assumes that braking for the second will be OK for the first too
+							nextLim = followingLim;
+							nextLimPos = followingLimPos;
+						}
 						double lim = TrainManager.PlayerTrain.CurrentRouteLimit;
 						nextLimPos -= TrainManager.PlayerTrain.FrontCarTrackPosition;
 						nextLimPos = Math.Round(nextLimPos);

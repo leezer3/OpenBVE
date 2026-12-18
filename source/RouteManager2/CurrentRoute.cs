@@ -439,17 +439,23 @@ namespace RouteManager2
 			return null;
 		}
 
-		/// <summary>Gets the next speed limit, starting from the specified track element</summary>
-		/// <param name="trackElement">The specified track element</param>
+		/// <summary>Gets the next speed limit</summary>
+		/// <param name="trackIndex">The starting track index</param>
+		/// <param name="trackElement">The starting track element</param>
 		/// <param name="trackPosition">The next limit's track position</param>
-		public double NextLimit(int trackElement, out double trackPosition)
+		public double NextLimit(ref int trackIndex, ref int trackElement, out double trackPosition)
 		{
-			for (int i = trackElement + 1; i < Tracks[0].Elements.Length; i++)
+			for (int i = trackElement + 1; i < Tracks[trackIndex].Elements.Length; i++)
 			{
-				trackPosition = Tracks[0].Elements[i].StartingTrackPosition;
-				for (int j = 0; j < Tracks[0].Elements[i].Events.Count; j++)
+				trackPosition = Tracks[trackIndex].Elements[i].StartingTrackPosition;
+				for (int j = 0; j < Tracks[trackIndex].Elements[i].Events.Count; j++)
 				{
-					if (Tracks[0].Elements[i].Events[j] is LimitChangeEvent lim)
+					if (Tracks[trackIndex].Elements[i].Events[j] is SwitchEvent se)
+					{
+						trackIndex = Switches[se.Index].CurrentlySetTrack;
+						j = 0;
+					}
+					if (Tracks[trackIndex].Elements[i].Events[j] is LimitChangeEvent lim)
 					{
 						return lim.NextSpeedLimit;
 					}
