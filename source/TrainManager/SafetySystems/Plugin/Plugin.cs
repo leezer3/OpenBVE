@@ -179,17 +179,29 @@ namespace TrainManager.SafetySystems
 				precedingVehicle = null;
 			}
 
-			/*
+            PrecedingTFOState precedingTFO;
+            try
+            {
+                AbstractTrain closestTFO = TrainManagerBase.currentHost.ClosestTFO(this.Train);
+                precedingTFO = closestTFO != null ? new PrecedingTFOState(closestTFO.RearCarTrackPosition, closestTFO.RearCarTrackPosition - location, new Speed(closestTFO.CurrentSpeed)) : new PrecedingTFOState(double.MaxValue, double.MaxValue - location, new Speed(0.0));
+            }
+
+            catch
+            {
+                precedingTFO = null;
+            }
+
+            /*
 			 * Get the driver handles.
 			 * */
-			OpenBveApi.Runtime.Handles handles = GetHandles();
+            OpenBveApi.Runtime.Handles handles = GetHandles();
 			/*
 			 * Update the plugin.
 			 * */
 			double totalTime = TrainManagerBase.currentHost.InGameTime;
 			double elapsedTime = TrainManagerBase.currentHost.InGameTime - LastTime;
 
-			ElapseData data = new ElapseData(vehicle, precedingVehicle, handles, this.Train.SafetySystems.DoorInterlockState, this.Train.SafetySystems.Headlights.CurrentState, new Time(totalTime), new Time(elapsedTime), currentRouteStations, TrainManagerBase.Renderer.Camera.CurrentMode, Translations.CurrentLanguageCode, this.Train.Destination);
+			ElapseData data = new ElapseData(vehicle, precedingVehicle, precedingTFO, handles, this.Train.SafetySystems.DoorInterlockState, this.Train.SafetySystems.Headlights.CurrentState, new Time(totalTime), new Time(elapsedTime), currentRouteStations, TrainManagerBase.Renderer.Camera.CurrentMode, Translations.CurrentLanguageCode, this.Train.Destination);
 			ElapseData inputDevicePluginData = data;
 			LastTime = TrainManagerBase.currentHost.InGameTime;
 			Elapse(ref data);

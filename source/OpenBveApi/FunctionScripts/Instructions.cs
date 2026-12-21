@@ -66,6 +66,7 @@ namespace OpenBveApi.FunctionScripting
 		OverheadVoltsTarget, ThirdRailVoltsTarget, FourthRailVoltsTarget,
 		OverheadHeightTarget, ThirdRailHeightTarget, FourthRailHeightTarget,
 		OverheadAmpsTarget, ThirdRailAmpsTarget, FourthRailAmpsTarget,
+		ClosestTrainDistance, ClosestTrainLeftDoors, ClosestTrainRightDoors,
 
 #pragma warning restore CS1591
 
