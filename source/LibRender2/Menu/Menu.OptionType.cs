@@ -54,8 +54,6 @@ namespace LibRender2.Menu
 		/// <summary>Sets the upscaler quality (internal render resolution)</summary>
 		UpscalerQuality,
 		/// <summary>Sets the upscaler sharpening amount</summary>
-		UpscalerSharpness,
-		/// <summary>Sets whether the FSR 1.0 denoiser path is used</summary>
-		UpscalerDenoise
-	}
+		UpscalerSharpness
+    }
 }

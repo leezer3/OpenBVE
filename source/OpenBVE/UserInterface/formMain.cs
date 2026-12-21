@@ -457,7 +457,11 @@ namespace OpenBve {
 					updownAnisotropic.Value = updownAnisotropic.Minimum;
 				}
 			}
-			updownAntiAliasing.Value = Interface.CurrentOptions.AntiAliasingLevel;
+			if (comboboxAntiAliasing.Items.Count == 0)
+			{
+				comboboxAntiAliasing.Items.AddRange(MsaaLevels.Labels);
+			}
+			comboboxAntiAliasing.SelectedIndex = MsaaLevels.ToIndex(Interface.CurrentOptions.AntiAliasingLevel);
 			updownDistance.Value = Interface.CurrentOptions.ViewingDistance;
 			updownNearClipScenery.Value = (decimal)Interface.CurrentOptions.NearClipScenery;
 			updownNearClipCab.Value = (decimal)Interface.CurrentOptions.NearClipCab;
@@ -517,8 +521,7 @@ namespace OpenBve {
 			// Setting the mode combobox populates the quality list with the
 			// vendor-recommended presets of the selected upscaler and syncs the
 			// sharpness slider (see comboboxUpscaler_SelectedIndexChanged)
-			comboboxUpscaler.SelectedIndex = (int)Interface.CurrentOptions.UpscalerMode;
-			checkboxUpscalerDenoise.Checked = Interface.CurrentOptions.UpscalerDenoise;
+			comboboxUpscaler.SelectedIndex = UpscalerModeUi.ToIndex(Interface.CurrentOptions.UpscalerMode);
 			// Enable/disable shadow sub-controls based on resolution setting
 			bool shadowEnabled = Interface.CurrentOptions.ShadowResolution != ShadowMapResolution.Off;
 			comboboxShadowDistance.Enabled = shadowEnabled;
@@ -760,7 +763,7 @@ namespace OpenBve {
 			comboboxInterpolation.Items[4] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_trilinearmipmap"});
 			comboboxInterpolation.Items[5] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_mode_anisotropic"});
 			labelAnisotropic.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_anisotropic_level"});
-			labelAntiAliasing.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_antialiasing_level"});
+			labelAntiAliasing.Text = "MSAA:";
 			labelTransparency.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_transparency"});
 			labelTransparencyPerformance.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_transparency_sharp"});
 			labelTransparencyQuality.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"options","quality_interpolation_transparency_smooth"});
@@ -825,17 +828,12 @@ namespace OpenBve {
 			{
 				labelUpscalerSharpness.Text = "Sharpness:";
 			}
-			checkboxUpscalerDenoise.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_denoise" });
-			if (checkboxUpscalerDenoise.Text == "upscaler_denoise")
-			{
-				checkboxUpscalerDenoise.Text = "Denoiser (FSR 1.0)";
-			}
 			labelUpscalerInfo.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_info" });
 			if (labelUpscalerInfo.Text == "upscaler_info")
 			{
 				labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.";
 			}
-			if (comboboxUpscaler.Items.Count == 4)
+			if (comboboxUpscaler.Items.Count == 3)
 			{
 				comboboxUpscaler.Items[0] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_mode_off" });
 				if (comboboxUpscaler.Items[0] as string == "upscaler_mode_off")
@@ -847,15 +845,10 @@ namespace OpenBve {
 				{
 					comboboxUpscaler.Items[1] = "AMD FSR 1.0";
 				}
-				comboboxUpscaler.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_mode_nis" });
-				if (comboboxUpscaler.Items[2] as string == "upscaler_mode_nis")
+				comboboxUpscaler.Items[2] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_mode_sgsr1" });
+				if (comboboxUpscaler.Items[2] as string == "upscaler_mode_sgsr1")
 				{
-					comboboxUpscaler.Items[2] = "NVIDIA NIS";
-				}
-				comboboxUpscaler.Items[3] = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_mode_sgsr1" });
-				if (comboboxUpscaler.Items[3] as string == "upscaler_mode_sgsr1")
-				{
-					comboboxUpscaler.Items[3] = "Qualcomm SGSR v1";
+					comboboxUpscaler.Items[2] = "Qualcomm SGSR v1";
 				}
 			}
 			// The quality preset labels follow the naming of the selected upscaler's
@@ -1264,7 +1257,7 @@ namespace OpenBve {
 			SetToolTip("vsync", labelVSync, comboboxVSync);
 			SetToolTip("interpolation", labelInterpolation, comboboxInterpolation);
 			SetToolTip("anisotropic", labelAnisotropic, updownAnisotropic);
-			SetToolTip("antialiasing", labelAntiAliasing, updownAntiAliasing);
+			SetToolTip("antialiasing", labelAntiAliasing, comboboxAntiAliasing);
 			SetToolTip("transparency", labelTransparency, trackbarTransparency);
 			SetToolTip("viewingdistance", labelDistance, updownDistance);
 			SetToolTip("motionblur", labelMotionBlur, comboboxMotionBlur);
@@ -1333,7 +1326,7 @@ namespace OpenBve {
 			Interface.CurrentOptions.FullscreenBits = comboboxFullscreenBits.SelectedIndex == 0 ? 16 : 32;
 			Interface.CurrentOptions.Interpolation = (InterpolationMode)comboboxInterpolation.SelectedIndex;
 			Interface.CurrentOptions.AnisotropicFilteringLevel = (int)Math.Round(updownAnisotropic.Value);
-			Interface.CurrentOptions.AntiAliasingLevel = (int)Math.Round(updownAntiAliasing.Value);
+			Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.FromIndex(comboboxAntiAliasing.SelectedIndex);
 			Interface.CurrentOptions.TransparencyMode = (TransparencyMode)trackbarTransparency.Value;
 			Interface.CurrentOptions.InstancedAlpha = comboboxInstancedAlpha.SelectedIndex >= 0 ? comboboxInstancedAlpha.SelectedIndex : 1;
 			Interface.CurrentOptions.NearClipScenery = (double)updownNearClipScenery.Value;
@@ -1400,18 +1393,14 @@ namespace OpenBve {
 			// Upscaler
 			if (comboboxUpscaler.SelectedIndex >= 0)
 			{
-				Interface.CurrentOptions.UpscalerMode = (UpscalerMode)comboboxUpscaler.SelectedIndex;
+				Interface.CurrentOptions.UpscalerMode = UpscalerModeUi.FromIndex(comboboxUpscaler.SelectedIndex);
 			}
 			if (comboboxUpscalerQuality.SelectedIndex >= 0 && comboboxUpscalerQuality.SelectedIndex < upscalerQualityList.Length)
 			{
 				Interface.CurrentOptions.UpscalerQuality = upscalerQualityList[comboboxUpscalerQuality.SelectedIndex];
 			}
 			double upscalerSharpnessValue = trackbarUpscalerSharpness.Value / 100.0;
-			if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Nis)
-			{
-				Interface.CurrentOptions.UpscalerSharpnessNis = upscalerSharpnessValue;
-			}
-			else if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1)
+			if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1)
 			{
 				Interface.CurrentOptions.UpscalerSharpnessSgsr = upscalerSharpnessValue;
 			}
@@ -1419,7 +1408,6 @@ namespace OpenBve {
 			{
 				Interface.CurrentOptions.UpscalerSharpnessFsr = upscalerSharpnessValue;
 			}
-			Interface.CurrentOptions.UpscalerDenoise = checkboxUpscalerDenoise.Checked;
 			Interface.CurrentOptions.GameMode = (GameMode)comboboxMode.SelectedIndex;
 			Interface.CurrentOptions.BlackBox = checkboxBlackBox.Checked;
 			Interface.CurrentOptions.LoadingSway = checkBoxLoadingSway.Checked;

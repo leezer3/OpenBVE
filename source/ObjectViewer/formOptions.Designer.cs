@@ -41,7 +41,7 @@ namespace ObjectViewer
             this.labelOtherSettings = new System.Windows.Forms.Label();
             this.labelTransparencyQuality = new System.Windows.Forms.Label();
             this.TransparencyQuality = new System.Windows.Forms.ComboBox();
-            this.AntialiasingLevel = new System.Windows.Forms.NumericUpDown();
+            this.AntialiasingLevel = new System.Windows.Forms.ComboBox();
             this.AnisotropicLevel = new System.Windows.Forms.NumericUpDown();
             this.labelHeight = new System.Windows.Forms.Label();
             this.labelWidth = new System.Windows.Forms.Label();
@@ -81,7 +81,6 @@ namespace ObjectViewer
             this.trackBarUpscalerSharpness = new System.Windows.Forms.TrackBar();
             this.labelUpscalerSharpness = new System.Windows.Forms.Label();
             this.labelUpscalerSharpnessValue = new System.Windows.Forms.Label();
-            this.checkBoxUpscalerDenoise = new System.Windows.Forms.CheckBox();
             this.labelUpscalerInfo = new System.Windows.Forms.Label();
             this.comboBoxShadowResolution = new System.Windows.Forms.ComboBox();
             this.labelShadowResolution = new System.Windows.Forms.Label();
@@ -125,7 +124,6 @@ namespace ObjectViewer
             this.buttonGroundColor = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPageOptions.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AntialiasingLevel)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AnisotropicLevel)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.height)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.width)).BeginInit();
@@ -363,16 +361,11 @@ namespace ObjectViewer
             this.TransparencyQuality.TabIndex = 39;
             // 
             // AntialiasingLevel
-            // 
             this.AntialiasingLevel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.AntialiasingLevel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AntialiasingLevel.Location = new System.Drawing.Point(160, 77);
-            this.AntialiasingLevel.Maximum = new decimal(new int[] {
-            16,
-            0,
-            0,
-            0});
             this.AntialiasingLevel.Name = "AntialiasingLevel";
-            this.AntialiasingLevel.Size = new System.Drawing.Size(120, 20);
+            this.AntialiasingLevel.Size = new System.Drawing.Size(120, 21);
             this.AntialiasingLevel.TabIndex = 38;
             // 
             // AnisotropicLevel
@@ -469,7 +462,7 @@ namespace ObjectViewer
             this.labelAntialisingLevel.Name = "labelAntialisingLevel";
             this.labelAntialisingLevel.Size = new System.Drawing.Size(92, 13);
             this.labelAntialisingLevel.TabIndex = 30;
-            this.labelAntialisingLevel.Text = "Anitaliasing Level:";
+            this.labelAntialisingLevel.Text = "MSAA:";
             // 
             // labelAnisotropicFilteringLevel
             // 
@@ -522,7 +515,6 @@ namespace ObjectViewer
             this.comboBoxUpscaler.Items.AddRange(new object[] {
             "Off",
             "AMD FSR 1.0",
-            "NVIDIA NIS",
             "Qualcomm SGSR v1"});
             this.comboBoxUpscaler.Name = "comboBoxUpscaler";
             // 
@@ -574,13 +566,6 @@ namespace ObjectViewer
             this.labelUpscalerSharpnessValue.AutoSize = true;
             this.labelUpscalerSharpnessValue.Name = "labelUpscalerSharpnessValue";
             this.labelUpscalerSharpnessValue.Text = "20%";
-            // 
-            // checkBoxUpscalerDenoise
-            // 
-            this.checkBoxUpscalerDenoise.AutoSize = true;
-            this.checkBoxUpscalerDenoise.Name = "checkBoxUpscalerDenoise";
-            this.checkBoxUpscalerDenoise.Text = "Denoiser (FSR 1.0)";
-            this.checkBoxUpscalerDenoise.UseVisualStyleBackColor = true;
             // 
             // labelUpscalerInfo
             // 
@@ -704,8 +689,7 @@ namespace ObjectViewer
                     { this.labelUpscalerSharpness, 0, 2 },
                     { this.trackBarUpscalerSharpness, 1, 2 },
                     { this.labelUpscalerSharpnessValue, 1, 3 },
-                    { this.checkBoxUpscalerDenoise, 1, 4 },
-                    { this.labelUpscalerInfo, 0, 5 }
+                    { this.labelUpscalerInfo, 0, 4 }
                 }
             };
             tlpUpscaling.SetColumnSpan(this.labelUpscalerInfo, 2);
@@ -1351,7 +1335,6 @@ namespace ObjectViewer
             this.tabControl1.ResumeLayout(false);
             this.tabPageOptions.ResumeLayout(false);
             this.tabPageOptions.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AntialiasingLevel)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AnisotropicLevel)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.height)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.width)).EndInit();
@@ -1385,7 +1368,7 @@ namespace ObjectViewer
 		private System.Windows.Forms.Label labelOtherSettings;
 		private System.Windows.Forms.Label labelTransparencyQuality;
 		private System.Windows.Forms.ComboBox TransparencyQuality;
-		private System.Windows.Forms.NumericUpDown AntialiasingLevel;
+		private System.Windows.Forms.ComboBox AntialiasingLevel;
 		private System.Windows.Forms.NumericUpDown AnisotropicLevel;
 		private System.Windows.Forms.Label labelHeight;
 		private System.Windows.Forms.Label labelWidth;
@@ -1423,7 +1406,6 @@ namespace ObjectViewer
 		private System.Windows.Forms.TrackBar trackBarUpscalerSharpness;
 		private System.Windows.Forms.Label labelUpscalerSharpness;
 		private System.Windows.Forms.Label labelUpscalerSharpnessValue;
-		private System.Windows.Forms.CheckBox checkBoxUpscalerDenoise;
 		private System.Windows.Forms.Label labelUpscalerInfo;
 		private System.Windows.Forms.ComboBox comboBoxShadowResolution;
 		private System.Windows.Forms.Label labelShadowResolution;

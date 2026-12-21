@@ -131,7 +131,7 @@ namespace OpenBve {
             this.updownFullscreenWidth = new System.Windows.Forms.NumericUpDown();
             this.labelFullscreenWidth = new System.Windows.Forms.Label();
             this.groupboxInterpolation = new System.Windows.Forms.GroupBox();
-            this.updownAntiAliasing = new System.Windows.Forms.NumericUpDown();
+            this.comboboxAntiAliasing = new System.Windows.Forms.ComboBox();
             this.labelAntiAliasing = new System.Windows.Forms.Label();
             this.labelTransparencyQuality = new System.Windows.Forms.Label();
             this.labelTransparencyPerformance = new System.Windows.Forms.Label();
@@ -218,7 +218,6 @@ namespace OpenBve {
             this.labelUpscalerSharpness = new System.Windows.Forms.Label();
             this.trackbarUpscalerSharpness = new System.Windows.Forms.TrackBar();
             this.labelUpscalerSharpnessValue = new System.Windows.Forms.Label();
-            this.checkboxUpscalerDenoise = new System.Windows.Forms.CheckBox();
             this.labelUpscalerInfo = new System.Windows.Forms.Label();
             this.groupBoxInputDevice = new System.Windows.Forms.GroupBox();
             this.labelInputDevice = new System.Windows.Forms.Label();
@@ -553,7 +552,6 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.updownFullscreenHeight)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownFullscreenWidth)).BeginInit();
             this.groupboxInterpolation.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.updownAntiAliasing)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownAnisotropic)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackbarTransparency)).BeginInit();
             this.panelOptionsRight.SuspendLayout();
@@ -2042,7 +2040,7 @@ namespace OpenBve {
             // 
             this.groupboxInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupboxInterpolation.Controls.Add(this.updownAntiAliasing);
+            this.groupboxInterpolation.Controls.Add(this.comboboxAntiAliasing);
             this.groupboxInterpolation.Controls.Add(this.labelAntiAliasing);
             this.groupboxInterpolation.Controls.Add(this.labelTransparencyQuality);
             this.groupboxInterpolation.Controls.Add(this.labelTransparencyPerformance);
@@ -2060,18 +2058,13 @@ namespace OpenBve {
             this.groupboxInterpolation.TabStop = false;
             this.groupboxInterpolation.Text = "Interpolation";
             // 
-            // updownAntiAliasing
-            // 
-            this.updownAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.updownAntiAliasing.Location = new System.Drawing.Point(156, 64);
-            this.updownAntiAliasing.Maximum = new decimal(new int[] {
-            16,
-            0,
-            0,
-            0});
-            this.updownAntiAliasing.Name = "updownAntiAliasing";
-            this.updownAntiAliasing.Size = new System.Drawing.Size(152, 20);
-            this.updownAntiAliasing.TabIndex = 5;
+            // comboboxAntiAliasing
+            this.comboboxAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboboxAntiAliasing.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboboxAntiAliasing.Location = new System.Drawing.Point(156, 64);
+            this.comboboxAntiAliasing.Name = "comboboxAntiAliasing";
+            this.comboboxAntiAliasing.Size = new System.Drawing.Size(152, 21);
+            this.comboboxAntiAliasing.TabIndex = 5;
             // 
             // labelAntiAliasing
             // 
@@ -2082,7 +2075,7 @@ namespace OpenBve {
             this.labelAntiAliasing.Name = "labelAntiAliasing";
             this.labelAntiAliasing.Size = new System.Drawing.Size(148, 18);
             this.labelAntiAliasing.TabIndex = 4;
-            this.labelAntiAliasing.Text = "Level of anti-aliasing:";
+            this.labelAntiAliasing.Text = "MSAA:";
             this.labelAntiAliasing.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // labelTransparencyQuality
@@ -3127,7 +3120,6 @@ namespace OpenBve {
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpness);
             this.groupboxUpscaler.Controls.Add(this.trackbarUpscalerSharpness);
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpnessValue);
-            this.groupboxUpscaler.Controls.Add(this.checkboxUpscalerDenoise);
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerInfo);
             this.groupboxUpscaler.Location = new System.Drawing.Point(0, 0);
             this.groupboxUpscaler.Name = "groupboxUpscaler";
@@ -3153,7 +3145,6 @@ namespace OpenBve {
             this.comboboxUpscaler.Items.AddRange(new object[] {
             "Off",
             "AMD FSR 1.0",
-            "NVIDIA NIS",
             "Qualcomm SGSR v1"});
             this.comboboxUpscaler.Location = new System.Drawing.Point(150, 23);
             this.comboboxUpscaler.Name = "comboboxUpscaler";
@@ -3217,23 +3208,12 @@ namespace OpenBve {
             this.labelUpscalerSharpnessValue.TabIndex = 6;
             this.labelUpscalerSharpnessValue.Text = "20%";
             // 
-            // checkboxUpscalerDenoise
-            // 
-            this.checkboxUpscalerDenoise.AutoSize = true;
-            this.checkboxUpscalerDenoise.Location = new System.Drawing.Point(9, 135);
-            this.checkboxUpscalerDenoise.Name = "checkboxUpscalerDenoise";
-            this.checkboxUpscalerDenoise.Size = new System.Drawing.Size(150, 17);
-            this.checkboxUpscalerDenoise.TabIndex = 7;
-            this.checkboxUpscalerDenoise.Text = "Denoiser (FSR 1.0)";
-            this.checkboxUpscalerDenoise.UseVisualStyleBackColor = true;
-            this.checkboxUpscalerDenoise.CheckedChanged += new System.EventHandler(this.checkboxUpscalerDenoise_CheckedChanged);
-            // 
             // labelUpscalerInfo
             // 
-            this.labelUpscalerInfo.Location = new System.Drawing.Point(9, 160);
+            this.labelUpscalerInfo.Location = new System.Drawing.Point(9, 135);
             this.labelUpscalerInfo.Name = "labelUpscalerInfo";
             this.labelUpscalerInfo.Size = new System.Drawing.Size(301, 62);
-            this.labelUpscalerInfo.TabIndex = 8;
+            this.labelUpscalerInfo.TabIndex = 7;
             this.labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.";
                         // 
             // groupBoxInputDevice
@@ -6773,7 +6753,6 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.updownFullscreenWidth)).EndInit();
             this.groupboxInterpolation.ResumeLayout(false);
             this.groupboxInterpolation.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.updownAntiAliasing)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownAnisotropic)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackbarTransparency)).EndInit();
             this.panelOptionsRight.ResumeLayout(false);
@@ -6887,7 +6866,7 @@ namespace OpenBve {
 
         }
         private System.Windows.Forms.Label labelAntiAliasing;
-		private System.Windows.Forms.NumericUpDown updownAntiAliasing;
+		private System.Windows.Forms.ComboBox comboboxAntiAliasing;
 		private System.Windows.Forms.ListView listviewRouteFiles;
 		private System.Windows.Forms.CheckBox checkboxTrainDefault;
         private System.Windows.Forms.Label labelTransparencyPerformance;
@@ -7257,7 +7236,6 @@ namespace OpenBve {
 		private System.Windows.Forms.Label labelUpscalerSharpness;
 		private System.Windows.Forms.TrackBar trackbarUpscalerSharpness;
 		private System.Windows.Forms.Label labelUpscalerSharpnessValue;
-		private System.Windows.Forms.CheckBox checkboxUpscalerDenoise;
 		private System.Windows.Forms.Label labelUpscalerInfo;
 		private System.Windows.Forms.GroupBox groupBoxPackageOptions;
 		private System.Windows.Forms.ComboBox comboBoxCompressionFormat;

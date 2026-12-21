@@ -330,9 +330,7 @@ namespace OpenBve
 				Builder.AppendLine("upscalermode = " + (int)UpscalerMode);
 				Builder.AppendLine("upscalerquality = " + (int)UpscalerQuality);
 				Builder.AppendLine("upscalersharpnessfsr = " + UpscalerSharpnessFsr.ToString("0.00", Culture));
-				Builder.AppendLine("upscalersharpnessnis = " + UpscalerSharpnessNis.ToString("0.00", Culture));
 				Builder.AppendLine("upscalersharpnesssgsr = " + UpscalerSharpnessSgsr.ToString("0.00", Culture));
-				Builder.AppendLine("upscalerdenoise = " + (UpscalerDenoise ? "true" : "false"));
 				Builder.AppendLine();
 				Builder.AppendLine("[objectOptimization]");
 				Builder.AppendLine("basicThreshold = " + ObjectOptimizationBasicThreshold.ToString(Culture));
@@ -519,6 +517,7 @@ namespace OpenBve
 							block.TryGetValue(OptionsKey.AnisotropicFilteringMaximum, ref CurrentOptions.AnisotropicFilteringMaximum);
 							block.TryGetValue(OptionsKey.AnisotropicFilteringLevel, ref Interface.CurrentOptions.AnisotropicFilteringLevel);
 							block.TryGetValue(OptionsKey.AntiAliasingLevel, ref Interface.CurrentOptions.AntiAliasingLevel);
+							Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.Snap(Interface.CurrentOptions.AntiAliasingLevel);
 							block.GetEnumValue(OptionsKey.TransparencyMode, out Interface.CurrentOptions.TransparencyMode);
 							block.GetValue(OptionsKey.OldTransparencyMode, out CurrentOptions.OldTransparencyMode);
 							block.TryGetValue(OptionsKey.InstancedAlpha, ref Interface.CurrentOptions.InstancedAlpha);
@@ -585,14 +584,9 @@ namespace OpenBve
 							block.TryGetValue(OptionsKey.UpscalerSharpnessFsr, ref CurrentOptions.UpscalerSharpnessFsr);
 							if (CurrentOptions.UpscalerSharpnessFsr < 0.0) CurrentOptions.UpscalerSharpnessFsr = 0.0;
 							if (CurrentOptions.UpscalerSharpnessFsr > 1.0) CurrentOptions.UpscalerSharpnessFsr = 1.0;
-							block.TryGetValue(OptionsKey.UpscalerSharpnessNis, ref CurrentOptions.UpscalerSharpnessNis);
-							if (CurrentOptions.UpscalerSharpnessNis < 0.0) CurrentOptions.UpscalerSharpnessNis = 0.0;
-							if (CurrentOptions.UpscalerSharpnessNis > 1.0) CurrentOptions.UpscalerSharpnessNis = 1.0;
 							block.TryGetValue(OptionsKey.UpscalerSharpnessSgsr, ref CurrentOptions.UpscalerSharpnessSgsr);
 							if (CurrentOptions.UpscalerSharpnessSgsr < 0.0) CurrentOptions.UpscalerSharpnessSgsr = 0.0;
 							if (CurrentOptions.UpscalerSharpnessSgsr > 1.0) CurrentOptions.UpscalerSharpnessSgsr = 1.0;
-							block.GetValue(OptionsKey.UpscalerDenoise, out CurrentOptions.UpscalerDenoise);
-
 							break;
 						}
 						case OptionsSection.ObjectOptimization:

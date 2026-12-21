@@ -1186,9 +1186,6 @@
 					<trans-unit id="upscaler_mode_fsr1">
 						<source>AMD FSR 1.0</source>
 					</trans-unit>
-					<trans-unit id="upscaler_mode_nis">
-						<source>NVIDIA NIS</source>
-					</trans-unit>
 					<trans-unit id="upscaler_mode_sgsr1">
 						<source>Qualcomm SGSR v1</source>
 					</trans-unit>
@@ -1197,9 +1194,6 @@
 					</trans-unit>
 					<trans-unit id="upscaler_quality_nativeaa">
 						<source>Native AA (100%)</source>
-					</trans-unit>
-					<trans-unit id="upscaler_quality_ultraqualityplus">
-						<source>Ultra Quality+ (85%)</source>
 					</trans-unit>
 					<trans-unit id="upscaler_quality_ultraquality">
 						<source>Ultra Quality (77%)</source>
@@ -1218,9 +1212,6 @@
 					</trans-unit>
 					<trans-unit id="upscaler_sharpness">
 						<source>Sharpness:</source>
-					</trans-unit>
-					<trans-unit id="upscaler_denoise">
-						<source>Denoiser (FSR 1.0)</source>
 					</trans-unit>
 					<trans-unit id="upscaler_info">
 						<source>Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.</source>

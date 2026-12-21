@@ -98,9 +98,7 @@ namespace RouteViewer
 				Builder.AppendLine("upscalermode = " + (int)UpscalerMode);
 				Builder.AppendLine("upscalerquality = " + (int)UpscalerQuality);
 				Builder.AppendLine("upscalersharpnessfsr = " + UpscalerSharpnessFsr.ToString("0.00", Culture));
-				Builder.AppendLine("upscalersharpnessnis = " + UpscalerSharpnessNis.ToString("0.00", Culture));
 				Builder.AppendLine("upscalersharpnesssgsr = " + UpscalerSharpnessSgsr.ToString("0.00", Culture));
-				Builder.AppendLine("upscalerdenoise = " + (UpscalerDenoise ? "true" : "false"));
 				Builder.AppendLine();
 				Builder.AppendLine("[loading]");
 				Builder.AppendLine("showlogo = " + (LoadingLogo ? "true" : "false"));
@@ -180,6 +178,7 @@ namespace RouteViewer
 							block.GetEnumValue(OptionsKey.Interpolation, out Interface.CurrentOptions.Interpolation);
 							block.TryGetValue(OptionsKey.AnisotropicFilteringLevel, ref Interface.CurrentOptions.AnisotropicFilteringLevel);
 							block.TryGetValue(OptionsKey.AntiAliasingLevel, ref Interface.CurrentOptions.AntiAliasingLevel);
+							Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.Snap(Interface.CurrentOptions.AntiAliasingLevel);
 							block.GetEnumValue(OptionsKey.TransparencyMode, out Interface.CurrentOptions.TransparencyMode);
 							block.TryGetValue(OptionsKey.ViewingDistance, ref Interface.CurrentOptions.ViewingDistance, NumberRange.Positive);
 							block.TryGetValue(OptionsKey.QuadLeafSize, ref Interface.CurrentOptions.QuadTreeLeafSize, NumberRange.Positive);
@@ -239,15 +238,6 @@ namespace RouteViewer
 							{
 								Interface.CurrentOptions.UpscalerSharpnessFsr = 1.0;
 							}
-							block.TryGetValue(OptionsKey.UpscalerSharpnessNis, ref Interface.CurrentOptions.UpscalerSharpnessNis);
-							if (Interface.CurrentOptions.UpscalerSharpnessNis < 0.0)
-							{
-								Interface.CurrentOptions.UpscalerSharpnessNis = 0.0;
-							}
-							if (Interface.CurrentOptions.UpscalerSharpnessNis > 1.0)
-							{
-								Interface.CurrentOptions.UpscalerSharpnessNis = 1.0;
-							}
 							block.TryGetValue(OptionsKey.UpscalerSharpnessSgsr, ref Interface.CurrentOptions.UpscalerSharpnessSgsr);
 							if (Interface.CurrentOptions.UpscalerSharpnessSgsr < 0.0)
 							{
@@ -257,7 +247,6 @@ namespace RouteViewer
 							{
 								Interface.CurrentOptions.UpscalerSharpnessSgsr = 1.0;
 							}
-							block.GetValue(OptionsKey.UpscalerDenoise, out Interface.CurrentOptions.UpscalerDenoise);
 							break;
 						case OptionsSection.Loading:
 							block.GetValue(OptionsKey.ShowLogo, out Interface.CurrentOptions.LoadingLogo);

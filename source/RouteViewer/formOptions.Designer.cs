@@ -36,7 +36,7 @@ namespace RouteViewer
             this.label2 = new System.Windows.Forms.Label();
             this.AnisotropicLevel = new System.Windows.Forms.NumericUpDown();
             this.label3 = new System.Windows.Forms.Label();
-            this.AntialiasingLevel = new System.Windows.Forms.NumericUpDown();
+            this.AntialiasingLevel = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.TransparencyQuality = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -74,7 +74,6 @@ namespace RouteViewer
             this.trackBarUpscalerSharpness = new System.Windows.Forms.TrackBar();
             this.labelUpscalerSharpness = new System.Windows.Forms.Label();
             this.labelUpscalerSharpnessValue = new System.Windows.Forms.Label();
-            this.checkBoxUpscalerDenoise = new System.Windows.Forms.CheckBox();
             this.labelUpscalerInfo = new System.Windows.Forms.Label();
             this.comboBoxShadowResolution = new System.Windows.Forms.ComboBox();
             this.labelShadowResolution = new System.Windows.Forms.Label();
@@ -110,7 +109,6 @@ namespace RouteViewer
             this.tabControl1.SuspendLayout();
             this.tabPageOptions.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AnisotropicLevel)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.AntialiasingLevel)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.width)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.height)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownViewingDistance)).BeginInit();
@@ -278,20 +276,14 @@ namespace RouteViewer
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(92, 13);
             this.label3.TabIndex = 6;
-            this.label3.Text = "Anitaliasing Level:";
+            this.label3.Text = "MSAA:";
             // 
             // AntialiasingLevel
-            // 
             this.AntialiasingLevel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.AntialiasingLevel.AutoSize = false;
+            this.AntialiasingLevel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AntialiasingLevel.Location = new System.Drawing.Point(160, 77);
-            this.AntialiasingLevel.Maximum = new decimal(new int[] {
-            16,
-            0,
-            0,
-            0});
             this.AntialiasingLevel.Name = "AntialiasingLevel";
-            this.AntialiasingLevel.Size = new System.Drawing.Size(120, 20);
+            this.AntialiasingLevel.Size = new System.Drawing.Size(120, 21);
             this.AntialiasingLevel.TabIndex = 16;
             // 
             // label4
@@ -556,7 +548,6 @@ namespace RouteViewer
             this.comboBoxUpscaler.Items.AddRange(new object[] {
             "Off",
             "AMD FSR 1.0",
-            "NVIDIA NIS",
             "Qualcomm SGSR v1"});
             this.comboBoxUpscaler.Name = "comboBoxUpscaler";
             // 
@@ -609,13 +600,6 @@ namespace RouteViewer
             this.labelUpscalerSharpnessValue.AutoSize = true;
             this.labelUpscalerSharpnessValue.Name = "labelUpscalerSharpnessValue";
             this.labelUpscalerSharpnessValue.Text = "20%";
-            // 
-            // checkBoxUpscalerDenoise
-            // 
-            this.checkBoxUpscalerDenoise.AutoSize = true;
-            this.checkBoxUpscalerDenoise.Name = "checkBoxUpscalerDenoise";
-            this.checkBoxUpscalerDenoise.Text = "Denoiser (FSR 1.0)";
-            this.checkBoxUpscalerDenoise.UseVisualStyleBackColor = true;
             // 
             // labelUpscalerInfo
             // 
@@ -739,8 +723,7 @@ namespace RouteViewer
                     { this.labelUpscalerSharpness, 0, 2 },
                     { this.trackBarUpscalerSharpness, 1, 2 },
                     { this.labelUpscalerSharpnessValue, 1, 3 },
-                    { this.checkBoxUpscalerDenoise, 1, 4 },
-                    { this.labelUpscalerInfo, 0, 5 }
+                    { this.labelUpscalerInfo, 0, 4 }
                 }
             };
             tlpUpscaling.SetColumnSpan(this.labelUpscalerInfo, 2);
@@ -1204,7 +1187,6 @@ namespace RouteViewer
             this.tabPageOptions.ResumeLayout(false);
             this.tabPageOptions.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AnisotropicLevel)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.AntialiasingLevel)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.width)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.height)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownViewingDistance)).EndInit();
@@ -1235,7 +1217,6 @@ namespace RouteViewer
         private System.Windows.Forms.TrackBar trackBarUpscalerSharpness;
         private System.Windows.Forms.Label labelUpscalerSharpness;
         private System.Windows.Forms.Label labelUpscalerSharpnessValue;
-        private System.Windows.Forms.CheckBox checkBoxUpscalerDenoise;
         private System.Windows.Forms.Label labelUpscalerInfo;
         private System.Windows.Forms.ComboBox InterpolationMode;
         private System.Windows.Forms.Label InterpolationLabel;
@@ -1251,7 +1232,7 @@ namespace RouteViewer
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.NumericUpDown AnisotropicLevel;
-        private System.Windows.Forms.NumericUpDown AntialiasingLevel;
+        private System.Windows.Forms.ComboBox AntialiasingLevel;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label10;

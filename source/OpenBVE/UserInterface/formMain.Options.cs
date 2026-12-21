@@ -250,8 +250,6 @@ namespace OpenBve {
                 /// <summary>The stored sharpness value of the given upscaler mode</summary>
                 private double GetUpscalerSharpness(UpscalerMode mode) {
                         switch (mode) {
-                                case UpscalerMode.Nis:
-                                        return Interface.CurrentOptions.UpscalerSharpnessNis;
                                 case UpscalerMode.Sgsr1:
                                         return Interface.CurrentOptions.UpscalerSharpnessSgsr;
                                 default:
@@ -261,14 +259,12 @@ namespace OpenBve {
 
 		private void comboboxUpscaler_SelectedIndexChanged(object sender, EventArgs e) {
 			if (comboboxUpscaler.SelectedIndex < 0) return;
-			Interface.CurrentOptions.UpscalerMode = (UpscalerMode)comboboxUpscaler.SelectedIndex;
+			Interface.CurrentOptions.UpscalerMode = UpscalerModeUi.FromIndex(comboboxUpscaler.SelectedIndex);
 			UpscalerMode mode = Interface.CurrentOptions.UpscalerMode;
 			bool upscalerEnabled = mode != UpscalerMode.Off;
 			comboboxUpscalerQuality.Enabled = upscalerEnabled;
 			trackbarUpscalerSharpness.Enabled = upscalerEnabled;
 			labelUpscalerSharpnessValue.Enabled = upscalerEnabled;
-			// the RCAS denoiser is an FSR 1.0 specific option
-			checkboxUpscalerDenoise.Enabled = mode == UpscalerMode.Fsr1;
 			// snap the stored preset to the vendor-recommended list of the new mode
 			Interface.CurrentOptions.UpscalerQuality = UpscalerPresets.SnapToMode(mode, Interface.CurrentOptions.UpscalerQuality);
 			// rebuild the quality list with the vendor-recommended presets
@@ -295,17 +291,11 @@ namespace OpenBve {
 		private void trackbarUpscalerSharpness_Scroll(object sender, EventArgs e) {
 			labelUpscalerSharpnessValue.Text = trackbarUpscalerSharpness.Value + @"%";
 			double sharpness = trackbarUpscalerSharpness.Value / 100.0;
-			if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Nis) {
-				Interface.CurrentOptions.UpscalerSharpnessNis = sharpness;
-			} else if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1) {
+			if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1) {
 				Interface.CurrentOptions.UpscalerSharpnessSgsr = sharpness;
 			} else {
 				Interface.CurrentOptions.UpscalerSharpnessFsr = sharpness;
 			}
-		}
-
-		private void checkboxUpscalerDenoise_CheckedChanged(object sender, EventArgs e) {
-			Interface.CurrentOptions.UpscalerDenoise = checkboxUpscalerDenoise.Checked;
 		}
 	}
 }

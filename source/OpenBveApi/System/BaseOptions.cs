@@ -36,7 +36,7 @@ namespace OpenBveApi
 		public int AnisotropicFilteringLevel;
 		/// <summary>The maximum level of anisotropic filtering supported by the system</summary>
 		public int AnisotropicFilteringMaximum;
-		/// <summary>The level of antialiasing to be applied</summary>
+		/// <summary>The MSAA sample count: 0 = off, 2, 4 or 8</summary>
 		public int AntiAliasingLevel;
 		/// <summary>The parser to use for Microsoft DirectX objects</summary>
 		public XParsers CurrentXParser;
@@ -154,14 +154,10 @@ namespace OpenBveApi
 		public UpscalerMode UpscalerMode;
 		/// <summary>The internal render resolution preset used by the upscaler</summary>
 		public UpscalerQuality UpscalerQuality = UpscalerQuality.Quality;
-		/// <summary>FSR 1.0 RCAS sharpening amount (0.0 = off, 0.2 = FSR default, 1.0 = maximum)</summary>
-		public double UpscalerSharpnessFsr = 0.2;
-		/// <summary>NIS sharpening amount (0.0 = minimum, 0.5 = neutral, 1.0 = maximum)</summary>
-		public double UpscalerSharpnessNis = 0.5;
+		/// <summary>FSR 1.0 RCAS sharpening amount (0.0 = off, 1.0 = maximum, 0.84 = AMD sample default)</summary>
+		public double UpscalerSharpnessFsr = 0.84;
 		/// <summary>SGSR v1 edge sharpening amount (0.0 = minimum, 1.0 = official maximum/default)</summary>
 		public double UpscalerSharpnessSgsr = 1.0;
-		/// <summary>Whether the FSR 1.0 RCAS noise removal path is applied</summary>
-		public bool UpscalerDenoise;
 		/// <summary>The color used by the renderer when issuing GL.Clear()</summary>
 		/// <remarks>Not saved</remarks>
 		public Color24 ClearColor = new Color24(170, 170, 170);

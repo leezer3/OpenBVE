@@ -24,7 +24,9 @@ namespace RouteViewer
             InitializeComponent();
             InterpolationMode.SelectedIndex = (int) Interface.CurrentOptions.Interpolation;
             AnisotropicLevel.Value = Interface.CurrentOptions.AnisotropicFilteringLevel;
-            AntialiasingLevel.Value = Interface.CurrentOptions.AntiAliasingLevel;
+            AntialiasingLevel.Items.AddRange(MsaaLevels.Labels);
+            AntialiasingLevel.SelectedIndex = MsaaLevels.ToIndex(Interface.CurrentOptions.AntiAliasingLevel);
+            AntialiasingLevel.SelectedIndexChanged += AntialiasingLevel_SelectedIndexChanged;
             TransparencyQuality.SelectedIndex = Interface.CurrentOptions.TransparencyMode == TransparencyMode.Performance ? 0 : 2;
             width.Value = Program.Renderer.Screen.Width;
             height.Value = Program.Renderer.Screen.Height;
@@ -88,14 +90,12 @@ namespace RouteViewer
 
 
             // Upscaling
-            comboBoxUpscaler.SelectedIndex = (int) Interface.CurrentOptions.UpscalerMode;
+            comboBoxUpscaler.SelectedIndex = UpscalerModeUi.ToIndex(Interface.CurrentOptions.UpscalerMode);
             PopulateUpscalerQuality();
             UpdateUpscalerSharpnessFromOptions();
-            checkBoxUpscalerDenoise.Checked = Interface.CurrentOptions.UpscalerDenoise;
             comboBoxUpscaler.SelectedIndexChanged += comboBoxUpscaler_SelectedIndexChanged;
             comboBoxUpscalerQuality.SelectedIndexChanged += comboBoxUpscalerQuality_SelectedIndexChanged;
             trackBarUpscalerSharpness.ValueChanged += trackBarUpscalerSharpness_ValueChanged;
-            checkBoxUpscalerDenoise.CheckedChanged += checkBoxUpscalerDenoise_CheckedChanged;
 
             // Initialize sun direction sliders from current light position
             InitializeSunSliders();
@@ -507,11 +507,9 @@ namespace RouteViewer
             button1.Focus();
         }
 
-	    private readonly int previousAntialiasingLevel = Interface.CurrentOptions.AntiAliasingLevel;
 	    private readonly int previousAnisotropicLevel = Interface.CurrentOptions.AnisotropicFilteringLevel;
 	    private readonly int previousViewingDistance = Interface.CurrentOptions.ViewingDistance;
 	    private readonly double previousNearClipBase = Interface.CurrentOptions.NearClipBase;
-	    private bool GraphicsModeChanged = false;
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -553,13 +551,8 @@ namespace RouteViewer
 
 			//Anisotropic filtering level
 			Interface.CurrentOptions.AnisotropicFilteringLevel = (int) AnisotropicLevel.Value;
-            //Antialiasing level
-            Interface.CurrentOptions.AntiAliasingLevel = (int)AntialiasingLevel.Value;
-            if (Interface.CurrentOptions.AntiAliasingLevel != previousAntialiasingLevel)
-            {
-                Program.Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, Interface.CurrentOptions.AntiAliasingLevel);
-	            GraphicsModeChanged = true;
-            }
+			//Antialiasing level
+			Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.FromIndex(AntialiasingLevel.SelectedIndex);
             //Transparency quality
             switch (TransparencyQuality.SelectedIndex)
             {
@@ -671,7 +664,7 @@ namespace RouteViewer
 			    Program.PrevShadowFilterCascades != Interface.CurrentOptions.ShadowFilterCascades ||
 			    Program.PrevShadowAutoCascadeResolution != Interface.CurrentOptions.ShadowAutoCascadeResolution ||
 			    Program.PrevShadowSmooth != Interface.CurrentOptions.ShadowSmooth || Program.PrevShadowFilterRadius != Interface.CurrentOptions.ShadowFilterRadius;
-			if (previousInterpolationMode != Interface.CurrentOptions.Interpolation || previousAnisotropicLevel != Interface.CurrentOptions.AnisotropicFilteringLevel || GraphicsModeChanged || Interface.CurrentOptions.ViewingDistance != previousViewingDistance ||
+			if (previousInterpolationMode != Interface.CurrentOptions.Interpolation || previousAnisotropicLevel != Interface.CurrentOptions.AnisotropicFilteringLevel || Interface.CurrentOptions.ViewingDistance != previousViewingDistance ||
 			    shadowChanged ||
 			    Interface.CurrentOptions.NearClipBase != previousNearClipBase)
 			{
@@ -713,14 +706,26 @@ namespace RouteViewer
 	    suppressUpscalerEvents = false;
 	}
 
+        private void AntialiasingLevel_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // MSAA is applied by an offscreen target, so the preview can update live.
+            Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.FromIndex(AntialiasingLevel.SelectedIndex);
+            NotifyUpscalerPreview();
+        }
+
+        private void NotifyUpscalerPreview()
+        {
+            // Options dialog pauses the render loop. Flag one frame and present
+            // it immediately so upscaler changes are visible without OK.
+            Program.PreviewDirty = true;
+            TryPresentPreview();
+        }
+
         private void UpdateUpscalerSharpnessFromOptions()
         {
             double sharpness;
             switch (Interface.CurrentOptions.UpscalerMode)
             {
-                case UpscalerMode.Nis:
-                    sharpness = Interface.CurrentOptions.UpscalerSharpnessNis;
-                    break;
                 case UpscalerMode.Sgsr1:
                     sharpness = Interface.CurrentOptions.UpscalerSharpnessSgsr;
                     break;
@@ -733,11 +738,9 @@ namespace RouteViewer
             suppressUpscalerEvents = false;
             labelUpscalerSharpnessValue.Text = trackBarUpscalerSharpness.Value + "%";
             bool upscalerEnabled = Interface.CurrentOptions.UpscalerMode != UpscalerMode.Off;
-            bool denoiseAvailable = Interface.CurrentOptions.UpscalerMode == UpscalerMode.Fsr1;
             comboBoxUpscalerQuality.Enabled = upscalerEnabled;
             trackBarUpscalerSharpness.Enabled = upscalerEnabled;
             labelUpscalerSharpnessValue.Enabled = upscalerEnabled;
-            checkBoxUpscalerDenoise.Enabled = denoiseAvailable;
         }
 
         private void comboBoxUpscaler_SelectedIndexChanged(object sender, EventArgs e)
@@ -746,9 +749,10 @@ namespace RouteViewer
             {
                 return;
             }
-            Interface.CurrentOptions.UpscalerMode = (UpscalerMode)comboBoxUpscaler.SelectedIndex;
+            Interface.CurrentOptions.UpscalerMode = UpscalerModeUi.FromIndex(comboBoxUpscaler.SelectedIndex);
             PopulateUpscalerQuality();
             UpdateUpscalerSharpnessFromOptions();
+            NotifyUpscalerPreview();
         }
 
         private void comboBoxUpscalerQuality_SelectedIndexChanged(object sender, EventArgs e)
@@ -760,6 +764,7 @@ namespace RouteViewer
             if (comboBoxUpscalerQuality.SelectedIndex < upscalerQualityList.Length)
             {
                 Interface.CurrentOptions.UpscalerQuality = upscalerQualityList[comboBoxUpscalerQuality.SelectedIndex];
+                NotifyUpscalerPreview();
             }
         }
 
@@ -771,11 +776,7 @@ namespace RouteViewer
             }
             labelUpscalerSharpnessValue.Text = trackBarUpscalerSharpness.Value + "%";
             double sharpness = trackBarUpscalerSharpness.Value / 100.0;
-            if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Nis)
-            {
-                Interface.CurrentOptions.UpscalerSharpnessNis = sharpness;
-            }
-            else if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1)
+            if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1)
             {
                 Interface.CurrentOptions.UpscalerSharpnessSgsr = sharpness;
             }
@@ -783,11 +784,7 @@ namespace RouteViewer
             {
                 Interface.CurrentOptions.UpscalerSharpnessFsr = sharpness;
             }
-        }
-
-        private void checkBoxUpscalerDenoise_CheckedChanged(object sender, EventArgs e)
-        {
-            Interface.CurrentOptions.UpscalerDenoise = checkBoxUpscalerDenoise.Checked;
+            NotifyUpscalerPreview();
         }
     }
 }
