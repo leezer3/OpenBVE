@@ -22,7 +22,6 @@
 //(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-using OpenBveApi.Graphics;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
 using OpenTK.Graphics.OpenGL;
@@ -49,39 +48,11 @@ namespace LibRender2.Upscaling
 		private bool failed;
 
 		/// <summary>Whether the current frame is rendering into the multisampled target</summary>
-		public bool ScenePhaseActive { get; private set; }
+		private bool ScenePhaseActive { get; set; }
 
 		public NativeMsaa(BaseRenderer renderer)
 		{
 			this.renderer = renderer;
-		}
-
-		/// <summary>
-		/// Returns the current MSAA option clamped to what the driver supports.
-		/// The option can change from the options dialog or the in-game menu.
-		/// </summary>
-		private int GetSamples()
-		{
-			int requested = MsaaLevels.Snap(renderer.currentOptions.AntiAliasingLevel);
-			if (requested <= 1)
-			{
-				return 0;
-			}
-
-			try
-			{
-				int maximum = GL.GetInteger(GetPName.MaxSamples);
-				if (maximum > 0)
-				{
-					requested = Math.Min(requested, maximum);
-				}
-			}
-			catch
-			{
-				// Assume the requested count is valid when the query is unavailable
-			}
-
-			return requested;
 		}
 
 		/// <summary>
@@ -91,7 +62,7 @@ namespace LibRender2.Upscaling
 		{
 			int width = renderer.Screen.Width;
 			int height = renderer.Screen.Height;
-			int samples = GetSamples();
+			int samples = MsaaSamples.Current(renderer.currentOptions);
 
 			// A minimized window can report zero; skip the offscreen pass until
 			// it has a real size again instead of allocating an invalid FBO.

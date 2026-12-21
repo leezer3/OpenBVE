@@ -50,7 +50,7 @@ namespace LibRender2.Upscaling
 		///      never through the upscaler.
 		///
 		/// When the selected mode is Off, the class is fully dormant (no GL state
-		/// changes, zero overhead) and the world renders straight to the window as before.
+		/// changes, zero overhead); NativeMsaa handles the world pass instead.
 		/// </summary>
 		public class Upscaler : IDisposable
 		{
@@ -88,8 +88,6 @@ namespace LibRender2.Upscaling
 				private bool configuredEasuNeeded;
 				private int configuredSamples;
 
-				/// <summary>Whether the upscaler was initialized successfully for the current context</summary>
-				public bool Available { get; private set; }
 				/// <summary>Whether shader compilation or framebuffer creation failed at runtime; the upscaler disables itself</summary>
 				public bool Failed { get; private set; }
 
@@ -97,7 +95,7 @@ namespace LibRender2.Upscaling
 				public UpscalerMode Mode => renderer.currentOptions.UpscalerMode;
 
 				/// <summary>Whether the upscaler will process the world this frame</summary>
-				public bool Active => Mode != UpscalerMode.Off && Available && !Failed;
+				public bool Active => Mode != UpscalerMode.Off && !Failed;
 
 				/// <summary>Width of the low-resolution scene render target</summary>
 				public int SceneWidth => configuredSceneW;
@@ -108,41 +106,9 @@ namespace LibRender2.Upscaling
 				/// <summary>Whether rendering is currently taking place inside the low-resolution scene phase</summary>
 				internal bool ScenePhaseActive { get; private set; }
 
-				/// <summary>
-				/// Returns the sample count for the multisampled scene target. The window context
-				/// cannot be recreated from the options dialog / in-game menu, so querying the
-				/// default framebuffer would leave the upscaler stuck at the sample count chosen
-				/// at startup. The scene framebuffer is ours, so it can follow the current option
-				/// live, clamped to what the driver actually supports.
-				/// </summary>
-				private int GetMsaaSamples()
-				{
-						int requested = MsaaLevels.Snap(renderer.currentOptions.AntiAliasingLevel);
-						if (requested <= 1)
-						{
-								return 0;
-						}
-
-						try
-						{
-								int maximum = GL.GetInteger(GetPName.MaxSamples);
-								if (maximum > 0)
-								{
-										requested = Math.Min(requested, maximum);
-								}
-						}
-						catch
-						{
-								// Assume the requested count is valid when the query is unavailable
-						}
-
-						return requested;
-				}
-
 				public Upscaler(BaseRenderer renderer)
 				{
 						this.renderer = renderer;
-						Available = true;
 				}
 
 				/// <summary>
@@ -187,7 +153,7 @@ namespace LibRender2.Upscaling
 						ComputeSceneSize(windowW, windowH, out int sceneW, out int sceneH);
 
 						UpscalerMode mode = Mode;
-						int samples = GetMsaaSamples();
+						int samples = MsaaSamples.Current(renderer.currentOptions);
 						bool easuNeeded = mode == UpscalerMode.Fsr1 && (sceneW < windowW || sceneH < windowH);
 
 						bool reconfigure = !configured ||
