@@ -94,8 +94,8 @@ namespace OpenBveApi.Graphics
 		/// </summary>
 		public static class UpscalerPresets
 		{
-				/// <summary>FSR 1.0 preset list, ordered from highest quality to highest performance</summary>
-				private static readonly UpscalerQuality[] Fsr1Presets =
+				/// <summary>Quality presets shared by both upscalers, ordered from highest quality to highest performance</summary>
+				private static readonly UpscalerQuality[] Presets =
 				{
 						UpscalerQuality.NativeAA,
 						UpscalerQuality.UltraQuality,
@@ -105,31 +105,10 @@ namespace OpenBveApi.Graphics
 						UpscalerQuality.UltraPerformance
 				};
 
-				/// <summary>Qualcomm SGSR v1 preset list, ordered from highest quality to highest performance</summary>
-				private static readonly UpscalerQuality[] Sgsr1Presets =
-				{
-						UpscalerQuality.NativeAA,
-						UpscalerQuality.UltraQuality,
-						UpscalerQuality.Quality,
-						UpscalerQuality.Balanced,
-						UpscalerQuality.Performance,
-						UpscalerQuality.UltraPerformance
-				};
-
-				/// <summary>
-				/// Returns the vendor-recommended quality presets for the given upscaler mode.
-				/// The Off mode returns the generic FSR-style list so that menu entries always
-				/// have a non-empty selection (the value is unused while upscaling is off).
-				/// </summary>
+				/// <summary>Returns the quality presets used by the upscaler menus and dialogs</summary>
 				public static UpscalerQuality[] GetQualities(UpscalerMode mode)
 				{
-						switch (mode)
-						{
-								case UpscalerMode.Sgsr1:
-										return Sgsr1Presets;
-								default:
-										return Fsr1Presets;
-						}
+						return Presets;
 				}
 
 				/// <summary>Returns the preset labels (including percentages) for the given upscaler mode</summary>
@@ -174,21 +153,6 @@ namespace OpenBveApi.Graphics
 						}
 				}
 
-				/// <summary>The untranslated English name of a preset, without the percentage</summary>
-				public static string GetDefaultName(UpscalerQuality quality)
-				{
-						switch (quality)
-						{
-								case UpscalerQuality.NativeAA: return "Native AA";
-								case UpscalerQuality.UltraQuality: return "Ultra Quality";
-								case UpscalerQuality.Quality: return "Quality";
-								case UpscalerQuality.Balanced: return "Balanced";
-								case UpscalerQuality.Performance: return "Performance";
-								case UpscalerQuality.UltraPerformance: return "Ultra Performance";
-								default: return "Quality";
-						}
-				}
-
 				/// <summary>
 				/// Snaps a quality preset to the nearest preset allowed by the given mode.
 				/// Used when switching upscalers.
@@ -196,10 +160,6 @@ namespace OpenBveApi.Graphics
 				public static UpscalerQuality SnapToMode(UpscalerMode mode, UpscalerQuality quality)
 				{
 						UpscalerQuality[] allowed = GetQualities(mode);
-						if (allowed.Length == 0)
-						{
-								return UpscalerQuality.Quality;
-						}
 						double scale = GetRenderScale(quality);
 						UpscalerQuality best = allowed[0];
 						double bestDistance = double.MaxValue;
