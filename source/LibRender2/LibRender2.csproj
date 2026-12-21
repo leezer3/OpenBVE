@@ -112,6 +112,7 @@
     <Compile Include="Shaders\AbstractShader.cs" />
     <Compile Include="Shaders\LineShader.cs" />
     <Compile Include="Shaders\Shader.cs" />
+    <Compile Include="Upscaling\NativeMsaa.cs" />
     <Compile Include="Upscaling\Upscaler.cs" />
     <Compile Include="Shaders\ShadowDepthShader.cs" />
     <Compile Include="Smoke\Particle.cs" />

@@ -360,8 +360,10 @@ namespace LibRender2
 		public GameWindow GameWindow;
 		/// <summary>The graphics mode in use</summary>
 		public GraphicsMode GraphicsMode;
-		/// <summary>The spatial upscaler (FSR 1.0 / NIS), dormant when set to Off</summary>
+		/// <summary>The spatial upscaler (FSR 1.0 / SGSR v1), dormant when set to Off</summary>
 		public Upscaler Upscaler;
+		/// <summary>Offscreen MSAA target used when no spatial upscaler is active</summary>
+		public NativeMsaa NativeMsaa;
 		public bool LoadLogo()
 		{
 			return currentHost.LoadTexture(ref _programLogo, OpenGlTextureWrapMode.ClampClamp);
@@ -455,6 +457,7 @@ namespace LibRender2
 			Keys = new Keys(this);
 			MotionBlur = new MotionBlur(this);
 			Upscaler = new Upscaler(this);
+			NativeMsaa = new NativeMsaa(this);
 
 			StaticObjectStates = new List<ObjectState>();
 			DynamicObjectStates = new List<ObjectState>();
@@ -561,6 +564,7 @@ namespace LibRender2
 				identityMatrixBuffer = 0;
 			}
 			Upscaler?.Dispose();
+			NativeMsaa?.Dispose();
 			// terminate spinning thread
 			VisibilityThreadShouldRun = false;
 		}
@@ -1166,15 +1170,19 @@ namespace LibRender2
 		}
 
 		/// <summary>
-		/// Re-binds the upscaler's low-resolution scene framebuffer when a
-		/// subsystem (e.g. the shadow pass) has reset the framebuffer binding.
-		/// No-op when the upscaler is inactive.
+		/// Re-binds the active scene framebuffer when a subsystem (e.g. the shadow
+		/// pass) has reset the framebuffer binding. Uses the upscaler's low-resolution
+		/// target when active, otherwise the offscreen native MSAA target.
 		/// </summary>
 		public void RebindSceneTarget()
 		{
-			if (Upscaler != null)
+			if (Upscaler != null && Upscaler.ScenePhaseActive)
 			{
 				Upscaler.RebindTarget();
+			}
+			else
+			{
+				NativeMsaa?.RebindTarget();
 			}
 		}
 

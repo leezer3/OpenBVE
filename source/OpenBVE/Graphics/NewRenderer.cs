@@ -90,12 +90,16 @@ namespace OpenBve.Graphics
 			// initialize
 			ResetOpenGlState();
 
-			// With the upscaler active, the world is rendered into the
-			// low-resolution scene framebuffer; the HUD is drawn at native
-			// resolution after the upscale pass in EndScene()
+			// The world is rendered into the upscaler's low-resolution target, or
+			// into the offscreen MSAA target when the upscaler is off. The HUD is
+			// drawn at native resolution after EndScene().
 			if (Upscaler.Active)
 			{
 				Upscaler.BeginScene();
+			}
+			else
+			{
+				NativeMsaa.BeginScene();
 			}
 
 			if (OptionWireFrame)
@@ -399,11 +403,15 @@ namespace OpenBve.Graphics
 			OptionLighting = false;
 			Touch.RenderScene();
 
-			// Upscale the low-resolution scene to the window and restore the
+			// Resolve the active scene target to the window and restore the
 			// native viewport. HUD, overlays and menus render at native res.
 			if (Upscaler.Active)
 			{
 				Upscaler.EndScene();
+			}
+			else
+			{
+				NativeMsaa.EndScene();
 			}
 
 			// render overlays
