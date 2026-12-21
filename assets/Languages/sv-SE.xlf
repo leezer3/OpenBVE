@@ -1996,6 +1996,12 @@
 						<ns0:source>Next station is [name] in [distance]</ns0:source>
 						<ns0:target state="translated">Nästa station är [name] i [distance]</ns0:target>
 					</ns0:trans-unit>
+					<trans-unit id="route_nextstation_stop">
+						<source>This train stops here.</source>
+					</trans-unit>
+					<trans-unit id="route_nextstation_pass">
+						<source>This train does not stop here.</source>
+					</trans-unit>
 					<ns0:trans-unit id="route_nextlimit">
 						<ns0:source>The current speed limit is [limit] [limitunit]. The next speed limit is [nextlimit] [limitunit] in [limitdistance] m</ns0:source>
 						<ns0:target state="translated">Den aktuella hastighetsbegränsningen är [limit] [limitunit]. Nästa hastighetsbegränsning är [nextlimit] [limitunit] inom [limitdistance] m</ns0:target>

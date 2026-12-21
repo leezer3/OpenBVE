@@ -1,3 +1,4 @@
+using System;
 using LibRender2.Cameras;
 using LibRender2.Menu;
 using LibRender2.Overlays;
@@ -1043,10 +1044,9 @@ namespace OpenBve
 						RouteStation nextStation = TrainManagerBase.CurrentRoute.NextStation(TrainManagerBase.PlayerTrain.FrontCarTrackPosition);
 						if (nextStation != null)
 						{
-							//If we find an appropriate signal, and the distance to it is less than 500m, announce if screen reader is present
-							//Aspect announce to be triggered via a separate keybind
 							double tPos = nextStation.DefaultTrackPosition - TrainManagerBase.PlayerTrain.FrontCarTrackPosition;
 							string stt = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"message","route_nextstation"}).Replace("[distance]", $"{tPos:0.0}m").Replace("[name]", nextStation.Name);
+							stt += " - " + Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "message", nextStation.StopsHere(TrainManager.PlayerTrain) ? "route_nextstation_stop" : "route_nextstation_pass" });
 							Program.CurrentHost.AddMessage(stt, MessageDependency.AccessibilityHelper, GameMode.Normal, MessageColor.White, 10.0, null);
 							nextStation.AccessibilityAnnounced = true;
 						}

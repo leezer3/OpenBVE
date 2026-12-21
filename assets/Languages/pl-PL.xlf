@@ -1950,6 +1950,12 @@
 						<source>Next station is [name] in [distance]</source>
 						<target>Następna stacja [name] za [distance]</target>
 					</trans-unit>
+					<trans-unit id="route_nextstation_stop">
+						<source>This train stops here.</source>
+					</trans-unit>
+					<trans-unit id="route_nextstation_pass">
+						<source>This train does not stop here.</source>
+					</trans-unit>
 					<trans-unit id="station_arrival">
 						<source>You have arrived at [name].</source>
 						<target>Przyjechałeś na stację [name].</target>

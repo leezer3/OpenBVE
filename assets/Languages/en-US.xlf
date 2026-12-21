@@ -1625,6 +1625,12 @@
 					<trans-unit id="route_nextstation">
 						<source>Next station is [name] in [distance]</source>
 					</trans-unit>
+					<trans-unit id="route_nextstation_stop">
+						<source>This train stops here.</source>
+					</trans-unit>
+					<trans-unit id="route_nextstation_pass">
+						<source>This train does not stop here.</source>
+					</trans-unit>
 					<trans-unit id="route_nextlimit">
 						<source>The current speed limit is [limit] [limitunit]. The next speed limit is [nextlimit] [limitunit] in [limitdistance] m</source>
 					</trans-unit>

@@ -2065,6 +2065,12 @@
 						<source>Next station is [name] in [distance]</source>
 						<target state="translated">A próxima estação é [name] a [distance]</target>
 					</trans-unit>
+					<trans-unit id="route_nextstation_stop">
+						<source>This train stops here.</source>
+					</trans-unit>
+					<trans-unit id="route_nextstation_pass">
+						<source>This train does not stop here.</source>
+					</trans-unit>
 					<trans-unit id="train_currentspeed">
 						<source>The train's current speed is [speed]</source>
 						<target state="translated">A velocidade actual do comboio é [speed]</target>
