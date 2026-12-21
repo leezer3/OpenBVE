@@ -79,17 +79,9 @@ namespace ObjectViewer.Graphics
 			// initialize
 			ResetOpenGlState();
 
-			// The world is rendered into the upscaler's low-resolution target, or
-			// into the offscreen MSAA target when the upscaler is off. The HUD is
-			// drawn at native resolution after EndScene().
-			if (Upscaler.Active)
-			{
-				Upscaler.BeginScene();
-			}
-			else
-			{
-				NativeMsaa.BeginScene();
-			}
+			// The world is rendered into the active scene target; the HUD is drawn
+			// at native resolution after EndScenePass().
+			BeginScenePass();
 
 			GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 			UpdateViewport(ViewportChangeMode.ChangeToScenery);
@@ -187,14 +179,7 @@ namespace ObjectViewer.Graphics
             // render overlays
 			// Resolve the active scene target to the window and restore the
 			// native viewport before drawing the HUD.
-			if (Upscaler.Active)
-			{
-				Upscaler.EndScene();
-			}
-			else
-			{
-				NativeMsaa.EndScene();
-			}
+			EndScenePass();
 
             ResetOpenGlState();
 			OptionLighting = false;

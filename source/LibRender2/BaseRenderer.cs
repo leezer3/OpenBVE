@@ -1186,6 +1186,32 @@ namespace LibRender2
 			}
 		}
 
+		/// <summary>Binds the active scene target for the world pass</summary>
+		public void BeginScenePass()
+		{
+			if (Upscaler.Active)
+			{
+				Upscaler.BeginScene();
+			}
+			else
+			{
+				NativeMsaa.BeginScene();
+			}
+		}
+
+		/// <summary>Resolves the active scene target before HUD rendering</summary>
+		public void EndScenePass()
+		{
+			if (Upscaler.Active)
+			{
+				Upscaler.EndScene();
+			}
+			else
+			{
+				NativeMsaa.EndScene();
+			}
+		}
+
 		/// <summary>Whether the blend stage is currently enabled</summary>
 		public bool IsBlendEnabled()
 		{
