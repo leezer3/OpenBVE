@@ -176,6 +176,14 @@ namespace LibRender2.Upscaling
 						int windowW = renderer.Screen.Width;
 						int windowH = renderer.Screen.Height;
 
+						// A minimized window can report zero; skip the offscreen pass
+						// until it has a real size again instead of allocating invalid targets.
+						if (windowW <= 0 || windowH <= 0)
+						{
+								ScenePhaseActive = false;
+								return;
+						}
+
 						ComputeSceneSize(windowW, windowH, out int sceneW, out int sceneH);
 
 						UpscalerMode mode = Mode;

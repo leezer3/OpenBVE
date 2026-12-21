@@ -93,15 +93,17 @@ namespace LibRender2.Upscaling
 			int height = renderer.Screen.Height;
 			int samples = GetSamples();
 
-			if (samples <= 1)
+			// A minimized window can report zero; skip the offscreen pass until
+			// it has a real size again instead of allocating an invalid FBO.
+			if (width <= 0 || height <= 0 || samples <= 1)
 			{
 				ScenePhaseActive = false;
 				return;
 			}
 
-			// Do not spam the log if this sample count failed before; a different
+			// Do not spam the log if this configuration failed before; a different
 			// option or window size is allowed to retry.
-			if (failed && configuredSamples == samples)
+			if (failed && configuredSamples == samples && configuredWidth == width && configuredHeight == height)
 			{
 				ScenePhaseActive = false;
 				return;
