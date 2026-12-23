@@ -1,4 +1,3 @@
-using System;
 using OpenBveApi;
 using OpenBveApi.Interface;
 using OpenBveApi.Motor;
@@ -6,6 +5,7 @@ using OpenBveApi.Routes;
 using OpenBveApi.Runtime;
 using OpenBveApi.Trains;
 using RouteManager2.Events;
+using System;
 using TrainManager.Car;
 using TrainManager.Handles;
 using TrainManager.Motor;
@@ -39,7 +39,11 @@ namespace OpenBve
 			private readonly TrainBase Train;
 			/// <summary>The index to the first motor car, if the driver car is not a motor car</summary>
 			private readonly int MotorCar;
-			
+			/// <summary>The step used when changing the power notch</summary>
+			private readonly int PowerNotchStep;
+
+			private double LastCutoffChange;
+
 			/// <summary>Creates the AI</summary>
 			/// <param name="train">The train which the AI is controlling</param>
 			/// <param name="limit">The maximum route speed limit for this train</param>
@@ -73,6 +77,8 @@ namespace OpenBve
 						}
 					}
 				}
+				// regulator has what is effectively 100 notches, so use a bigger jump
+				PowerNotchStep = Train.Handles.Power is Regulator ? 5 : 1;
 			}
 
 			/// <summary>Sets the response time for actions triggered by a runtime plugin</summary>
@@ -115,6 +121,8 @@ namespace OpenBve
 					}
 					return;
 				}
+
+				Cutoff cutoff = Train.Handles.Reverser as Cutoff;
 				// personality
 				if (Train.Station >= 0 && Train.StationState == TrainStopState.Boarding)
 				{
@@ -262,7 +270,7 @@ namespace OpenBve
 					// passing red signal
 					Train.Handles.EmergencyBrake.Apply();
 					Train.Handles.Brake.ApplyState(1, true);
-					Train.Handles.Power.ApplyState(-1, true);
+					Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 					CurrentInterval = 0.5;
 				}
 				else if (doorsOpen || Train.StationState == TrainStopState.Boarding)
@@ -277,7 +285,7 @@ namespace OpenBve
 							Train.Handles.Reverser.ApplyState(ReverserPosition.Neutral);
 						}
 						Train.Handles.Brake.ApplyState(1, true);
-						Train.Handles.Power.ApplyState(-1, true);
+						Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 						if (!Train.Handles.EmergencyBrake.Driver)
 						{
 							Train.Handles.EmergencyBrake.Apply();
@@ -297,7 +305,7 @@ namespace OpenBve
 						CurrentInterval = 1.0;
 						if (Train.Handles.Power.Actual > 1)
 						{
-							Train.Handles.Power.ApplyState(-1, true);
+							Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 						}
 						
 						if (Train.Handles.Brake is AirBrakeHandle)
@@ -386,7 +394,7 @@ namespace OpenBve
 						Train.Handles.Reverser.ApplyState(ReverserPosition.Neutral);
 					}
 					Train.Handles.Brake.ApplyState(1, true);
-					Train.Handles.Power.ApplyState(-1, true);
+					Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 					Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 					Train.Handles.EmergencyBrake.Apply();
 					CurrentInterval = 10.0;
@@ -394,7 +402,44 @@ namespace OpenBve
 				else
 				{
 					// drive
-					Train.Handles.Reverser.ApplyState(ReverserPosition.Forwards);
+					if (cutoff != null)
+					{
+						if (Train.CurrentSpeed == 0)
+						{
+							// bring to full cutoff for starting
+							if (cutoff.Driver < cutoff.ForwardMax)
+							{
+								cutoff.ApplyState(5, true);
+							}
+						}
+						else
+						{
+							if (Train.CurrentSpeed > 10 && Program.CurrentHost.InGameTime - LastCutoffChange > 10)
+							{
+								// assume max cutoff at ~100km/h for a simplistic AI
+								double idealCutoffSetting = Train.CurrentSpeed / 100.0;
+								double cutoffRange = cutoff.ForwardMax - cutoff.IneffectiveRange;
+								double targetCutoff = cutoff.ForwardMax - cutoffRange * idealCutoffSetting;
+
+								if (cutoff.Driver < targetCutoff)
+								{
+									cutoff.ApplyState(5, true);
+								}
+								else
+								{
+									cutoff.ApplyState(-5, true);
+								}
+								// store the last cutoff change time to stop the AI constantly changing it
+								LastCutoffChange = Program.CurrentHost.InGameTime;
+							}
+						}
+
+					}
+					else
+					{
+						Train.Handles.Reverser.ApplyState(ReverserPosition.Forwards);
+					}
+						
 
 					/*
 					 * BVETS motor cars detect wheelslip, others do not at present
@@ -407,7 +452,7 @@ namespace OpenBve
 						{
 							PowerNotchAtWhichWheelSlipIsObserved = Train.Handles.Power.Driver;
 							Train.Handles.Brake.ApplyState(-1, true);
-							Train.Handles.Power.ApplyState(-1, true);
+							Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 							Train.Handles.Brake.ApplyState(AirBrakeHandleState.Release);
 							CurrentInterval = 2.5;
 							return;
@@ -575,7 +620,7 @@ namespace OpenBve
 							}
 							else
 							{
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 							}
 							CurrentInterval *= 0.4;
 							if (CurrentInterval < 0.3) CurrentInterval = 0.3;
@@ -584,7 +629,7 @@ namespace OpenBve
 						{
 							// brake stop
 							Train.Handles.Brake.ApplyState(-1, true);
-							Train.Handles.Power.ApplyState(-1, true);
+							Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 							Train.Handles.Brake.ApplyState(AirBrakeHandleState.Release);
 							CurrentInterval *= 0.4;
 							if (CurrentInterval < 0.3) CurrentInterval = 0.3;
@@ -592,7 +637,7 @@ namespace OpenBve
 						else
 						{
 							// keep brake
-							Train.Handles.Power.ApplyState(-1, true);
+							Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 							Train.Handles.Brake.ApplyState(AirBrakeHandleState.Lap);
 							CurrentInterval *= 1.2;
 							if (CurrentInterval > 1.0) CurrentInterval = 1.0;
@@ -626,7 +671,7 @@ namespace OpenBve
 							}
 						}
 
-						Train.Handles.Power.ApplyState(-1, true);
+						Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 						
 						if (Train.Handles.Power.Driver == 0 && Train.Handles.Brake.Driver == 0)
 						{
@@ -663,7 +708,19 @@ namespace OpenBve
 							{
 								if (Train.Handles.Power.Driver < PowerNotchAtWhichWheelSlipIsObserved - 1)
 								{
-									Train.Handles.Power.ApplyState(1, true);
+									if (cutoff == null)
+									{
+										Train.Handles.Power.ApplyState(PowerNotchStep, true);
+									}
+									else
+									{
+										// when starting train with a cutoff, power should only be applied when cutoff is at max
+										if ((Train.CurrentSpeed == 0 && cutoff.Driver == cutoff.MaximumDriverNotch) || Train.CurrentSpeed > 0.05)
+										{
+											Train.Handles.Power.ApplyState(PowerNotchStep, true);
+										}
+									}
+									
 								}
 							}
 							else
@@ -692,7 +749,7 @@ namespace OpenBve
 								Train.Handles.Brake.ApplyState(-1, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Release);
 							}
-							Train.Handles.Power.ApplyState(-1, true);
+							Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 							
 							CurrentInterval *= 0.3;
 							if (CurrentInterval < 0.2) CurrentInterval = 0.2;
@@ -706,7 +763,18 @@ namespace OpenBve
 								{
 									if (Train.Handles.Power.Driver == Train.Handles.Power.Actual)
 									{
-										Train.Handles.Power.ApplyState(1, true);
+										if (cutoff == null)
+										{
+											Train.Handles.Power.ApplyState(PowerNotchStep, true);
+										}
+										else
+										{
+											// when starting train with a cutoff, power should only be applied when cutoff is at max
+											if ((Train.CurrentSpeed == 0 && cutoff.Driver == cutoff.MaximumDriverNotch) || Train.CurrentSpeed > 0.05)
+											{
+												Train.Handles.Power.ApplyState(PowerNotchStep, true);
+											}
+										}
 									}
 								}
 							}
@@ -1029,7 +1097,7 @@ namespace OpenBve
 							else if (dist >= 5.0)
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								CurrentInterval = 0.1;
 								return;
@@ -1037,7 +1105,7 @@ namespace OpenBve
 							else
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								Train.Handles.EmergencyBrake.Apply();
 								CurrentInterval = 10.0;
@@ -1068,7 +1136,7 @@ namespace OpenBve
 							else if (dist > 0.5 * minDistance)
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								CurrentInterval = 0.1;
 								return;
@@ -1076,7 +1144,7 @@ namespace OpenBve
 							else
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								Train.Handles.EmergencyBrake.Apply();
 								CurrentInterval = 1.0;
@@ -1345,7 +1413,7 @@ namespace OpenBve
 							else if (dist >= 5.0)
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								CurrentInterval = 0.1;
 								return;
@@ -1353,7 +1421,7 @@ namespace OpenBve
 							else
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								Train.Handles.EmergencyBrake.Apply();
 								CurrentInterval = 10.0;
@@ -1384,7 +1452,7 @@ namespace OpenBve
 							else if (dist > 0.5 * minDistance)
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								CurrentInterval = 0.1;
 								return;
@@ -1392,7 +1460,7 @@ namespace OpenBve
 							else
 							{
 								Train.Handles.Brake.ApplyState(1, true);
-								Train.Handles.Power.ApplyState(-1, true);
+								Train.Handles.Power.ApplyState(-PowerNotchStep, true);
 								Train.Handles.Brake.ApplyState(AirBrakeHandleState.Service);
 								Train.Handles.EmergencyBrake.Apply();
 								CurrentInterval = 1.0;
