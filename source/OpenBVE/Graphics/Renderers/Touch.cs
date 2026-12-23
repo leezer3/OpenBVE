@@ -31,10 +31,15 @@ namespace OpenBve.Graphics.Renderers
 
         internal void UpdateViewport()
         {
+            // Called during viewport changes, possibly while an offscreen scene target
+            // (upscaler / native MSAA) is bound. fbo.UnBind() binds the default
+            // framebuffer, so restore the active scene target afterwards or the cab
+            // layer is drawn outside it and overwritten when the target is resolved.
             fbo.Bind();
             fbo.SetTextureBuffer(FrameBufferObject.TargetBuffer.Color, PixelInternalFormat.R32f, PixelFormat.Red, PixelType.Float, renderer.Screen.Width, renderer.Screen.Height);
             fbo.DrawBuffers(new[] { DrawBuffersEnum.ColorAttachment0 });
             fbo.UnBind();
+            renderer.RebindSceneTarget();
         }
 
         private void ShowObject(ObjectState state)
@@ -110,6 +115,7 @@ namespace OpenBve.Graphics.Renderers
             //Must deactivate and unbind here
             renderer.pickingShader.Deactivate();
             fbo.UnBind();
+            renderer.RebindSceneTarget();
 
             // for debug
             if (renderer.DebugTouchMode)
