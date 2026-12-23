@@ -41,8 +41,8 @@ namespace OpenBve
 			private readonly int MotorCar;
 			/// <summary>The step used when changing the power notch</summary>
 			private readonly int PowerNotchStep;
-
-			private double LastCutoffChange;
+			/// <summary>The time the AI last changed the cutoff setting</summary>
+			private double LastCutoffChangeTime;
 
 			/// <summary>Creates the AI</summary>
 			/// <param name="train">The train which the AI is controlling</param>
@@ -414,7 +414,7 @@ namespace OpenBve
 						}
 						else
 						{
-							if (Train.CurrentSpeed > 10 && Program.CurrentHost.InGameTime - LastCutoffChange > 10)
+							if (Train.CurrentSpeed > 10 && Program.CurrentHost.InGameTime - LastCutoffChangeTime > 10)
 							{
 								// assume max cutoff at ~100km/h for a simplistic AI
 								double idealCutoffSetting = Train.CurrentSpeed / 100.0;
@@ -430,7 +430,7 @@ namespace OpenBve
 									cutoff.ApplyState(-5, true);
 								}
 								// store the last cutoff change time to stop the AI constantly changing it
-								LastCutoffChange = Program.CurrentHost.InGameTime;
+								LastCutoffChangeTime = Program.CurrentHost.InGameTime;
 							}
 						}
 

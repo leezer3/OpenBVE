@@ -32,6 +32,8 @@ namespace TrainManager.SteamEngine
 		public readonly double Length;
 		/// <summary>The maximum steam generation rate of the boiler in kg / sec</summary>
 		public readonly double MaxOutput;
+		/// <summary>The current steam generation rate of the boiler in kg / sec</summary>
+		public double CurrentOutput;
 		/// <summary>The current boiler water level in Liters</summary>
 		public double WaterLevel;
 		/// <summary>The current volume of steam in the boiler in kg</summary>
@@ -74,7 +76,8 @@ namespace TrainManager.SteamEngine
 			// optimal boiler water level for steam production is approx 60%
 			// use the Max as otherwise water level exactly at ideal produces division by zero
 			double waterLevelMultiplier = 1.0 - Math.Max(1.0, Math.Abs(WaterLevel - IdealWaterLevel)) / IdealWaterLevel;
-			double steamConverted = MaxOutput * firebox.HeatOutput * timeElapsed * waterLevelMultiplier;
+			CurrentOutput = MaxOutput * firebox.HeatOutput * waterLevelMultiplier;
+			double steamConverted = CurrentOutput * timeElapsed;
 			// NOTE: MSTS steam simulation bug- boiler volume fixed at 150 cubic feet (See 'Manual 2.0e.doc')
 			// for the minute, we'll run with that as this is the most likely to produce 'expected' results
 			CurrentSteamMass += steamConverted;
