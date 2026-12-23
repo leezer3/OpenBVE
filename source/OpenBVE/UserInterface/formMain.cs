@@ -651,7 +651,6 @@ namespace OpenBve {
 			}
 			panelOptionsPage2.Visible = false;
 			panelOptionsPage3.Visible = false; // Deliberately hide, as changing font can glitch this into visibility
-			panelOptionsPage4.Visible = false;
 			comboBoxFont.DrawItem += comboBoxFont_DrawItem;
 		}
 
@@ -2254,8 +2253,7 @@ namespace OpenBve {
 				optionsPages = new[] {
 					new Control[] { panelOptionsLeft, panelOptionsRight },
 					new Control[] { panelOptionsPage2 },
-					new Control[] { panelOptionsPage3 },
-					new Control[] { panelOptionsPage4 }
+					new Control[] { panelOptionsPage3 }
 				};
 			}
 			currentOptionsPage = pageIndex;

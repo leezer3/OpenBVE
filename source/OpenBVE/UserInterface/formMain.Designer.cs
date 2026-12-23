@@ -209,7 +209,6 @@ namespace OpenBve {
             this.buttonOptionsPrevious = new System.Windows.Forms.Button();
             this.buttonOptionsNext = new System.Windows.Forms.Button();
             this.panelOptionsPage3 = new System.Windows.Forms.Panel();
-            this.panelOptionsPage4 = new System.Windows.Forms.Panel();
             this.groupboxUpscaler = new System.Windows.Forms.GroupBox();
             this.labelUpscaler = new System.Windows.Forms.Label();
             this.comboboxUpscaler = new System.Windows.Forms.ComboBox();
@@ -576,7 +575,6 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowBias)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowNormalBias)).BeginInit();
             this.panelOptionsPage3.SuspendLayout();
-            this.panelOptionsPage4.SuspendLayout();
             this.groupboxUpscaler.SuspendLayout();
             this.groupBoxInputDevice.SuspendLayout();
             this.groupBoxObjectParser.SuspendLayout();
@@ -1653,7 +1651,6 @@ namespace OpenBve {
             this.panelOptions.Controls.Add(this.buttonOptionsPrevious);
             this.panelOptions.Controls.Add(this.buttonOptionsNext);
             this.panelOptions.Controls.Add(this.panelOptionsPage3);
-            this.panelOptions.Controls.Add(this.panelOptionsPage4);
             this.panelOptions.Controls.Add(this.pictureboxLanguage);
             this.panelOptions.Controls.Add(this.comboboxLanguages);
             this.panelOptions.Controls.Add(this.labelOptionsTitleSeparator);
@@ -2051,9 +2048,9 @@ namespace OpenBve {
             this.groupboxInterpolation.Controls.Add(this.labelInterpolation);
             this.groupboxInterpolation.Controls.Add(this.trackbarTransparency);
             this.groupboxInterpolation.ForeColor = System.Drawing.Color.Black;
-            this.groupboxInterpolation.Location = new System.Drawing.Point(0, 158);
+            this.groupboxInterpolation.Location = new System.Drawing.Point(330, 455);
             this.groupboxInterpolation.Name = "groupboxInterpolation";
-            this.groupboxInterpolation.Size = new System.Drawing.Size(321, 160);
+            this.groupboxInterpolation.Size = new System.Drawing.Size(321, 152);
             this.groupboxInterpolation.TabIndex = 7;
             this.groupboxInterpolation.TabStop = false;
             this.groupboxInterpolation.Text = "Interpolation";
@@ -2061,7 +2058,7 @@ namespace OpenBve {
             // comboboxAntiAliasing
             this.comboboxAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxAntiAliasing.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboboxAntiAliasing.Location = new System.Drawing.Point(156, 64);
+            this.comboboxAntiAliasing.Location = new System.Drawing.Point(156, 61);
             this.comboboxAntiAliasing.Name = "comboboxAntiAliasing";
             this.comboboxAntiAliasing.Size = new System.Drawing.Size(152, 21);
             this.comboboxAntiAliasing.TabIndex = 5;
@@ -2071,7 +2068,7 @@ namespace OpenBve {
             this.labelAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelAntiAliasing.AutoEllipsis = true;
-            this.labelAntiAliasing.Location = new System.Drawing.Point(8, 66);
+            this.labelAntiAliasing.Location = new System.Drawing.Point(8, 63);
             this.labelAntiAliasing.Name = "labelAntiAliasing";
             this.labelAntiAliasing.Size = new System.Drawing.Size(148, 18);
             this.labelAntiAliasing.TabIndex = 4;
@@ -2082,7 +2079,7 @@ namespace OpenBve {
             // 
             this.labelTransparencyQuality.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTransparencyQuality.AutoEllipsis = true;
-            this.labelTransparencyQuality.Location = new System.Drawing.Point(230, 136);
+            this.labelTransparencyQuality.Location = new System.Drawing.Point(230, 131);
             this.labelTransparencyQuality.Name = "labelTransparencyQuality";
             this.labelTransparencyQuality.Size = new System.Drawing.Size(76, 16);
             this.labelTransparencyQuality.TabIndex = 9;
@@ -2093,7 +2090,7 @@ namespace OpenBve {
             // 
             this.labelTransparencyPerformance.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTransparencyPerformance.AutoEllipsis = true;
-            this.labelTransparencyPerformance.Location = new System.Drawing.Point(130, 136);
+            this.labelTransparencyPerformance.Location = new System.Drawing.Point(130, 131);
             this.labelTransparencyPerformance.Name = "labelTransparencyPerformance";
             this.labelTransparencyPerformance.Size = new System.Drawing.Size(76, 16);
             this.labelTransparencyPerformance.TabIndex = 8;
@@ -2105,7 +2102,7 @@ namespace OpenBve {
             this.labelTransparency.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTransparency.AutoEllipsis = true;
-            this.labelTransparency.Location = new System.Drawing.Point(8, 100);
+            this.labelTransparency.Location = new System.Drawing.Point(8, 96);
             this.labelTransparency.Name = "labelTransparency";
             this.labelTransparency.Size = new System.Drawing.Size(148, 18);
             this.labelTransparency.TabIndex = 6;
@@ -2116,7 +2113,7 @@ namespace OpenBve {
             // 
             this.updownAnisotropic.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.updownAnisotropic.Enabled = false;
-            this.updownAnisotropic.Location = new System.Drawing.Point(156, 40);
+            this.updownAnisotropic.Location = new System.Drawing.Point(156, 38);
             this.updownAnisotropic.Maximum = new decimal(new int[] {
             16,
             0,
@@ -2132,7 +2129,7 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelAnisotropic.AutoEllipsis = true;
             this.labelAnisotropic.Enabled = false;
-            this.labelAnisotropic.Location = new System.Drawing.Point(8, 42);
+            this.labelAnisotropic.Location = new System.Drawing.Point(8, 40);
             this.labelAnisotropic.Name = "labelAnisotropic";
             this.labelAnisotropic.Size = new System.Drawing.Size(148, 18);
             this.labelAnisotropic.TabIndex = 2;
@@ -2144,7 +2141,7 @@ namespace OpenBve {
             this.comboboxInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxInterpolation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxInterpolation.FormattingEnabled = true;
-            this.comboboxInterpolation.Location = new System.Drawing.Point(156, 16);
+            this.comboboxInterpolation.Location = new System.Drawing.Point(156, 14);
             this.comboboxInterpolation.Name = "comboboxInterpolation";
             this.comboboxInterpolation.Size = new System.Drawing.Size(152, 21);
             this.comboboxInterpolation.TabIndex = 1;
@@ -2155,7 +2152,7 @@ namespace OpenBve {
             this.labelInterpolation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelInterpolation.AutoEllipsis = true;
-            this.labelInterpolation.Location = new System.Drawing.Point(8, 18);
+            this.labelInterpolation.Location = new System.Drawing.Point(8, 16);
             this.labelInterpolation.Name = "labelInterpolation";
             this.labelInterpolation.Size = new System.Drawing.Size(148, 18);
             this.labelInterpolation.TabIndex = 0;
@@ -2165,7 +2162,7 @@ namespace OpenBve {
             // trackbarTransparency
             // 
             this.trackbarTransparency.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.trackbarTransparency.Location = new System.Drawing.Point(156, 88);
+            this.trackbarTransparency.Location = new System.Drawing.Point(156, 84);
             this.trackbarTransparency.Maximum = 2;
             this.trackbarTransparency.Name = "trackbarTransparency";
             this.trackbarTransparency.Size = new System.Drawing.Size(152, 45);
@@ -2410,9 +2407,9 @@ namespace OpenBve {
             this.groupboxSimulation.Controls.Add(this.checkboxCollisions);
             this.groupboxSimulation.Controls.Add(this.checkboxToppling);
             this.groupboxSimulation.ForeColor = System.Drawing.Color.Black;
-            this.groupboxSimulation.Location = new System.Drawing.Point(330, 521);
+            this.groupboxSimulation.Location = new System.Drawing.Point(0, 532);
             this.groupboxSimulation.Name = "groupboxSimulation";
-            this.groupboxSimulation.Size = new System.Drawing.Size(321, 80);
+            this.groupboxSimulation.Size = new System.Drawing.Size(321, 77);
             this.groupboxSimulation.TabIndex = 11;
             this.groupboxSimulation.TabStop = false;
             this.groupboxSimulation.Text = "Detail of simulation";
@@ -2531,6 +2528,7 @@ namespace OpenBve {
             this.panelOptionsPage2.Controls.Add(this.groupBoxAdvancedOptions);
             this.panelOptionsPage2.Controls.Add(this.groupBoxObjectParser);
             this.panelOptionsPage2.Controls.Add(this.groupboxSimulation);
+            this.panelOptionsPage2.Controls.Add(this.groupboxUpscaler);
             this.panelOptionsPage2.Location = new System.Drawing.Point(0, 72);
             this.panelOptionsPage2.Name = "panelOptionsPage2";
             this.panelOptionsPage2.Size = new System.Drawing.Size(683, 620);
@@ -2554,7 +2552,7 @@ namespace OpenBve {
             this.groupboxDistance.ForeColor = System.Drawing.Color.Black;
             this.groupboxDistance.Location = new System.Drawing.Point(0, 0);
             this.groupboxDistance.Name = "groupboxDistance";
-            this.groupboxDistance.Size = new System.Drawing.Size(321, 153);
+            this.groupboxDistance.Size = new System.Drawing.Size(321, 140);
             this.groupboxDistance.TabIndex = 8;
             this.groupboxDistance.TabStop = false;
             this.groupboxDistance.Text = "Distance effects";
@@ -2568,7 +2566,7 @@ namespace OpenBve {
             0,
             0,
             131072});
-            this.updownNearClipBase.Location = new System.Drawing.Point(144, 123);
+            this.updownNearClipBase.Location = new System.Drawing.Point(144, 115);
             this.updownNearClipBase.Maximum = new decimal(new int[] {
             10,
             0,
@@ -2593,7 +2591,7 @@ namespace OpenBve {
             this.labelNearClipBase.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelNearClipBase.AutoEllipsis = true;
-            this.labelNearClipBase.Location = new System.Drawing.Point(5, 125);
+            this.labelNearClipBase.Location = new System.Drawing.Point(5, 117);
             this.labelNearClipBase.Name = "labelNearClipBase";
             this.labelNearClipBase.Size = new System.Drawing.Size(136, 18);
             this.labelNearClipBase.TabIndex = 9;
@@ -2609,7 +2607,7 @@ namespace OpenBve {
             0,
             0,
             196608});
-            this.updownNearClipCab.Location = new System.Drawing.Point(144, 98);
+            this.updownNearClipCab.Location = new System.Drawing.Point(144, 92);
             this.updownNearClipCab.Maximum = new decimal(new int[] {
             1,
             0,
@@ -2634,7 +2632,7 @@ namespace OpenBve {
             this.labelNearClipCab.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelNearClipCab.AutoEllipsis = true;
-            this.labelNearClipCab.Location = new System.Drawing.Point(5, 100);
+            this.labelNearClipCab.Location = new System.Drawing.Point(5, 94);
             this.labelNearClipCab.Name = "labelNearClipCab";
             this.labelNearClipCab.Size = new System.Drawing.Size(136, 18);
             this.labelNearClipCab.TabIndex = 7;
@@ -2650,7 +2648,7 @@ namespace OpenBve {
             0,
             0,
             131072});
-            this.updownNearClipScenery.Location = new System.Drawing.Point(144, 73);
+            this.updownNearClipScenery.Location = new System.Drawing.Point(144, 69);
             this.updownNearClipScenery.Minimum = new decimal(new int[] {
             1,
             0,
@@ -2670,7 +2668,7 @@ namespace OpenBve {
             this.labelNearClipScenery.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelNearClipScenery.AutoEllipsis = true;
-            this.labelNearClipScenery.Location = new System.Drawing.Point(5, 75);
+            this.labelNearClipScenery.Location = new System.Drawing.Point(5, 71);
             this.labelNearClipScenery.Name = "labelNearClipScenery";
             this.labelNearClipScenery.Size = new System.Drawing.Size(136, 18);
             this.labelNearClipScenery.TabIndex = 5;
@@ -2682,7 +2680,7 @@ namespace OpenBve {
             this.comboboxMotionBlur.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxMotionBlur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxMotionBlur.FormattingEnabled = true;
-            this.comboboxMotionBlur.Location = new System.Drawing.Point(149, 48);
+            this.comboboxMotionBlur.Location = new System.Drawing.Point(149, 45);
             this.comboboxMotionBlur.Name = "comboboxMotionBlur";
             this.comboboxMotionBlur.Size = new System.Drawing.Size(152, 21);
             this.comboboxMotionBlur.TabIndex = 4;
@@ -2692,7 +2690,7 @@ namespace OpenBve {
             this.labelMotionBlur.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelMotionBlur.AutoEllipsis = true;
-            this.labelMotionBlur.Location = new System.Drawing.Point(5, 51);
+            this.labelMotionBlur.Location = new System.Drawing.Point(5, 48);
             this.labelMotionBlur.Name = "labelMotionBlur";
             this.labelMotionBlur.Size = new System.Drawing.Size(145, 18);
             this.labelMotionBlur.TabIndex = 3;
@@ -2703,7 +2701,7 @@ namespace OpenBve {
             // 
             this.labelDistanceUnit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.labelDistanceUnit.AutoEllipsis = true;
-            this.labelDistanceUnit.Location = new System.Drawing.Point(277, 24);
+            this.labelDistanceUnit.Location = new System.Drawing.Point(277, 22);
             this.labelDistanceUnit.Name = "labelDistanceUnit";
             this.labelDistanceUnit.Size = new System.Drawing.Size(24, 18);
             this.labelDistanceUnit.TabIndex = 2;
@@ -2712,7 +2710,7 @@ namespace OpenBve {
             // updownDistance
             // 
             this.updownDistance.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.updownDistance.Location = new System.Drawing.Point(149, 24);
+            this.updownDistance.Location = new System.Drawing.Point(149, 22);
             this.updownDistance.Maximum = new decimal(new int[] {
             100000,
             0,
@@ -2737,7 +2735,7 @@ namespace OpenBve {
             this.labelDistance.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelDistance.AutoEllipsis = true;
-            this.labelDistance.Location = new System.Drawing.Point(9, 26);
+            this.labelDistance.Location = new System.Drawing.Point(9, 24);
             this.labelDistance.Name = "labelDistance";
             this.labelDistance.Size = new System.Drawing.Size(141, 18);
             this.labelDistance.TabIndex = 0;
@@ -2769,7 +2767,7 @@ namespace OpenBve {
             this.groupboxShadows.ForeColor = System.Drawing.Color.Black;
             this.groupboxShadows.Location = new System.Drawing.Point(330, 0);
             this.groupboxShadows.Name = "groupboxShadows";
-            this.groupboxShadows.Size = new System.Drawing.Size(321, 280);
+            this.groupboxShadows.Size = new System.Drawing.Size(321, 273);
             this.groupboxShadows.TabIndex = 30;
             this.groupboxShadows.TabStop = false;
             this.groupboxShadows.Text = "Shadows";
@@ -2781,9 +2779,9 @@ namespace OpenBve {
             this.groupboxCamera.Controls.Add(this.labelCameraTransitionSpeed);
             this.groupboxCamera.Controls.Add(this.updownCameraTransitionSpeed);
             this.groupboxCamera.ForeColor = System.Drawing.Color.Black;
-            this.groupboxCamera.Location = new System.Drawing.Point(330, 291);
+            this.groupboxCamera.Location = new System.Drawing.Point(0, 358);
             this.groupboxCamera.Name = "groupboxCamera";
-            this.groupboxCamera.Size = new System.Drawing.Size(321, 100);
+            this.groupboxCamera.Size = new System.Drawing.Size(321, 91);
             this.groupboxCamera.TabIndex = 22;
             this.groupboxCamera.TabStop = false;
             this.groupboxCamera.Text = "Camera options";
@@ -2791,7 +2789,7 @@ namespace OpenBve {
             // checkboxCameraInteriorTransition
             // 
             this.checkboxCameraInteriorTransition.AutoSize = true;
-            this.checkboxCameraInteriorTransition.Location = new System.Drawing.Point(8, 21);
+            this.checkboxCameraInteriorTransition.Location = new System.Drawing.Point(8, 20);
             this.checkboxCameraInteriorTransition.Name = "checkboxCameraInteriorTransition";
             this.checkboxCameraInteriorTransition.Size = new System.Drawing.Size(150, 17);
             this.checkboxCameraInteriorTransition.TabIndex = 0;
@@ -2801,7 +2799,7 @@ namespace OpenBve {
             // checkboxCameraExteriorTransition
             // 
             this.checkboxCameraExteriorTransition.AutoSize = true;
-            this.checkboxCameraExteriorTransition.Location = new System.Drawing.Point(8, 44);
+            this.checkboxCameraExteriorTransition.Location = new System.Drawing.Point(8, 41);
             this.checkboxCameraExteriorTransition.Name = "checkboxCameraExteriorTransition";
             this.checkboxCameraExteriorTransition.Size = new System.Drawing.Size(150, 17);
             this.checkboxCameraExteriorTransition.TabIndex = 1;
@@ -2811,7 +2809,7 @@ namespace OpenBve {
             // labelCameraTransitionSpeed
             // 
             this.labelCameraTransitionSpeed.AutoSize = true;
-            this.labelCameraTransitionSpeed.Location = new System.Drawing.Point(8, 73);
+            this.labelCameraTransitionSpeed.Location = new System.Drawing.Point(8, 68);
             this.labelCameraTransitionSpeed.Name = "labelCameraTransitionSpeed";
             this.labelCameraTransitionSpeed.Size = new System.Drawing.Size(130, 13);
             this.labelCameraTransitionSpeed.TabIndex = 2;
@@ -2825,7 +2823,7 @@ namespace OpenBve {
             0,
             0,
             65536});
-            this.updownCameraTransitionSpeed.Location = new System.Drawing.Point(200, 71);
+            this.updownCameraTransitionSpeed.Location = new System.Drawing.Point(200, 66);
             this.updownCameraTransitionSpeed.Maximum = new decimal(new int[] {
             50,
             0,
@@ -2873,7 +2871,7 @@ namespace OpenBve {
             // checkboxShadowSmooth
             // 
             this.checkboxShadowSmooth.AutoSize = true;
-            this.checkboxShadowSmooth.Location = new System.Drawing.Point(8, 189);
+            this.checkboxShadowSmooth.Location = new System.Drawing.Point(8, 186);
             this.checkboxShadowSmooth.Name = "checkboxShadowSmooth";
             this.checkboxShadowSmooth.Size = new System.Drawing.Size(110, 17);
             this.checkboxShadowSmooth.TabIndex = 13;
@@ -2893,7 +2891,7 @@ namespace OpenBve {
             // checkboxShadowFilterCascades
             // 
             this.checkboxShadowFilterCascades.AutoSize = true;
-            this.checkboxShadowFilterCascades.Location = new System.Drawing.Point(8, 233);
+            this.checkboxShadowFilterCascades.Location = new System.Drawing.Point(8, 231);
             this.checkboxShadowFilterCascades.Name = "checkboxShadowFilterCascades";
             this.checkboxShadowFilterCascades.Size = new System.Drawing.Size(150, 17);
             this.checkboxShadowFilterCascades.TabIndex = 14;
@@ -2903,7 +2901,7 @@ namespace OpenBve {
             // checkboxShadowAutoCascadeResolution
             // 
             this.checkboxShadowAutoCascadeResolution.AutoSize = true;
-            this.checkboxShadowAutoCascadeResolution.Location = new System.Drawing.Point(8, 253);
+            this.checkboxShadowAutoCascadeResolution.Location = new System.Drawing.Point(8, 250);
             this.checkboxShadowAutoCascadeResolution.Name = "checkboxShadowAutoCascadeResolution";
             this.checkboxShadowAutoCascadeResolution.Size = new System.Drawing.Size(168, 17);
             this.checkboxShadowAutoCascadeResolution.TabIndex = 16;
@@ -2937,7 +2935,7 @@ namespace OpenBve {
             // labelShadowCascades
             // 
             this.labelShadowCascades.AutoSize = true;
-            this.labelShadowCascades.Location = new System.Drawing.Point(8, 71);
+            this.labelShadowCascades.Location = new System.Drawing.Point(8, 68);
             this.labelShadowCascades.Name = "labelShadowCascades";
             this.labelShadowCascades.Size = new System.Drawing.Size(99, 13);
             this.labelShadowCascades.TabIndex = 4;
@@ -2951,7 +2949,7 @@ namespace OpenBve {
             "2 Cascades (Fastest)",
             "3 Cascades (Balanced)",
             "4 Cascades (Best Quality)"});
-            this.comboboxShadowCascades.Location = new System.Drawing.Point(120, 68);
+            this.comboboxShadowCascades.Location = new System.Drawing.Point(120, 65);
             this.comboboxShadowCascades.Name = "comboboxShadowCascades";
             this.comboboxShadowCascades.Size = new System.Drawing.Size(168, 21);
             this.comboboxShadowCascades.TabIndex = 5;
@@ -2959,7 +2957,7 @@ namespace OpenBve {
             // labelShadowStrength
             // 
             this.labelShadowStrength.AutoSize = true;
-            this.labelShadowStrength.Location = new System.Drawing.Point(8, 100);
+            this.labelShadowStrength.Location = new System.Drawing.Point(8, 94);
             this.labelShadowStrength.Name = "labelShadowStrength";
             this.labelShadowStrength.Size = new System.Drawing.Size(92, 13);
             this.labelShadowStrength.TabIndex = 6;
@@ -2967,7 +2965,7 @@ namespace OpenBve {
             // 
             // trackbarShadowStrength
             // 
-            this.trackbarShadowStrength.Location = new System.Drawing.Point(120, 97);
+            this.trackbarShadowStrength.Location = new System.Drawing.Point(120, 91);
             this.trackbarShadowStrength.Maximum = 100;
             this.trackbarShadowStrength.Name = "trackbarShadowStrength";
             this.trackbarShadowStrength.Size = new System.Drawing.Size(130, 45);
@@ -2979,7 +2977,7 @@ namespace OpenBve {
             // labelShadowStrengthValue
             // 
             this.labelShadowStrengthValue.AutoSize = true;
-            this.labelShadowStrengthValue.Location = new System.Drawing.Point(255, 100);
+            this.labelShadowStrengthValue.Location = new System.Drawing.Point(255, 94);
             this.labelShadowStrengthValue.Name = "labelShadowStrengthValue";
             this.labelShadowStrengthValue.Size = new System.Drawing.Size(27, 13);
             this.labelShadowStrengthValue.TabIndex = 8;
@@ -2988,7 +2986,7 @@ namespace OpenBve {
             // labelShadowBias
             // 
             this.labelShadowBias.AutoSize = true;
-            this.labelShadowBias.Location = new System.Drawing.Point(8, 144);
+            this.labelShadowBias.Location = new System.Drawing.Point(8, 142);
             this.labelShadowBias.Name = "labelShadowBias";
             this.labelShadowBias.Size = new System.Drawing.Size(72, 13);
             this.labelShadowBias.TabIndex = 8;
@@ -3002,7 +3000,7 @@ namespace OpenBve {
             0,
             0,
             393216});
-            this.updownShadowBias.Location = new System.Drawing.Point(120, 141);
+            this.updownShadowBias.Location = new System.Drawing.Point(120, 139);
             this.updownShadowBias.Maximum = new decimal(new int[] {
             1,
             0,
@@ -3021,7 +3019,7 @@ namespace OpenBve {
             // labelShadowNormalBias
             // 
             this.labelShadowNormalBias.AutoSize = true;
-            this.labelShadowNormalBias.Location = new System.Drawing.Point(8, 168);
+            this.labelShadowNormalBias.Location = new System.Drawing.Point(8, 165);
             this.labelShadowNormalBias.Name = "labelShadowNormalBias";
             this.labelShadowNormalBias.Size = new System.Drawing.Size(66, 13);
             this.labelShadowNormalBias.TabIndex = 10;
@@ -3035,7 +3033,7 @@ namespace OpenBve {
             0,
             0,
             65536});
-            this.updownShadowNormalBias.Location = new System.Drawing.Point(120, 165);
+            this.updownShadowNormalBias.Location = new System.Drawing.Point(120, 162);
             this.updownShadowNormalBias.Maximum = new decimal(new int[] {
             10,
             0,
@@ -3101,14 +3099,6 @@ namespace OpenBve {
             this.panelOptionsPage3.Size = new System.Drawing.Size(683, 583);
             this.panelOptionsPage3.TabIndex = 20;
             // 
-            // panelOptionsPage4
-            // 
-            this.panelOptionsPage4.Controls.Add(this.groupboxUpscaler);
-            this.panelOptionsPage4.Location = new System.Drawing.Point(0, 72);
-            this.panelOptionsPage4.Name = "panelOptionsPage4";
-            this.panelOptionsPage4.Size = new System.Drawing.Size(683, 583);
-            this.panelOptionsPage4.TabIndex = 22;
-            // 
             // groupboxUpscaler
             // 
             this.groupboxUpscaler.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -3121,17 +3111,17 @@ namespace OpenBve {
             this.groupboxUpscaler.Controls.Add(this.trackbarUpscalerSharpness);
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpnessValue);
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerInfo);
-            this.groupboxUpscaler.Location = new System.Drawing.Point(0, 0);
+            this.groupboxUpscaler.Location = new System.Drawing.Point(330, 277);
             this.groupboxUpscaler.Name = "groupboxUpscaler";
-            this.groupboxUpscaler.Size = new System.Drawing.Size(321, 230);
-            this.groupboxUpscaler.TabIndex = 0;
+            this.groupboxUpscaler.Size = new System.Drawing.Size(321, 174);
+            this.groupboxUpscaler.TabIndex = 31;
             this.groupboxUpscaler.TabStop = false;
             this.groupboxUpscaler.Text = "Upscaling";
             // 
             // labelUpscaler
             // 
             this.labelUpscaler.AutoEllipsis = true;
-            this.labelUpscaler.Location = new System.Drawing.Point(9, 26);
+            this.labelUpscaler.Location = new System.Drawing.Point(9, 25);
             this.labelUpscaler.Name = "labelUpscaler";
             this.labelUpscaler.Size = new System.Drawing.Size(135, 18);
             this.labelUpscaler.TabIndex = 0;
@@ -3146,7 +3136,7 @@ namespace OpenBve {
             "Off",
             "AMD FSR 1.0",
             "Qualcomm SGSR v1"});
-            this.comboboxUpscaler.Location = new System.Drawing.Point(150, 23);
+            this.comboboxUpscaler.Location = new System.Drawing.Point(150, 22);
             this.comboboxUpscaler.Name = "comboboxUpscaler";
             this.comboboxUpscaler.Size = new System.Drawing.Size(160, 21);
             this.comboboxUpscaler.TabIndex = 1;
@@ -3155,7 +3145,7 @@ namespace OpenBve {
             // labelUpscalerQuality
             // 
             this.labelUpscalerQuality.AutoEllipsis = true;
-            this.labelUpscalerQuality.Location = new System.Drawing.Point(9, 56);
+            this.labelUpscalerQuality.Location = new System.Drawing.Point(9, 49);
             this.labelUpscalerQuality.Name = "labelUpscalerQuality";
             this.labelUpscalerQuality.Size = new System.Drawing.Size(135, 18);
             this.labelUpscalerQuality.TabIndex = 2;
@@ -3173,7 +3163,7 @@ namespace OpenBve {
             "Balanced (59%)",
             "Performance (50%)",
             "Ultra Performance (33%)"});
-            this.comboboxUpscalerQuality.Location = new System.Drawing.Point(150, 53);
+            this.comboboxUpscalerQuality.Location = new System.Drawing.Point(150, 46);
             this.comboboxUpscalerQuality.Name = "comboboxUpscalerQuality";
             this.comboboxUpscalerQuality.Size = new System.Drawing.Size(160, 21);
             this.comboboxUpscalerQuality.TabIndex = 3;
@@ -3182,7 +3172,7 @@ namespace OpenBve {
             // labelUpscalerSharpness
             // 
             this.labelUpscalerSharpness.AutoEllipsis = true;
-            this.labelUpscalerSharpness.Location = new System.Drawing.Point(9, 90);
+            this.labelUpscalerSharpness.Location = new System.Drawing.Point(9, 79);
             this.labelUpscalerSharpness.Name = "labelUpscalerSharpness";
             this.labelUpscalerSharpness.Size = new System.Drawing.Size(135, 18);
             this.labelUpscalerSharpness.TabIndex = 4;
@@ -3191,7 +3181,7 @@ namespace OpenBve {
             // 
             // trackbarUpscalerSharpness
             // 
-            this.trackbarUpscalerSharpness.Location = new System.Drawing.Point(150, 84);
+            this.trackbarUpscalerSharpness.Location = new System.Drawing.Point(150, 72);
             this.trackbarUpscalerSharpness.Maximum = 100;
             this.trackbarUpscalerSharpness.Name = "trackbarUpscalerSharpness";
             this.trackbarUpscalerSharpness.Size = new System.Drawing.Size(110, 45);
@@ -3202,7 +3192,7 @@ namespace OpenBve {
             // labelUpscalerSharpnessValue
             // 
             this.labelUpscalerSharpnessValue.AutoSize = true;
-            this.labelUpscalerSharpnessValue.Location = new System.Drawing.Point(266, 100);
+            this.labelUpscalerSharpnessValue.Location = new System.Drawing.Point(266, 88);
             this.labelUpscalerSharpnessValue.Name = "labelUpscalerSharpnessValue";
             this.labelUpscalerSharpnessValue.Size = new System.Drawing.Size(27, 13);
             this.labelUpscalerSharpnessValue.TabIndex = 6;
@@ -3210,9 +3200,9 @@ namespace OpenBve {
             // 
             // labelUpscalerInfo
             // 
-            this.labelUpscalerInfo.Location = new System.Drawing.Point(9, 135);
+            this.labelUpscalerInfo.Location = new System.Drawing.Point(9, 120);
             this.labelUpscalerInfo.Name = "labelUpscalerInfo";
-            this.labelUpscalerInfo.Size = new System.Drawing.Size(301, 62);
+            this.labelUpscalerInfo.Size = new System.Drawing.Size(301, 48);
             this.labelUpscalerInfo.TabIndex = 7;
             this.labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.";
                         // 
@@ -3326,9 +3316,9 @@ namespace OpenBve {
             this.groupBoxObjectParser.Controls.Add(this.labelXparser);
             this.groupBoxObjectParser.Controls.Add(this.comboBoxXparser);
             this.groupBoxObjectParser.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxObjectParser.Location = new System.Drawing.Point(330, 401);
+            this.groupBoxObjectParser.Location = new System.Drawing.Point(0, 453);
             this.groupBoxObjectParser.Name = "groupBoxObjectParser";
-            this.groupBoxObjectParser.Size = new System.Drawing.Size(321, 110);
+            this.groupBoxObjectParser.Size = new System.Drawing.Size(321, 75);
             this.groupBoxObjectParser.TabIndex = 23;
             this.groupBoxObjectParser.TabStop = false;
             this.groupBoxObjectParser.Text = "Object Parser";
@@ -3440,9 +3430,9 @@ namespace OpenBve {
             this.groupBoxAdvancedOptions.Controls.Add(this.updownTimeAccelerationFactor);
             this.groupBoxAdvancedOptions.Controls.Add(this.checkBoxLoadInAdvance);
             this.groupBoxAdvancedOptions.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxAdvancedOptions.Location = new System.Drawing.Point(0, 323);
+            this.groupBoxAdvancedOptions.Location = new System.Drawing.Point(0, 144);
             this.groupBoxAdvancedOptions.Name = "groupBoxAdvancedOptions";
-            this.groupBoxAdvancedOptions.Size = new System.Drawing.Size(321, 230);
+            this.groupBoxAdvancedOptions.Size = new System.Drawing.Size(321, 210);
             this.groupBoxAdvancedOptions.TabIndex = 21;
             this.groupBoxAdvancedOptions.TabStop = false;
             this.groupBoxAdvancedOptions.Text = "Advanced Options";
@@ -3450,7 +3440,7 @@ namespace OpenBve {
             // labelInstancedAlpha
             // 
             this.labelInstancedAlpha.AutoSize = true;
-            this.labelInstancedAlpha.Location = new System.Drawing.Point(8, 188);
+            this.labelInstancedAlpha.Location = new System.Drawing.Point(8, 167);
             this.labelInstancedAlpha.Name = "labelInstancedAlpha";
             this.labelInstancedAlpha.Size = new System.Drawing.Size(130, 18);
             this.labelInstancedAlpha.TabIndex = 40;
@@ -3465,7 +3455,7 @@ namespace OpenBve {
             "Off",
             "Order-independent (OIT)",
             "Approximate (all alpha faces)"});
-            this.comboboxInstancedAlpha.Location = new System.Drawing.Point(140, 185);
+            this.comboboxInstancedAlpha.Location = new System.Drawing.Point(140, 164);
             this.comboboxInstancedAlpha.Name = "comboboxInstancedAlpha";
             this.comboboxInstancedAlpha.Size = new System.Drawing.Size(150, 21);
             this.comboboxInstancedAlpha.TabIndex = 41;
@@ -3473,7 +3463,7 @@ namespace OpenBve {
             // checkBoxPanel2Extended
             // 
             this.checkBoxPanel2Extended.AutoSize = true;
-            this.checkBoxPanel2Extended.Location = new System.Drawing.Point(8, 208);
+            this.checkBoxPanel2Extended.Location = new System.Drawing.Point(8, 188);
             this.checkBoxPanel2Extended.Name = "checkBoxPanel2Extended";
             this.checkBoxPanel2Extended.Size = new System.Drawing.Size(159, 17);
             this.checkBoxPanel2Extended.TabIndex = 20;
@@ -6783,7 +6773,6 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowBias)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowNormalBias)).EndInit();
             this.panelOptionsPage3.ResumeLayout(false);
-            this.panelOptionsPage4.ResumeLayout(false);
             this.groupboxUpscaler.ResumeLayout(false);
             this.groupboxUpscaler.PerformLayout();
             this.groupBoxInputDevice.ResumeLayout(false);
@@ -7227,7 +7216,6 @@ namespace OpenBve {
 		private System.Windows.Forms.Button buttonOptionsPrevious;
 		private System.Windows.Forms.Button buttonOptionsNext;
 		private System.Windows.Forms.Panel panelOptionsPage3;
-		private System.Windows.Forms.Panel panelOptionsPage4;
 		private System.Windows.Forms.GroupBox groupboxUpscaler;
 		private System.Windows.Forms.Label labelUpscaler;
 		private System.Windows.Forms.ComboBox comboboxUpscaler;
