@@ -63,7 +63,7 @@ namespace OpenBve.Graphics
 		{
 			Screen.Width = width;
 			Screen.Height = height;
-			GL.Viewport(0, 0, Screen.Width, Screen.Height);
+			UpdateGlViewport();
 
 			Screen.AspectRatio = Screen.Width / (double)Screen.Height;
 			Camera.HorizontalViewingAngle = 2.0 * Math.Atan(Math.Tan(0.5 * Camera.VerticalViewingAngle) * Screen.AspectRatio);
@@ -89,6 +89,10 @@ namespace OpenBve.Graphics
 			ReleaseResources();
 			// initialize
 			ResetOpenGlState();
+
+			// The world is rendered into the active scene target; the cab overlay,
+			// HUD and menus are drawn at native resolution after EndScenePass().
+			BeginScenePass();
 
 			if (OptionWireFrame)
 			{
@@ -121,6 +125,10 @@ namespace OpenBve.Graphics
 			UpdateViewport(ViewportChangeMode.ChangeToScenery);
 
 			PerformCSMShadowPass();
+
+			// The shadow pass resets the framebuffer binding to the default;
+			// restore the low-resolution scene target when the upscaler is active
+			RebindSceneTarget();
 
             if (Lighting.ShouldInitialize)
 			{
@@ -301,6 +309,10 @@ namespace OpenBve.Graphics
 				}
 			}
 
+			// Resolve the active scene target to the window and restore the
+			// native viewport. Cab overlay, touch picking, HUD and menus render at native res.
+			EndScenePass();
+
 			// overlay (cab / interior) layer
 			Fog.Enabled = false;
 			UpdateViewport(ViewportChangeMode.ChangeToCab);
@@ -386,7 +398,7 @@ namespace OpenBve.Graphics
 			// render touch
 			OptionLighting = false;
 			Touch.RenderScene();
-			
+
 			// render overlays
 			ResetOpenGlState();
 			UnsetAlphaFunc();

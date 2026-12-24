@@ -7,6 +7,7 @@ using Formats.OpenBve;
 using ObjectViewer.Graphics;
 using OpenBveApi;
 using OpenBveApi.Colors;
+using OpenBveApi.Graphics;
 using OpenBveApi.Input;
 using Path = OpenBveApi.Path;
 
@@ -127,6 +128,10 @@ namespace ObjectViewer
 				Builder.AppendLine("shadowfilterradius = " + ShadowFilterRadius.ToString(Culture));
 				Builder.AppendLine("lightazimuth = " + LightAzimuth.ToString(Culture));
 				Builder.AppendLine("lightelevation = " + LightElevation.ToString(Culture));
+				Builder.AppendLine("upscalermode = " + (int)UpscalerMode);
+				Builder.AppendLine("upscalerquality = " + (int)UpscalerQuality);
+				Builder.AppendLine("upscalersharpnessfsr = " + UpscalerSharpnessFsr.ToString("0.00", Culture));
+				Builder.AppendLine("upscalersharpnesssgsr = " + UpscalerSharpnessSgsr.ToString("0.00", Culture));
 				Builder.AppendLine();
 				Builder.AppendLine("[Parsers]");
 				Builder.AppendLine("xObject = " + CurrentXParser);
@@ -236,6 +241,7 @@ namespace ObjectViewer
 							block.GetEnumValue(OptionsKey.Interpolation, out Interface.CurrentOptions.Interpolation);
 							block.TryGetValue(OptionsKey.AnisotropicFilteringLevel, ref Interface.CurrentOptions.AnisotropicFilteringLevel);
 							block.TryGetValue(OptionsKey.AntiAliasingLevel, ref Interface.CurrentOptions.AntiAliasingLevel);
+							Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.Snap(Interface.CurrentOptions.AntiAliasingLevel);
 							block.GetEnumValue(OptionsKey.TransparencyMode, out Interface.CurrentOptions.TransparencyMode);
 							block.TryGetEnumValue(OptionsKey.ShadowResolution, ref Interface.CurrentOptions.ShadowResolution);
 							block.TryGetEnumValue(OptionsKey.ShadowDrawDistance, ref Interface.CurrentOptions.ShadowDrawDistance);
@@ -262,6 +268,27 @@ namespace ObjectViewer
 							if (Interface.CurrentOptions.ShadowFilterRadius > 3.0) Interface.CurrentOptions.ShadowFilterRadius = 3.0;
 							block.TryGetValue(OptionsKey.LightAzimuth, ref Interface.CurrentOptions.LightAzimuth);
 							block.TryGetValue(OptionsKey.LightElevation, ref Interface.CurrentOptions.LightElevation);
+							// Upscaler
+							if (block.GetValue(OptionsKey.UpscalerMode, out int upscalerMode))
+							{
+								if (upscalerMode >= 0 && Enum.IsDefined(typeof(UpscalerMode), upscalerMode))
+								{
+									Interface.CurrentOptions.UpscalerMode = (UpscalerMode)upscalerMode;
+								}
+							}
+							if (block.GetValue(OptionsKey.UpscalerQuality, out int upscalerQuality))
+							{
+								if (upscalerQuality >= 0 && Enum.IsDefined(typeof(UpscalerQuality), upscalerQuality))
+								{
+									Interface.CurrentOptions.UpscalerQuality = (UpscalerQuality)upscalerQuality;
+								}
+							}
+							block.TryGetValue(OptionsKey.UpscalerSharpnessFsr, ref Interface.CurrentOptions.UpscalerSharpnessFsr);
+							if (Interface.CurrentOptions.UpscalerSharpnessFsr < 0.0) Interface.CurrentOptions.UpscalerSharpnessFsr = 0.0;
+							if (Interface.CurrentOptions.UpscalerSharpnessFsr > 1.0) Interface.CurrentOptions.UpscalerSharpnessFsr = 1.0;
+							block.TryGetValue(OptionsKey.UpscalerSharpnessSgsr, ref Interface.CurrentOptions.UpscalerSharpnessSgsr);
+							if (Interface.CurrentOptions.UpscalerSharpnessSgsr < 0.0) Interface.CurrentOptions.UpscalerSharpnessSgsr = 0.0;
+							if (Interface.CurrentOptions.UpscalerSharpnessSgsr > 1.0) Interface.CurrentOptions.UpscalerSharpnessSgsr = 1.0;
 							break;
 						case OptionsSection.Parsers:
 							block.GetEnumValue(OptionsKey.XObject, out Interface.CurrentOptions.CurrentXParser);

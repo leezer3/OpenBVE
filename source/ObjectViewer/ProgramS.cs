@@ -188,7 +188,8 @@ namespace ObjectViewer {
 	        Translations.LoadLanguageFiles(folder, Interface.CurrentOptions?.LanguageCode);
 			GameMenu.Instance = new GameMenu();
 			// initialize camera
-			Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8,Interface.CurrentOptions.AntiAliasingLevel);
+			// MSAA is applied by an offscreen target so it can be changed at runtime.
+			Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, 0);
 	        Renderer.GameWindow = ObjectViewer.Create(Renderer.Screen.Width, Renderer.Screen.Height, Renderer.GraphicsMode, "Object Viewer");
 	        Renderer.GameWindow.Visible = true;
 	        Renderer.GameWindow.TargetUpdateFrequency = 0;

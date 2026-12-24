@@ -79,6 +79,10 @@ namespace ObjectViewer.Graphics
 			// initialize
 			ResetOpenGlState();
 
+			// The world is rendered into the active scene target; the HUD is drawn
+			// at native resolution after EndScenePass().
+			BeginScenePass();
+
 			GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 			UpdateViewport(ViewportChangeMode.ChangeToScenery);
 			CurrentViewMatrix = Matrix4D.LookAt(Vector3.Zero, new Vector3(Camera.AbsoluteDirection.X, Camera.AbsoluteDirection.Y, -Camera.AbsoluteDirection.Z), new Vector3(Camera.AbsoluteUp.X, Camera.AbsoluteUp.Y, -Camera.AbsoluteUp.Z));
@@ -104,6 +108,10 @@ namespace ObjectViewer.Graphics
             }
             // opaque face
             PerformCSMShadowPass();
+
+			// The shadow pass resets the framebuffer binding to the default;
+			// restore the low-resolution scene target when the upscaler is active
+			RebindSceneTarget();
 
             //Setup the shader for rendering the scene
             DefaultShader.Activate();
@@ -169,6 +177,10 @@ namespace ObjectViewer.Graphics
 			lastVAO = -1;
 
             // render overlays
+			// Resolve the active scene target to the window and restore the
+			// native viewport before drawing the HUD.
+			EndScenePass();
+
             ResetOpenGlState();
 			OptionLighting = false;
 			UnsetAlphaFunc();

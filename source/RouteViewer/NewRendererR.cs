@@ -83,6 +83,10 @@ namespace RouteViewer
 			// initialize
 			ResetOpenGlState();
 
+			// The world is rendered into the active scene target; the HUD is drawn
+			// at native resolution after EndScenePass().
+			BeginScenePass();
+
 			if (OptionWireFrame)
 			{
 				if (Program.CurrentRoute.CurrentFog.Start < Program.CurrentRoute.CurrentFog.End)
@@ -146,6 +150,10 @@ namespace RouteViewer
 			}
 
 			PerformCSMShadowPass();
+
+			// The shadow pass resets the framebuffer binding to the default;
+			// restore the low-resolution scene target when the upscaler is active
+			RebindSceneTarget();
 			DefaultShader.Activate();
 			BindCSMToDefaultShader();
 
@@ -281,6 +289,10 @@ namespace RouteViewer
 			}
 
             // render overlays
+			// Resolve the active scene target to the window and restore the
+			// native viewport before drawing the HUD.
+			EndScenePass();
+
             DefaultShader.Deactivate();
 
             ResetOpenGlState();

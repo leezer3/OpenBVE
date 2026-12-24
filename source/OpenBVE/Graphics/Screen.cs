@@ -23,7 +23,8 @@ namespace OpenBve
             Program.Renderer.Screen.Height = Interface.CurrentOptions.FullscreenMode ? Interface.CurrentOptions.FullscreenHeight : Interface.CurrentOptions.WindowHeight;
             Program.Renderer.Screen.Fullscreen = Interface.CurrentOptions.FullscreenMode;
 			//Set a new graphics mode, using 8 bits for R,G,B,A & a 8 bit stencil buffer (Currently unused)
-			Program.Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, Interface.CurrentOptions.AntiAliasingLevel);
+			// MSAA is applied by an offscreen target so it can be changed at runtime.
+			Program.Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, 0);
 			if (Interface.CurrentOptions.FullscreenMode)
 			{
 				IList<DisplayResolution> resolutions = DisplayDevice.Default.AvailableResolutions;

@@ -327,6 +327,10 @@ namespace OpenBve
 				Builder.AppendLine("shadowautocascaderesolution = " + (ShadowAutoCascadeResolution ? "true" : "false"));
 				Builder.AppendLine("shadowfilterradius = " + ShadowFilterRadius.ToString(Culture));
 				Builder.AppendLine("fpslimit = " + FPSLimit.ToString(Culture));
+				Builder.AppendLine("upscalermode = " + (int)UpscalerMode);
+				Builder.AppendLine("upscalerquality = " + (int)UpscalerQuality);
+				Builder.AppendLine("upscalersharpnessfsr = " + UpscalerSharpnessFsr.ToString("0.00", Culture));
+				Builder.AppendLine("upscalersharpnesssgsr = " + UpscalerSharpnessSgsr.ToString("0.00", Culture));
 				Builder.AppendLine();
 				Builder.AppendLine("[objectOptimization]");
 				Builder.AppendLine("basicThreshold = " + ObjectOptimizationBasicThreshold.ToString(Culture));
@@ -513,6 +517,7 @@ namespace OpenBve
 							block.TryGetValue(OptionsKey.AnisotropicFilteringMaximum, ref CurrentOptions.AnisotropicFilteringMaximum);
 							block.TryGetValue(OptionsKey.AnisotropicFilteringLevel, ref Interface.CurrentOptions.AnisotropicFilteringLevel);
 							block.TryGetValue(OptionsKey.AntiAliasingLevel, ref Interface.CurrentOptions.AntiAliasingLevel);
+							Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.Snap(Interface.CurrentOptions.AntiAliasingLevel);
 							block.GetEnumValue(OptionsKey.TransparencyMode, out Interface.CurrentOptions.TransparencyMode);
 							block.GetValue(OptionsKey.OldTransparencyMode, out CurrentOptions.OldTransparencyMode);
 							block.TryGetValue(OptionsKey.InstancedAlpha, ref Interface.CurrentOptions.InstancedAlpha);
@@ -561,6 +566,27 @@ namespace OpenBve
 								CurrentOptions.FPSLimit = 0; // n.b. 0 is unlimited
 							}
 
+							// Upscaler
+							if (block.GetValue(OptionsKey.UpscalerMode, out int upscalerMode))
+							{
+								if (upscalerMode >= 0 && Enum.IsDefined(typeof(UpscalerMode), upscalerMode))
+								{
+									CurrentOptions.UpscalerMode = (UpscalerMode)upscalerMode;
+								}
+							}
+							if (block.GetValue(OptionsKey.UpscalerQuality, out int upscalerQuality))
+							{
+								if (upscalerQuality >= 0 && Enum.IsDefined(typeof(UpscalerQuality), upscalerQuality))
+								{
+									CurrentOptions.UpscalerQuality = (UpscalerQuality)upscalerQuality;
+								}
+							}
+							block.TryGetValue(OptionsKey.UpscalerSharpnessFsr, ref CurrentOptions.UpscalerSharpnessFsr);
+							if (CurrentOptions.UpscalerSharpnessFsr < 0.0) CurrentOptions.UpscalerSharpnessFsr = 0.0;
+							if (CurrentOptions.UpscalerSharpnessFsr > 1.0) CurrentOptions.UpscalerSharpnessFsr = 1.0;
+							block.TryGetValue(OptionsKey.UpscalerSharpnessSgsr, ref CurrentOptions.UpscalerSharpnessSgsr);
+							if (CurrentOptions.UpscalerSharpnessSgsr < 0.0) CurrentOptions.UpscalerSharpnessSgsr = 0.0;
+							if (CurrentOptions.UpscalerSharpnessSgsr > 1.0) CurrentOptions.UpscalerSharpnessSgsr = 1.0;
 							break;
 						}
 						case OptionsSection.ObjectOptimization:
