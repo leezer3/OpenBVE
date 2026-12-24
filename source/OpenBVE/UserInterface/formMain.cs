@@ -830,7 +830,7 @@ namespace OpenBve {
 			labelUpscalerInfo.Text = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "options", "upscaler_info" });
 			if (labelUpscalerInfo.Text == "upscaler_info")
 			{
-				labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.";
+				labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. Cab, HUD and menus are always drawn at native resolution.";
 			}
 			if (comboboxUpscaler.Items.Count == 3)
 			{

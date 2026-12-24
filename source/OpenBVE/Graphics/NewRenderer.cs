@@ -90,8 +90,8 @@ namespace OpenBve.Graphics
 			// initialize
 			ResetOpenGlState();
 
-			// The world is rendered into the active scene target; the HUD is drawn
-			// at native resolution after EndScenePass().
+			// The world is rendered into the active scene target; the cab overlay,
+			// HUD and menus are drawn at native resolution after EndScenePass().
 			BeginScenePass();
 
 			if (OptionWireFrame)
@@ -309,6 +309,10 @@ namespace OpenBve.Graphics
 				}
 			}
 
+			// Resolve the active scene target to the window and restore the
+			// native viewport. Cab overlay, touch picking, HUD and menus render at native res.
+			EndScenePass();
+
 			// overlay (cab / interior) layer
 			Fog.Enabled = false;
 			UpdateViewport(ViewportChangeMode.ChangeToCab);
@@ -394,10 +398,6 @@ namespace OpenBve.Graphics
 			// render touch
 			OptionLighting = false;
 			Touch.RenderScene();
-
-			// Resolve the active scene target to the window and restore the
-			// native viewport. HUD, overlays and menus render at native res.
-			EndScenePass();
 
 			// render overlays
 			ResetOpenGlState();

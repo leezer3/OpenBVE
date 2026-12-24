@@ -112,13 +112,14 @@ namespace LibRender2.Upscaling
 				}
 
 				/// <summary>
-				/// The internal render scale for the selected quality preset, snapped to the
-				/// vendor-recommended presets of the selected upscaler.
+				/// The internal render scale for the selected quality preset at the given window size,
+				/// snapped to the vendor-recommended presets of the selected upscaler and clamped by
+				/// the preset's minimum internal resolution.
 				/// </summary>
-				private double GetEffectiveScale()
+				private double GetEffectiveScale(int windowWidth, int windowHeight)
 				{
 						UpscalerQuality quality = UpscalerPresets.SnapToMode(Mode, renderer.currentOptions.UpscalerQuality);
-						return UpscalerPresets.GetRenderScale(quality);
+						return UpscalerPresets.GetEffectiveRenderScale(quality, windowWidth, windowHeight);
 				}
 
 				/// <summary>
@@ -128,7 +129,7 @@ namespace LibRender2.Upscaling
 				/// </summary>
 				public void ComputeSceneSize(int windowWidth, int windowHeight, out int sceneWidth, out int sceneHeight)
 				{
-						double scale = GetEffectiveScale();
+						double scale = GetEffectiveScale(windowWidth, windowHeight);
 						sceneWidth = Math.Max(1, (int)Math.Round(windowWidth * scale));
 						sceneHeight = Math.Max(1, (int)Math.Round(windowHeight * scale));
 				}

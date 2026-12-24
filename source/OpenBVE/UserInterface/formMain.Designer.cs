@@ -3204,7 +3204,7 @@ namespace OpenBve {
             this.labelUpscalerInfo.Name = "labelUpscalerInfo";
             this.labelUpscalerInfo.Size = new System.Drawing.Size(301, 48);
             this.labelUpscalerInfo.TabIndex = 7;
-            this.labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.";
+            this.labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. Cab, HUD and menus are always drawn at native resolution.";
                         // 
             // groupBoxInputDevice
             // 

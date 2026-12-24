@@ -123,19 +123,58 @@ namespace OpenBveApi.Graphics
 						return labels;
 				}
 
-				/// <summary>The internal render resolution fraction for a preset (1.0 = native)</summary>
+				/// <summary>The nominal internal render resolution fraction for a preset (1.0 = native), using exact vendor ratios</summary>
 				public static double GetRenderScale(UpscalerQuality quality)
 				{
 						switch (quality)
 						{
-								case UpscalerQuality.UltraQuality: return 0.77;
-								case UpscalerQuality.Quality: return 0.67;
-								case UpscalerQuality.Balanced: return 0.59;
+								case UpscalerQuality.UltraQuality: return 1.0 / 1.3;
+								case UpscalerQuality.Quality: return 1.0 / 1.5;
+								case UpscalerQuality.Balanced: return 1.0 / 1.7;
 								case UpscalerQuality.Performance: return 0.50;
-								case UpscalerQuality.UltraPerformance: return 0.33;
+								case UpscalerQuality.UltraPerformance: return 1.0 / 3.0;
 								case UpscalerQuality.NativeAA: return 1.00;
-								default: return 0.67;
+								default: return 1.0 / 1.5;
 						}
+				}
+
+				/// <summary>
+				/// Minimum internal render dimensions (pixels) for a preset before the effective scale
+				/// is raised. Chosen so the nominal ratios are unchanged at 720p and 1080p outputs, while
+				/// smaller windows never render below a sensible input resolution (and fall back to native
+				/// resolution rather than stretching or rendering an excessively small image).
+				/// </summary>
+				public static void GetMinimumInputSize(UpscalerQuality quality, out int minWidth, out int minHeight)
+				{
+						switch (quality)
+						{
+								case UpscalerQuality.UltraQuality: minWidth = 960; minHeight = 540; break;
+								case UpscalerQuality.Quality: minWidth = 854; minHeight = 480; break;
+								case UpscalerQuality.Balanced: minWidth = 768; minHeight = 432; break;
+								case UpscalerQuality.Performance:
+								case UpscalerQuality.UltraPerformance: minWidth = 640; minHeight = 360; break;
+								default: minWidth = 0; minHeight = 0; break;
+						}
+				}
+
+				/// <summary>
+				/// The effective internal render scale for a preset at the given window size, after applying
+				/// the per-preset minimum input resolution and clamping to native resolution. Uses a single
+				/// uniform scale for both axes so the rendered image is never stretched, and falls back to
+				/// native resolution (sharpening only) when the window is too small for an upscaled input.
+				/// </summary>
+				public static double GetEffectiveRenderScale(UpscalerQuality quality, int windowWidth, int windowHeight)
+				{
+						double scale = System.Math.Min(1.0, GetRenderScale(quality));
+						if (windowWidth <= 0 || windowHeight <= 0)
+						{
+								return scale;
+						}
+
+						GetMinimumInputSize(quality, out int minWidth, out int minHeight);
+						scale = System.Math.Max(scale, minWidth / (double)windowWidth);
+						scale = System.Math.Max(scale, minHeight / (double)windowHeight);
+						return System.Math.Min(1.0, scale);
 				}
 
 				/// <summary>The untranslated English label of a preset, including the official percentage</summary>

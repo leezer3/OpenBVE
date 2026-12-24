@@ -1214,7 +1214,7 @@
 						<source>Sharpness:</source>
 					</trans-unit>
 					<trans-unit id="upscaler_info">
-						<source>Renders the world at a lower internal resolution and upscales it to the window. HUD and menus are always drawn at native resolution.</source>
+						<source>Renders the world at a lower internal resolution and upscales it to the window. Cab, HUD and menus are always drawn at native resolution.</source>
 					</trans-unit>
 					<trans-unit id="shadows_distance">
 						<source>Shadow Distance:</source>
