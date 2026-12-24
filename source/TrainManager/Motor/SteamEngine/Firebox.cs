@@ -55,6 +55,8 @@ namespace TrainManager.SteamEngine
 		private readonly double BurnTime;
 		/// <summary>The current heat output ratio</summary>
 		public double HeatOutput => (FuelLevel / IdealFuelLevel) * (Temperature / CombustionTemp);
+		/// <summary>The fuel used</summary>
+		public readonly FireboxFuel CurrentFuel;
 		
 		private bool doorOpenPressed;
 
@@ -66,8 +68,9 @@ namespace TrainManager.SteamEngine
 		public Firebox(TractionModel engine, FireboxFuel fuel, double maxFuelLevel, double shovelMass, double blastEffectModifier, double currentFuelLevel, double idealFuelLevel,
 			double currentTemperature) : base(engine)
 		{
-			SpecificHeat = FuelTable.Values[fuel].SpecificHeat;
-			CombustionTemp = FuelTable.Values[fuel].CombustionTemperature;
+			CurrentFuel = fuel;
+			SpecificHeat = FuelTable.Values[CurrentFuel].SpecificHeat;
+			CombustionTemp = FuelTable.Values[CurrentFuel].CombustionTemperature;
 			BurnTime = FuelTable.Values[fuel].BurnTime;
 			MaxFuelLevel = maxFuelLevel;
 			FuelLevel = currentFuelLevel;
@@ -140,6 +143,29 @@ namespace TrainManager.SteamEngine
 			double finalBurnRate = burnRate;
 			
 			FuelLevel -= finalBurnRate * efficiencyModifier * timeElapsed;
+
+			if (baseEngine.BaseCar.baseTrain.AI != null || Automatic == true)
+			{
+				// Add fuel
+				if (CurrentFuel != FireboxFuel.Oil)
+				{
+					// assume that oil can add essentially instantly
+					if (FuelLevel < IdealFuelLevel)
+					{
+						ControlDown(Translations.Command.AddFuel);
+					}
+				}
+				else
+				{
+					if (TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+					{
+						ControlDown(Translations.Command.AddFuel);
+						LastActivationTime = TrainManagerBase.currentHost.InGameTime;
+					}
+				}
+
+
+			}
 		}
 
 		public override void ControlDown(Translations.Command command)

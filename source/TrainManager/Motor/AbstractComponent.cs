@@ -41,6 +41,8 @@ namespace TrainManager.Motor
 	    public CarSound DeactivationSound;
 		/// <summary>The loop sound played whilst the component is active</summary>
 	    public CarSound LoopSound;
+		/// <summary>The last time the component was activated</summary>
+	    public double LastActivationTime;
 
 		protected AbstractComponent(TractionModel engine, bool automaticOperation)
 	    {

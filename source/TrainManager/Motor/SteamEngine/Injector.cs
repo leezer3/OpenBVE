@@ -62,7 +62,8 @@ namespace TrainManager.SteamEngine
 
 		public override void Update(double timeElapsed)
 		{
-			if (Active && baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler))
+			baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler);
+			if (Active)
 			{
 				if (boiler.CurrentPressure < minimumBoilerPressure || boiler.WaterLevel < minimumBoilerWaterLevel ||
 				    boiler.WaterLevel > Boiler.Volume * maximumBoilerWaterLevel)
@@ -102,6 +103,25 @@ namespace TrainManager.SteamEngine
 				WaterFlowRate = 0;
 				LoopSound?.Stop();
 			}
+
+			if ((baseEngine.BaseCar.baseTrain.AI != null || Automatic == true) && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			{
+				if (boiler.WaterLevel < Boiler.IdealWaterLevel * 0.75)
+				{
+					if (Active == false)
+					{
+						ControlDown(Translations.Command.LiveSteamInjector);
+					}
+				}
+				else
+				{
+					if (Active == true)
+					{
+						ControlDown(Translations.Command.LiveSteamInjector);
+					}
+				}
+				LastActivationTime = TrainManagerBase.currentHost.InGameTime;
+			}
 		}
 
 		public override void ControlDown(Translations.Command command)
@@ -130,7 +150,9 @@ namespace TrainManager.SteamEngine
 
 		public override void Update(double timeElapsed)
 		{
-			if (Active && baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler) && baseEngine.Components.TryGetTypedValue(EngineComponent.CylinderChest, out CylinderChest cylinders))
+			baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler);
+			baseEngine.Components.TryGetTypedValue(EngineComponent.CylinderChest, out CylinderChest cylinders);
+			if (Active)
 			{
 				if (boiler.CurrentPressure < minimumBoilerPressure || boiler.WaterLevel < minimumBoilerWaterLevel ||
 				    boiler.WaterLevel > maximumBoilerWaterLevel || Diameter == 0 || baseEngine.BaseCar.baseTrain.Handles.Power.Actual == 0)
@@ -167,6 +189,25 @@ namespace TrainManager.SteamEngine
 			{
 				WaterFlowRate = 0;
 				LoopSound?.Stop();
+			}
+
+			if ((baseEngine.BaseCar.baseTrain.AI != null || Automatic == true) && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			{
+				if (boiler.WaterLevel < Boiler.IdealWaterLevel * 0.75 && baseEngine.BaseCar.baseTrain.Handles.Power.Actual > 0)
+				{
+					if (Active == false)
+					{
+						ControlDown(Translations.Command.ExhaustSteamInjector);
+					}
+				}
+				else
+				{
+					if (Active == true)
+					{
+						ControlDown(Translations.Command.ExhaustSteamInjector);
+					}
+				}
+				LastActivationTime = TrainManagerBase.currentHost.InGameTime;
 			}
 		}
 

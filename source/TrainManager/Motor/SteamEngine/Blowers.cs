@@ -60,17 +60,36 @@ namespace TrainManager.Motor
 		
 		public override void Update(double timeElapsed)
 		{
+			baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler);
+			baseEngine.Components.TryGetTypedValue(EngineComponent.CylinderChest, out CylinderChest cylinderChest);
+
 			if (Active)
 			{
 				if (!ActivationSound.IsPlaying)
 				{
 					LoopSound?.Play(baseEngine.BaseCar, true);
 				}
+				boiler.CurrentSteamMass -= SteamUsage * timeElapsed;
+			}
 
-				if (baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler))
+			if ((baseEngine.BaseCar.baseTrain.AI != null || Automatic == true) && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			{
+				if ((boiler.CurrentOutput < cylinderChest.SteamMassFlow && boiler.CurrentPressure < boiler.MaxPressure * 0.75) || boiler.CurrentPressure < boiler.MaxPressure * 0.6)
 				{
-					boiler.CurrentSteamMass -= SteamUsage * timeElapsed;
+					if (Active == false)
+					{
+						ControlDown(Translations.Command.Blowers);
+					}
 				}
+				else
+				{
+					if (Active == true)
+					{
+						ControlDown(Translations.Command.Blowers);
+					}
+				}
+
+				LastActivationTime = TrainManagerBase.currentHost.InGameTime;
 			}
 		}
 	}
