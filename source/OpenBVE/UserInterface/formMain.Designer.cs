@@ -1667,6 +1667,7 @@ namespace OpenBve {
             this.panelOptionsLeft.Controls.Add(this.groupboxDisplayMode);
             this.panelOptionsLeft.Controls.Add(this.groupboxWindow);
             this.panelOptionsLeft.Controls.Add(this.groupboxFullscreen);
+            this.panelOptionsLeft.Controls.Add(this.groupboxInterpolation);
             this.panelOptionsLeft.Location = new System.Drawing.Point(8, 72);
             this.panelOptionsLeft.Name = "panelOptionsLeft";
             this.panelOptionsLeft.Size = new System.Drawing.Size(316, 576);
@@ -2048,9 +2049,9 @@ namespace OpenBve {
             this.groupboxInterpolation.Controls.Add(this.labelInterpolation);
             this.groupboxInterpolation.Controls.Add(this.trackbarTransparency);
             this.groupboxInterpolation.ForeColor = System.Drawing.Color.Black;
-            this.groupboxInterpolation.Location = new System.Drawing.Point(330, 455);
+            this.groupboxInterpolation.Location = new System.Drawing.Point(0, 408);
             this.groupboxInterpolation.Name = "groupboxInterpolation";
-            this.groupboxInterpolation.Size = new System.Drawing.Size(321, 152);
+            this.groupboxInterpolation.Size = new System.Drawing.Size(316, 155);
             this.groupboxInterpolation.TabIndex = 7;
             this.groupboxInterpolation.TabStop = false;
             this.groupboxInterpolation.Text = "Interpolation";
@@ -2407,9 +2408,9 @@ namespace OpenBve {
             this.groupboxSimulation.Controls.Add(this.checkboxCollisions);
             this.groupboxSimulation.Controls.Add(this.checkboxToppling);
             this.groupboxSimulation.ForeColor = System.Drawing.Color.Black;
-            this.groupboxSimulation.Location = new System.Drawing.Point(0, 532);
+            this.groupboxSimulation.Location = new System.Drawing.Point(330, 459);
             this.groupboxSimulation.Name = "groupboxSimulation";
-            this.groupboxSimulation.Size = new System.Drawing.Size(321, 77);
+            this.groupboxSimulation.Size = new System.Drawing.Size(321, 80);
             this.groupboxSimulation.TabIndex = 11;
             this.groupboxSimulation.TabStop = false;
             this.groupboxSimulation.Text = "Detail of simulation";
@@ -2524,7 +2525,6 @@ namespace OpenBve {
             this.panelOptionsPage2.Controls.Add(this.groupboxCamera);
             this.panelOptionsPage2.Controls.Add(this.groupboxDistance);
             this.panelOptionsPage2.Controls.Add(this.groupboxShadows);
-            this.panelOptionsPage2.Controls.Add(this.groupboxInterpolation);
             this.panelOptionsPage2.Controls.Add(this.groupBoxAdvancedOptions);
             this.panelOptionsPage2.Controls.Add(this.groupBoxObjectParser);
             this.panelOptionsPage2.Controls.Add(this.groupboxSimulation);
@@ -2767,7 +2767,7 @@ namespace OpenBve {
             this.groupboxShadows.ForeColor = System.Drawing.Color.Black;
             this.groupboxShadows.Location = new System.Drawing.Point(330, 0);
             this.groupboxShadows.Name = "groupboxShadows";
-            this.groupboxShadows.Size = new System.Drawing.Size(321, 273);
+            this.groupboxShadows.Size = new System.Drawing.Size(321, 277);
             this.groupboxShadows.TabIndex = 30;
             this.groupboxShadows.TabStop = false;
             this.groupboxShadows.Text = "Shadows";
@@ -3111,7 +3111,7 @@ namespace OpenBve {
             this.groupboxUpscaler.Controls.Add(this.trackbarUpscalerSharpness);
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpnessValue);
             this.groupboxUpscaler.Controls.Add(this.labelUpscalerInfo);
-            this.groupboxUpscaler.Location = new System.Drawing.Point(330, 277);
+            this.groupboxUpscaler.Location = new System.Drawing.Point(330, 281);
             this.groupboxUpscaler.Name = "groupboxUpscaler";
             this.groupboxUpscaler.Size = new System.Drawing.Size(321, 174);
             this.groupboxUpscaler.TabIndex = 31;
@@ -3318,7 +3318,7 @@ namespace OpenBve {
             this.groupBoxObjectParser.ForeColor = System.Drawing.Color.Black;
             this.groupBoxObjectParser.Location = new System.Drawing.Point(0, 453);
             this.groupBoxObjectParser.Name = "groupBoxObjectParser";
-            this.groupBoxObjectParser.Size = new System.Drawing.Size(321, 75);
+            this.groupBoxObjectParser.Size = new System.Drawing.Size(321, 80);
             this.groupBoxObjectParser.TabIndex = 23;
             this.groupBoxObjectParser.TabStop = false;
             this.groupBoxObjectParser.Text = "Object Parser";
