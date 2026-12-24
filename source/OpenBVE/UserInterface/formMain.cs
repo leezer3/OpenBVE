@@ -522,6 +522,8 @@ namespace OpenBve {
 			// vendor-recommended presets of the selected upscaler and syncs the
 			// sharpness slider (see comboboxUpscaler_SelectedIndexChanged)
 			comboboxUpscaler.SelectedIndex = UpscalerModeUi.ToIndex(Interface.CurrentOptions.UpscalerMode);
+			// Attached after initial options population so loading saved settings never changes MSAA
+			comboboxUpscaler.SelectedIndexChanged += comboboxUpscaler_AutoMsaaSelectedIndexChanged;
 			// Enable/disable shadow sub-controls based on resolution setting
 			bool shadowEnabled = Interface.CurrentOptions.ShadowResolution != ShadowMapResolution.Off;
 			comboboxShadowDistance.Enabled = shadowEnabled;

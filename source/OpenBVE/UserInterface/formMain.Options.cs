@@ -257,6 +257,16 @@ namespace OpenBve {
                         }
                 }
 
+		private void comboboxUpscaler_AutoMsaaSelectedIndexChanged(object sender, EventArgs e) {
+			if (comboboxUpscaler.SelectedIndex < 0 || comboboxAntiAliasing.Items.Count == 0) return;
+			UpscalerMode mode = UpscalerModeUi.FromIndex(comboboxUpscaler.SelectedIndex);
+			// Auto-enable 2x MSAA when the user selects an upscaler while MSAA is Off.
+			// Never overrides an existing MSAA level or prevents turning MSAA back off afterwards.
+			if (mode != UpscalerMode.Off && MsaaLevels.FromIndex(comboboxAntiAliasing.SelectedIndex) == 0) {
+				comboboxAntiAliasing.SelectedIndex = MsaaLevels.ToIndex(2);
+			}
+		}
+
 		private void comboboxUpscaler_SelectedIndexChanged(object sender, EventArgs e) {
 			if (comboboxUpscaler.SelectedIndex < 0) return;
 			Interface.CurrentOptions.UpscalerMode = UpscalerModeUi.FromIndex(comboboxUpscaler.SelectedIndex);
