@@ -36,7 +36,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using OpenBveApi.World;
 using TrainManager.Car;
 
 namespace Train.MsTs
@@ -338,6 +337,7 @@ namespace Train.MsTs
 		// get stack language from subject
 		internal static string GetStackLanguageFromSubject(CarBase car, PanelSubject subject, Units subjectUnits)
 		{
+			// ReSharper disable StringLiteralTypo
 			// transform subject
 			string Code = string.Empty;
 			switch (subject)
@@ -353,6 +353,7 @@ namespace Train.MsTs
 					switch (subjectUnits)
 					{
 						case Units.PSI:
+							
 							Code = "brakecylinder 0.000145038 *";
 							break;
 						case Units.Inches_Of_Mercury:
@@ -505,7 +506,6 @@ namespace Train.MsTs
 					break;
 				case PanelSubject.Tender_Water:
 					// Tender_Water (or tanks) returns a value in gallons / liters
-					Code = car.Index + " tenderwaterindex";
 					switch (subjectUnits)
 					{
 						case Units.Gallons:
@@ -514,13 +514,15 @@ namespace Train.MsTs
 						case Units.Liters:
 							Code = car.Index + " tenderwaterindex";
 							break;
+						default:
+							throw new Exception(subjectUnits + " is not a valid unit for " + subject);
 					}
 					break;
 				case PanelSubject.Boiler_Water:
 					// However, just to be difficult, the boiler water returns a value between 0 and 1
 					// Presumably this has to do with the steam circuit calculations
 					// https://openrails.org/files/OR_Steam%20Model_03_02_2014.pdf
-					Code = "1";
+					Code = car.Index + " boilerlevelindex";
 					break;
 				case PanelSubject.Steam_Pr:
 					Code = car.Index + " boilerpressureindex";
@@ -535,6 +537,8 @@ namespace Train.MsTs
 						case Units.Liters:
 							Code = car.Index + " fuellevelindex";
 							break;
+						default:
+							throw new Exception(subjectUnits + " is not a valid unit for " + subject);
 					}
 					break;
 				case PanelSubject.Accelerometer:
@@ -548,11 +552,30 @@ namespace Train.MsTs
 				case PanelSubject.RPM:
 					Code = car.Index + " enginerpmindex";
 					break;
+				case PanelSubject.Traction_Braking:
+					switch (subjectUnits)
+					{
+						// F = ma
+						case Units.Kilo_Newtons:
+							Code = car.Index + " decelerationmotorindex carmass *";							
+							break;
+					}
+					break;
+				case PanelSubject.Steamchest_Pr:
+					Code = car.Index + " steamchestpressureindex";
+					break;
+				case PanelSubject.Steamheat_Pressure:
+					Code = "0";
+					break;
+				case PanelSubject.Firebox:
+					Code = car.Index + " firelevelindex";
+					break;
 				default:
 					Code = "0";
 					break;
 			}
 			return Code;
+			// ReSharper restore StringLiteralTypo
 		}
 
 		internal static int CreateElement(ref ElementsGroup Group, Vector2 TopLeft, Vector2 Size, Vector2 RelativeRotationCenter, double Distance, Vector3 Driver, Texture DaytimeTexture, Texture NightTimeTexture, Color32 Color, bool AddStateToLastElement = false)

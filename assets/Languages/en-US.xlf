@@ -2383,6 +2383,15 @@
 					<trans-unit id="firebox_door_close">
 						<source>Closes the firebox door</source>
 					</trans-unit>
+					<trans-unit id="add_fuel">
+						<source>Adds fuel to the fire of a steam locomotive</source>
+					</trans-unit>
+					<trans-unit id="bypass_valve">
+						<source>Operates the bypass (snifting) valve</source>
+					</trans-unit>
+					<trans-unit id="automatic_fireman">
+						<source>Toggles the operation of the automatic fireman</source>
+					</trans-unit>
 					<trans-unit id="engine_start">
 						<source>Starts the engine</source>
 					</trans-unit>
