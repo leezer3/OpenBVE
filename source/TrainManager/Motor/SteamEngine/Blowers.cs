@@ -43,18 +43,23 @@ namespace TrainManager.Motor
 
 		public override void ControlDown(Translations.Command command)
 		{
-			if (command == Translations.Command.Blowers)
+			switch (command)
 			{
-				if (Active)
-				{
-					DeactivationSound?.Play(baseEngine.BaseCar, false);
-				}
-				else
-				{
-					ActivationSound?.Play(baseEngine.BaseCar, false);
-				}
+				case Translations.Command.Blowers:
+					if (Active)
+					{
+						DeactivationSound?.Play(baseEngine.BaseCar, false);
+					}
+					else
+					{
+						ActivationSound?.Play(baseEngine.BaseCar, false);
+					}
 
-				Active = !Active;
+					Active = !Active;
+					break;
+				case Translations.Command.AutomaticFireman:
+					PlayerAutomatic = !PlayerAutomatic;
+					break;
 			}
 		}
 		
@@ -72,7 +77,7 @@ namespace TrainManager.Motor
 				boiler.CurrentSteamMass -= SteamUsage * timeElapsed;
 			}
 
-			if ((baseEngine.BaseCar.baseTrain.AI != null || Automatic == true) && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			if (Automatic == true && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
 			{
 				if ((boiler.CurrentOutput < cylinderChest.SteamMassFlow && boiler.CurrentPressure < boiler.MaxPressure * 0.75) || boiler.CurrentPressure < boiler.MaxPressure * 0.6)
 				{

@@ -31,8 +31,10 @@ namespace TrainManager.Motor
     {
 		/// <summary>Holds a reference to the base engine</summary>
 	    internal TractionModel baseEngine;
-		/// <summary>Whether the component operates automatically</summary>
-	    public readonly bool Automatic;
+		/// <summary>Whether the component operates automatically at all times</summary>
+	    private readonly bool AutomaticOperation;
+		/// <summary>Whether the player has set this component to operate automatically</summary>
+	    public bool PlayerAutomatic;
 		/// <summary>Whether the component is currently operating / active</summary>
 	    public bool Active;
 		/// <summary>The sound played when the component becomes active</summary>
@@ -44,16 +46,20 @@ namespace TrainManager.Motor
 		/// <summary>The last time the component was activated</summary>
 	    public double LastActivationTime;
 
+	    /// <summary>Whether the component is currently operating automatically</summary>
+	    /// <remarks>Returns true if the component operates automatically, or the player has set it to automatic operation</remarks>
+	    public bool Automatic => PlayerAutomatic || AutomaticOperation || baseEngine.BaseCar.baseTrain.AI != null;
+
 		protected AbstractComponent(TractionModel engine, bool automaticOperation)
 	    {
 			baseEngine = engine;
-			Automatic = automaticOperation;
+			AutomaticOperation = automaticOperation;
 	    }
 
 	    protected AbstractComponent(TractionModel engine)
 	    {
 			baseEngine = engine;
-			Automatic = false;
+			AutomaticOperation = false;
 	    }
 
 	    public virtual void Update(double timeElapsed)

@@ -104,7 +104,7 @@ namespace TrainManager.SteamEngine
 				LoopSound?.Stop();
 			}
 
-			if ((baseEngine.BaseCar.baseTrain.AI != null || Automatic == true) && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			if (Automatic == true && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
 			{
 				if (boiler.WaterLevel < Boiler.IdealWaterLevel * 0.75)
 				{
@@ -126,17 +126,22 @@ namespace TrainManager.SteamEngine
 
 		public override void ControlDown(Translations.Command command)
 		{
-			if (command == Translations.Command.LiveSteamInjector)
+			switch (command)
 			{
-				Active = !Active;
-				if (Active)
-				{
-					ActivationSound?.Play(baseEngine.BaseCar, false);
-				}
-				else
-				{
-					DeactivationSound?.Play(baseEngine.BaseCar, false);
-				}
+				case Translations.Command.LiveSteamInjector:
+					Active = !Active;
+					if (Active)
+					{
+						ActivationSound?.Play(baseEngine.BaseCar, false);
+					}
+					else
+					{
+						DeactivationSound?.Play(baseEngine.BaseCar, false);
+					}
+					break;
+				case Translations.Command.AutomaticFireman:
+					PlayerAutomatic = !PlayerAutomatic;
+					break;
 			}
 		}
 	}
@@ -191,7 +196,7 @@ namespace TrainManager.SteamEngine
 				LoopSound?.Stop();
 			}
 
-			if ((baseEngine.BaseCar.baseTrain.AI != null || Automatic == true) && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			if (Automatic == true && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
 			{
 				if (boiler.WaterLevel < Boiler.IdealWaterLevel * 0.75 && baseEngine.BaseCar.baseTrain.Handles.Power.Actual > 0)
 				{
@@ -213,17 +218,23 @@ namespace TrainManager.SteamEngine
 
 		public override void ControlDown(Translations.Command command)
 		{
-			if (command == Translations.Command.ExhaustSteamInjector)
+			switch (command)
 			{
-				Active = !Active;
-				if (Active)
-				{
-					ActivationSound?.Play(baseEngine.BaseCar, false);
-				}
-				else
-				{
-					DeactivationSound?.Play(baseEngine.BaseCar, false);
-				}
+				case Translations.Command.ExhaustSteamInjector:
+					Active = !Active;
+					if (Active)
+					{
+						ActivationSound?.Play(baseEngine.BaseCar, false);
+					}
+					else
+					{
+						DeactivationSound?.Play(baseEngine.BaseCar, false);
+					}
+
+					break;
+				case Translations.Command.AutomaticFireman:
+					PlayerAutomatic = !PlayerAutomatic;
+					break;
 			}
 		}
 	}

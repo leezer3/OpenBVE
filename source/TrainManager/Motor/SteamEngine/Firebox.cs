@@ -210,6 +210,9 @@ namespace TrainManager.SteamEngine
 						burnRate = FuelLevel / BurnTime;
 					}
 					break;
+				case Translations.Command.AutomaticFireman:
+					PlayerAutomatic = !PlayerAutomatic;
+					break;
 			}
 		}
 

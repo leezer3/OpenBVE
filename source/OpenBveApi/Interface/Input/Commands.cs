@@ -338,7 +338,9 @@ namespace OpenBveApi.Interface {
 			/// <summary>Adds fuel</summary>
 			AddFuel,
 			/// <summary>Operates the Bypass Valve</summary>
-			BypassValve
+			BypassValve,
+			/// <summary>Turns the automatic fireman on or off</summary>
+			AutomaticFireman
 		}
 
 		/// <summary>Defines the possible command types</summary>
