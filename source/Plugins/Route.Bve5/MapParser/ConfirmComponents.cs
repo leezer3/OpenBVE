@@ -258,7 +258,7 @@ namespace Route.Bve5
 				string railKey = RouteData.TrackKeyList[j];
 
 				// last block in which interpolation has been done, hence starting point for next
-				int lastInterpolateX = 0, lastInterpolateY = 0;
+				int lastInterpolateX = 0, lastInterpolateY = 0, lastCurveInterpolate = 0;
 
 				for (int i = 1; i < Blocks.Count; i++)
 				{
@@ -301,33 +301,23 @@ namespace Route.Bve5
 
 						lastInterpolateY = i;
 					}
-				}
-			}
 
-			// Set a tentative value to a block that has not been decided.
-			for (int j = 1; j < RouteData.TrackKeyList.Count; j++)
-			{
-				string railKey = RouteData.TrackKeyList[j];
-				int LastConfirmBlock = 0;
-				for (int i = 1; i < Blocks.Count; i++)
-				{
-					if (!Blocks[i].Rails[railKey].CurveInterpolateStart && !Blocks[i].Rails[railKey].CurveInterpolateEnd)
+					if (Blocks[i].Rails[railKey].CurveInterpolateStart || Blocks[i].Rails[railKey].CurveInterpolateEnd)
 					{
-						continue;
-					}
-					
-					if (LastConfirmBlock != -1)
-					{
-						for (int k = LastConfirmBlock + 1; k < i; k++)
+						if (lastCurveInterpolate != -1)
 						{
-							Blocks[k].Rails[railKey].CurveCant = Blocks[LastConfirmBlock].Rails[railKey].CurveCant;
+							for (int k = lastCurveInterpolate + 1; k < i; k++)
+							{
+								Blocks[k].Rails[railKey].CurveCant = Blocks[lastCurveInterpolate].Rails[railKey].CurveCant;
+							}
 						}
-					}
 
-					LastConfirmBlock = i;
+						lastCurveInterpolate = i;
+					}
 				}
 			}
-
+			
+			// NOTE: Transition and interpolation need to be done last
 			// Curve transition
 			for (int j = 1; j < RouteData.TrackKeyList.Count; j++)
 			{
