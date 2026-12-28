@@ -54,6 +54,7 @@ namespace OpenBve
 		private readonly List<BrowseEntry> routeItems = new List<BrowseEntry>();
 		private readonly List<BrowseEntry> trainItems = new List<BrowseEntry>();
 		private readonly Dictionary<string, System.Drawing.Image> thumbCache = new Dictionary<string, System.Drawing.Image>(StringComparer.OrdinalIgnoreCase);
+		private readonly Dictionary<string, System.Drawing.Image> cardIconCache = new Dictionary<string, System.Drawing.Image>(StringComparer.OrdinalIgnoreCase);
 		private readonly Queue<PictureBox> thumbQueue = new Queue<PictureBox>();
 		private readonly System.Windows.Forms.Timer thumbTimer;
 		private Panel selectedRouteCard;
@@ -110,6 +111,17 @@ namespace OpenBve
 				g.DrawImage(icon, (width - side) / 2, (height - side) / 2, side, side);
 			}
 			return bmp;
+		}
+
+		/// <summary>Cached version of CreateCardIcon; rebuilding cards on folder navigation must not allocate a new bitmap per item.</summary>
+		private System.Drawing.Image GetCardIcon(string imageKey, System.Drawing.Image icon, int width, int height)
+		{
+			string cacheKey = imageKey + ":" + width + "x" + height;
+			System.Drawing.Image cached;
+			if (cardIconCache.TryGetValue(cacheKey, out cached)) return cached;
+			cached = CreateCardIcon(icon, width, height);
+			cardIconCache[cacheKey] = cached;
+			return cached;
 		}
 
 		/// <summary>Fills route thumbnails in small idle chunks so switching view never blocks the UI thread.</summary>
@@ -233,7 +245,7 @@ namespace OpenBve
 					!string.IsNullOrEmpty(item.ImageKey) &&
 					source.SmallImageList.Images.ContainsKey(item.ImageKey))
 				{
-					pic.Image = CreateCardIcon(source.SmallImageList.Images[item.ImageKey], picW, picH);
+					pic.Image = GetCardIcon(item.ImageKey, source.SmallImageList.Images[item.ImageKey], picW, picH);
 					pic.SizeMode = PictureBoxSizeMode.Normal;
 				}
 				int labelX = versionIcon ? 22 : 3;
