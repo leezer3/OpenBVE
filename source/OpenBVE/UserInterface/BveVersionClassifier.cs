@@ -26,7 +26,7 @@ namespace OpenBve
 	internal static class BveVersionClassifier
 	{
 		private static readonly Encoding ShiftJis = CreateShiftJis();
-		private static readonly Encoding Utf8Strict = new UTF8Encoding(false, true);
+		private static readonly Encoding Utf8 = new UTF8Encoding(false, false);
 		private struct RouteCacheEntry
 		{
 			public long Length;
@@ -50,20 +50,20 @@ namespace OpenBve
 			}
 		}
 
+		/// <summary>Decodes UTF-8, falling back to Shift-JIS when invalid bytes produce a replacement character.</summary>
+		private static string DecodeText(byte[] bytes)
+		{
+			string text = Utf8.GetString(bytes);
+			return text.IndexOf('\ufffd') >= 0 ? ShiftJis.GetString(bytes) : text;
+		}
+
 		public static BveVersion DetectVehicle(string vehiclePath)
 		{
+			if (string.IsNullOrWhiteSpace(vehiclePath) || !File.Exists(vehiclePath)) return BveVersion.None;
 			string text;
 			try
 			{
-				byte[] bytes = File.ReadAllBytes(vehiclePath);
-				try
-				{
-					text = Utf8Strict.GetString(bytes);
-				}
-				catch (DecoderFallbackException)
-				{
-					text = ShiftJis.GetString(bytes);
-				}
+				text = DecodeText(File.ReadAllBytes(vehiclePath));
 			}
 			catch
 			{
@@ -229,40 +229,19 @@ namespace OpenBve
 		/// <summary>Reads a BVE5 scenario as text, honouring its encoding declaration; null for other or unreadable files.</summary>
 		public static string ReadScenarioText(string scenarioPath)
 		{
+			if (string.IsNullOrEmpty(scenarioPath) || !File.Exists(scenarioPath)) return null;
 			try
 			{
-				using (FileStream fs = new FileStream(scenarioPath, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.SequentialScan))
-				{
-					byte[] head = new byte[256];
-					int headRead = fs.Read(head, 0, head.Length);
-					string headText = Encoding.UTF8.GetString(head, 0, headRead);
-					int nl = headText.IndexOf('\n');
-					string headerLine = (nl >= 0 ? headText.Substring(0, nl) : headText).Trim('\r', ' ', '\t').TrimStart((char)65279);
-					if (!headerLine.StartsWith("BveTs Scenario", StringComparison.OrdinalIgnoreCase)) return null;
+				byte[] bytes = File.ReadAllBytes(scenarioPath);
+				int headLen = Math.Min(bytes.Length, 256);
+				string headText = Utf8.GetString(bytes, 0, headLen);
+				int nl = headText.IndexOf('\n');
+				string headerLine = (nl >= 0 ? headText.Substring(0, nl) : headText).Trim('\r', ' ', '\t').TrimStart((char)65279);
+				if (!headerLine.StartsWith("BveTs Scenario", StringComparison.OrdinalIgnoreCase)) return null;
 
-					Encoding encoding;
-					if (headerLine.IndexOf("shift_jis", StringComparison.OrdinalIgnoreCase) >= 0)
-						encoding = ShiftJis;
-					else if (headerLine.IndexOf("utf", StringComparison.OrdinalIgnoreCase) >= 0)
-						encoding = new UTF8Encoding(false);
-					else
-						encoding = new UTF8Encoding(false, true);
-
-					while (true)
-					{
-						try
-						{
-							fs.Seek(0, SeekOrigin.Begin);
-							using (StreamReader reader = new StreamReader(fs, encoding, true, 1024, true))
-								return reader.ReadToEnd();
-						}
-						catch (DecoderFallbackException)
-						{
-							if (encoding == ShiftJis) return null;
-							encoding = ShiftJis;
-						}
-					}
-				}
+				return headerLine.IndexOf("shift_jis", StringComparison.OrdinalIgnoreCase) >= 0
+					? ShiftJis.GetString(bytes)
+					: DecodeText(bytes);
 			}
 			catch
 			{

@@ -49,6 +49,7 @@ namespace OpenBve {
             this.tabcontrolTrainDetails = new System.Windows.Forms.TabControl();
             this.tabpageTrainDescription = new System.Windows.Forms.TabPage();
             this.textboxTrainDescription = new System.Windows.Forms.RichTextBox();
+            this.labelTrainWarning = new System.Windows.Forms.Label();
             this.pictureboxTrainImage = new System.Windows.Forms.PictureBox();
             this.tabpageTrainSettings = new System.Windows.Forms.TabPage();
             this.checkBoxReverseConsist = new System.Windows.Forms.CheckBox();
@@ -943,6 +944,7 @@ namespace OpenBve {
             // tabpageTrainDescription
             // 
             this.tabpageTrainDescription.Controls.Add(this.textboxTrainDescription);
+            this.tabpageTrainDescription.Controls.Add(this.labelTrainWarning);
             this.tabpageTrainDescription.Controls.Add(this.pictureboxTrainImage);
             this.tabpageTrainDescription.Location = new System.Drawing.Point(4, 22);
             this.tabpageTrainDescription.Name = "tabpageTrainDescription";
@@ -961,10 +963,21 @@ namespace OpenBve {
             this.textboxTrainDescription.Location = new System.Drawing.Point(168, 8);
             this.textboxTrainDescription.Name = "textboxTrainDescription";
             this.textboxTrainDescription.ReadOnly = true;
-            this.textboxTrainDescription.Size = new System.Drawing.Size(119, 136);
+            this.textboxTrainDescription.Size = new System.Drawing.Size(119, 92);
             this.textboxTrainDescription.TabIndex = 0;
             this.textboxTrainDescription.Text = "";
             this.textboxTrainDescription.LinkClicked += new System.Windows.Forms.LinkClickedEventHandler(this.textboxTrainDescription_LinkClicked);
+            // 
+            // labelTrainWarning
+            // 
+            this.labelTrainWarning.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelTrainWarning.ForeColor = System.Drawing.Color.Firebrick;
+            this.labelTrainWarning.Location = new System.Drawing.Point(168, 104);
+            this.labelTrainWarning.Name = "labelTrainWarning";
+            this.labelTrainWarning.Size = new System.Drawing.Size(119, 40);
+            this.labelTrainWarning.TabIndex = 1;
+            this.labelTrainWarning.Visible = false;
             // 
             // pictureboxTrainImage
             // 
@@ -6956,6 +6969,7 @@ namespace OpenBve {
         private System.Windows.Forms.TabControl tabcontrolTrainDetails;
         private System.Windows.Forms.TabPage tabpageTrainDescription;
         private System.Windows.Forms.RichTextBox textboxTrainDescription;
+        private System.Windows.Forms.Label labelTrainWarning;
         private System.Windows.Forms.PictureBox pictureboxTrainImage;
         private System.Windows.Forms.TabPage tabpageTrainSettings;
         private System.Windows.Forms.PictureBox pictureboxRouteMap;

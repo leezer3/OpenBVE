@@ -1585,6 +1585,8 @@ namespace OpenBve
 		// start
 		private readonly object StartGame = new object();
 
+		private const string Bve56TrainUnsupported = "BVE5/BVE6 trains unsupported. Select another train.";
+
 		private static bool CanLoadTrain(string folder)
 		{
 			if (string.IsNullOrEmpty(folder) || Program.CurrentHost.Plugins == null) return false;
@@ -2076,6 +2078,7 @@ namespace OpenBve
 		{
 			lock (previewLock)
 			{
+				labelTrainWarning.Visible = false;
 				if (!Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
 				{
 					throw new Exception("Unable to load the required plugins- Please reinstall OpenBVE");
@@ -2193,6 +2196,8 @@ namespace OpenBve
 					lock (previewLock)
 					{
 					textboxTrainDescription.Text = string.IsNullOrEmpty(vehicleTitle) ? System.IO.Path.GetFileName(trainFolder) : vehicleTitle;
+					labelTrainWarning.Text = Bve56TrainUnsupported;
+					labelTrainWarning.Visible = true;
 					TryLoadImage(pictureboxTrainImage, "train_unknown.png");
 					labelTrainEncoding.Enabled = false;
 					panelTrainEncoding.Enabled = false;
@@ -2215,6 +2220,7 @@ namespace OpenBve
 			Result.TrainFolder = null;
 			lock (previewLock)
 			{
+				labelTrainWarning.Visible = false;
 				if (!string.IsNullOrEmpty(Interface.CurrentOptions.TrainDownloadLocation))
 				{
 					string s = (Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_notfound_download" }) + Interface.CurrentOptions.TrainDownloadLocation).ConvertNewlinesToCrLf();
