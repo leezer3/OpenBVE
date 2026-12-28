@@ -168,6 +168,27 @@ namespace OpenBve
 			}
 		}
 
+		/// <summary>Double-clicking a card mirrors the ListView behaviour: folders are entered,
+		/// train entries use the normal selection path.</summary>
+		private void Card_DoubleClick(object sender, EventArgs e)
+		{
+			Panel card = sender as Panel;
+			string path = card?.Tag as string;
+			FlowLayoutPanel panel = card?.Parent as FlowLayoutPanel;
+			if (path == null || panel == null) return;
+			if (panel == routeCardPanel)
+			{
+				if (path.Length == 0 || Directory.Exists(path))
+				{
+					SetFolderPath(textboxRouteFolder, true, path);
+				}
+			}
+			else
+			{
+				SelectTrainPath(path);
+			}
+		}
+
 		/// <summary>Builds fixed-size cards with truncated labels and fit-inside thumbnails.</summary>
 		private void RebuildCards(FlowLayoutPanel panel, ListView source, Dictionary<string, string> imagePaths, bool large)
 		{
@@ -236,9 +257,11 @@ namespace OpenBve
 						Image = source.SmallImageList.Images[item.ImageKey]
 					};
 					versionBadge.Click += (s, ev) => Card_Click(card, ev);
+					versionBadge.DoubleClick += (s, ev) => Card_DoubleClick(card, ev);
 					card.Controls.Add(versionBadge);
 				}
 				card.Click += Card_Click;
+				card.DoubleClick += Card_DoubleClick;
 				card.Paint += (s, pe) =>
 				{
 					Panel self = (Panel)s;
@@ -248,22 +271,28 @@ namespace OpenBve
 						pe.Graphics.DrawRectangle(pen, 1, 1, self.Width - 2, self.Height - 2);
 				};
 				pic.Click += (s, ev) => Card_Click(card, ev);
+				pic.DoubleClick += (s, ev) => Card_DoubleClick(card, ev);
 				label.Click += (s, ev) => Card_Click(card, ev);
+				label.DoubleClick += (s, ev) => Card_DoubleClick(card, ev);
 				panel.Controls.Add(card);
 			}
 			panel.ResumeLayout();
 			if (thumbQueue.Count > 0) thumbTimer.Start();
 		}
 
+		// Indexes of comboBoxRouteViewMode / comboBoxTrainViewMode items.
+		private const int ViewModeSmallCards = 1;
+		private const int ViewModeLargeCards = 2;
+
 		/// <summary>Switches one browse tab between ListView and the fixed-size card panel.</summary>
 		private void SyncBrowseView(FlowLayoutPanel cardPanel, ListView listView, ComboBox modeBox, Dictionary<string, string> imagePaths)
 		{
 			if (cardPanel == null) return;
 			int mode = modeBox.SelectedIndex;
-			bool cards = mode >= 2;
+			bool cards = mode >= ViewModeSmallCards;
 			listView.Visible = !cards;
 			cardPanel.Visible = cards;
-			if (cards) RebuildCards(cardPanel, listView, imagePaths, mode == 3);
+			if (cards) RebuildCards(cardPanel, listView, imagePaths, mode == ViewModeLargeCards);
 			else
 			{
 				thumbTimer.Stop();
@@ -322,8 +351,6 @@ namespace OpenBve
 			bool route = sender == comboBoxRouteViewMode;
 			ComboBox modeBox = route ? comboBoxRouteViewMode : comboBoxTrainViewMode;
 			ListView listView = route ? listviewRouteFiles : listviewTrainFolders;
-			if (modeBox.SelectedIndex < 2)
-				listView.View = modeBox.SelectedIndex == 1 ? System.Windows.Forms.View.List : System.Windows.Forms.View.Details;
 			SyncBrowseView(route ? routeCardPanel : trainCardPanel, listView, modeBox, route ? routeImagePaths : trainImagePaths);
 		}
 

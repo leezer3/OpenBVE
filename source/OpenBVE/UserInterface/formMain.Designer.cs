@@ -35,7 +35,7 @@ namespace OpenBve {
             this.tabcontrolTrainSelection = new System.Windows.Forms.TabControl();
             this.tabpageTrainBrowse = new System.Windows.Forms.TabPage();
             this.listviewTrainFolders = new System.Windows.Forms.ListView();
-            this.textboxTrainFolder = new System.Windows.Forms.TextBox();
+            this.textboxTrainFolder = new System.Windows.Forms.ComboBox();
             this.textboxTrainSearch = new System.Windows.Forms.TextBox();
             this.comboBoxTrainVersionFilter = new System.Windows.Forms.ComboBox();
             this.comboBoxTrainViewMode = new System.Windows.Forms.ComboBox();
@@ -69,7 +69,7 @@ namespace OpenBve {
             this.tabcontrolRouteSelection = new System.Windows.Forms.TabControl();
             this.tabpageRouteBrowse = new System.Windows.Forms.TabPage();
             this.listviewRouteFiles = new System.Windows.Forms.ListView();
-            this.textboxRouteFolder = new System.Windows.Forms.TextBox();
+            this.textboxRouteFolder = new System.Windows.Forms.ComboBox();
             this.textboxRouteSearch = new System.Windows.Forms.TextBox();
             this.comboBoxRouteVersionFilter = new System.Windows.Forms.ComboBox();
             this.comboBoxRouteViewMode = new System.Windows.Forms.ComboBox();
@@ -784,7 +784,7 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxTrainFolder.Location = new System.Drawing.Point(8, 32);
             this.textboxTrainFolder.Name = "textboxTrainFolder";
-            this.textboxTrainFolder.Size = new System.Drawing.Size(145, 21);
+            this.textboxTrainFolder.Size = new System.Drawing.Size(90, 21);
             this.textboxTrainFolder.TabIndex = 1;
             this.textboxTrainFolder.TextChanged += new System.EventHandler(this.textboxTrainFolder_TextChanged);
             // 
@@ -803,12 +803,11 @@ namespace OpenBve {
             this.comboBoxTrainViewMode.DropDownWidth = 120;
             this.comboBoxTrainViewMode.Items.AddRange(new object[] {
             "Details",
-            "List",
             "Small thumbnails",
             "Large thumbnails"});
-            this.comboBoxTrainViewMode.Location = new System.Drawing.Point(157, 32);
+            this.comboBoxTrainViewMode.Location = new System.Drawing.Point(124, 32);
             this.comboBoxTrainViewMode.Name = "comboBoxTrainViewMode";
-            this.comboBoxTrainViewMode.Size = new System.Drawing.Size(85, 21);
+            this.comboBoxTrainViewMode.Size = new System.Drawing.Size(105, 21);
             this.comboBoxTrainViewMode.SelectedIndex = 0;
             this.comboBoxTrainViewMode.TabIndex = 2;
             this.comboBoxTrainViewMode.SelectedIndexChanged += new System.EventHandler(this.comboBoxViewMode_SelectedIndexChanged);
@@ -818,15 +817,9 @@ namespace OpenBve {
             this.comboBoxTrainVersionFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboBoxTrainVersionFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxTrainVersionFilter.DropDownWidth = 100;
-            this.comboBoxTrainVersionFilter.Items.AddRange(new object[] {
-            "All",
-            "OpenBVE",
-            "BVE5",
-            "BVE6"});
-            this.comboBoxTrainVersionFilter.Location = new System.Drawing.Point(246, 32);
+            this.comboBoxTrainVersionFilter.Location = new System.Drawing.Point(233, 32);
             this.comboBoxTrainVersionFilter.Name = "comboBoxTrainVersionFilter";
-            this.comboBoxTrainVersionFilter.Size = new System.Drawing.Size(87, 21);
-            this.comboBoxTrainVersionFilter.SelectedIndex = 0;
+            this.comboBoxTrainVersionFilter.Size = new System.Drawing.Size(100, 21);
             this.comboBoxTrainVersionFilter.TabIndex = 3;
             this.comboBoxTrainVersionFilter.SelectedIndexChanged += new System.EventHandler(this.comboBoxVersionFilter_SelectedIndexChanged);
             // 
@@ -1239,7 +1232,7 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textboxRouteFolder.Location = new System.Drawing.Point(8, 32);
             this.textboxRouteFolder.Name = "textboxRouteFolder";
-            this.textboxRouteFolder.Size = new System.Drawing.Size(145, 21);
+            this.textboxRouteFolder.Size = new System.Drawing.Size(90, 21);
             this.textboxRouteFolder.TabIndex = 1;
             this.textboxRouteFolder.TextChanged += new System.EventHandler(this.textboxRouteFolder_TextChanged);
             // 
@@ -1258,12 +1251,11 @@ namespace OpenBve {
             this.comboBoxRouteViewMode.DropDownWidth = 120;
             this.comboBoxRouteViewMode.Items.AddRange(new object[] {
             "Details",
-            "List",
             "Small thumbnails",
             "Large thumbnails"});
-            this.comboBoxRouteViewMode.Location = new System.Drawing.Point(157, 32);
+            this.comboBoxRouteViewMode.Location = new System.Drawing.Point(124, 32);
             this.comboBoxRouteViewMode.Name = "comboBoxRouteViewMode";
-            this.comboBoxRouteViewMode.Size = new System.Drawing.Size(85, 21);
+            this.comboBoxRouteViewMode.Size = new System.Drawing.Size(105, 21);
             this.comboBoxRouteViewMode.SelectedIndex = 0;
             this.comboBoxRouteViewMode.TabIndex = 2;
             this.comboBoxRouteViewMode.SelectedIndexChanged += new System.EventHandler(this.comboBoxViewMode_SelectedIndexChanged);
@@ -1272,16 +1264,10 @@ namespace OpenBve {
             // 
             this.comboBoxRouteVersionFilter.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboBoxRouteVersionFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxRouteVersionFilter.DropDownWidth = 100;
-            this.comboBoxRouteVersionFilter.Items.AddRange(new object[] {
-            "All",
-            "OpenBVE",
-            "BVE5",
-            "BVE6"});
-            this.comboBoxRouteVersionFilter.Location = new System.Drawing.Point(246, 32);
+            this.comboBoxRouteVersionFilter.DropDownWidth = 120;
+            this.comboBoxRouteVersionFilter.Location = new System.Drawing.Point(233, 32);
             this.comboBoxRouteVersionFilter.Name = "comboBoxRouteVersionFilter";
-            this.comboBoxRouteVersionFilter.Size = new System.Drawing.Size(87, 21);
-            this.comboBoxRouteVersionFilter.SelectedIndex = 0;
+            this.comboBoxRouteVersionFilter.Size = new System.Drawing.Size(100, 21);
             this.comboBoxRouteVersionFilter.TabIndex = 3;
             this.comboBoxRouteVersionFilter.SelectedIndexChanged += new System.EventHandler(this.comboBoxVersionFilter_SelectedIndexChanged);
             // 
@@ -6943,7 +6929,7 @@ namespace OpenBve {
         private System.Windows.Forms.TabPage tabpageRouteRecently;
         private System.Windows.Forms.GroupBox groupboxRouteDetails;
         private System.Windows.Forms.Label labelRoute;
-        private System.Windows.Forms.TextBox textboxRouteFolder;
+        private System.Windows.Forms.ComboBox textboxRouteFolder;
         private System.Windows.Forms.TextBox textboxRouteSearch;
         private System.Windows.Forms.ComboBox comboBoxRouteVersionFilter;
         private System.Windows.Forms.ComboBox comboBoxRouteViewMode;
@@ -6960,7 +6946,7 @@ namespace OpenBve {
         private System.Windows.Forms.GroupBox groupboxTrainSelection;
         private System.Windows.Forms.TabControl tabcontrolTrainSelection;
         private System.Windows.Forms.TabPage tabpageTrainBrowse;
-        private System.Windows.Forms.TextBox textboxTrainFolder;
+        private System.Windows.Forms.ComboBox textboxTrainFolder;
         private System.Windows.Forms.TextBox textboxTrainSearch;
         private System.Windows.Forms.ComboBox comboBoxTrainVersionFilter;
         private System.Windows.Forms.ComboBox comboBoxTrainViewMode;

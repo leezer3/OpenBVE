@@ -93,16 +93,20 @@ namespace OpenBve {
 		private PictureBox trainPathEye;
 		private Image eyeOpenIcon;
 		private Image eyeClosedIcon;
+		private object[] routeFolderItems = new object[0];
+		private object[] trainFolderItems = new object[0];
 
-		/// <summary>Adds the eye toggle to a folder path box.</summary>
-		private PictureBox SetupFolderEye(TextBox box)
+		/// <summary>Adds the eye toggle as a sibling control next to a folder path box.
+		/// Kept outside the ComboBox: a child control inside it gets painted over by the
+		/// native edit control and vanishes or turns black on selection/repaint.</summary>
+		private PictureBox SetupFolderEye(ComboBox box)
 		{
 			PictureBox eye = new PictureBox
 			{
-				Size = new System.Drawing.Size(18, 18),
+				Size = new System.Drawing.Size(21, box.Height),
 				SizeMode = PictureBoxSizeMode.CenterImage,
 				Image = eyeOpenIcon,
-				BackColor = Color.White,
+				BackColor = box.BackColor,
 				Cursor = System.Windows.Forms.Cursors.Hand
 			};
 			eye.Click += (s, e) =>
@@ -111,21 +115,20 @@ namespace OpenBve {
 				ApplyFolderPathVisibility();
 				box.Focus();
 			};
-			box.Controls.Add(eye);
+			box.Parent.Controls.Add(eye);
+			eye.BringToFront();
 			box.Resize += (s, e) => PositionFolderEye(box, eye);
 			PositionFolderEye(box, eye);
 			return eye;
 		}
 
-		private static void PositionFolderEye(TextBox box, PictureBox eye)
+		private static void PositionFolderEye(ComboBox box, PictureBox eye)
 		{
-			eye.Location = new System.Drawing.Point(
-				Math.Max(0, box.ClientSize.Width - eye.Width - 3),
-				Math.Max(0, (box.ClientSize.Height - eye.Height) / 2));
+			eye.Location = new System.Drawing.Point(box.Right + 2, box.Top);
 		}
 
 		/// <summary>Sets a folder path, updating both the real value and the visible (optionally masked) text.</summary>
-		private void SetFolderPath(TextBox box, bool route, string path)
+		private void SetFolderPath(ComboBox box, bool route, string path)
 		{
 			string real = path ?? "";
 			if (route) routeFolderRealPath = real;
@@ -145,11 +148,22 @@ namespace OpenBve {
 			return new string('•', (path ?? "").Length);
 		}
 
-		/// <summary>Manual bullet masking (avoids the Windows Caps Lock password balloon).</summary>
+		/// <summary>Manual bullet masking (avoids the Windows Caps Lock password balloon).
+		/// The dropdown history is cleared while hidden so recent paths do not leak.</summary>
 		private void ApplyFolderPathVisibility()
 		{
-			textboxRouteFolder.ReadOnly = folderPathHidden;
-			textboxTrainFolder.ReadOnly = folderPathHidden;
+			if (folderPathHidden)
+			{
+				if (textboxRouteFolder.Items.Count > 0) routeFolderItems = SnapshotItems(textboxRouteFolder);
+				if (textboxTrainFolder.Items.Count > 0) trainFolderItems = SnapshotItems(textboxTrainFolder);
+				textboxRouteFolder.Items.Clear();
+				textboxTrainFolder.Items.Clear();
+			}
+			else
+			{
+				RestoreItems(textboxRouteFolder, ref routeFolderItems);
+				RestoreItems(textboxTrainFolder, ref trainFolderItems);
+			}
 			textboxRouteFolder.Text = folderPathHidden ? MaskFolderPath(routeFolderRealPath) : routeFolderRealPath;
 			textboxTrainFolder.Text = folderPathHidden ? MaskFolderPath(trainFolderRealPath) : trainFolderRealPath;
 			if (!folderPathHidden)
@@ -160,6 +174,20 @@ namespace OpenBve {
 			Image eyeIcon = folderPathHidden ? eyeClosedIcon : eyeOpenIcon;
 			routePathEye.Image = eyeIcon;
 			trainPathEye.Image = eyeIcon;
+		}
+
+		private static object[] SnapshotItems(ComboBox box)
+		{
+			object[] items = new object[box.Items.Count];
+			box.Items.CopyTo(items, 0);
+			return items;
+		}
+
+		private static void RestoreItems(ComboBox box, ref object[] items)
+		{
+			if (items.Length == 0) return;
+			box.Items.AddRange(items);
+			items = new object[0];
 		}
 
 		public sealed override string Text
@@ -357,6 +385,10 @@ namespace OpenBve {
 				}
 
 				listItem.Tag = Interface.CurrentOptions.RecentlyUsedRoutes[i];
+				if (textboxRouteFolder.Items.Count == 0 || !textboxRouteFolder.Items.Contains(routePath))
+				{
+					textboxRouteFolder.Items.Add(routePath);
+				}
 			}
 			listviewRouteRecently.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
 			currentRoutePackageFolder = Program.FileSystem.RouteInstallationDirectory;
@@ -393,6 +425,10 @@ namespace OpenBve {
 				ListViewItem Item = listviewTrainRecently.Items.Add(trainFileName);
 				Item.ImageKey = trainFileName.EndsWith(".con", StringComparison.InvariantCultureIgnoreCase) ? @"msts" : @"train";
 				Item.Tag = Interface.CurrentOptions.RecentlyUsedTrains[i];
+				if (textboxTrainFolder.Items.Count == 0 || !textboxTrainFolder.Items.Contains(trainPath))
+				{
+					textboxTrainFolder.Items.Add(trainPath);
+				}
 			}
 			listviewTrainRecently.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
 			// text boxes
