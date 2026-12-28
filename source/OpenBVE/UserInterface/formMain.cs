@@ -30,6 +30,124 @@ namespace OpenBve {
 		{
 			InitializeComponent();
 			toolTip = new ToolTip(components);
+			thumbTimer = new Timer { Interval = 10 };
+			thumbTimer.Tick += ThumbTimer_Tick;
+			string menuFolder = Program.FileSystem.GetDataFolder("Menu");
+			Image searchIcon = LoadImage(menuFolder, "icon_search.png");
+			eyeOpenIcon = LoadImage(menuFolder, "icon_eye.png");
+			eyeClosedIcon = LoadImage(menuFolder, "icon_eye_off.png");
+			routeCardPanel = SetupBrowseView(tabpageRouteBrowse, listviewRouteFiles, textboxRouteSearch, searchIcon);
+			trainCardPanel = SetupBrowseView(tabpageTrainBrowse, listviewTrainFolders, textboxTrainSearch, searchIcon);
+			routePathEye = SetupFolderEye(textboxRouteFolder);
+			trainPathEye = SetupFolderEye(textboxTrainFolder);
+		}
+
+		/// <summary>Adds the card panel and magnifier icon to one browse tab.</summary>
+		private static FlowLayoutPanel SetupBrowseView(TabPage tab, ListView listView, TextBox search, Image searchIcon)
+		{
+			FlowLayoutPanel cards = new FlowLayoutPanel
+			{
+				Location = listView.Location,
+				Size = listView.Size,
+				Anchor = listView.Anchor,
+				AutoScroll = true,
+				WrapContents = true,
+				FlowDirection = FlowDirection.LeftToRight,
+				Padding = new Padding(4),
+				BorderStyle = BorderStyle.FixedSingle,
+				Visible = false
+			};
+			tab.Controls.Add(cards);
+			if (searchIcon != null)
+			{
+				PictureBox icon = new PictureBox
+				{
+					Location = new System.Drawing.Point(8, 8),
+					Size = new System.Drawing.Size(20, 21),
+					SizeMode = PictureBoxSizeMode.CenterImage,
+					Image = searchIcon
+				};
+				tab.Controls.Add(icon);
+			}
+			search.Location = new System.Drawing.Point(30, 8);
+			search.Size = new System.Drawing.Size(303, 21);
+			return cards;
+		}
+
+		private bool folderPathHidden;
+		private string routeFolderRealPath = "";
+		private string trainFolderRealPath = "";
+		private PictureBox routePathEye;
+		private PictureBox trainPathEye;
+		private Image eyeOpenIcon;
+		private Image eyeClosedIcon;
+
+		/// <summary>Adds the eye toggle to a folder path box.</summary>
+		private PictureBox SetupFolderEye(TextBox box)
+		{
+			PictureBox eye = new PictureBox
+			{
+				Size = new System.Drawing.Size(18, 18),
+				SizeMode = PictureBoxSizeMode.CenterImage,
+				Image = eyeOpenIcon,
+				BackColor = Color.White,
+				Cursor = System.Windows.Forms.Cursors.Hand
+			};
+			eye.Click += (s, e) =>
+			{
+				folderPathHidden = !folderPathHidden;
+				ApplyFolderPathVisibility();
+				box.Focus();
+			};
+			box.Controls.Add(eye);
+			box.Resize += (s, e) => PositionFolderEye(box, eye);
+			PositionFolderEye(box, eye);
+			return eye;
+		}
+
+		private static void PositionFolderEye(TextBox box, PictureBox eye)
+		{
+			eye.Location = new System.Drawing.Point(
+				Math.Max(0, box.ClientSize.Width - eye.Width - 3),
+				Math.Max(0, (box.ClientSize.Height - eye.Height) / 2));
+		}
+
+		/// <summary>Sets a folder path, updating both the real value and the visible (optionally masked) text.</summary>
+		private void SetFolderPath(TextBox box, bool route, string path)
+		{
+			string real = path ?? "";
+			if (route) routeFolderRealPath = real;
+			else trainFolderRealPath = real;
+			box.Text = folderPathHidden ? MaskFolderPath(real) : real;
+			if (folderPathHidden)
+			{
+				// TextChanged is suppressed while masked, so refresh the list directly.
+				if (route) ApplyRouteFolder(real);
+				else ApplyTrainFolder(real);
+			}
+			else box.SelectionStart = box.Text.Length;
+		}
+
+		private static string MaskFolderPath(string path)
+		{
+			return new string('•', (path ?? "").Length);
+		}
+
+		/// <summary>Manual bullet masking (avoids the Windows Caps Lock password balloon).</summary>
+		private void ApplyFolderPathVisibility()
+		{
+			textboxRouteFolder.ReadOnly = folderPathHidden;
+			textboxTrainFolder.ReadOnly = folderPathHidden;
+			textboxRouteFolder.Text = folderPathHidden ? MaskFolderPath(routeFolderRealPath) : routeFolderRealPath;
+			textboxTrainFolder.Text = folderPathHidden ? MaskFolderPath(trainFolderRealPath) : trainFolderRealPath;
+			if (!folderPathHidden)
+			{
+				textboxRouteFolder.SelectionStart = textboxRouteFolder.Text.Length;
+				textboxTrainFolder.SelectionStart = textboxTrainFolder.Text.Length;
+			}
+			Image eyeIcon = folderPathHidden ? eyeClosedIcon : eyeOpenIcon;
+			routePathEye.Image = eyeIcon;
+			trainPathEye.Image = eyeIcon;
 		}
 
 		public sealed override string Text
@@ -66,6 +184,8 @@ namespace OpenBve {
 		private Image GamepadImage;
 		private Image XboxImage;
 		private Image ZukiImage;
+		private FlowLayoutPanel routeCardPanel;
+		private FlowLayoutPanel trainCardPanel;
 
 		// ====
 		// form
@@ -154,6 +274,7 @@ namespace OpenBve {
 			Image RwRouteIcon = LoadImage(MenuFolder, "icon_route_outdatedversion.png");
 			Image MechanikRouteIcon = LoadImage(MenuFolder, "icon_mechanik.png");
 			Image Bve5Icon = LoadImage(MenuFolder, "icon_bve5.png");
+			Image Bve6Icon = LoadImage(MenuFolder, "icon_bve6.png");
 			Image TrainIcon = LoadImage(MenuFolder, "icon_train.png");
 			Image MSTSIcon = LoadImage(MenuFolder, "icon_msts.png");
 			Image KeyboardIcon = LoadImage(MenuFolder, "icon_keyboard.png");
@@ -167,22 +288,24 @@ namespace OpenBve {
 			ZukiImage = LoadImage(MenuFolder, "zuki.png");
 			Image Logo = LoadImage(MenuFolder, "logo.png");
 			if (Logo != null) pictureboxLogo.Image = Logo;
-			pictureboxRouteImage.ErrorImage = LoadImage(Program.FileSystem.GetDataFolder("Menu"),"error_route.png");
+			pictureboxRouteImage.ErrorImage = LoadImage(Program.FileSystem.GetDataFolder("Menu"),"route_error.png");
 			pictureboxTrainImage.ErrorImage = LoadImage(Program.FileSystem.GetDataFolder("Menu"), "error_train.png");
 			// route selection
 			listviewRouteFiles.SmallImageList = new ImageList { TransparentColor = Color.White };
-			listViewRoutePackages.SmallImageList = new ImageList { TransparentColor = Color.White };
+			listViewRoutePackages.SmallImageList = new ImageList { TransparentColor = Color.White, ImageSize = new Size(32, 32) };
 			if (ParentIcon != null) listviewRouteFiles.SmallImageList.Images.Add("parent", ParentIcon);
 			if (FolderIcon != null) listviewRouteFiles.SmallImageList.Images.Add("folder", FolderIcon);
 			if (CsvRouteIcon != null) listviewRouteFiles.SmallImageList.Images.Add("csvroute", CsvRouteIcon);
 			if (RwRouteIcon != null) listviewRouteFiles.SmallImageList.Images.Add("rwroute", RwRouteIcon);
 			if (MechanikRouteIcon != null) listviewRouteFiles.SmallImageList.Images.Add("mechanik", MechanikRouteIcon);
 			if (Bve5Icon != null) listviewRouteFiles.SmallImageList.Images.Add("bve5", Bve5Icon);
+			if (Bve6Icon != null) listviewRouteFiles.SmallImageList.Images.Add("bve6", Bve6Icon);
 			if (ParentIcon != null) listViewRoutePackages.SmallImageList.Images.Add("parent", ParentIcon);
 			if (FolderIcon != null) listViewRoutePackages.SmallImageList.Images.Add("folder", FolderIcon);
 			if (CsvRouteIcon != null) listViewRoutePackages.SmallImageList.Images.Add("csvroute", CsvRouteIcon);
 			if (RwRouteIcon != null) listViewRoutePackages.SmallImageList.Images.Add("rwroute", RwRouteIcon);
 			if (Bve5Icon != null) listViewRoutePackages.SmallImageList.Images.Add("bve5", Bve5Icon);
+			if (Bve6Icon != null) listViewRoutePackages.SmallImageList.Images.Add("bve6", Bve6Icon);
 			if (MechanikRouteIcon != null) listViewRoutePackages.SmallImageList.Images.Add("mechanik", MechanikRouteIcon);
 			if (DiskIcon != null) listviewRouteFiles.SmallImageList.Images.Add("disk", DiskIcon);
 			listviewRouteFiles.Columns.Clear();
@@ -191,10 +314,11 @@ namespace OpenBve {
 			listViewRoutePackages.Columns.Add("");
 			listviewRouteRecently.Items.Clear();
 			listviewRouteRecently.Columns.Add("");
-			listviewRouteRecently.SmallImageList = new ImageList { TransparentColor = Color.White };
+			listviewRouteRecently.SmallImageList = new ImageList { TransparentColor = Color.White, ImageSize = new Size(32, 32) };
 			if (CsvRouteIcon != null) listviewRouteRecently.SmallImageList.Images.Add("csvroute", CsvRouteIcon);
 			if (RwRouteIcon != null) listviewRouteRecently.SmallImageList.Images.Add("rwroute", RwRouteIcon);
 			if (Bve5Icon != null) listviewRouteRecently.SmallImageList.Images.Add("bve5", Bve5Icon);
+			if (Bve6Icon != null) listviewRouteRecently.SmallImageList.Images.Add("bve6", Bve6Icon);
 			if (MechanikRouteIcon != null) listviewRouteRecently.SmallImageList.Images.Add("mechanik", MechanikRouteIcon);
 			for (int i = 0; i < Interface.CurrentOptions.RecentlyUsedRoutes.Length; i++)
 			{
@@ -216,16 +340,11 @@ namespace OpenBve {
 						listItem.ImageKey = @"csvroute";
 						break;
 					case ".txt":
-						listItem.ImageKey = @"bve5";
+						listItem.ImageKey = (BveVersionClassifier.DetectRoute(Interface.CurrentOptions.RecentlyUsedRoutes[i]) & BveVersion.Bve6) != 0 ? @"bve6" : @"bve5";
 						break;
 				}
 
 				listItem.Tag = Interface.CurrentOptions.RecentlyUsedRoutes[i];
-				if (textboxRouteFolder.Items.Count == 0 || !textboxRouteFolder.Items.Contains(routePath))
-				{
-					textboxRouteFolder.Items.Add(routePath);
-				}
-
 			}
 			listviewRouteRecently.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
 			currentRoutePackageFolder = Program.FileSystem.RouteInstallationDirectory;
@@ -262,26 +381,22 @@ namespace OpenBve {
 				ListViewItem Item = listviewTrainRecently.Items.Add(trainFileName);
 				Item.ImageKey = trainFileName.EndsWith(".con", StringComparison.InvariantCultureIgnoreCase) ? @"msts" : @"train";
 				Item.Tag = Interface.CurrentOptions.RecentlyUsedTrains[i];
-				if (textboxTrainFolder.Items.Count == 0 || !textboxTrainFolder.Items.Contains(trainPath))
-				{
-					textboxTrainFolder.Items.Add(trainPath);
-				}
 			}
 			listviewTrainRecently.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
 			// text boxes
 			if (Interface.CurrentOptions.RouteFolder.Length != 0 && Directory.Exists(Interface.CurrentOptions.RouteFolder))
 			{
-				textboxRouteFolder.Text = Interface.CurrentOptions.RouteFolder;
+				SetFolderPath(textboxRouteFolder, true, Interface.CurrentOptions.RouteFolder);
 			}
 			else {
-				textboxRouteFolder.Text = Program.FileSystem.InitialRouteFolder;
+				SetFolderPath(textboxRouteFolder, true, Program.FileSystem.InitialRouteFolder);
 			}
 			if (Interface.CurrentOptions.TrainFolder.Length != 0 && Directory.Exists(Interface.CurrentOptions.TrainFolder))
 			{
-				textboxTrainFolder.Text = Interface.CurrentOptions.TrainFolder;
+				SetFolderPath(textboxTrainFolder, false, Interface.CurrentOptions.TrainFolder);
 			}
 			else {
-				textboxTrainFolder.Text = Program.FileSystem.InitialTrainFolder;
+				SetFolderPath(textboxTrainFolder, false, Program.FileSystem.InitialTrainFolder);
 			}
 			// encodings
 			{
@@ -1340,8 +1455,8 @@ namespace OpenBve {
 			Interface.CurrentOptions.SoundNumber = (int)Math.Round(updownSoundNumber.Value);
 			Interface.CurrentOptions.ShowWarningMessages = checkboxWarningMessages.Checked;
 			Interface.CurrentOptions.ShowErrorMessages = checkboxErrorMessages.Checked;
-			Interface.CurrentOptions.RouteFolder = textboxRouteFolder.Text;
-			Interface.CurrentOptions.TrainFolder = textboxTrainFolder.Text;
+			Interface.CurrentOptions.RouteFolder = routeFolderRealPath;
+			Interface.CurrentOptions.TrainFolder = trainFolderRealPath;
 			Interface.CurrentOptions.MainMenuWidth = WindowState == FormWindowState.Maximized ? -1 : Size.Width;
 			Interface.CurrentOptions.MainMenuHeight = WindowState == FormWindowState.Maximized ? -1 : Size.Height;
 			Interface.CurrentOptions.KioskMode = checkBoxEnableKiosk.Checked;
