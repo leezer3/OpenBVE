@@ -1,42 +1,106 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
 namespace OpenBve
 {
-	/// <summary>Flags for which BVE engine a vehicle (and by extension a scenario or route) targets.</summary>
+	/// <summary>Flags for the content format a route or train belongs to.
+	/// None means native OpenBVE content or content with no format metadata.</summary>
 	[Flags]
-	internal enum BveVersion
+	internal enum ContentFormat
 	{
 		None = 0,
 		Bve5 = 1,
 		Bve6 = 2,
-		Both = Bve5 | Bve6
+		Bve5And6 = Bve5 | Bve6,
+		Mechanik = 4,
+		Msts = 8,
+		All = Bve5And6 | Mechanik | Msts
+	}
+
+	/// <summary>One entry in a browse filter dropdown.
+	/// Matches a format when any allowed flag is set; allowNeutral also lets None content through.</summary>
+	internal sealed class ContentFilter
+	{
+		public readonly string Label;
+		private readonly ContentFormat allowed;
+		private readonly bool allowNeutral;
+
+		public ContentFilter(string label, ContentFormat allowed, bool allowNeutral)
+		{
+			Label = label;
+			this.allowed = allowed;
+			this.allowNeutral = allowNeutral;
+		}
+
+		public bool Matches(ContentFormat format)
+		{
+			return format == ContentFormat.None ? allowNeutral : (format & allowed) != 0;
+		}
+
+		public override string ToString()
+		{
+			return Label;
+		}
 	}
 
 	/// <summary>
-	/// Classifies BVE5/BVE6 vehicles, train folders and BVE5 scenario files by their ATS plugin keys.
-	/// BVE5 is 32-bit and reads "Ats"/"Ats32"; BVE6 is 64-bit and reads "Ats64".
-	/// The convention that separates dual-key packs:
+	/// Classifies routes and trains by content format so browse lists can be filtered.
+	/// Adding a new format: add a flag to ContentFormat, detect it in DetectRoute/DetectTrain,
+	/// and add the dropdown entries to RouteFilters/TrainFilters.
+	/// BVE5/BVE6 detection uses ATS plugin keys: BVE5 is 32-bit and reads "Ats"/"Ats32";
+	/// BVE6 is 64-bit and reads "Ats64". Dual-key packs:
 	///   - Ats64 pointing at an x64/amd64 subfolder = BVE6-oriented pack.
 	///   - Ats64 as a sibling "...64.dll" next to a plain Ats32 = older BVE5 pack with an added x64 build.
 	///   - Ats64 only = BVE6. No ATS key = version-neutral (None).
 	/// </summary>
-	internal static class BveVersionClassifier
+	internal static class ContentClassifier
 	{
+		/// <summary>Filter options for the route browse list.</summary>
+		public static readonly ContentFilter[] RouteFilters =
+		{
+			new ContentFilter("All", ContentFormat.All, true),
+			new ContentFilter("OpenBVE", ContentFormat.None, true),
+			new ContentFilter("BVE5", ContentFormat.Bve5, true),
+			new ContentFilter("BVE6", ContentFormat.Bve6, false),
+			new ContentFilter("Mechanik (DAT)", ContentFormat.Mechanik, false)
+		};
+
+		/// <summary>Filter options for the train browse list.</summary>
+		public static readonly ContentFilter[] TrainFilters =
+		{
+			new ContentFilter("All", ContentFormat.All, true),
+			new ContentFilter("OpenBVE", ContentFormat.None, true),
+			new ContentFilter("BVE5", ContentFormat.Bve5, true),
+			new ContentFilter("BVE6", ContentFormat.Bve6, false),
+			new ContentFilter("MSTS", ContentFormat.Msts, false)
+		};
+
 		private static readonly Encoding ShiftJis = CreateShiftJis();
 		private static readonly Encoding Utf8 = new UTF8Encoding(false, false);
+
 		private struct RouteCacheEntry
 		{
 			public long Length;
 			public long MtimeUtcTicks;
-			public BveVersion Version;
+			public ContentFormat Format;
 			public string ImagePath;
 			public List<string> VehiclePaths;
 		}
+
 		private static readonly Dictionary<string, RouteCacheEntry> RouteMemo =
 			new Dictionary<string, RouteCacheEntry>(StringComparer.OrdinalIgnoreCase);
+
+		private struct VehicleCacheEntry
+		{
+			public long Length;
+			public long MtimeUtcTicks;
+			public ContentFormat Format;
+		}
+
+		private static readonly Dictionary<string, VehicleCacheEntry> VehicleMemo =
+			new Dictionary<string, VehicleCacheEntry>(StringComparer.OrdinalIgnoreCase);
 
 		private static Encoding CreateShiftJis()
 		{
@@ -57,26 +121,49 @@ namespace OpenBve
 			return text.IndexOf('\ufffd') >= 0 ? ShiftJis.GetString(bytes) : text;
 		}
 
-		public static BveVersion DetectVehicle(string vehiclePath)
+		/// <summary>Returns true when the content passes the selected filter; a null filter means All.</summary>
+		public static bool PassesFilter(ContentFormat format, ContentFilter filter)
 		{
-			if (string.IsNullOrWhiteSpace(vehiclePath) || !File.Exists(vehiclePath)) return BveVersion.None;
+			return filter == null || filter.Matches(format);
+		}
+
+		public static ContentFormat DetectVehicle(string vehiclePath)
+		{
+			if (string.IsNullOrWhiteSpace(vehiclePath) || !File.Exists(vehiclePath)) return ContentFormat.None;
 			string text;
 			try
 			{
+				FileInfo info = new FileInfo(vehiclePath);
+				VehicleCacheEntry cached;
+				if (VehicleMemo.TryGetValue(vehiclePath, out cached) &&
+					cached.Length == info.Length && cached.MtimeUtcTicks == info.LastWriteTimeUtc.Ticks)
+					return cached.Format;
 				text = DecodeText(File.ReadAllBytes(vehiclePath));
+				ContentFormat format = DetectVehicleText(text);
+				VehicleMemo[vehiclePath] = new VehicleCacheEntry
+				{
+					Length = info.Length,
+					MtimeUtcTicks = info.LastWriteTimeUtc.Ticks,
+					Format = format
+				};
+				return format;
 			}
 			catch
 			{
-				return BveVersion.None;
+				return ContentFormat.None;
 			}
+		}
+
+		private static ContentFormat DetectVehicleText(string text)
+		{
 
 			string ats64 = KeyValue(text, "Ats64");
 			bool has32 = KeyValue(text, "Ats32") != null || KeyValue(text, "Ats") != null;
-			if (ats64 == null) return has32 ? BveVersion.Bve5 : BveVersion.None;
+			if (ats64 == null) return has32 ? ContentFormat.Bve5 : ContentFormat.None;
 
-			if (IsInBitFolder(ats64)) return BveVersion.Bve6;
-			if (!has32) return BveVersion.Bve6;
-			return BveVersion.Bve5;
+			if (IsInBitFolder(ats64)) return ContentFormat.Bve6;
+			if (!has32) return ContentFormat.Bve6;
+			return ContentFormat.Bve5;
 		}
 
 		private static bool IsInBitFolder(string value)
@@ -113,28 +200,31 @@ namespace OpenBve
 			return null;
 		}
 
-		/// <summary>Classifies a BVE5 scenario (.txt) via the vehicle file(s) referenced by its Vehicle lines.
-		/// Other route formats (.csv/.rw/.dat) carry no ATS metadata and are version-neutral.
+		/// <summary>Classifies a route file. BVE5 scenarios (.txt) are classified via the vehicle
+		/// file(s) referenced by their Vehicle lines; .dat is Mechanik; other formats are neutral.
 		/// Cached by path + size + mtime so changing the filter never re-reads scenario files.</summary>
-		public static BveVersion DetectRoute(string routePath)
+		public static ContentFormat DetectRoute(string routePath)
 		{
 			string imagePath;
 			List<string> vehicles;
 			return DetectRoute(routePath, out imagePath, out vehicles);
 		}
 
-		public static BveVersion DetectRoute(string routePath, out string imagePath)
+		public static ContentFormat DetectRoute(string routePath, out string imagePath)
 		{
 			List<string> vehicles;
 			return DetectRoute(routePath, out imagePath, out vehicles);
 		}
 
-		public static BveVersion DetectRoute(string routePath, out string imagePath, out List<string> vehiclePaths)
+		public static ContentFormat DetectRoute(string routePath, out string imagePath, out List<string> vehiclePaths)
 		{
 			imagePath = null;
 			vehiclePaths = null;
-			if (!string.Equals(System.IO.Path.GetExtension(routePath), ".txt", StringComparison.OrdinalIgnoreCase))
-				return BveVersion.None;
+			string extension = System.IO.Path.GetExtension(routePath);
+			if (string.Equals(extension, ".dat", StringComparison.OrdinalIgnoreCase))
+				return IsMechanikRoute(routePath) ? ContentFormat.Mechanik : ContentFormat.None;
+			if (!string.Equals(extension, ".txt", StringComparison.OrdinalIgnoreCase))
+				return ContentFormat.None;
 
 			try
 			{
@@ -145,22 +235,59 @@ namespace OpenBve
 				{
 					imagePath = cached.ImagePath;
 					vehiclePaths = cached.VehiclePaths;
-					return cached.Version;
+					return cached.Format;
 				}
-				BveVersion version = DetectRouteCore(routePath, out imagePath, out vehiclePaths);
+				ContentFormat format = DetectRouteCore(routePath, out imagePath, out vehiclePaths);
 				RouteMemo[routePath] = new RouteCacheEntry
 				{
 					Length = info.Length,
 					MtimeUtcTicks = info.LastWriteTimeUtc.Ticks,
-					Version = version,
+					Format = format,
 					ImagePath = imagePath,
 					VehiclePaths = vehiclePaths
 				};
-				return version;
+				return format;
 			}
 			catch
 			{
-				return BveVersion.None;
+				return ContentFormat.None;
+			}
+		}
+
+		/// <summary>Mechanik route commands; a .dat carrying one of these is a route, not a train.dat or module.</summary>
+		private static readonly string[] MechanikCommands =
+		{
+			"'s", "#t", "#t_p", "#t_prz", "'o", "'k", "'z_d", "'z_p", "'z_z", "'sem", "'z_s", "'z_shp", "'z_jb"
+		};
+
+		/// <summary>A .dat is a Mechanik route when it is long enough to be a full route (the plugin
+		/// rejects modules under ~800 lines) and uses Mechanik command tokens. This keeps train.dat
+		/// and other unrelated .dat files out of the Mechanik bucket.</summary>
+		private static bool IsMechanikRoute(string path)
+		{
+			try
+			{
+				int lines = 0;
+				bool hasCommand = false;
+				foreach (string raw in File.ReadLines(path))
+				{
+					lines++;
+					string line = raw.Trim();
+					if (line.Length == 0 || line.StartsWith("//", StringComparison.Ordinal)) continue;
+					int sep = line.IndexOfAny(new[] { ' ', '\t' });
+					if (sep <= 0) continue;
+					string token = line.Substring(0, sep).ToLowerInvariant();
+					if (Array.IndexOf(MechanikCommands, token) >= 0)
+					{
+						hasCommand = true;
+					}
+					if (lines > 800 && hasCommand) return true;
+				}
+				return false;
+			}
+			catch
+			{
+				return false;
 			}
 		}
 
@@ -249,14 +376,14 @@ namespace OpenBve
 			}
 		}
 
-		private static BveVersion DetectRouteCore(string routePath, out string imagePath, out List<string> vehiclePaths)
+		private static ContentFormat DetectRouteCore(string routePath, out string imagePath, out List<string> vehiclePaths)
 		{
 			imagePath = null;
 			vehiclePaths = null;
 			string text = ReadScenarioText(routePath);
-			if (text == null) return BveVersion.None;
+			if (text == null) return ContentFormat.None;
 			string dir = System.IO.Path.GetDirectoryName(routePath) ?? string.Empty;
-			BveVersion result = BveVersion.None;
+			ContentFormat result = ContentFormat.None;
 			int pos = 0;
 			while (pos < text.Length)
 			{
@@ -308,11 +435,11 @@ namespace OpenBve
 
 		/// <summary>Classifies a train folder from its vehicle file(s) (vehicle.txt, train.dat, train.txt,
 		/// then other top-level .txt files). MSTS .con files are version-neutral.</summary>
-		public static BveVersion DetectTrain(string path)
+		public static ContentFormat DetectTrain(string path)
 		{
 			if (Directory.Exists(path))
 			{
-				BveVersion result = BveVersion.None;
+				ContentFormat result = ContentFormat.None;
 				string[] priority = { "vehicle.txt", "train.dat", "train.txt" };
 				for (int i = 0; i < priority.Length; i++)
 				{
@@ -322,7 +449,7 @@ namespace OpenBve
 						result |= DetectVehicle(candidate);
 					}
 				}
-				if (result == BveVersion.None)
+				if (result == ContentFormat.None)
 				{
 					try
 					{
@@ -336,7 +463,7 @@ namespace OpenBve
 						foreach (string file in txtFiles)
 						{
 							result |= DetectVehicle(file);
-							if (result != BveVersion.None) break;
+							if (result != ContentFormat.None) break;
 						}
 					}
 					catch
@@ -346,17 +473,7 @@ namespace OpenBve
 				}
 				return result;
 			}
-			return BveVersion.None;
-		}
-
-		/// <summary>Version filter semantics:
-		/// 0 = All, 1 = OpenBVE only (hide BVE5/BVE6), 2 = BVE5 only (None or Bve5), 3 = BVE6 only (Bve6).</summary>
-		public static bool PassesFilter(BveVersion version, int filterMode)
-		{
-			if (filterMode <= 0) return true;
-			if (filterMode == 1) return version == BveVersion.None;
-			if (filterMode == 2) return version == BveVersion.None || version == BveVersion.Bve5;
-			return version == BveVersion.Bve6;
+			return ContentFormat.None;
 		}
 	}
 }

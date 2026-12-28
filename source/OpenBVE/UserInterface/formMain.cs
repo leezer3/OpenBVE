@@ -29,6 +29,8 @@ namespace OpenBve {
 		private formMain()
 		{
 			InitializeComponent();
+			PopulateContentFilters(comboBoxRouteVersionFilter, ContentClassifier.RouteFilters);
+			PopulateContentFilters(comboBoxTrainVersionFilter, ContentClassifier.TrainFilters);
 			toolTip = new ToolTip(components);
 			thumbTimer = new Timer { Interval = 10 };
 			thumbTimer.Tick += ThumbTimer_Tick;
@@ -40,6 +42,16 @@ namespace OpenBve {
 			trainCardPanel = SetupBrowseView(tabpageTrainBrowse, listviewTrainFolders, textboxTrainSearch, searchIcon);
 			routePathEye = SetupFolderEye(textboxRouteFolder);
 			trainPathEye = SetupFolderEye(textboxTrainFolder);
+		}
+
+		/// <summary>Fills a filter dropdown from the classifier's filter list.</summary>
+		private static void PopulateContentFilters(ComboBox box, ContentFilter[] filters)
+		{
+			box.BeginUpdate();
+			box.Items.Clear();
+			foreach (ContentFilter filter in filters) box.Items.Add(filter);
+			box.EndUpdate();
+			box.SelectedIndex = 0;
 		}
 
 		/// <summary>Adds the card panel and magnifier icon to one browse tab.</summary>
@@ -340,7 +352,7 @@ namespace OpenBve {
 						listItem.ImageKey = @"csvroute";
 						break;
 					case ".txt":
-						listItem.ImageKey = (BveVersionClassifier.DetectRoute(Interface.CurrentOptions.RecentlyUsedRoutes[i]) & BveVersion.Bve6) != 0 ? @"bve6" : @"bve5";
+						listItem.ImageKey = (ContentClassifier.DetectRoute(Interface.CurrentOptions.RecentlyUsedRoutes[i]) & ContentFormat.Bve6) != 0 ? @"bve6" : @"bve5";
 						break;
 				}
 

@@ -327,11 +327,11 @@ namespace OpenBve
 			SyncBrowseView(route ? routeCardPanel : trainCardPanel, listView, modeBox, route ? routeImagePaths : trainImagePaths);
 		}
 
-		/// <summary>Adds a route entry if it passes the BVE5/BVE6 version filter.</summary>
+		/// <summary>Adds a route entry if it passes the selected content filter.</summary>
 		private ListViewItem AddVersionedItem(ListView listView, string path, string displayName, string imageKey,
-			BveVersion version, int filterMode)
+			ContentFormat format, ContentFilter filter)
 		{
-			if (!BveVersionClassifier.PassesFilter(version, filterMode)) return null;
+			if (!ContentClassifier.PassesFilter(format, filter)) return null;
 			ListViewItem item = listView.Items.Add(displayName);
 			item.ImageKey = imageKey;
 			item.Tag = path;
@@ -456,7 +456,7 @@ namespace OpenBve
 		private void PopulateRouteList(string routeFolder, ListView listView, bool packages)
 		{
 			bool browse = listView == listviewRouteFiles;
-			int versionFilter = browse ? comboBoxRouteVersionFilter.SelectedIndex : 0;
+			ContentFilter versionFilter = browse ? comboBoxRouteVersionFilter.SelectedItem as ContentFilter : null;
 			if (browse)
 			{
 				thumbTimer.Stop();
@@ -553,7 +553,6 @@ namespace OpenBve
 						for (int i = 0; i < Files.Length; i++)
 						{
 							string fileName;
-							ListViewItem Item;
 							if (string.IsNullOrEmpty(Files[i])) return;
 							string Extension = System.IO.Path.GetExtension(Files[i]).ToLowerInvariant();
 							switch (Extension)
@@ -563,30 +562,8 @@ namespace OpenBve
 									fileName = System.IO.Path.GetFileName(Files[i]);
 									if (!string.IsNullOrEmpty(fileName) && fileName[0] != '.')
 									{
-										Item = AddVersionedItem(listView, Files[i], fileName, Extension == ".csv" ? @"csvroute" : @"rwroute",
-											BveVersionClassifier.DetectRoute(Files[i]), versionFilter);
-										if (Item == null) break;
-										if (Extension == ".csv")
-										{
-											try
-											{
-												using (StreamReader sr = new StreamReader(Files[i], Encoding.UTF8))
-												{
-													string text = sr.ReadToEnd();
-													if (text.IndexOf("With Track", StringComparison.OrdinalIgnoreCase) >= 0 ||
-													text.IndexOf("Track.", StringComparison.OrdinalIgnoreCase) >= 0 ||
-													text.IndexOf("$Include", StringComparison.OrdinalIgnoreCase) >= 0)
-													{
-														Item.ImageKey = @"csvroute";
-													}
-												}
-												
-											}
-											catch
-											{
-												//Most likely because the file is locked
-											}
-										}
+										AddVersionedItem(listView, Files[i], fileName, Extension == ".csv" ? @"csvroute" : @"rwroute",
+											ContentClassifier.DetectRoute(Files[i]), versionFilter);
 									}
 									break;
 								case ".dat":
@@ -600,7 +577,7 @@ namespace OpenBve
 										if (Program.CurrentHost.Plugins[j].Route != null && Program.CurrentHost.Plugins[j].Route.CanLoadRoute(Files[i]))
 										{
 											AddVersionedItem(listView, Files[i], fileName, @"mechanik",
-												BveVersionClassifier.DetectRoute(Files[i]), versionFilter);
+												ContentClassifier.DetectRoute(Files[i]), versionFilter);
 											break;
 										}
 									}
@@ -615,9 +592,9 @@ namespace OpenBve
 										if (Program.CurrentHost.Plugins[j].Route != null && Program.CurrentHost.Plugins[j].Route.CanLoadRoute(Files[i]))
 										{
 											string imagePath;
-											BveVersion version = BveVersionClassifier.DetectRoute(Files[i], out imagePath);
-											string iconKey = (version & BveVersion.Bve6) != 0 ? @"bve6" : @"bve5";
-											if (AddVersionedItem(listView, Files[i], System.IO.Path.GetFileName(Files[i]), iconKey, version, versionFilter) != null &&
+											ContentFormat format = ContentClassifier.DetectRoute(Files[i], out imagePath);
+											string iconKey = (format & ContentFormat.Bve6) != 0 ? @"bve6" : @"bve5";
+											if (AddVersionedItem(listView, Files[i], System.IO.Path.GetFileName(Files[i]), iconKey, format, versionFilter) != null &&
 												browse && !string.IsNullOrEmpty(imagePath))
 											{
 												routeImagePaths[Files[i]] = imagePath;
@@ -1086,7 +1063,7 @@ namespace OpenBve
 		/// <param name="packages">Whether this is a packaged content folder</param>
 		private void PopulateTrainList(string selectedFolder, ListView listView, bool packages)
 		{
-			int versionFilter = listView == listviewTrainFolders ? comboBoxTrainVersionFilter.SelectedIndex : 0;
+			ContentFilter versionFilter = listView == listviewTrainFolders ? comboBoxTrainVersionFilter.SelectedItem as ContentFilter : null;
 			// error ignored in this case, background thread
 			if (Program.CurrentHost.Plugins == null && !Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
 			{
@@ -1164,8 +1141,8 @@ namespace OpenBve
 									string folderName = System.IO.Path.GetFileName(Folders[i]);
 									if (!string.IsNullOrEmpty(folderName) && folderName[0] != '.')
 									{
-										BveVersion version = checkDirectories ? BveVersion.None : BveVersionClassifier.DetectTrain(Folders[i]);
-										if (!BveVersionClassifier.PassesFilter(version, versionFilter)) continue;
+										ContentFormat version = checkDirectories ? ContentFormat.Msts : ContentClassifier.DetectTrain(Folders[i]);
+										if (!ContentClassifier.PassesFilter(version, versionFilter)) continue;
 										ListViewItem Item = listView.Items.Add(folderName);
 										Item.ImageKey = @"folder";
 										if (checkDirectories == false)
@@ -1189,6 +1166,7 @@ namespace OpenBve
 
 						for (int i = 0; i < Files.Length; i++)
 						{
+							if (!ContentClassifier.PassesFilter(ContentFormat.Msts, versionFilter)) continue;
 							for (int j = 0; j < Program.CurrentHost.Plugins.Length; j++)
 							{
 								string fileName = Path.GetFileName(Files[i]);
@@ -1200,9 +1178,9 @@ namespace OpenBve
 								}
 								if (Program.CurrentHost.Plugins[j].Train != null && Program.CurrentHost.Plugins[j].Train.CanLoadTrain(Files[i]))
 								{
-									ListViewItem Item = listviewTrainFolders.Items.Add(System.IO.Path.GetFileName(Files[i]));
-									Item.ImageKey = @"msts";
-									Item.Tag = Files[i];
+									ListViewItem item = listView.Items.Add(System.IO.Path.GetFileName(Files[i]));
+									item.ImageKey = @"msts";
+									item.Tag = Files[i];
 								}
 							}
 						}
@@ -1229,7 +1207,7 @@ namespace OpenBve
 				ApplySearchFilter(listView, trainItems, textboxTrainSearch.Text);
 				trainImagePaths.Clear();
 				string scenarioRoot = !string.IsNullOrEmpty(currentRouteFolder) ? currentRouteFolder : Program.FileSystem.RouteInstallationDirectory;
-				foreach (var pair in BveVersionClassifier.BuildVehicleImageMap(scenarioRoot))
+				foreach (var pair in ContentClassifier.BuildVehicleImageMap(scenarioRoot))
 					trainImagePaths[pair.Key] = pair.Value;
 				SyncBrowseView(trainCardPanel, listView, comboBoxTrainViewMode, trainImagePaths);
 			}
@@ -1848,7 +1826,7 @@ namespace OpenBve
 		/// <summary>Reads the BVE5 scenario header fields for the Details description pane (title, route, vehicle, author, comment).</summary>
 		private static string GetBve5ScenarioInfo(string scenarioPath)
 		{
-			string text = BveVersionClassifier.ReadScenarioText(scenarioPath);
+			string text = ContentClassifier.ReadScenarioText(scenarioPath);
 			if (text == null) return null;
 			StringBuilder sb = new StringBuilder();
 			foreach (string rawLine in text.Split('\n'))
@@ -2185,7 +2163,7 @@ namespace OpenBve
 		// show default train
 		private void ShowDefaultTrain() {
 			string vehicleTitle;
-			string trainFolder = BveVersionClassifier.GetDefaultTrainFolder(Result.RouteFile, out vehicleTitle);
+			string trainFolder = ContentClassifier.GetDefaultTrainFolder(Result.RouteFile, out vehicleTitle);
 			if (!string.IsNullOrEmpty(trainFolder))
 			{
 				Result.TrainFolder = trainFolder;
