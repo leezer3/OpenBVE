@@ -100,7 +100,10 @@ namespace OpenBveApi.Objects
 					 */
 					for (int j = 0; j < Faces.Length; j++)
 					{
-						materialVerts.AddRange(Faces[j].Vertices);
+						if (Faces[j].Material == i)
+						{
+							materialVerts.AddRange(Faces[j].Vertices);
+						}
 					}
 
 					OpenGlTextureWrapMode wrap = OpenGlTextureWrapMode.ClampClamp;
