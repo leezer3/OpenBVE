@@ -123,6 +123,8 @@ namespace AssimpNET.X
 		/// Imported data
 		protected Scene Scene;
 
+		private readonly ASCIIEncoding ASCIIEncoding = new ASCIIEncoding();
+
 		// Constructor. Creates a data structure out of the XFile given in the memory block.
 		public XFileParser(byte[] buffer)
 		{
@@ -145,8 +147,7 @@ namespace AssimpNET.X
 				throw new InvalidDataException("Header mismatch, file is not an XFile.");
 			}
 
-			ASCIIEncoding Ascii = new ASCIIEncoding();
-			string header = new string(Ascii.GetChars(Buffer, 0, 12));
+			string header = new string(ASCIIEncoding.GetChars(Buffer, 0, 12));
 
 			if (header.Substring(0, 4) != "xof ")
 			{
@@ -1197,7 +1198,6 @@ namespace AssimpNET.X
 				}
 				uint tok = ReadBinWord();
 				uint len;
-				ASCIIEncoding Ascii = new ASCIIEncoding();
 
 				// standalone tokens
 				switch (tok)
@@ -1213,7 +1213,7 @@ namespace AssimpNET.X
 						{
 							return s;
 						}
-						s = Ascii.GetString(Buffer, currentPosition, (int)len);
+						s = ASCIIEncoding.GetString(Buffer, currentPosition, (int)len);
 						currentPosition += (int)len;
 						return s;
 					case 2:
@@ -1227,7 +1227,7 @@ namespace AssimpNET.X
 						{
 							return s;
 						}
-						s = Ascii.GetString(Buffer, currentPosition, (int)len);
+						s = ASCIIEncoding.GetString(Buffer, currentPosition, (int)len);
 						currentPosition += (int)(len + 2);
 						return s;
 					case 3:
@@ -1618,15 +1618,14 @@ namespace AssimpNET.X
 			// check for various special strings to allow reading files from faulty exporters
 			// I mean you, Blender!
 			// Reading is safe because of the terminating zero
-			ASCIIEncoding Ascii = new ASCIIEncoding();
-			if (Ascii.GetString(Buffer, currentPosition, 9) == "-1.#IND00" || Ascii.GetString(Buffer, currentPosition, 8) == "1.#IND00")
+			if (ASCIIEncoding.GetString(Buffer, currentPosition, 9) == "-1.#IND00" || ASCIIEncoding.GetString(Buffer, currentPosition, 8) == "1.#IND00")
 			{
 				currentPosition += 9;
 				CheckForSeparator();
 				return 0.0f;
 			}
 
-			if (Ascii.GetString(Buffer, currentPosition, 8) == "1.#QNAN0")
+			if (ASCIIEncoding.GetString(Buffer, currentPosition, 8) == "1.#QNAN0")
 			{
 				currentPosition += 8;
 				CheckForSeparator();
@@ -1695,8 +1694,6 @@ namespace AssimpNET.X
 
 		protected int ConvertToFloat(int position, out float result, bool check_comma = true)
 		{
-			ASCIIEncoding Ascii = new ASCIIEncoding();
-
 			float f = 0.0f;
 
 			bool inv = (Buffer[position] == '-');
@@ -1705,14 +1702,16 @@ namespace AssimpNET.X
 				++position;
 			}
 
-			if (string.Compare(Ascii.GetString(Buffer, position, 3), "nan", StringComparison.OrdinalIgnoreCase) == 0)
+			string testString = ASCIIEncoding.GetString(Buffer, position, 3);
+
+			if (string.Compare(testString, "nan", StringComparison.OrdinalIgnoreCase) == 0)
 			{
 				result = float.NaN;
 				position += 3;
 				return position;
 			}
 
-			if (string.Compare(Ascii.GetString(Buffer, position, 3), "inf", StringComparison.OrdinalIgnoreCase) == 0)
+			if (string.Compare(testString, "inf", StringComparison.OrdinalIgnoreCase) == 0)
 			{
 				result = float.PositiveInfinity;
 				if (inv)
@@ -1720,7 +1719,7 @@ namespace AssimpNET.X
 					result = -result;
 				}
 				position += 3;
-				if (string.Compare(Ascii.GetString(Buffer, position, 5), "inity", StringComparison.OrdinalIgnoreCase) == 0)
+				if (string.Compare(ASCIIEncoding.GetString(Buffer, position, 5), "inity", StringComparison.OrdinalIgnoreCase) == 0)
 				{
 					position += 5;
 				}
@@ -1732,20 +1731,23 @@ namespace AssimpNET.X
 				ThrowException("Cannot parse string as real number: does not start with digit or decimal point followed by digit.");
 			}
 
-			string tmp = string.Empty;
+			int stringStart = position;
+			int stringChars = 0;
 
 			while (position < End)
 			{
 				if (char.IsDigit((char)Buffer[position]) || Buffer[position] == '.' || Buffer[position] == 'e' || Buffer[position] == 'E' || Buffer[position] == '+' || Buffer[position] == '-')
 				{
-					tmp += (char)Buffer[position];
-					++position;
+					stringChars++;
+					position++;
 				}
 				else
 				{
 					break;
 				}
 			}
+
+			string tmp = stringChars > 0 ? ASCIIEncoding.GetString(Buffer, stringStart, stringChars) : string.Empty;
 
 			try
 			{
