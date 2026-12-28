@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using OpenBveApi;
 using OpenBveApi.Math;
 using OpenBveApi.Interface;
 using OpenBveApi.Routes;
@@ -93,7 +94,7 @@ namespace CsvRwRouteParser
 							{
 								Command = Section + "." + Command;
 							}
-							Command = Command.Replace(".Void", string.Empty);
+							Command = Command.Replace(".Void", string.Empty, StringComparison.InvariantCultureIgnoreCase);
 						}
 						// handle indices
 						if (Command != null && Command.EndsWith(")"))

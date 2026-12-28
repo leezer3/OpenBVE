@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Xml;
 using OpenBveApi;
 using Path = OpenBveApi.Path;
@@ -269,7 +270,7 @@ namespace CsvRwRouteParser {
 							} else if (SectionAlwaysPrefix) {
 								Command = Section + "." + Command;
 							}
-							Command = Command.Replace(".Void", string.Empty);
+							Command = Command.Replace(".Void", string.Empty, StringComparison.InvariantCultureIgnoreCase);
 							
 							if (Command.StartsWith("structure", StringComparison.OrdinalIgnoreCase) && Command.EndsWith(".load", StringComparison.OrdinalIgnoreCase))
 							{
@@ -515,7 +516,7 @@ namespace CsvRwRouteParser {
 							} else if (SectionAlwaysPrefix) {
 								Command = Section + "." + Command;
 							}
-							Command = Command.Replace(".Void", string.Empty);
+							Command = Command.Replace(".Void", string.Empty, StringComparison.InvariantCultureIgnoreCase);
 						}
 						
 						// process command
@@ -836,7 +837,7 @@ namespace CsvRwRouteParser {
 
 		private static string ExpandChrCodes(string text)
 		{
-			return text.Replace("$chr(13)$chr(10)", "\r\n").Replace("$chr(13)", "\r").Replace("$chr(10)", "\n").Replace("$chr(9)", "\t");
+			return text.Replace("$chr(13)$chr(10)", "\r\n", StringComparison.InvariantCultureIgnoreCase).Replace("$chr(13)", "\r", StringComparison.InvariantCultureIgnoreCase).Replace("$chr(10)", "\n").Replace("$chr(9)", "\t", StringComparison.InvariantCultureIgnoreCase);
 		}
 
 		private void AddPreviewStationFromXml(string routeFile, string stationFile, double position, List<RouteStation> stations, List<double> stationPositions)

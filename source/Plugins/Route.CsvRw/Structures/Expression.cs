@@ -133,8 +133,7 @@ namespace CsvRwRouteParser
 				if (Text.StartsWith("route.comment", StringComparison.InvariantCultureIgnoreCase) && Text.IndexOf("(C)", StringComparison.InvariantCultureIgnoreCase) != -1)
 				{
 					//Some BVE4 routes use this instead of the copyright symbol
-					Text = Text.Replace("(C)", "©");
-					Text = Text.Replace("(c)", "©");
+					Text = Text.Replace("(C)", "©", StringComparison.InvariantCultureIgnoreCase);
 				}
 
 				if(FileFormat == RoutefileFormat.RW && Parser.EnabledHacks.AggressiveRwBrackets)

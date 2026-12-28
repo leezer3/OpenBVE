@@ -271,5 +271,30 @@ namespace OpenBveApi
 
 			return false;
 		}
+
+		/// <summary>Returns a string in which all occurrences of a specified substring in this instance have been replaced with the specified replacement</summary>
+		/// <param name="str">The string on which to operate</param>
+		/// <param name="oldValue">The substring to search for</param>
+		/// <param name="newValue">The replacement string</param>
+		/// <param name="comparison">The StringComparison to use</param>
+		/// <returns>The replacement string</returns>
+		public static string Replace(this string str, string oldValue, string newValue, StringComparison comparison)
+		{
+			StringBuilder sb = new StringBuilder();
+
+			int previousIndex = 0;
+			int index = str.IndexOf(oldValue, comparison);
+			while (index != -1)
+			{
+				sb.Append(str.Substring(previousIndex, index - previousIndex));
+				sb.Append(newValue);
+				index += oldValue.Length;
+				previousIndex = index;
+				index = str.IndexOf(oldValue, index, comparison);
+			}
+			sb.Append(str.Substring(previousIndex));
+
+			return sb.ToString();
+		}
 	}
 }
