@@ -403,7 +403,7 @@ namespace RouteViewer
 					else
 					{
 						int colorIdx = 5; // known value already in list to make our while loop easy
-						while (Renderer.usedTrackColors.Contains(colorIdx))
+						while (Renderer.usedTrackColors.Contains(colorIdx) && Renderer.usedTrackColors.Count < 255)
 						{
 							colorIdx = CurrentHost.Random.Next(0, 255);
 						}
