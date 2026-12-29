@@ -28,7 +28,7 @@ using OpenBveApi.Math;
 namespace OpenBveApi.Objects
 {
 	/// <summary>Represents a vertex with an associated color</summary>
-	/// <remarks>Color is applied via GL.Color3 when the vertex is painted</remarks>
+	/// <remarks>Color is supplied to the shader through the iColor vertex attribute</remarks>
 	public class ColoredVertex : VertexTemplate
 	{
 		/// <summary>The color of this vertex</summary>

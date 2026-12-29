@@ -122,17 +122,11 @@ namespace LibRender2.Primitives
 			// texture
 			if (texture != null && renderer.currentHost.LoadTexture(ref texture, OpenGlTextureWrapMode.ClampClamp))
 			{
-				GL.Enable(EnableCap.Texture2D);
 				GL.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
-			}
-			else
-			{
-				GL.Disable(EnableCap.Texture2D);
 			}
 
 			particlesVAO[particleIndex].Bind();
 			particlesVAO[particleIndex].Draw(PrimitiveType.Quads);
-			GL.Disable(EnableCap.Texture2D);
 
 		}
 	}
