@@ -92,10 +92,10 @@ namespace LibRender2
 		/// <summary>
 		/// Updates the VertexData in the the VBO
 		/// </summary>
-		public void UpdateVBO(LibRenderVertex[] VertexData, int Offset = 0)
+		public void UpdateVBO(LibRenderVertex[] VertexData, int Offset = 0, int Count = -1)
 		{
 			vbo.Bind();
-			vbo.BufferSubData(VertexData, Offset);
+			vbo.BufferSubData(VertexData, Offset, Count);
 		}
 
 		/// <summary>

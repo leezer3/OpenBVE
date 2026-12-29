@@ -72,6 +72,8 @@ namespace LibRender2
 		public bool ReShadeInUse;
 		/// <summary>A dummy VAO used when working with procedural data within the shader</summary>
 		public VertexArrayObject dummyVao;
+		/// <summary>Dynamic vertex batch used as the modern replacement for OpenGL immediate mode</summary>
+		public PrimitiveBatch PrimitiveBatch;
 
 		public Screen Screen;
 
@@ -413,6 +415,7 @@ namespace LibRender2
 				lastColor = Color32.White;
 				DefaultShader.Deactivate();
 				dummyVao = new VertexArrayObject();
+				PrimitiveBatch = new PrimitiveBatch(this);
 			}
 			catch
 			{
@@ -556,6 +559,8 @@ namespace LibRender2
 				GL.DeleteBuffer(identityMatrixBuffer);
 				identityMatrixBuffer = 0;
 			}
+			PrimitiveBatch?.Dispose();
+			PrimitiveBatch = null;
 			// terminate spinning thread
 			VisibilityThreadShouldRun = false;
 		}
@@ -2584,12 +2589,7 @@ namespace LibRender2
 
 			if (texture != null && currentHost.LoadTexture(ref texture, OpenGlTextureWrapMode.ClampClamp))
 			{
-				GL.Enable(EnableCap.Texture2D);
 				GL.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
-			}
-			else
-			{
-				GL.Disable(EnableCap.Texture2D);
 			}
 
 			EnsureInstanceMatrixBuffer();
@@ -2640,8 +2640,6 @@ namespace LibRender2
 				shader.SetInstanced(false);
 				lastObjectState = null;
 			}
-
-			GL.Disable(EnableCap.Texture2D);
 
 			return drawCalls;
 		}
