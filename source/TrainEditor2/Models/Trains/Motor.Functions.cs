@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using LibRender2.Primitives;
 using LibRender2.Screens;
 using OpenBveApi.Colors;
 using OpenBveApi.Graphics;
@@ -996,6 +997,12 @@ namespace TrainEditor2.Models.Trains
 			}
 		}
 
+		// Convert WinForms colours to the 0..1 float range expected by the batch shader.
+		private static Color128 ToColor128(Color color)
+		{
+			return new Color128(color.R / 255.0f, color.G / 255.0f, color.B / 255.0f, color.A / 255.0f);
+		}
+
 		private void DrawPolyLine(Matrix4D proj, Matrix4D look, Vector2 p1, Vector2 p2, double lineWidth, Color color)
 		{
 			Matrix4D inv = Matrix4D.Invert(look) * Matrix4D.Invert(proj);
@@ -1015,13 +1022,14 @@ namespace TrainEditor2.Models.Trains
 			double p2x2 = p2.X + Math.Cos(rad - Math.PI / 2.0) * line.X;
 			double p2y2 = p2.Y + Math.Sin(rad - Math.PI / 2.0) * line.Y;
 
-			GL.Begin(PrimitiveType.TriangleStrip);
-			GL.Color4(color);
-			GL.Vertex2(p1x1, p1y1);
-			GL.Vertex2(p1x2, p1y2);
-			GL.Vertex2(p2x1, p2y1);
-			GL.Vertex2(p2x2, p2y2);
-			GL.End();
+			PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+			Color128 vertexColor = ToColor128(color);
+			batch.Prepare(proj, look);
+			batch.AddVertex(p1x1, p1y1, vertexColor);
+			batch.AddVertex(p1x2, p1y2, vertexColor);
+			batch.AddVertex(p2x1, p2y1, vertexColor);
+			batch.AddVertex(p2x2, p2y2, vertexColor);
+			batch.Draw(PrimitiveType.TriangleStrip);
 		}
 
 		private void DrawPolyDashLine(Matrix4D proj, Matrix4D look, Box2d box, double lineWidth, double dashLength, Color color)
@@ -1053,10 +1061,6 @@ namespace TrainEditor2.Models.Trains
 		internal void DrawGlControl()
 		{
 			// prepare
-			GL.Enable(EnableCap.PointSmooth);
-			GL.Enable(EnableCap.PolygonSmooth);
-			GL.Hint(HintTarget.PointSmoothHint, HintMode.Nicest);
-			GL.Hint(HintTarget.PolygonSmoothHint, HintMode.Nicest);
 			GL.Enable(EnableCap.Blend);
 			GL.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
 
@@ -1067,7 +1071,8 @@ namespace TrainEditor2.Models.Trains
 			Program.Renderer.Screen.Height = GlControlHeight;
 			Program.Renderer.Rectangle.Update();
 			Program.Renderer.OpenGlString.Update();
-			Program.Renderer.CurrentShader.Deactivate(); // TE2 is still mixed-mode, so deactivate shader
+
+			Color128 gridColor = ToColor128(Color.DimGray);
 
 			Matrix4D.CreateOrthographic(MaxVelocity - MinVelocity, MaxPitch - MinPitch, float.Epsilon, 1.0, out Matrix4D projPitch);
 			Matrix4D.CreateOrthographic(MaxVelocity - MinVelocity, MaxVolume - MinVolume, float.Epsilon, 1.0, out Matrix4D projVolume);
@@ -1076,113 +1081,71 @@ namespace TrainEditor2.Models.Trains
 
 			// vertical grid
 			{
-				
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
-				GL.Begin(PrimitiveType.Lines);
+				PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+				batch.Prepare(projPitch, lookPitch);
 
 				for (double v = 0.0; v < MaxVelocity; v += 10.0)
 				{
-					GL.Color4(Color.DimGray);
-					GL.Vertex2(v, 0.0);
-					GL.Vertex2(v, float.MaxValue);
+					batch.AddVertex(v, 0.0, gridColor);
+					batch.AddVertex(v, float.MaxValue, gridColor);
 				}
 
-				GL.End();
+				batch.Draw(PrimitiveType.Lines);
 
 				for (double v = 0.0; v < MaxVelocity; v += 10.0)
 				{
 					Program.Renderer.OpenGlString.Draw(Fonts.VerySmallFont, v.ToString("0", culture), new Vector2(VelocityToX(v) + 1, 1), TextAlignment.TopLeft, new Color128(Color24.Grey));
 				}
-
-				GL.Disable(EnableCap.Texture2D);
 			}
 
 			// horizontal grid
 			switch (CurrentInputMode)
 			{
 				case InputMode.Pitch:
-					unsafe
 					{
-						GL.MatrixMode(MatrixMode.Projection);
-						double* matrixPointer = &projPitch.Row0.X;
-						GL.LoadMatrix(matrixPointer);
-						GL.MatrixMode(MatrixMode.Modelview);
-						matrixPointer = &lookPitch.Row0.X;
-						GL.LoadMatrix(matrixPointer);
+						PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+						batch.Prepare(projPitch, lookPitch);
+
+						for (double p = 0.0; p < MaxPitch; p += 100.0)
+						{
+							batch.AddVertex(MinVelocity, p, gridColor);
+							batch.AddVertex(MaxVelocity, p, gridColor);
+						}
+
+						batch.Draw(PrimitiveType.Lines);
+
+						for (double p = 0.0; p < MaxPitch; p += 100.0)
+						{
+							Program.Renderer.OpenGlString.Draw(Fonts.VerySmallFont, p.ToString("0", culture), new Vector2(1, PitchToY(p) + 1), TextAlignment.TopLeft, new Color128(Color24.Grey));
+						}
 					}
-
-					GL.Begin(PrimitiveType.Lines);
-
-					for (double p = 0.0; p < MaxPitch; p += 100.0)
-					{
-						GL.Color4(Color.DimGray);
-						GL.Vertex2(MinVelocity, p);
-						GL.Vertex2(MaxVelocity, p);
-					}
-
-					GL.End();
-
-					for (double p = 0.0; p < MaxPitch; p += 100.0)
-					{
-						Program.Renderer.OpenGlString.Draw(Fonts.VerySmallFont, p.ToString("0", culture), new Vector2(1, PitchToY(p) + 1), TextAlignment.TopLeft, new Color128(Color24.Grey));
-					}
-
-					GL.Disable(EnableCap.Texture2D);
 					break;
 				case InputMode.Volume:
-					unsafe
 					{
-						GL.MatrixMode(MatrixMode.Projection);
-						double* matrixPointer = &projVolume.Row0.X;
-						GL.LoadMatrix(matrixPointer);
-						GL.MatrixMode(MatrixMode.Modelview);
-						matrixPointer = &lookVolume.Row0.X;
-						GL.LoadMatrix(matrixPointer);
+						PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+						batch.Prepare(projVolume, lookVolume);
+
+						for (double v = 0.0; v < MaxVolume; v += 128.0)
+						{
+							batch.AddVertex(MinVelocity, v, gridColor);
+							batch.AddVertex(MaxVelocity, v, gridColor);
+						}
+
+						batch.Draw(PrimitiveType.Lines);
+
+						for (double v = 0.0; v < MaxVolume; v += 128.0)
+						{
+							Program.Renderer.OpenGlString.Draw(Fonts.VerySmallFont, v.ToString("0", culture), new Vector2(1, VolumeToY(v) + 1), TextAlignment.TopLeft, new Color128(Color24.Grey));
+						}
 					}
-
-					GL.Begin(PrimitiveType.Lines);
-
-					for (double v = 0.0; v < MaxVolume; v += 128.0)
-					{
-						GL.Color4(Color.DimGray);
-						GL.Vertex2(MinVelocity, v);
-						GL.Vertex2(MaxVelocity, v);
-					}
-
-					GL.End();
-
-					for (double v = 0.0; v < MaxVolume; v += 128.0)
-					{
-						Program.Renderer.OpenGlString.Draw(Fonts.VerySmallFont, v.ToString("0", culture), new Vector2(1, VolumeToY(v) + 1), TextAlignment.TopLeft, new Color128(Color24.Grey));
-					}
-
-					GL.Disable(EnableCap.Texture2D);
 					break;
 			}
 
 			// dot
 			if (CurrentInputMode != InputMode.Volume)
 			{
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
-
-				GL.PointSize(11.0f);
-				GL.Begin(PrimitiveType.Points);
+				PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+				batch.Prepare(projPitch, lookPitch, pointSize: 11.0f);
 
 				foreach (Vertex vertex in SelectedTrack.PitchVertices.Values)
 				{
@@ -1207,27 +1170,16 @@ namespace TrainEditor2.Models.Trains
 						}
 					}
 
-					GL.Color4(c);
-					GL.Vertex2(vertex.X, vertex.Y);
+					batch.AddVertex(vertex.X, vertex.Y, ToColor128(c));
 				}
 
-				GL.End();
+				batch.Draw(PrimitiveType.Points);
 			}
 
 			if (CurrentInputMode != InputMode.Pitch)
 			{
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projVolume.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookVolume.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
-
-				GL.PointSize(9.0f);
-				GL.Begin(PrimitiveType.Points);
+				PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+				batch.Prepare(projVolume, lookVolume, pointSize: 9.0f);
 
 				foreach (Vertex vertex in SelectedTrack.VolumeVertices.Values)
 				{
@@ -1252,26 +1204,15 @@ namespace TrainEditor2.Models.Trains
 						}
 					}
 
-					GL.Color4(c);
-					GL.Vertex2(vertex.X, vertex.Y);
+					batch.AddVertex(vertex.X, vertex.Y, ToColor128(c));
 				}
 
-				GL.End();
+				batch.Draw(PrimitiveType.Points);
 			}
 
 			// line
 			if (CurrentInputMode != InputMode.Volume)
 			{
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
-
 				foreach (Line line in SelectedTrack.PitchLines)
 				{
 					Vertex left = SelectedTrack.PitchVertices[line.LeftID];
@@ -1301,16 +1242,6 @@ namespace TrainEditor2.Models.Trains
 
 			if (CurrentInputMode != InputMode.Pitch)
 			{
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projVolume.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookVolume.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
-
 				foreach (Line line in SelectedTrack.VolumeLines)
 				{
 					Vertex left = SelectedTrack.VolumeVertices[line.LeftID];
@@ -1343,15 +1274,8 @@ namespace TrainEditor2.Models.Trains
 			{
 				IEnumerable<Area> areas = previewArea != null ? SelectedTrack.SoundIndices.Concat(new[] { previewArea }) : SelectedTrack.SoundIndices;
 
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
+				PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
+				batch.Prepare(projPitch, lookPitch);
 
 				foreach (Area area in areas)
 				{
@@ -1368,16 +1292,17 @@ namespace TrainEditor2.Models.Trains
 						c = Color.Silver;
 					}
 
-					GL.Begin(PrimitiveType.TriangleStrip);
-
-					GL.Color4(Color.FromArgb(64, c));
-					GL.Vertex2(area.LeftX, 0.0);
-					GL.Vertex2(area.RightX, 0.0);
-					GL.Vertex2(area.LeftX, float.MaxValue);
-					GL.Vertex2(area.RightX, float.MaxValue);
-
-					GL.End();
+					Color128 vertexColor = ToColor128(Color.FromArgb(64, c));
+					// Two triangles matching the original triangle strip (p0,p1,p2,p3)
+					batch.AddVertex(area.LeftX, 0.0, vertexColor);
+					batch.AddVertex(area.RightX, 0.0, vertexColor);
+					batch.AddVertex(area.LeftX, float.MaxValue, vertexColor);
+					batch.AddVertex(area.LeftX, float.MaxValue, vertexColor);
+					batch.AddVertex(area.RightX, 0.0, vertexColor);
+					batch.AddVertex(area.RightX, float.MaxValue, vertexColor);
 				}
+
+				batch.Draw(PrimitiveType.Triangles);
 			}
 
 			// selected range
@@ -1397,24 +1322,12 @@ namespace TrainEditor2.Models.Trains
 			// simulation speed
 			if (CurrentSimState == SimulationState.Started || CurrentSimState == SimulationState.Paused)
 			{
-				unsafe
-				{
-					GL.MatrixMode(MatrixMode.Projection);
-					double* matrixPointer = &projPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-					GL.MatrixMode(MatrixMode.Modelview);
-					matrixPointer = &lookPitch.Row0.X;
-					GL.LoadMatrix(matrixPointer);
-				}
-
+				PrimitiveBatch batch = Program.Renderer.PrimitiveBatch;
 				GL.LineWidth(3.0f);
-				GL.Begin(PrimitiveType.Lines);
-
-				GL.Color4(Color.White);
-				GL.Vertex2((float)nowSpeed, 0.0f);
-				GL.Vertex2((float)nowSpeed, float.MaxValue);
-
-				GL.End();
+				batch.Prepare(projPitch, lookPitch);
+				batch.AddVertex((float)nowSpeed, 0.0f, Color128.White);
+				batch.AddVertex((float)nowSpeed, float.MaxValue, Color128.White);
+				batch.Draw(PrimitiveType.Lines);
 			}
 
 			IsRefreshGlControl = false;
