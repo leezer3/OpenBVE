@@ -48,9 +48,10 @@ namespace LibRender2
 		}
 
 		/// <summary>Updates the VertexData contained within the VBO</summary>
-		internal void BufferSubData(LibRenderVertex[] VertexData, int Offset = 0)
+		internal void BufferSubData(LibRenderVertex[] VertexData, int Offset = 0, int Count = -1)
 		{
-			GL.BufferSubData(BufferTarget.ArrayBuffer, new IntPtr(Offset * vertexSize), new IntPtr(VertexData.Length * vertexSize), VertexData);
+			int count = Count < 0 ? VertexData.Length : Count;
+			GL.BufferSubData(BufferTarget.ArrayBuffer, new IntPtr(Offset * vertexSize), new IntPtr(count * vertexSize), VertexData);
 		}
 
 		/// <summary>Enables a specific vertex attribute array</summary>
@@ -87,30 +88,32 @@ namespace LibRender2
 		/// </summary>
 		internal void SetAttribute(VertexLayout VertexLayout)
 		{
+			// LibRenderVertex is a fixed layout: every field occupies its slot even when the
+			// active shader does not bind an attribute for it, so offsets advance unconditionally.
 			int offset = 0;
 			if (VertexLayout.Position >= 0)
 			{
 				GL.VertexAttribPointer(VertexLayout.Position, 3, VertexAttribPointerType.Float, false, vertexSize, offset);
-				offset += Vector3.SizeInBytes;
 			}
+			offset += Vector3.SizeInBytes;
 
 			if (VertexLayout.Normal >= 0)
 			{
 				GL.VertexAttribPointer(VertexLayout.Normal, 3, VertexAttribPointerType.Float, false, vertexSize, offset);
-				offset += Vector3.SizeInBytes;
 			}
+			offset += Vector3.SizeInBytes;
 
 			if (VertexLayout.UV >= 0)
 			{
 				GL.VertexAttribPointer(VertexLayout.UV, 2, VertexAttribPointerType.Float, false, vertexSize, offset);
-				offset += Vector2.SizeInBytes; //equivalent to API Vector2
 			}
+			offset += Vector2.SizeInBytes; //equivalent to API Vector2
 
 			if (VertexLayout.Color >= 0)
 			{
 				GL.VertexAttribPointer(VertexLayout.Color, 4, VertexAttribPointerType.Float, false, vertexSize, offset);
-				offset += Vector4.SizeInBytes;
 			}
+			offset += Vector4.SizeInBytes;
 
 			if (VertexLayout.MatrixChain >= 0)
 			{

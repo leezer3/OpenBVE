@@ -1,4 +1,7 @@
 ﻿using System;
+using LibRender2.Primitives;
+using OpenBveApi.Colors;
+using OpenBveApi.Math;
 using OpenTK.Graphics.OpenGL;
 
 namespace LibRender2.MotionBlurs
@@ -46,7 +49,7 @@ namespace LibRender2.MotionBlurs
 		/// <summary>This function renderers full-screen motion blur if selected</summary>
 		public void RenderFullscreen(MotionBlurMode mode, double frameRate, double speed)
 		{
-			if (renderer.Screen.Minimized || renderer.currentOptions.ForceForwardsCompatibleContext)
+			if (renderer.Screen.Minimized || renderer.currentOptions.ForceForwardsCompatibleContext || renderer.PrimitiveBatch == null)
 			{
 				/*
 		         * HACK:
@@ -55,72 +58,52 @@ namespace LibRender2.MotionBlurs
 				return;
 			}
 			renderer.LastBoundTexture = null;
-			GL.Enable(EnableCap.Texture2D);
 
-			// render
-			if (PixelBufferOpenGlTextureIndex >= 0)
+		// render
+		if (PixelBufferOpenGlTextureIndex >= 0)
+		{
+			double strength;
+
+			switch (mode)
 			{
-				double strength;
-
-				switch (mode)
-				{
-					case MotionBlurMode.Low: strength = 0.0025; break;
-					case MotionBlurMode.Medium: strength = 0.0040; break;
-					case MotionBlurMode.High: strength = 0.0064; break;
-					default: strength = 0.0040; break;
-				}
-
-				double denominator = strength * frameRate * Math.Sqrt(speed);
-				float factor;
-
-				if (denominator > 0.001)
-				{
-					factor = (float)Math.Exp(-1.0 / denominator);
-				}
-				else
-				{
-					factor = 0.0f;
-				}
-
-				// initialize
-				renderer.SetBlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
-
-				GL.MatrixMode(MatrixMode.Projection);
-				GL.PushMatrix();
-				GL.LoadIdentity();
-				GL.Ortho(0.0f, renderer.Screen.Width, 0.0f, renderer.Screen.Height, -1.0f, 1.0f);
-
-				GL.MatrixMode(MatrixMode.Modelview);
-				GL.PushMatrix();
-				GL.LoadIdentity();
-
-				// render
-				GL.BindTexture(TextureTarget.Texture2D, PixelBufferOpenGlTextureIndex);
-				GL.Color4(1.0f, 1.0f, 1.0f, factor);
-				GL.Begin(PrimitiveType.Polygon);
-				GL.TexCoord2(0.0f, 0.0f);
-				GL.Vertex2(0.0f, 0.0f);
-				GL.TexCoord2(0.0f, 1.0f);
-				GL.Vertex2(0.0f, renderer.Screen.Height);
-				GL.TexCoord2(1.0f, 1.0f);
-				GL.Vertex2(renderer.Screen.Width, renderer.Screen.Height);
-				GL.TexCoord2(1.0f, 0.0f);
-				GL.Vertex2(renderer.Screen.Width, 0.0f);
-				GL.End();
-
-				// finalize
-				GL.PopMatrix();
-
-				GL.MatrixMode(MatrixMode.Projection);
-				GL.PopMatrix();
+				case MotionBlurMode.Low: strength = 0.0025; break;
+				case MotionBlurMode.Medium: strength = 0.0040; break;
+				case MotionBlurMode.High: strength = 0.0064; break;
+				default: strength = 0.0040; break;
 			}
 
-			// retrieve buffer
+			double denominator = strength * frameRate * Math.Sqrt(speed);
+			float factor;
+
+			if (denominator > 0.001)
 			{
-				GL.BindTexture(TextureTarget.Texture2D, PixelBufferOpenGlTextureIndex);
-				GL.CopyTexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgb8, 0, 0, renderer.Screen.Width, renderer.Screen.Height, 0);
+				factor = (float)Math.Exp(-1.0 / denominator);
 			}
-			GL.Disable(EnableCap.Texture2D);
+			else
+			{
+				factor = 0.0f;
+			}
+
+			// initialize
+			renderer.SetBlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
+			Matrix4D.CreateOrthographicOffCenter(0.0f, renderer.Screen.Width, 0.0f, renderer.Screen.Height, -1.0f, 1.0f, out Matrix4D projection);
+
+			// Draw the copied framebuffer over the screen in screen-space coordinates.
+			PrimitiveBatch batch = renderer.PrimitiveBatch;
+			batch.Prepare(projection, Matrix4D.Identity, new Color128(1.0f, 1.0f, 1.0f, factor));
+			batch.BindTexture(PixelBufferOpenGlTextureIndex);
+			batch.AddVertex(0.0f, 0.0f, 0.0f, 0.0f, Color128.White);
+			batch.AddVertex(0.0f, renderer.Screen.Height, 0.0f, 1.0f, Color128.White);
+			batch.AddVertex(renderer.Screen.Width, renderer.Screen.Height, 1.0f, 1.0f, Color128.White);
+			batch.AddVertex(renderer.Screen.Width, 0.0f, 1.0f, 0.0f, Color128.White);
+			batch.Draw(PrimitiveType.TriangleStrip);
+		}
+
+		// retrieve buffer
+		{
+			GL.BindTexture(TextureTarget.Texture2D, PixelBufferOpenGlTextureIndex);
+			GL.CopyTexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgb8, 0, 0, renderer.Screen.Width, renderer.Screen.Height, 0);
+		}
 		}
 	}
 }

@@ -23,6 +23,8 @@
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 using LibRender2.Fogs;
+using OpenBveApi.Math;
+using OpenTK;
 using OpenTK.Graphics.OpenGL;
 using System;
 using System.IO;
@@ -131,6 +133,17 @@ namespace LibRender2.Shaders
 			}
 		}
 
+
+		/// <summary>Converts a row-major Matrix4D to the OpenTK.Matrix4 layout used by OpenGL uniforms.</summary>
+		protected static Matrix4 ConvertToMatrix4(Matrix4D mat)
+		{
+			return new Matrix4(
+				(float)mat.Row0.X, (float)mat.Row0.Y, (float)mat.Row0.Z, (float)mat.Row0.W,
+				(float)mat.Row1.X, (float)mat.Row1.Y, (float)mat.Row1.Z, (float)mat.Row1.W,
+				(float)mat.Row2.X, (float)mat.Row2.Y, (float)mat.Row2.Z, (float)mat.Row2.W,
+				(float)mat.Row3.X, (float)mat.Row3.Y, (float)mat.Row3.Z, (float)mat.Row3.W
+			);
+		}
 
 		/// <summary>Activates the shader program for use</summary>
 		public virtual void Activate()
