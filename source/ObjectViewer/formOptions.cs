@@ -17,6 +17,7 @@ namespace ObjectViewer
 	{
 		private bool suppressSunEvents = false;
 		private bool suppressShadowEvents = false;
+		private bool suppressUpscalerEvents = false;
 		private bool committed = false;
 
 		// Snapshot of the live (memory) sun + shadow state at dialog open.
@@ -48,7 +49,9 @@ namespace ObjectViewer
 			InitializeComponent();
 			InterpolationMode.SelectedIndex = (int) Interface.CurrentOptions.Interpolation;
 			AnisotropicLevel.Value = Interface.CurrentOptions.AnisotropicFilteringLevel;
-			AntialiasingLevel.Value = Interface.CurrentOptions.AntiAliasingLevel;
+			AntialiasingLevel.Items.AddRange(MsaaLevels.Labels);
+			AntialiasingLevel.SelectedIndex = MsaaLevels.ToIndex(Interface.CurrentOptions.AntiAliasingLevel);
+			AntialiasingLevel.SelectedIndexChanged += AntialiasingLevel_SelectedIndexChanged;
 			nearClip.Value = (decimal)Interface.CurrentOptions.NearClipBase;
 			if (Translations.CurrentLanguageCode != "en-US")
 			{
@@ -99,6 +102,14 @@ namespace ObjectViewer
 
 
 			// Initialize sun direction sliders from current light position
+			// Upscaling
+			comboBoxUpscaler.SelectedIndex = UpscalerModeUi.ToIndex(Interface.CurrentOptions.UpscalerMode);
+			PopulateUpscalerQuality();
+			UpdateUpscalerSharpnessFromOptions();
+			comboBoxUpscaler.SelectedIndexChanged += comboBoxUpscaler_SelectedIndexChanged;
+			comboBoxUpscalerQuality.SelectedIndexChanged += comboBoxUpscalerQuality_SelectedIndexChanged;
+			trackBarUpscalerSharpness.ValueChanged += trackBarUpscalerSharpness_ValueChanged;
+
 			InitializeSunSliders();
 
 			// Wire up shadow resolution change to enable/disable related controls
@@ -549,7 +560,6 @@ namespace ObjectViewer
 			Interface.CurrentOptions.LightAzimuth = trackBarSunAzimuth.Value;
 			Interface.CurrentOptions.LightElevation = trackBarSunElevation.Value;
 			UpdateSunDirection();
-			int previousAntialiasingLevel = Interface.CurrentOptions.AntiAliasingLevel;
 
 			//Interpolation mode
 			InterpolationMode previousInterpolationMode = Interface.CurrentOptions.Interpolation;
@@ -584,11 +594,7 @@ namespace ObjectViewer
 			//Anisotropic filtering level
 			Interface.CurrentOptions.AnisotropicFilteringLevel = (int) AnisotropicLevel.Value;
 			//Antialiasing level
-			Interface.CurrentOptions.AntiAliasingLevel = (int) AntialiasingLevel.Value;
-			if (Interface.CurrentOptions.AntiAliasingLevel != previousAntialiasingLevel)
-			{
-				Program.Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, Interface.CurrentOptions.AntiAliasingLevel);
-			}
+			Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.FromIndex(AntialiasingLevel.SelectedIndex);
 
 			//Transparency quality
 			switch (TransparencyQuality.SelectedIndex)
@@ -705,6 +711,96 @@ namespace ObjectViewer
 			committed = true;
 			Program.PendingOptionsCommit = true;
 			Close();
+		}
+		/// <summary>The quality presets of the currently selected upscaler mode</summary>
+		private UpscalerQuality[] upscalerQualityList = new UpscalerQuality[] { };
+
+		/// <summary>
+		/// Rebuilds the quality combobox with the vendor-recommended presets of the
+		/// selected upscaler and snaps the stored preset to that list.
+		/// </summary>
+		private void PopulateUpscalerQuality()
+		{
+			upscalerQualityList = UpscalerPresets.GetQualities(Interface.CurrentOptions.UpscalerMode);
+			comboBoxUpscalerQuality.Items.Clear();
+			foreach (UpscalerQuality quality in upscalerQualityList)
+			{
+				comboBoxUpscalerQuality.Items.Add(UpscalerPresets.GetDefaultLabel(quality));
+			}
+			Interface.CurrentOptions.UpscalerQuality = UpscalerPresets.SnapToMode(Interface.CurrentOptions.UpscalerMode, Interface.CurrentOptions.UpscalerQuality);
+			int qualityIndex = Array.IndexOf(upscalerQualityList, Interface.CurrentOptions.UpscalerQuality);
+			suppressUpscalerEvents = true;
+			comboBoxUpscalerQuality.SelectedIndex = qualityIndex;
+			suppressUpscalerEvents = false;
+		}
+
+		private void UpdateUpscalerSharpnessFromOptions()
+		{
+			double sharpness;
+			switch (Interface.CurrentOptions.UpscalerMode)
+			{
+				case UpscalerMode.Sgsr1:
+					sharpness = Interface.CurrentOptions.UpscalerSharpnessSgsr;
+					break;
+				default:
+					sharpness = Interface.CurrentOptions.UpscalerSharpnessFsr;
+					break;
+			}
+			suppressUpscalerEvents = true;
+			trackBarUpscalerSharpness.Value = Math.Max(trackBarUpscalerSharpness.Minimum, Math.Min(trackBarUpscalerSharpness.Maximum, (int)Math.Round(sharpness * 100.0)));
+			suppressUpscalerEvents = false;
+			labelUpscalerSharpnessValue.Text = trackBarUpscalerSharpness.Value + "%";
+			bool upscalerEnabled = Interface.CurrentOptions.UpscalerMode != UpscalerMode.Off;
+			comboBoxUpscalerQuality.Enabled = upscalerEnabled;
+			trackBarUpscalerSharpness.Enabled = upscalerEnabled;
+			labelUpscalerSharpnessValue.Enabled = upscalerEnabled;
+		}
+
+		private void comboBoxUpscaler_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (comboBoxUpscaler.SelectedIndex < 0)
+			{
+				return;
+			}
+			Interface.CurrentOptions.UpscalerMode = UpscalerModeUi.FromIndex(comboBoxUpscaler.SelectedIndex);
+			PopulateUpscalerQuality();
+			UpdateUpscalerSharpnessFromOptions();
+		}
+
+		private void comboBoxUpscalerQuality_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (comboBoxUpscalerQuality.SelectedIndex < 0)
+			{
+				return;
+			}
+			if (comboBoxUpscalerQuality.SelectedIndex < upscalerQualityList.Length)
+			{
+				Interface.CurrentOptions.UpscalerQuality = upscalerQualityList[comboBoxUpscalerQuality.SelectedIndex];
+			}
+		}
+
+		private void trackBarUpscalerSharpness_ValueChanged(object sender, EventArgs e)
+		{
+			if (suppressUpscalerEvents)
+			{
+				return;
+			}
+			labelUpscalerSharpnessValue.Text = trackBarUpscalerSharpness.Value + "%";
+			double sharpness = trackBarUpscalerSharpness.Value / 100.0;
+			if (Interface.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1)
+			{
+				Interface.CurrentOptions.UpscalerSharpnessSgsr = sharpness;
+			}
+			else
+			{
+				Interface.CurrentOptions.UpscalerSharpnessFsr = sharpness;
+			}
+		}
+
+		private void AntialiasingLevel_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			// MSAA is applied by an offscreen target, so the running view updates live.
+			Interface.CurrentOptions.AntiAliasingLevel = MsaaLevels.FromIndex(AntialiasingLevel.SelectedIndex);
 		}
 	}
 }

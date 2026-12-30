@@ -31,10 +31,14 @@ namespace OpenBve.Graphics.Renderers
 
         internal void UpdateViewport()
         {
+            // Called during viewport changes. The scenery pass rebinds the active
+            // offscreen scene target afterwards via RebindSceneTarget() (a no-op when
+            // the scene phase is inactive, e.g. for the native-resolution cab pass).
             fbo.Bind();
             fbo.SetTextureBuffer(FrameBufferObject.TargetBuffer.Color, PixelInternalFormat.R32f, PixelFormat.Red, PixelType.Float, renderer.Screen.Width, renderer.Screen.Height);
             fbo.DrawBuffers(new[] { DrawBuffersEnum.ColorAttachment0 });
             fbo.UnBind();
+            renderer.RebindSceneTarget();
         }
 
         private void ShowObject(ObjectState state)
@@ -110,6 +114,7 @@ namespace OpenBve.Graphics.Renderers
             //Must deactivate and unbind here
             renderer.pickingShader.Deactivate();
             fbo.UnBind();
+            renderer.RebindSceneTarget();
 
             // for debug
             if (renderer.DebugTouchMode)

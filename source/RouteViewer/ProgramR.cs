@@ -222,7 +222,8 @@ namespace RouteViewer
 			string folder = FileSystem.GetDataFolder("Languages");
 			Translations.LoadLanguageFiles(folder, Interface.CurrentOptions?.LanguageCode);
 			// application
-			Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, Interface.CurrentOptions.AntiAliasingLevel);
+			// MSAA is applied by an offscreen target so it can be changed at runtime.
+			Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, 0);
 			if (Renderer.Screen.Width == 0 || Renderer.Screen.Height == 0)
 			{
 				//Duff values saved, so reset to something sensible else we crash

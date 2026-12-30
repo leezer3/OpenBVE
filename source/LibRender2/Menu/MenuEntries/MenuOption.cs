@@ -91,16 +91,8 @@ namespace LibRender2.Menu
 					}
 					break;
 				case OptionType.AntialiasingLevel:
-					for (int i = 0; i < Entries.Length; i++)
-					{
-						int level = int.Parse(entries[i] as string ?? string.Empty, NumberStyles.Integer);
-						if (level == BaseMenu.CurrentOptions.AntiAliasingLevel)
-						{
-							CurrentlySelectedOption = i;
-							return;
-						}
-					}
-					break;
+					CurrentlySelectedOption = MsaaLevels.ToIndex(BaseMenu.CurrentOptions.AntiAliasingLevel);
+					return;
 				case OptionType.ViewingDistance:
 					switch (BaseMenu.CurrentOptions.ViewingDistance)
 					{
@@ -172,6 +164,42 @@ namespace LibRender2.Menu
 				case OptionType.ShadowFilterCascades:
 					CurrentlySelectedOption = BaseMenu.CurrentOptions.ShadowFilterCascades ? 0 : 1;
 					return;
+				case OptionType.Upscaler:
+					CurrentlySelectedOption = UpscalerModeUi.ToIndex(BaseMenu.CurrentOptions.UpscalerMode);
+					return;
+				case OptionType.UpscalerQuality:
+					// the entries follow the vendor-recommended preset list of the current mode
+					UpscalerQuality[] upscalerQualityPresets = UpscalerPresets.GetQualities(BaseMenu.CurrentOptions.UpscalerMode);
+					for (int i = 0; i < Entries.Length && i < upscalerQualityPresets.Length; i++)
+					{
+						if (upscalerQualityPresets[i] == BaseMenu.CurrentOptions.UpscalerQuality)
+						{
+							CurrentlySelectedOption = i;
+							return;
+						}
+					}
+					break;
+				case OptionType.UpscalerSharpness:
+					double upscalerSharpness;
+					switch (BaseMenu.CurrentOptions.UpscalerMode)
+					{
+						case UpscalerMode.Sgsr1:
+							upscalerSharpness = BaseMenu.CurrentOptions.UpscalerSharpnessSgsr;
+							break;
+						default:
+							upscalerSharpness = BaseMenu.CurrentOptions.UpscalerSharpnessFsr;
+							break;
+					}
+					for (int i = 0; i < Entries.Length; i++)
+					{
+						double upscalerSharpnessEntry = double.Parse((string)entries[i], NumberStyles.Float, CultureInfo.InvariantCulture);
+						if (System.Math.Abs(upscalerSharpnessEntry - upscalerSharpness) < 0.001)
+						{
+							CurrentlySelectedOption = i;
+							return;
+						}
+					}
+					break;
 			}
 			CurrentlySelectedOption = 0;
 		}
@@ -276,7 +304,7 @@ namespace LibRender2.Menu
 					BaseMenu.CurrentOptions.AnisotropicFilteringLevel = int.Parse((string)CurrentOption, NumberStyles.Integer);
 					break;
 				case OptionType.AntialiasingLevel:
-					BaseMenu.CurrentOptions.AntiAliasingLevel = int.Parse((string)CurrentOption, NumberStyles.Integer);
+					BaseMenu.CurrentOptions.AntiAliasingLevel = MsaaLevels.FromIndex(CurrentlySelectedOption);
 					break;
 				case OptionType.ViewingDistance:
 					BaseMenu.CurrentOptions.ViewingDistance = int.Parse((string)CurrentOption, NumberStyles.Integer);
@@ -322,7 +350,29 @@ namespace LibRender2.Menu
 				case OptionType.ShadowFilterCascades:
 					BaseMenu.CurrentOptions.ShadowFilterCascades = !BaseMenu.CurrentOptions.ShadowFilterCascades;
 					break;
-
+				case OptionType.Upscaler:
+					BaseMenu.CurrentOptions.UpscalerMode = UpscalerModeUi.FromIndex(CurrentlySelectedOption);
+					// snap the quality preset to the vendor-recommended list of the new mode
+					BaseMenu.CurrentOptions.UpscalerQuality = UpscalerPresets.SnapToMode(BaseMenu.CurrentOptions.UpscalerMode, BaseMenu.CurrentOptions.UpscalerQuality);
+					break;
+				case OptionType.UpscalerQuality:
+					UpscalerQuality[] upscalerQualityPresets = UpscalerPresets.GetQualities(BaseMenu.CurrentOptions.UpscalerMode);
+					if (CurrentlySelectedOption >= 0 && CurrentlySelectedOption < upscalerQualityPresets.Length)
+					{
+						BaseMenu.CurrentOptions.UpscalerQuality = upscalerQualityPresets[CurrentlySelectedOption];
+					}
+					break;
+				case OptionType.UpscalerSharpness:
+					double upscalerSharpnessValue = double.Parse((string)CurrentOption, NumberStyles.Float, CultureInfo.InvariantCulture);
+					if (BaseMenu.CurrentOptions.UpscalerMode == UpscalerMode.Sgsr1)
+					{
+						BaseMenu.CurrentOptions.UpscalerSharpnessSgsr = upscalerSharpnessValue;
+					}
+					else
+					{
+						BaseMenu.CurrentOptions.UpscalerSharpnessFsr = upscalerSharpnessValue;
+					}
+					break;
 			}
 
 		}
