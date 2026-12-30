@@ -1375,6 +1375,12 @@ namespace OpenBve.Formats.MsTs
 		ORTSDavis_C,
 		ORTSBearingType,
 		ORTSFont,
+		ORTSMaxTractiveForceCurves,
+		ORTSBrakePipeChargingRate,
+		ORTSMainResChargingRate,
+		ORTSBrakeShoeFriction,
+		ORTSWagonFrontalArea,
+		ORTSBrakeCylinderSize,
 		SubType, // in some ORTS stuff
 
 		/*
@@ -1415,7 +1421,9 @@ namespace OpenBve.Formats.MsTs
 		InitialTrigger, // HWH-Manor-Int-80a-01
 		RegulatorPilotValveInitialOpening, // Adams B4, UKTS2910
 		RegulatorPilotValveFullOpening, // Adams B4, UKTS2910
-		
+		CutoffSmallestSetting, // BR5217.eng
+		AuxiliaryLeakRate, // DEE_S15_30841T.wag
+
 		// NEED TO KEEP DUPLICATE FIXES ETC. AT THE END OF THE LIST
 
 		AirBrakeHasLowPressureTest = AirBrakesHasLowPressureTest, // MT Class 86

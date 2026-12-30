@@ -355,9 +355,25 @@ namespace Train.MsTs
 					while(block.Length() - block.Position() >= 3)
 					{
 						// note: usually two triggers per sound set (start + stop), however one start only appears perfectly valid
-						newBlock = block.ReadSubBlock(new [] {KujuTokenID.Variable_Trigger, KujuTokenID.Initial_Trigger, KujuTokenID.Discrete_Trigger, KujuTokenID.Random_Trigger, KujuTokenID.Dist_Travelled_Trigger, KujuTokenID.Skip});
+						try
+						{
+							newBlock = block.ReadSubBlock(new[] { KujuTokenID.Variable_Trigger, KujuTokenID.Initial_Trigger, KujuTokenID.Discrete_Trigger, KujuTokenID.Random_Trigger, KujuTokenID.Dist_Travelled_Trigger, KujuTokenID.Skip, KujuTokenID.Stream });
+						}
+						catch
+						{
+							// ignore
+							break;
+						}
+						
+						
+						if (newBlock.Token == KujuTokenID.Stream)
+						{
+							// normally found when the triggers block has not been properly closed
+							Plugin.CurrentHost.AddMessage(MessageType.Warning, false, "Unexpected Stream found within a Triggers block in SMS " + currentFile);
+						}
+
 						ParseBlock(newBlock, ref currentSoundSet, ref currentSoundStream, ref car);
-						if (newBlock.Token != KujuTokenID.Skip)
+						if (newBlock.Token != KujuTokenID.Skip && newBlock.Token != KujuTokenID.Stream)
 						{
 							parsedTriggers++;
 						}

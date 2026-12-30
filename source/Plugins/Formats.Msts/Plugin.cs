@@ -411,7 +411,12 @@ namespace OpenBve.Formats.MsTs
 				// A lot of MakingTracks stuff seems to have the same C+P error
 				return KujuTokenID.Skip;
 			}
-#if DEBUG 
+
+			if (s == "_skip")
+			{
+				return KujuTokenID.Skip;
+			}
+#if DEBUG
 			// In debug mode, always throw an exception
 			// this way, any new parameters can be added to our list for future
 			// possible usage
