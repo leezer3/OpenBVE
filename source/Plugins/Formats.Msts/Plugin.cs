@@ -957,6 +957,17 @@ namespace OpenBve.Formats.MsTs
 				}
 			}
 
+			// hash comments within string (310.eng)
+			if (s.IndexOf('#') != -1)
+			{
+				string st2 = s.Substring(0, s.IndexOf('#'));
+				if (float.TryParse(st2, NumberStyles.Number | NumberStyles.AllowExponent, CultureInfo.InvariantCulture, out val))
+				{
+					return val;
+				}
+			}
+
+
 			if (s.IndexOf('/') != -1)
 			{
 				string[] splitS = s.Split('/');
