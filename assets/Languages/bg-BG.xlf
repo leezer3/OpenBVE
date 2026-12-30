@@ -635,248 +635,327 @@
 					</trans-unit>
 					<trans-unit id="install_button">
 						<source>Install Package</source>
-						<target state="translated">Инсталиране на пакет</target>
+						<target state="translated">Инсталиране</target>
 					</trans-unit>
 					<trans-unit id="install_header">
 						<source>Install a Package</source>
-						<target state="translated">Инсталиране на пакет</target>
+						<target state="translated">Инсталиране</target>
 					</trans-unit>
 					<trans-unit id="install_invalid">
 						<source>This file does not appear to be a valid OpenBVE package.</source>
+						<target state="translated">Този файл не е валиден пакет на OpenBVE.</target>
 					</trans-unit>
 					<trans-unit id="install_version_error">
 						<source>Package Version Error</source>
+						<target state="translated">Грешка във версията на пакета</target>
 					</trans-unit>
 					<trans-unit id="install_version_new">
 						<source>The selected package is already installed, and is a newer version.</source>
+						<target state="translated">Избраният пакет вече е инсталиран и е по-нова версия.</target>
 					</trans-unit>
 					<trans-unit id="install_version_old">
 						<source>The selected package is already installed, and is an older version.</source>
+						<target state="translated">Избраният пакет вече е инсталиран и е по-стара версия.</target>
 					</trans-unit>
 					<trans-unit id="install_version_same">
 						<source>The selected package is already installed, and is an identical version.</source>
+						<target state="translated">Избраният пакет вече е инсталиран и е същата версия.</target>
 					</trans-unit>
 					<trans-unit id="install_success">
 						<source>Package installation was successful.</source>
+						<target state="translated">Инсталацията на пакета е успешна.</target>
 					</trans-unit>
 					<trans-unit id="install_success_header">
 						<source>Installation Successful</source>
+						<target state="translated">Инсталацията е успешна</target>
 					</trans-unit>
 					<trans-unit id="install_success_files">
 						<source>A list of files installed is shown below:</source>
+						<target state="translated">Инсталираните файлове са показани в списъка по-долу:</target>
 					</trans-unit>
 					<trans-unit id="install_failure">
 						<source>Unfortunately, package installation failed.</source>
+						<target state="translated">За съжаление, създаването на пакета е неуспешно.</target>
 					</trans-unit>
 					<trans-unit id="install_failure_header">
 						<source>Package Installation Failed</source>
+						<target state="translated">Инсталацията на пакета е неуспешна</target>
 					</trans-unit>
 					<trans-unit id="install_select">
 						<source>Select Package......</source>
+						<target state="translated">Избиране на пакет......</target>
 					</trans-unit>
 					<trans-unit id="install_dependancies_unmet">
 						<source>The current package has unmet dependancies.</source>
+						<target state="translated">Текущият пакет има липсващи зависимости.</target>
 					</trans-unit>
 					<trans-unit id="install_dependancies_unmet_header">
 						<source>Dependancy Error</source>
+						<target state="translated">Грешка със зависимостите</target>
 					</trans-unit>
 					<trans-unit id="install_dependancies_broken">
 						<source>The following dependancies may be broken by this action:</source>
+						<target state="translated">Следните зависимости може да се нарушат от това действие:</target>
 					</trans-unit>
 					<trans-unit id="install_reccomends_unmet">
 						<source>The following packages are recommended, but not installed:</source>
+						<target state="translated">Следните пакети са препоръчани, но не са инсталирани:</target>
 					</trans-unit>
 					<trans-unit id="install_reccomends_unmet_header">
 						<source>Recommended Packages</source>
+						<target state="translated">Препоръчани пакети</target>
 					</trans-unit>
 					<trans-unit id="install_name">
 						<source>Package Name:</source>
+						<target state="translated">Име на пакета:</target>
 					</trans-unit>
 					<trans-unit id="install_author">
 						<source>Package Author:</source>
+						<target state="translated">Автор на пакета:</target>
 					</trans-unit>
 					<trans-unit id="install_version">
 						<source>Package Version:</source>
+						<target state="translated">Версия на пакета:</target>
 					</trans-unit>
 					<trans-unit id="install_website">
 						<source>Package Website:</source>
+						<target state="translated">Уебсайт на пакета:</target>
 					</trans-unit>
 					<trans-unit id="install_description">
 						<source>Package Description:</source>
+						<target state="translated">Описание на пакета:</target>
 					</trans-unit>
 					<trans-unit id="creation_button">
 						<source>Create Package</source>
+						<target state="translated">Създаване</target>
 					</trans-unit>
 					<trans-unit id="creation_header">
 						<source>Create a Package</source>
+						<target state="translated">Създаване</target>
 					</trans-unit>
 					<trans-unit id="creation_saveas_button">
 						<source>Save As...</source>
+						<target state="translated">Запазване като...</target>
 					</trans-unit>
 					<trans-unit id="creation_saveas_label">
 						<source>Save package as:</source>
+						<target state="translated">Запазване на пакета като:</target>
 					</trans-unit>
 					<trans-unit id="creation_dependancies">
 						<source>Select Dependancies</source>
+						<target state="translated">Избиране на зависимости</target>
 					</trans-unit>
 					<trans-unit id="creation_dependancies_add">
 						<source>Add Dependancy</source>
+						<target state="translated">Добавяне на зависимост</target>
 					</trans-unit>
 					<trans-unit id="creation_dependancies_remove">
 						<source>Remove</source>
+						<target state="translated">Премахване</target>
 					</trans-unit>
 					<trans-unit id="creation_dependancies_skip_if_none">
 						<source>If your package does not rely on other dependencies, you may continue by clicking the "Create" button.</source>
+						<target state="translated">Ако вашият пакет няма други зависимости, можете да продължите, като натиснете бутона „Създаване“.</target>
 					</trans-unit>
 					<trans-unit id="creation_dependancies_nextstep">
 						<source>Package details and dependancies may be assigned in the following steps.</source>
+						<target state="translated">Можете да добавите подробностите и зависимостите на пакета в следващите стъпки.</target>
 					</trans-unit>
 					<trans-unit id="creation_reccommends_add">
 						<source>Add Recommendation</source>
+						<target state="translated">Добавяне на препоръка</target>
 					</trans-unit>
 					<trans-unit id="creation_clearselection">
 						<source>Clear Selection</source>
+						<target state="translated">Изчистване</target>
 					</trans-unit>
 					<trans-unit id="creation_additems">
 						<source>Add Item(s)</source>
+						<target state="translated">Добавяне</target>
 					</trans-unit>
 					<trans-unit id="creation_selecteditems">
 						<source>The following files and folders will be packaged:</source>
+						<target state="translated">Следните файлове и папки ще бъдат пакетирани:</target>
 					</trans-unit>
 					<trans-unit id="creation_new_guid">
 						<source>The new package has been assigned the following GUID:</source>
+						<target state="translated">Новият пакет получи следния GUID:</target>
 					</trans-unit>
 					<trans-unit id="enter_details_header">
 						<source>Enter Package Details</source>
+						<target state="translated">Въвеждане на подробности за пакета</target>
 					</trans-unit>
 					<trans-unit id="creation_name">
 						<source>Please enter a package name.</source>
+						<target state="translated">Моля, въведете името на пакета.</target>
 					</trans-unit>
 					<trans-unit id="creation_author">
 						<source>Please enter a package author.</source>
+						<target state="translated">Моля, въведете автора на пакета.</target>
 					</trans-unit>
 					<trans-unit id="creation_description">
 						<source>Please enter a package description.</source>
+						<target state="translated">Моля, въведете описанието на пакета.</target>
 					</trans-unit>
 					<trans-unit id="creation_version">
 						<source>Please enter a valid package version number in the following format: \r\n 1.0.0</source>
+						<target state="translated">Моля, въведете валидна версия пакета в следния формат: \r\n 1.0.0</target>
 					</trans-unit>
 					<trans-unit id="creation_version_invalid">
 						<source>You have entered an invalid version number. \r\n Please try again.</source>
+						<target state="translated">Въведена е невалидна версия. \r\n Моля, опитайте отново.</target>
 					</trans-unit>
 					<trans-unit id="creation_success">
 						<source>Package creation was successful.</source>
+						<target state="translated">Създаването на пакета е успешно.</target>
 					</trans-unit>
 					<trans-unit id="creation_success_header">
 						<source>Package Creation Successful</source>
+						<target state="translated">Създаването на пакета е успешно</target>
 					</trans-unit>
 					<trans-unit id="creation_success_files">
 						<source>The following files were added to your package:</source>
+						<target state="translated">Следните файлове са добавени в пакета:</target>
 					</trans-unit>
 					<trans-unit id="creation_failure">
 						<source>Unfortunately, creation of your package failed.</source>
+						<target state="translated">За съжаление, създаването на пакета е неуспешно.</target>
 					</trans-unit>
 					<trans-unit id="creation_failure_header">
 						<source>Package Creation Failed</source>
+						<target state="translated">Създаването на пакета е неуспешно</target>
 					</trans-unit>
 					<trans-unit id="creation_failure_error">
 						<source>The following error was encountered:</source>
+						<target state="translated">Възникна следната грешка:</target>
 					</trans-unit>
 					<trans-unit id="creation_proceed">
 						<source>Proceed......</source>
+						<target state="translated">Продължаване......</target>
 					</trans-unit>
 					<trans-unit id="creation_invalid_nofiles">
 						<source>No files were selected to package- Please retry.</source>
+						<target state="translated">Няма избрани файлове за пакетиране. Моля, опитайте отново.</target>
 					</trans-unit>
 					<trans-unit id="creation_invalid_filename">
 						<source>The selected filename is invalid- Please retry.</source>
+						<target state="translated">Избраното име е невалидно. Моля, опитайте отново.</target>
 					</trans-unit>
 					<trans-unit id="creation_new_id">
 						<source>The new package has been assigned the following GUID:</source>
+						<target state="translated">Новият пакет получи следния GUID:</target>
 					</trans-unit>
 					<trans-unit id="creation_replace_id">
 						<source>Replacing the package with the following GUID:</source>
+						<target state="translated">Заместване на пакета със следния GUID:</target>
 					</trans-unit>
 					<trans-unit id="creation_save">
 						<source>Save Package</source>
+						<target state="translated">Запазване на пакета</target>
 					</trans-unit>
 					<trans-unit id="creation_replace">
 						<source>Is this to replace an existing package?</source>
+						<target state="translated">Искате ли да заместите съществуващ пакет?</target>
 					</trans-unit>
 					<trans-unit id="creation_yes">
 						<source>Yes</source>
+						<target state="translated">Да</target>
 					</trans-unit>
 					<trans-unit id="creation_no">
 						<source>No</source>
+						<target state="translated">Не</target>
 					</trans-unit>
 					<trans-unit id="replace_select">
 						<source>Replace this Package</source>
+						<target state="translated">Заместване на пакета</target>
 					</trans-unit>
 					<trans-unit id="replace_choose">
 						<source>Please select the package you wish to replace:</source>
+						<target state="translated">Моля, изберете пакета, който искате да заместите:</target>
 					</trans-unit>
 					<trans-unit id="replace_noneavailable">
 						<source>No packages are currently installed.</source>
+						<target state="translated">Няма инсталирани пакети.</target>
 					</trans-unit>
 					<trans-unit id="type_route">
 						<source>Route</source>
+						<target state="translated">Маршрут</target>
 					</trans-unit>
 					<trans-unit id="type_train">
 						<source>Train</source>
+						<target state="translated">Влак</target>
 					</trans-unit>
 					<trans-unit id="type_other">
 						<source>Other</source>
+						<target state="translated">Друг</target>
 					</trans-unit>
 					<trans-unit id="type_select">
 						<source>Please select the package type:</source>
+						<target state="translated">Моля, изберете типа на пакета:</target>
 					</trans-unit>
 					<trans-unit id="uninstall_failure">
 						<source>Unfortunately, uninstallation of this package failed.</source>
+						<target state="translated">За съжаление, деинсталирането на пакета е неуспешно.</target>
 					</trans-unit>
 					<trans-unit id="uninstall_failure_header">
 						<source>Uninstallation Failed</source>
+						<target state="translated">Деинсталирането е неуспешно</target>
 					</trans-unit>
 					<trans-unit id="uninstall_success">
 						<source>Uninstallation of this package was successful.</source>
+						<target state="translated">Деинсталирането на пакета е успешно.</target>
 					</trans-unit>
 					<trans-unit id="uninstall_success_header">
 						<source>Uninstallation Successful</source>
+						<target state="translated">Деинсталирането е успешно</target>
 					</trans-unit>
 					<trans-unit id="uninstall_log">
 						<source>A log is shown below:</source>
+						<target state="translated">Дневникът е показан по-долу:</target>
 					</trans-unit>
 					<trans-unit id="uninstall_button">
 						<source>Uninstall Package</source>
+						<target state="translated">Деинсталиране</target>
 					</trans-unit>
 					<trans-unit id="uninstall_broken">
 						<source>Some existing packages may be broken by this action.</source>
+						<target state="translated">Някои съществуващи пакети може да се повредят от това действие.</target>
 					</trans-unit>
 					<trans-unit id="uninstall_missing_xml">
 						<source>Unable to uninstall the selected package. \r\n XML file list missing.</source>
+						<target state="translated">Деинсталирането на избрания пакет не е възможно. \r\n XML списъкът с файлове липсва.</target>
 					</trans-unit>
 					<trans-unit id="uninstall_database_remove">
 						<source>Do you wish to remove this package from the database?</source>
+						<target state="translated">Искате ли да премахнете този пакет от базата с данни?</target>
 					</trans-unit>
 					<trans-unit id="database_save_error">
 						<source>An error occured whilst saving the package database. \r\n Please check for write permissions.</source>
+						<target state="translated">Възникна грешка при запазването на базата с данни на пакетите. \r\n Моля, проверете правата си за запис.</target>
 					</trans-unit>
 					<trans-unit id="version_new">
 						<source>New version:</source>
+						<target state="translated">Нова версия:</target>
 					</trans-unit>
 					<trans-unit id="version_current">
 						<source>Current version:</source>
+						<target state="translated">Текуща версия:</target>
 					</trans-unit>
 					<trans-unit id="success">
 						<source>Finished!</source>
+						<target state="translated">Готово!</target>
 					</trans-unit>
 					<trans-unit id="selected">
 						<source>Selected Packages</source>
+						<target state="translated">Избрани пакети</target>
 					</trans-unit>
 					<trans-unit id="dependancy">
 						<source>Dependancy</source>
+						<target state="translated">Зависимост</target>
 					</trans-unit>
 					<trans-unit id="recommendation">
 						<source>Recommendation</source>
+						<target state="translated">Препоръка</target>
 					</trans-unit>
 					<trans-unit id="error_action">
 						<source>Please select the action you wish to take:</source>
