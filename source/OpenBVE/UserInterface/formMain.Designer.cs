@@ -1635,9 +1635,9 @@ namespace OpenBve {
             this.labelFillerTwo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.labelFillerTwo.BackColor = System.Drawing.Color.Silver;
-            this.labelFillerTwo.Location = new System.Drawing.Point(0, 330);
+            this.labelFillerTwo.Location = new System.Drawing.Point(0, 339);
             this.labelFillerTwo.Name = "labelFillerTwo";
-            this.labelFillerTwo.Size = new System.Drawing.Size(160, 181);
+            this.labelFillerTwo.Size = new System.Drawing.Size(160, 175);
             this.labelFillerTwo.TabIndex = 2;
             // 
             // panelOptions
@@ -1646,9 +1646,9 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelOptions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(255)))), ((int)(((byte)(243)))));
+            this.panelOptions.Controls.Add(this.panelOptionsPage2);
             this.panelOptions.Controls.Add(this.panelOptionsLeft);
             this.panelOptions.Controls.Add(this.panelOptionsRight);
-            this.panelOptions.Controls.Add(this.panelOptionsPage2);
             this.panelOptions.Controls.Add(this.panelOptionsPage3);
             this.panelOptions.Controls.Add(this.buttonOptionsPrevious);
             this.panelOptions.Controls.Add(this.buttonOptionsNext);
@@ -2613,7 +2613,7 @@ namespace OpenBve {
             0,
             0,
             131072});
-            this.updownNearClipBase.Location = new System.Drawing.Point(144, 115);
+            this.updownNearClipBase.Location = new System.Drawing.Point(149, 115);
             this.updownNearClipBase.Maximum = new decimal(new int[] {
             10,
             0,
@@ -2640,7 +2640,7 @@ namespace OpenBve {
             this.labelNearClipBase.AutoEllipsis = true;
             this.labelNearClipBase.Location = new System.Drawing.Point(5, 117);
             this.labelNearClipBase.Name = "labelNearClipBase";
-            this.labelNearClipBase.Size = new System.Drawing.Size(133, 18);
+            this.labelNearClipBase.Size = new System.Drawing.Size(135, 18);
             this.labelNearClipBase.TabIndex = 9;
             this.labelNearClipBase.Text = "Near clip (Base):";
             this.labelNearClipBase.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2654,7 +2654,7 @@ namespace OpenBve {
             0,
             0,
             196608});
-            this.updownNearClipCab.Location = new System.Drawing.Point(144, 92);
+            this.updownNearClipCab.Location = new System.Drawing.Point(149, 92);
             this.updownNearClipCab.Maximum = new decimal(new int[] {
             1,
             0,
@@ -2681,7 +2681,7 @@ namespace OpenBve {
             this.labelNearClipCab.AutoEllipsis = true;
             this.labelNearClipCab.Location = new System.Drawing.Point(5, 94);
             this.labelNearClipCab.Name = "labelNearClipCab";
-            this.labelNearClipCab.Size = new System.Drawing.Size(133, 18);
+            this.labelNearClipCab.Size = new System.Drawing.Size(135, 18);
             this.labelNearClipCab.TabIndex = 7;
             this.labelNearClipCab.Text = "Near clip (Cab):";
             this.labelNearClipCab.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2695,7 +2695,7 @@ namespace OpenBve {
             0,
             0,
             131072});
-            this.updownNearClipScenery.Location = new System.Drawing.Point(144, 69);
+            this.updownNearClipScenery.Location = new System.Drawing.Point(149, 69);
             this.updownNearClipScenery.Minimum = new decimal(new int[] {
             1,
             0,
@@ -2717,7 +2717,7 @@ namespace OpenBve {
             this.labelNearClipScenery.AutoEllipsis = true;
             this.labelNearClipScenery.Location = new System.Drawing.Point(5, 71);
             this.labelNearClipScenery.Name = "labelNearClipScenery";
-            this.labelNearClipScenery.Size = new System.Drawing.Size(133, 18);
+            this.labelNearClipScenery.Size = new System.Drawing.Size(135, 18);
             this.labelNearClipScenery.TabIndex = 5;
             this.labelNearClipScenery.Text = "Near clip (Scenery):";
             this.labelNearClipScenery.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2739,7 +2739,7 @@ namespace OpenBve {
             this.labelMotionBlur.AutoEllipsis = true;
             this.labelMotionBlur.Location = new System.Drawing.Point(5, 48);
             this.labelMotionBlur.Name = "labelMotionBlur";
-            this.labelMotionBlur.Size = new System.Drawing.Size(142, 18);
+            this.labelMotionBlur.Size = new System.Drawing.Size(135, 18);
             this.labelMotionBlur.TabIndex = 3;
             this.labelMotionBlur.Text = "Motion blur:";
             this.labelMotionBlur.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -2784,7 +2784,7 @@ namespace OpenBve {
             this.labelDistance.AutoEllipsis = true;
             this.labelDistance.Location = new System.Drawing.Point(9, 24);
             this.labelDistance.Name = "labelDistance";
-            this.labelDistance.Size = new System.Drawing.Size(138, 18);
+            this.labelDistance.Size = new System.Drawing.Size(135, 18);
             this.labelDistance.TabIndex = 0;
             this.labelDistance.Text = "Viewing distance:";
             this.labelDistance.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -6679,8 +6679,8 @@ namespace OpenBve {
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(859, 661);
             this.Controls.Add(this.labelVerticalSeparator);
-            this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelOptions);
+            this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelControls);
             this.Controls.Add(this.panelReview);
             this.Controls.Add(this.panelStart);
