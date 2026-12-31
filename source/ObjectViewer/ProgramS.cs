@@ -934,13 +934,8 @@ namespace ObjectViewer {
 				Silk.NET.OpenGL.GL gl = LibRender2.SilkNet.SilkGl.Context;
 				if (gl != null)
 				{
-					unsafe
-					{
-						fixed (byte* pin = textureBytes)
-						{
-							gl.ReadPixels(0, 0, (uint)Renderer.Screen.Width, (uint)Renderer.Screen.Height, (Silk.NET.OpenGL.GLEnum)(int)Silk.NET.OpenGL.PixelFormat.Rgba, (Silk.NET.OpenGL.GLEnum)(int)Silk.NET.OpenGL.PixelType.UnsignedByte, pin);
-						}
-					}
+					LibRender2.SilkNet.SilkGlExtensions.ReadPixels(gl, 0, 0, Renderer.Screen.Width, Renderer.Screen.Height,
+						Silk.NET.OpenGL.PixelFormat.Rgba, Silk.NET.OpenGL.PixelType.UnsignedByte, textureBytes);
 				}
 				// GL.ReadPixels is bottom-up; flip rows for texture use.
 				byte[] tmp = new byte[Renderer.Screen.Width * 4];
