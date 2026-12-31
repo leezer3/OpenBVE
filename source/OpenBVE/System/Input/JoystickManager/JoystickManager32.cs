@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using OpenBveApi.Hosts;
 using PIEHid32Net;
@@ -21,55 +21,8 @@ namespace OpenBve.Input
 
 		internal override void RefreshJoysticks()
 		{
-			for (int i = 0; i < 100; i++)
-			{
-				try
-				{
-					//Load the list of attached openTK joysticks
-					var state = OpenTK.Input.Joystick.GetState(i);
-					Guid foundGuid = OpenTK.Input.Joystick.GetGuid(i);
-					var description = OpenTK.Input.Joystick.GetCapabilities(i);
-					if (description.ToString() == "{Axes: 0; Buttons: 0; Hats: 0; IsConnected: True}")
-					{
-						// Broken joystick drivers- pointless attempting to go any further
-						break;
-					}
-					// A joystick with 56 buttons and zero axis is likely the RailDriver, which is bugged in openTK
-					// OpenTK also returns an empty GUID if we call GetState on an invalid joystick
-					if (description.ToString() == "{Axes: 0; Buttons: 56; Hats: 0; IsConnected: True}" || foundGuid == Guid.Empty) continue;
-					if (Program.CurrentHost.MonoRuntime)
-					{
-						if (description.AxisCount == 0 && description.ButtonCount == 0 && description.HatCount == 0)
-						{
-							continue;
-						}
-					}
-					else
-					{
-						if (!state.IsConnected)
-						{
-							continue;
-						}
-					}
-
-					StandardJoystick newJoystick = new StandardJoystick(i);
-
-					if (AttachedJoysticks.ContainsKey(newJoystick.GetGuid()))
-					{
-						AttachedJoysticks[newJoystick.GetGuid()].Handle = i;
-						AttachedJoysticks[newJoystick.GetGuid()].Disconnected = false;
-					}
-					else
-					{
-						AttachedJoysticks.Add(newJoystick.GetGuid(), newJoystick);
-					}
-				}
-				catch
-				{
-					//Ignored
-				}
-				
-			}
+			//Load the list of attached Silk.NET joysticks (null before window creation)
+			RefreshSilkJoysticks();
 			if (Program.CurrentHost.Platform != HostPlatform.MicrosoftWindows || devices == null || RailDriverInit)
 			{
 				return;

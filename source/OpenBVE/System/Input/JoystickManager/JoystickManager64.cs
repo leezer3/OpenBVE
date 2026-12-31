@@ -21,54 +21,44 @@ namespace OpenBve.Input
 
 		internal override void RefreshJoysticks()
 		{
-			for (int i = 0; i < 100; i++)
+			//Load the list of attached Silk.NET joysticks (null before window creation)
+			if (Program.SilkJoysticks != null)
 			{
-				try
+				foreach (Silk.NET.Input.IJoystick joystick in Program.SilkJoysticks)
 				{
-					//Load the list of attached openTK joysticks
-					var state = OpenTK.Input.Joystick.GetState(i);
-					Guid foundGuid = OpenTK.Input.Joystick.GetGuid(i);
-					var description = OpenTK.Input.Joystick.GetCapabilities(i);
-					if (description.ButtonCount == 0 && description.HatCount == 0 && description.AxisCount == 0 && description.IsConnected)
+					try
 					{
-						// Broken joystick drivers- pointless attempting to go any further
-						break;
-					}
-					// A joystick with 56 buttons and zero axis is likely the RailDriver, which is bugged in openTK
-					// OpenTK also returns an empty GUID if we call GetState on an invalid joystick
-					if (description.AxisCount == 0 && description.ButtonCount == 56 && description.IsConnected || foundGuid == Guid.Empty) continue;
-					if (Program.CurrentHost.MonoRuntime)
-					{
-						if (description.AxisCount == 0 && description.ButtonCount == 0 && description.HatCount == 0)
+						if (joystick == null)
 						{
 							continue;
 						}
-					}
-					else
-					{
-						if (!state.IsConnected)
+						if (joystick.Axes.Count == 0 && joystick.Buttons.Count == 0 && joystick.Hats.Count == 0)
 						{
 							continue;
 						}
-					}
+						// A joystick with 56 buttons and zero axis is likely the RailDriver
+						if (joystick.Axes.Count == 0 && joystick.Buttons.Count == 56)
+						{
+							continue;
+						}
 
-					StandardJoystick newJoystick = new StandardJoystick(i);
+						StandardJoystick newJoystick = new StandardJoystick(joystick);
 
-					if (AttachedJoysticks.ContainsKey(newJoystick.GetGuid()))
-					{
-						AttachedJoysticks[newJoystick.GetGuid()].Handle = i;
-						AttachedJoysticks[newJoystick.GetGuid()].Disconnected = false;
+						if (AttachedJoysticks.ContainsKey(newJoystick.GetGuid()))
+						{
+							AttachedJoysticks[newJoystick.GetGuid()].Handle = joystick.Index;
+							AttachedJoysticks[newJoystick.GetGuid()].Disconnected = false;
+						}
+						else
+						{
+							AttachedJoysticks.Add(newJoystick.GetGuid(), newJoystick);
+						}
 					}
-					else
+					catch
 					{
-						AttachedJoysticks.Add(newJoystick.GetGuid(), newJoystick);
+						// ignored
 					}
 				}
-				catch
-				{
-					// ignored
-				}
-				
 			}
 			if (Program.CurrentHost.Platform != HostPlatform.MicrosoftWindows || devices == null || RailDriverInit)
 			{

@@ -7,7 +7,6 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Windows.Forms;
 using LibRender2;
 using LibRender2.Cameras;
 using LibRender2.Menu;
@@ -21,81 +20,232 @@ using OpenBveApi.Colors;
 using OpenBveApi.Runtime;
 using OpenBveApi.Interface;
 using OpenBveApi.Trains;
-using OpenTK;
-using OpenTK.Graphics;
-using OpenTK.Input;
+using Silk.NET.Input;
+using Silk.NET.Maths;
+using Silk.NET.Windowing;
 using OpenBveApi;
 using OpenBveApi.Graphics;
 using OpenBveApi.Hosts;
 using OpenBveApi.Math;
 using OpenBveApi.Routes;
-using OpenTK.Graphics.OpenGL;
 using RouteManager2.MessageManager;
 using SoundManager;
 using TrainManager.Car;
 using TrainManager.Trains;
 using Path = System.IO.Path;
-using Vector2 = OpenTK.Vector2;
 using Control = OpenBveApi.Interface.Control;
+using MatrixMode = LibRender2.MatrixMode;
 using MouseCursor = LibRender2.MouseCursor;
 
 namespace OpenBve
 {
-	internal class OpenBVEGame: GameWindow
+	/// <summary>Silk.NET (GLFW) game window host. The renderer uses its SilkWindow
+	/// field and GL goes through SilkGl bound over this window's context. Input is
+	/// delivered from Silk's per-window keyboard/mouse events. The .ico window icon
+	/// is dropped for now (Silk needs RawImage).</summary>
+	internal class OpenBVEGame
 	{
+		private readonly IWindow window;
+		private IInputContext inputContext;
 		/// <summary>The current time acceleration factor</summary>
 		private int TimeFactor = 1;
 		private double TotalTimeElapsedForInfo;
+		private int frameCountForInfo;
 		private double TotalTimeElapsedForSectionUpdate;
 		private bool loadComplete;
 		private bool firstFrame;
 		private double RenderTimeElapsed;
 		private double RenderRealTimeElapsed;
-		//We need to explicitly specify the default constructor
-		public OpenBVEGame(int width, int height, GraphicsMode currentGraphicsMode, GameWindowFlags @default): base(width, height, currentGraphicsMode, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program","title"}), @default)
+
+		private OpenBVEGame(IWindow window)
 		{
-			Program.FileSystem.AppendToLogFile("Creating game window with standard context.");
-			if (Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
+			this.window = window;
+			// Wire the renderer now: OnLoad fires during Run, before Screen's
+			// CreateGameWindow assignment would otherwise run.
+			if (Program.Renderer != null)
 			{
-				return;
+				Program.Renderer.SilkWindow = window;
 			}
-			try
-			{
-				string assemblyFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-				Icon ico = new Icon(OpenBveApi.Path.CombineFile(OpenBveApi.Path.CombineDirectory(assemblyFolder, "Data"), "icon.ico"));
-				Icon = ico;
-			}
-			catch
-			{
-				//it's only an icon
-			}
+			window.Load += OnLoad;
+			window.Render += OnRender;
+			window.Update += OnUpdate;
+			window.Resize += OnResize;
+			window.Closing += OnClosing;
+			window.FileDrop += OnFileDrop;
 		}
 
-		public OpenBVEGame(int width, int height, GraphicsMode currentGraphicsMode, GameWindowFlags @default, GraphicsContextFlags flags): base(width, height, currentGraphicsMode, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program","title"}), @default, DisplayDevice.Default, 3,3, flags)
+		/// <summary>The Silk window.</summary>
+		internal IWindow Window
 		{
-			Program.FileSystem.AppendToLogFile("Creating game window with forwards-compatible context.");
+			get { return window; }
+		}
+
+		internal static OpenBVEGame Create(int width, int height, bool forwardCompatible, Silk.NET.Windowing.VideoMode? videoMode = null)
+		{
+			Program.FileSystem.AppendToLogFile(forwardCompatible ? "Creating game window with forwards-compatible context." : "Creating game window with standard context.");
 			if (Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
 			{
 				Interface.CurrentOptions.ForceForwardsCompatibleContext = true;
+				forwardCompatible = true;
+			}
+			WindowOptions windowOptions = WindowOptions.Default;
+			windowOptions.IsVisible = false;
+			windowOptions.Size = new Vector2D<int>(width, height);
+			windowOptions.Title = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"program", "title"});
+			windowOptions.VSync = Interface.CurrentOptions.VerticalSynchronization;
+			windowOptions.FramesPerSecond = !Interface.CurrentOptions.VerticalSynchronization && Interface.CurrentOptions.FPSLimit > 0 ? Interface.CurrentOptions.FPSLimit : 0;
+			windowOptions.UpdatesPerSecond = 0;
+			// Explicit presents at the original SwapBuffers sites (menu branch, main
+			// branch, loading loop); auto-swap would double-present the cleared
+			// back buffer as black frames between real frames (visible flicker).
+			windowOptions.ShouldSwapAutomatically = false;
+			// Core profile 3.3: the renderer no longer uses fixed-function state or immediate mode.
+			// A forward-compatible flag is still requested where the platform requires it (Apple 64-bit).
+			ContextProfile profile = ContextProfile.Core;
+			windowOptions.API = new GraphicsAPI(ContextAPI.OpenGL, profile,
+				forwardCompatible ? ContextFlags.ForwardCompatible : (ContextFlags)0,
+				new APIVersion(3, 3));
+			windowOptions.PreferredBitDepth = new Vector4D<int>(8, 8, 8, 8);
+			windowOptions.PreferredDepthBufferBits = 24;
+			windowOptions.PreferredStencilBufferBits = 8;
+			windowOptions.Samples = Interface.CurrentOptions.AntiAliasingLevel;
+			if (videoMode.HasValue)
+			{
+				windowOptions.VideoMode = videoMode.Value;
+				windowOptions.WindowState = Silk.NET.Windowing.WindowState.Fullscreen;
+			}
+			IWindow created = Silk.NET.Windowing.Window.Create(windowOptions);
+			return new OpenBVEGame(created);
+		}
+
+		private void AttachInput()
+		{
+			inputContext = window.CreateInput();
+			Program.SilkInput = inputContext;
+			Program.SilkJoysticks = inputContext.Joysticks;
+			OpenBveApi.Input.Joystick.SetProvider(new SilkJoystickProvider());
+			if (inputContext.Keyboards.Count > 0)
+			{
+				Program.SilkKeyboard = inputContext.Keyboards[0];
+								Program.SilkKeyboard.KeyDown += OnSilkKeyDown;
+				Program.SilkKeyboard.KeyUp += OnSilkKeyUp;
+			}
+			if (inputContext.Mice.Count > 0)
+			{
+				IMouse mouse = inputContext.Mice[0];
+				Program.SilkMouse = mouse;
+				LibRender2.SilkNet.SilkCursor.SetMouse(mouse);
+				mouse.MouseDown += OnSilkMouseDown;
+				mouse.MouseUp += OnSilkMouseUp;
+				mouse.MouseMove += OnSilkMouseMove;
+				mouse.Scroll += OnSilkMouseScroll;
+			}
+			// Joysticks enumerate from the live input context (was OpenTK-global).
+			try { Program.Joysticks?.RefreshJoysticks(); } catch { }
+		}
+
+		private void OnSilkKeyDown(IKeyboard keyboard, Silk.NET.Input.Key key, int scancode)
+		{
+			OpenBveApi.Input.Key apiKey;
+			if (!SilkKeyTranslation.TryTranslate(key, out apiKey))
+			{
 				return;
 			}
-			try
+			bool shift = keyboard.IsKeyPressed(Silk.NET.Input.Key.ShiftLeft) || keyboard.IsKeyPressed(Silk.NET.Input.Key.ShiftRight);
+			bool control = keyboard.IsKeyPressed(Silk.NET.Input.Key.ControlLeft) || keyboard.IsKeyPressed(Silk.NET.Input.Key.ControlRight);
+			bool alt = keyboard.IsKeyPressed(Silk.NET.Input.Key.AltLeft) || keyboard.IsKeyPressed(Silk.NET.Input.Key.AltRight);
+			MainLoop.KeyDownEvent(apiKey, shift, control, alt);
+		}
+
+		private void OnSilkKeyUp(IKeyboard keyboard, Silk.NET.Input.Key key, int scancode)
+		{
+			OpenBveApi.Input.Key apiKey;
+			if (SilkKeyTranslation.TryTranslate(key, out apiKey))
 			{
-				var assemblyFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-				Icon ico = new Icon(OpenBveApi.Path.CombineFile(OpenBveApi.Path.CombineDirectory(assemblyFolder, "Data"), "icon.ico"));
-				Icon = ico;
-			}
-			catch
-			{
-				//it's only an icon
+				MainLoop.KeyUpEvent(apiKey);
 			}
 		}
 
+		private void OnSilkMouseDown(IMouse mouse, Silk.NET.Input.MouseButton button)
+		{
+			int x = (int)mouse.Position.X, y = (int)mouse.Position.Y;
+			MainLoop.CurrentMouseX = x;
+			MainLoop.CurrentMouseY = y;
+			MainLoop.mouseDownEvent(button, x, y);
+		}
+
+		private void OnSilkMouseUp(IMouse mouse, Silk.NET.Input.MouseButton button)
+		{
+			int x = (int)mouse.Position.X, y = (int)mouse.Position.Y;
+			MainLoop.CurrentMouseX = x;
+			MainLoop.CurrentMouseY = y;
+			MainLoop.mouseUpEvent(button, x, y);
+		}
+
+		private void OnSilkMouseMove(IMouse mouse, System.Numerics.Vector2 position)
+		{
+			int x = (int)position.X, y = (int)position.Y;
+			MainLoop.CurrentMouseX = x;
+			MainLoop.CurrentMouseY = y;
+			MainLoop.mouseMoveEvent(x, y);
+			if (Program.Renderer.CurrentInterface == InterfaceType.Normal)
+			{
+				if (Program.Renderer.Touch.MoveCheck(new Vector2(x, y), out MouseCursor.Status status, out MouseCursor newCursor))
+				{
+					if (newCursor != null)
+					{
+						switch (status)
+						{
+							case MouseCursor.Status.Default:
+								Program.Renderer.SetCursor(newCursor.MyCursor);
+								break;
+							case MouseCursor.Status.Plus:
+								Program.Renderer.SetCursor(newCursor.MyCursorPlus);
+								break;
+							case MouseCursor.Status.Minus:
+								Program.Renderer.SetCursor(newCursor.MyCursorMinus);
+								break;
+						}
+					}
+					else if (AvailableCursors.CurrentCursor != null)
+					{
+						switch (status)
+						{
+							case MouseCursor.Status.Default:
+								Program.Renderer.SetCursor(AvailableCursors.CurrentCursor);
+								break;
+							case MouseCursor.Status.Plus:
+								Program.Renderer.SetCursor(AvailableCursors.CurrentCursorPlus);
+								break;
+							case MouseCursor.Status.Minus:
+								Program.Renderer.SetCursor(AvailableCursors.CurrentCursorMinus);
+								break;
+						}
+					}
+				}
+				else
+				{
+					Program.Renderer.SetCursor(LibRender2.CursorImage.Default);
+				}
+			}
+		}
+
+		private void OnSilkMouseScroll(IMouse mouse, ScrollWheel wheel)
+		{
+			MainLoop.mouseWheelEvent((int)wheel.Y);
+		}
+
+		private void OnFileDrop(string[] files)
+		{
+			if (files != null && files.Length > 0 && GameMenu.Instance != null)
+			{
+				GameMenu.Instance.DragFile(this, files);
+			}
+		}
 
 		//This renders the frame
-		protected override void OnRenderFrame(FrameEventArgs e)
+		private void OnRender(double delta)
 		{
-			
 			if (!firstFrame)
 			{
 				//If the load is not complete, then we shouldn't be running the mainloop
@@ -110,7 +260,7 @@ namespace OpenBve
 					currentJob();
 					lock (currentJob)
 					{
-						Monitor.Pulse(currentJob);
+						System.Threading.Monitor.Pulse(currentJob);
 					}
 				}
 			}
@@ -130,10 +280,10 @@ namespace OpenBve
 					Thread.Sleep(10);
 				}
 				Program.Renderer.RenderScene(TimeElapsed, RealTimeElapsed);
-				SwapBuffers();
+				Program.SwapBuffers();
 				if (MainLoop.Quit != QuitMode.ContinueGame)
 				{
-					Close();
+					window.Close();
 					if (Program.CurrentHost.MonoRuntime && MainLoop.Quit == QuitMode.QuitProgram)
 					{
 						Environment.Exit(0);
@@ -143,12 +293,14 @@ namespace OpenBve
 				return;
 			}
 			
-			//Use the OpenTK framerate as this is much more accurate
-			//Also avoids running a calculation
+			frameCountForInfo++;
 			if (TotalTimeElapsedForInfo >= 0.2)
 			{
-				Program.Renderer.FrameRate = RenderFrequency;
+				// Average over the info window (like OpenTK's RenderFrequency) instead of a
+				// single frame's delta, which jitters wildly when VSync holds a steady cadence.
+				Program.Renderer.FrameRate = TotalTimeElapsedForInfo > 0.0 ? frameCountForInfo / TotalTimeElapsedForInfo : 0.0;
 				TotalTimeElapsedForInfo = 0.0;
+				frameCountForInfo = 0;
 			}
 			
 			
@@ -255,7 +407,7 @@ namespace OpenBve
 			Program.Renderer.Camera.AlignmentDirection = new CameraAlignment();
 			if (MainLoop.Quit != QuitMode.ContinueGame)
 			{
-				Exit();
+				window.Close();
 				if (Program.CurrentHost.MonoRuntime && MainLoop.Quit == QuitMode.QuitProgram)
 				{
 					Environment.Exit(0);
@@ -268,7 +420,7 @@ namespace OpenBve
 			}
 			Program.Renderer.RenderScene(TimeElapsed, RealTimeElapsed);
 			Program.Sounds.Update(TimeElapsed);
-			Program.Renderer.GameWindow.SwapBuffers();
+			Program.SwapBuffers();
 			Game.UpdateBlackBox();
 			// pause/menu
 			
@@ -317,7 +469,7 @@ namespace OpenBve
 			}
 		}
 
-		protected override void OnUpdateFrame(FrameEventArgs e)
+		private void OnUpdate(double delta)
 		{
 			TimeFactor = MainLoop.TimeFactor;
 			// timer
@@ -411,9 +563,9 @@ namespace OpenBve
 			RenderRealTimeElapsed += RealTimeElapsed;
 		}
 
-		protected override void OnResize(EventArgs e)
+		private void OnResize(Vector2D<int> size)
 		{
-			if(Width == 0 && Height == 0)
+			if(size.X == 0 && size.Y == 0)
 			{
 				/*
 				 * HACK: Don't resize if minimized
@@ -426,7 +578,7 @@ namespace OpenBve
 				return;
 			}
 			Program.Renderer.Screen.Minimized = false;
-			Screen.WindowResize(Width,Height);
+			Screen.WindowResize(size.X, size.Y);
 			switch (Program.Renderer.CurrentInterface)
 			{
 				case InterfaceType.SwitchChangeMap:
@@ -439,8 +591,8 @@ namespace OpenBve
 					break;
 			}
 
-			Program.Renderer.Rectangle.Update();
-			Program.Renderer.OpenGlString.Update();
+			Program.Renderer.Rectangle?.Update();
+			Program.Renderer.OpenGlString?.Update();
 		}
 
 		[DllImport("user32.dll")]
@@ -452,12 +604,13 @@ namespace OpenBve
 		private static extern int ShowWindow(int hwnd, int command);
 		[DllImport("user32.dll")]
 		private static extern int GetDesktopWindow();
-		protected override void OnLoad(EventArgs e)
+		private void OnLoad()
 		{
-			if (Program.CurrentHost.Platform == HostPlatform.MicrosoftWindows && WindowState != WindowState.Fullscreen)
+			if (Program.CurrentHost.Platform == HostPlatform.MicrosoftWindows && window.WindowState != Silk.NET.Windowing.WindowState.Fullscreen)
 			{
-				int w = DisplayDevice.Default.Width;
-				int h = DisplayDevice.Default.Height;
+				Silk.NET.Windowing.VideoMode mode = window.Monitor.VideoMode;
+				int w = mode.Resolution.HasValue ? mode.Resolution.Value.X : 0;
+				int h = mode.Resolution.HasValue ? mode.Resolution.Value.Y : 0;
 				if (w == Interface.CurrentOptions.WindowWidth && h == Interface.CurrentOptions.WindowHeight)
 				{
 					// If we are not in full-screen, but height and width are equal to resolution, hide taskbar
@@ -466,11 +619,14 @@ namespace OpenBve
 					ShowWindow(hwnd,0);
 					int hstart = FindWindowEx(GetDesktopWindow(), 0, "button", 0);
 					ShowWindow(hstart,0);
-					WindowBorder = WindowBorder.Hidden;
-					Bounds = new Rectangle(0, 0, w, h);
+					window.WindowBorder = Silk.NET.Windowing.WindowBorder.Hidden;
+					window.Position = new Vector2D<int>(0, 0);
+					window.Size = new Vector2D<int>(w, h);
 				}
 			}
 			Program.FileSystem.AppendToLogFile("Game window initialised successfully.");
+			// Context is current during Load: bind before any GL work below.
+			LibRender2.SilkNet.SilkGl.BindToWindow(window);
 			//Initialise the loader thread queues
 			Program.Renderer.Initialize();
 			int afMaxBefore = Interface.CurrentOptions.AnisotropicFilteringMaximum;
@@ -498,15 +654,8 @@ namespace OpenBve
 				Loading.LoadAsynchronously(MainLoop.currentResult.RouteFile, MainLoop.currentResult.RouteEncoding, MainLoop.currentResult.TrainFolder, MainLoop.currentResult.TrainEncoding, MainLoop.currentResult.RouteVariant);
 				LoadingScreenLoop();
 			}
-			//Add event handler hooks for keyboard and mouse buttons
-			//Do this after the renderer has init and the loop has started to prevent timing issues
-			KeyDown	+= MainLoop.KeyDownEvent;
-			KeyUp	+= MainLoop.KeyUpEvent;
-			MouseDown	+= MainLoop.mouseDownEvent;
-			MouseUp += MainLoop.mouseUpEvent;
-			MouseMove	+= MainLoop.mouseMoveEvent;
-			MouseWheel  += MainLoop.mouseWheelEvent;
-			FileDrop += GameMenu.Instance.DragFile;
+			//Hook up keyboard and mouse input after the renderer has init and the loop has started to prevent timing issues
+			AttachInput();
 
 			for (int i = 0; i < InputDevicePlugin.AvailablePluginInfos.Count; i++)
 			{
@@ -536,7 +685,7 @@ namespace OpenBve
 				}
 			}
 		}
-		protected override void OnClosing(CancelEventArgs e)
+		private void OnClosing()
 		{
 			// Minor hack:
 			// If we are currently loading, catch the first close event, and terminate the loader threads
@@ -547,7 +696,7 @@ namespace OpenBve
 			}
 			if (!Loading.Complete)
 			{
-				e.Cancel = true;
+				window.IsClosing = false;
 				Loading.Cancel = true;
 			}
 
@@ -587,53 +736,6 @@ namespace OpenBve
 				int hstart = FindWindowEx(GetDesktopWindow(), 0, "button", 0);
 				ShowWindow(hstart,1);
 			}
-			base.OnClosing(e);
-		}
-
-		protected override void OnMouseMove(MouseMoveEventArgs e)
-		{
-			base.OnMouseMove(e);
-
-			if (Program.Renderer.CurrentInterface == InterfaceType.Normal)
-			{
-				if (Program.Renderer.Touch.MoveCheck(new Vector2(e.X, e.Y), out MouseCursor.Status Status, out MouseCursor newCursor))
-				{
-					if (newCursor != null)
-					{
-						switch (Status)
-						{
-							case MouseCursor.Status.Default: 
-								Program.Renderer.SetCursor(newCursor.MyCursor);
-								break;
-							case MouseCursor.Status.Plus:
-								Program.Renderer.SetCursor(newCursor.MyCursorPlus);
-								break;
-							case MouseCursor.Status.Minus:
-								Program.Renderer.SetCursor(newCursor.MyCursorMinus);
-								break;
-						}
-					}
-					else if (AvailableCursors.CurrentCursor != null)
-					{
-						switch (Status)
-						{
-							case MouseCursor.Status.Default:
-								Program.Renderer.SetCursor(AvailableCursors.CurrentCursor);
-								break;
-							case MouseCursor.Status.Plus:
-								Program.Renderer.SetCursor(AvailableCursors.CurrentCursorPlus);
-								break;
-							case MouseCursor.Status.Minus:
-								Program.Renderer.SetCursor(AvailableCursors.CurrentCursorMinus);
-								break;
-						}
-					}
-				}
-				else
-				{
-					Program.Renderer.SetCursor(OpenTK.MouseCursor.Default);
-				}
-			}
 		}
 
 		/// <summary>This method is called once the route and train data have been preprocessed, in order to physically setup the simulation</summary>
@@ -641,7 +743,7 @@ namespace OpenBve
 		{
 			if (Loading.Cancel)
 			{
-				Close();
+				window.Close();
 			}
 
 			lock (BaseRenderer.GdiPlusLock)
@@ -655,8 +757,8 @@ namespace OpenBve
 				{
 					string currentError = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "errors", "critical_loading" });
 					currentError = currentError.Replace("[error]", logMessage.Text);
-					MessageBox.Show(currentError, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "program", "title" }), MessageBoxButtons.OK, MessageBoxIcon.Hand);
-					Close();
+					Program.ShowMessageBox(currentError, Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "program", "title" }));
+					window.Close();
 				}
 			}
 			Program.Renderer.Lighting.Initialize();
@@ -1173,8 +1275,8 @@ namespace OpenBve
 			while (!Loading.Complete && !Loading.Cancel && !simulationSetup)
 			{
 				CPreciseTimer.GetElapsedTime();
-				ProcessEvents();
-				if (IsExiting)
+				window.DoEvents();
+				if (window.IsClosing)
 				{
 					Loading.Cancel = true;
 				}
@@ -1207,7 +1309,7 @@ namespace OpenBve
 
 				Program.Renderer.Loading.SetLoadingBkg(Program.CurrentRoute.Information.LoadingScreenBackground);
 				Program.Renderer.Loading.DrawLoadingScreen(Program.Renderer.Fonts.SmallFont, routeProgress, finalTrainProgress);
-				SwapBuffers();
+				Program.SwapBuffers();
 				
 				if (Program.Renderer.RenderThreadJobWaiting)
 				{
@@ -1217,7 +1319,7 @@ namespace OpenBve
 						currentJob();
 						lock (currentJob)
 						{
-							Monitor.Pulse(currentJob);
+							System.Threading.Monitor.Pulse(currentJob);
 						}
 						
 					}
@@ -1230,7 +1332,7 @@ namespace OpenBve
 			}
 			if(Loading.Cancel)
 			{
-				Exit();
+				window.Close();
 				return;
 			}
 			Program.Renderer.PopMatrix(MatrixMode.Modelview);

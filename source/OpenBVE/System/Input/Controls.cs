@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 using OpenBveApi.Hosts;
-using OpenTK.Input;
 using OpenBveApi.Interface;
 using Control = OpenBveApi.Interface.Control;
 
@@ -197,14 +196,14 @@ namespace OpenBve
 
 									Valid = true;
 								}
-								else if (Enum.TryParse(Terms[2], true, out Key CurrentKey))
+								else if (Enum.TryParse(Terms[2], true, out OpenBveApi.Input.Key CurrentKey))
 								{
 									if (int.TryParse(Terms[3], NumberStyles.Integer, Culture, out int Modifiers))
 									{
 										Controls[Length].Method = Method;
 										Controls[Length].Device = Guid.Empty;
 										Controls[Length].Component = JoystickComponent.Invalid;
-										Controls[Length].Key = (OpenBveApi.Input.Key)CurrentKey;
+										Controls[Length].Key = CurrentKey;
 										Controls[Length].Direction = 0;
 										Controls[Length].Modifier = (KeyboardModifier) Modifiers;
 										if (Terms.Length >= 5 && int.TryParse(Terms[4], NumberStyles.Integer, Culture, out int Option))
@@ -221,7 +220,7 @@ namespace OpenBve
 								Guid Device = Guid.Empty;
 								if (int.TryParse(Terms[2], NumberStyles.Integer, Culture, out int oldDevice))
 								{
-									Device = Joystick.GetGuid(oldDevice);
+									Device = Program.Joysticks.GetGuidByHandleIndex(oldDevice);
 								}
 
 								Enum.TryParse(Terms[3], true, out JoystickComponent Component);
@@ -299,7 +298,7 @@ namespace OpenBve
 								Guid Device = Guid.Empty;
 								if (int.TryParse(Terms[2], NumberStyles.Integer, Culture, out int oldDevice))
 								{
-									Device = Joystick.GetGuid(oldDevice);
+									Device = Program.Joysticks.GetGuidByHandleIndex(oldDevice);
 								}
 								
 								if (Device != Guid.Empty || Guid.TryParse(Terms[2], out Device))

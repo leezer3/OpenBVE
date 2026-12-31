@@ -1373,7 +1373,7 @@ namespace OpenBve
 			string[] files = null;
 			string folder = string.Empty;
 			string folderDisplay = string.Empty;
-			if (OpenTK.Configuration.RunningOnMacOS || OpenTK.Configuration.RunningOnLinux)
+			if (Program.RunningOnMacOS || Program.RunningOnLinux)
 			{
 				//Mono doesn't like our fancy folder selector
 				//Some versions of OS-X crash, and Linux just falls back- Safer to specifically use the old version on these...

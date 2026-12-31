@@ -114,19 +114,19 @@ namespace OpenBve
                 outputFile.WriteLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                 outputFile.WriteLine("OpenBVE " + Application.ProductVersion + " Crash Log");
                 var Platform = "Unknown";
-                if (OpenTK.Configuration.RunningOnWindows)
+                if (Program.RunningOnWindows)
                 {
                     Platform = "Windows";
                 }
-                else if (OpenTK.Configuration.RunningOnLinux)
+                else if (Program.RunningOnLinux)
                 {
                     Platform = "Linux";
                 }
-                else if (OpenTK.Configuration.RunningOnMacOS)
+                else if (Program.RunningOnMacOS)
                 {
                     Platform = "MacOS";
                 }
-                else if (OpenTK.Configuration.RunningOnSdl2)
+                else if (Program.RunningOnSdl2)
                 {
                     Platform = "SDL2";
                 }
@@ -221,19 +221,19 @@ namespace OpenBve
                 outputFile.WriteLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                 outputFile.WriteLine("OpenBVE " + Application.ProductVersion + " Crash Log");
                 var Platform = "Unknown";
-                if (OpenTK.Configuration.RunningOnWindows)
+                if (Program.RunningOnWindows)
                 {
                     Platform = "Windows";
                 }
-                else if (OpenTK.Configuration.RunningOnLinux)
+                else if (Program.RunningOnLinux)
                 {
                     Platform = "Linux";
                 }
-                else if (OpenTK.Configuration.RunningOnMacOS)
+                else if (Program.RunningOnMacOS)
                 {
                     Platform = "MacOS";
                 }
-                else if (OpenTK.Configuration.RunningOnSdl2)
+                else if (Program.RunningOnSdl2)
                 {
                     Platform = "SDL2";
                 }

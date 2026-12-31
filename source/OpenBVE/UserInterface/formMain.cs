@@ -17,8 +17,7 @@ using OpenBveApi.Hosts;
 using OpenBveApi.Packages;
 using OpenBveApi.Interface;
 using OpenBveApi.Objects;
-using OpenTK.Input;
-using ButtonState = OpenTK.Input.ButtonState;
+using ButtonState = OpenBve.Input.ButtonState;
 using ContentAlignment = System.Drawing.ContentAlignment;
 using Control = System.Windows.Forms.Control;
 using Path = OpenBveApi.Path;
@@ -48,7 +47,7 @@ namespace OpenBve {
 				//Dispose of the worker thread when closing the form
 				//If it's still running, it attempts to update a non-existent form and crashes nastily
 				mainDialog.DisposePreviewRouteThread();
-				if (!OpenTK.Configuration.RunningOnMacOS)
+				if (!Program.RunningOnMacOS)
 				{
 					mainDialog.trainWatcher?.Dispose();
 					mainDialog.routeWatcher?.Dispose();
@@ -1945,15 +1944,9 @@ namespace OpenBve {
 
 		// tick
 
-		private JoystickState[] currentJoystickStates;
-
 		private void timerEvents_Tick(object sender, EventArgs e)
 		{
 			Program.Joysticks.RefreshJoysticks();
-			if (currentJoystickStates == null || currentJoystickStates.Length < Program.Joysticks.AttachedJoysticks.Values.Count)
-			{
-				currentJoystickStates = new JoystickState[Program.Joysticks.AttachedJoysticks.Values.Count];
-			}	
 			if (radiobuttonJoystick.Checked && textboxJoystickGrab.Focused && Tag == null && listviewControls.SelectedIndices.Count == 1)
 			{
 				int j = listviewControls.SelectedIndices[0];
