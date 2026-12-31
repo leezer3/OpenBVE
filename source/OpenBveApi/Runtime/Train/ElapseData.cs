@@ -16,6 +16,9 @@ namespace OpenBveApi.Runtime
 		[DataMember]
 		private readonly PrecedingVehicleState MyPrecedingVehicle;
 
+		[DataMember]
+		private readonly PrecedingTFOState MyPrecedingTFO;
+
 		/// <summary>The virtual handles.</summary>
 		[DataMember]
 		private Handles MyHandles;
@@ -76,10 +79,11 @@ namespace OpenBveApi.Runtime
 		/// <param name="cameraView">The current camera view mode</param>
 		/// <param name="languageCode">The current language code</param>
 		/// <param name="destination">The current destination</param>
-		public ElapseData(VehicleState vehicle, PrecedingVehicleState precedingVehicle, Handles handles, DoorInterlockStates doorinterlock, int headlightState, Time totalTime, Time elapsedTime, List<Station> stations, CameraViewMode cameraView, string languageCode, int destination)
+		public ElapseData(VehicleState vehicle, PrecedingVehicleState precedingVehicle, PrecedingTFOState precedingTFO, Handles handles, DoorInterlockStates doorinterlock, int headlightState, Time totalTime, Time elapsedTime, List<Station> stations, CameraViewMode cameraView, string languageCode, int destination)
 		{
 			MyVehicle = vehicle;
 			MyPrecedingVehicle = precedingVehicle;
+			MyPrecedingTFO = precedingTFO;
 			MyHandles = handles;
 			MyDoorInterlockState = doorinterlock;
 			MyTotalTime = totalTime;
@@ -99,6 +103,7 @@ namespace OpenBveApi.Runtime
 
 		/// <summary>Gets the state of the preceding train, or a null reference if there is no preceding train.</summary>
 		public PrecedingVehicleState PrecedingVehicle => MyPrecedingVehicle;
+		public PrecedingTFOState PrecedingTFO => MyPrecedingTFO;
 
 		/// <summary>Gets or sets the virtual handles.</summary>
 		public Handles Handles
