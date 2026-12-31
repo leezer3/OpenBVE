@@ -1,6 +1,5 @@
 ﻿using System;
 using OpenBveApi.Sounds;
-using OpenTK.Audio.OpenAL;
 
 namespace SoundManager
 {
@@ -39,12 +38,12 @@ namespace SoundManager
 				{
 					if (Sources[i].State == SoundSourceState.PausePending)
 					{
-						AL.SourcePause(Sources[i].OpenAlSourceName);
+						Al.Instance?.SourcePause(Sources[i].OpenAlSourceName);
 						Sources[i].State = SoundSourceState.Paused;
 					}
 					if (Sources[i].State == SoundSourceState.StopPending)
 					{
-						AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+						Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 						Sources[i].State = SoundSourceState.Stopped;
 						Sources[i].OpenAlSourceName = 0;
 						Sources[i] = Sources[SourceCount - 1];

@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using OpenBveApi.Math;
 using OpenBveApi.Sounds;
-using OpenTK.Audio.OpenAL;
 using SoundManager;
 
 namespace TrainEditor2.Audio
@@ -19,10 +18,10 @@ namespace TrainEditor2.Audio
 			Vector3 listenerPosition = Vector3.Zero;
 			Orientation3 listenerOrientation = new Orientation3(Vector3.Right, Vector3.Up, Vector3.Forward);
 			Vector3 listenerVelocity = Vector3.Zero;
-			AL.Listener(ALListener3f.Position, 0.0f, 0.0f, 0.0f);
-			AL.Listener(ALListener3f.Velocity, (float)listenerVelocity.X, (float)listenerVelocity.Y, (float)listenerVelocity.Z);
+			SoundManager.Al.Instance?.SetListenerProperty(Silk.NET.OpenAL.ListenerVector3.Position, 0.0f, 0.0f, 0.0f);
+			SoundManager.Al.Instance?.SetListenerProperty(Silk.NET.OpenAL.ListenerVector3.Velocity, (float)listenerVelocity.X, (float)listenerVelocity.Y, (float)listenerVelocity.Z);
 			float[] Orientation = { (float)listenerOrientation.Z.X, (float)listenerOrientation.Z.Y, (float)listenerOrientation.Z.Z, -(float)listenerOrientation.Y.X, -(float)listenerOrientation.Y.Y, -(float)listenerOrientation.Y.Z };
-			AL.Listener(ALListenerfv.Orientation, ref Orientation);
+			unsafe { fixed (float* pin = Orientation) { SoundManager.Al.Instance?.SetListenerProperty(Silk.NET.OpenAL.ListenerFloatArray.Orientation, pin); } }
 
 			/*
 			 * Collect all sounds that are to be played
@@ -38,7 +37,7 @@ namespace TrainEditor2.Audio
 					 * Stop the sound, then remove it from the list of
 					 * sound sources.
 					 * */
-					AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+					SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 					Sources[i].State = SoundSourceState.Stopped;
 					Sources[i].OpenAlSourceName = 0;
 					Sources[i] = Sources[SourceCount - 1];
@@ -65,7 +64,7 @@ namespace TrainEditor2.Audio
 					 * */
 					if (Sources[i].State == SoundSourceState.Playing)
 					{
-						AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+						SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 						Sources[i].State = SoundSourceState.PlayPending;
 						Sources[i].OpenAlSourceName = 0;
 					}
@@ -85,14 +84,15 @@ namespace TrainEditor2.Audio
 					 * */
 					if (Sources[i].State == SoundSourceState.Playing)
 					{
-						AL.GetSource(Sources[i].OpenAlSourceName, ALGetSourcei.SourceState, out int state);
-						if (state != (int)ALSourceState.Initial & state != (int)ALSourceState.Playing)
+						int state = 0;
+						SoundManager.Al.Instance?.GetSourceProperty(Sources[i].OpenAlSourceName, Silk.NET.OpenAL.GetSourceInteger.SourceState, out state);
+						if (state != (int)Silk.NET.OpenAL.SourceState.Initial & state != (int)Silk.NET.OpenAL.SourceState.Playing)
 						{
 							/*
 							 * The sound is not playing any longer.
 							 * Remove it from the list of sound sources.
 							 * */
-							AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+							SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 							Sources[i].State = SoundSourceState.Stopped;
 							Sources[i].OpenAlSourceName = 0;
 							Sources[i] = Sources[SourceCount - 1];
@@ -128,7 +128,7 @@ namespace TrainEditor2.Audio
 						 * */
 						if (Sources[i].State == SoundSourceState.Playing)
 						{
-							AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+							SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 							Sources[i].State = SoundSourceState.PlayPending;
 							Sources[i].OpenAlSourceName = 0;
 						}
@@ -230,7 +230,7 @@ namespace TrainEditor2.Audio
 					 * */
 					if (source.State == SoundSourceState.Playing)
 					{
-						AL.DeleteSources(1, ref source.OpenAlSourceName);
+						SoundManager.Al.Instance?.DeleteSource(source.OpenAlSourceName);
 						source.State = SoundSourceState.PlayPending;
 						source.OpenAlSourceName = 0;
 					}
@@ -251,8 +251,8 @@ namespace TrainEditor2.Audio
 						switch (source.Buffer.Loaded)
 						{
 							case SoundBufferState.Loaded:
-								AL.GenSources(1, out source.OpenAlSourceName);
-								AL.Source(source.OpenAlSourceName, ALSourcei.Buffer, source.Buffer.OpenAlBufferName);
+								source.OpenAlSourceName = SoundManager.Al.Instance != null ? SoundManager.Al.Instance.GenSource() : 0;
+								SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceInteger.Buffer, source.Buffer.OpenAlBufferName);
 								break;
 							case SoundBufferState.Invalid:
 								// We cannot play the sound, as the buffer could not be loaded
@@ -267,14 +267,14 @@ namespace TrainEditor2.Audio
 					Vector3 position = source.Position;
 					Vector3 velocity = Vector3.Zero;
 					position -= listenerPosition;
-					AL.Source(source.OpenAlSourceName, ALSource3f.Position, (float)position.X, (float)position.Y, (float)position.Z);
-					AL.Source(source.OpenAlSourceName, ALSource3f.Velocity, (float)velocity.X, (float)velocity.Y, (float)velocity.Z);
-					AL.Source(source.OpenAlSourceName, ALSourcef.Pitch, (float)source.Pitch);
-					AL.Source(source.OpenAlSourceName, ALSourcef.Gain, (float)gain);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceVector3.Position, (float)position.X, (float)position.Y, (float)position.Z);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceVector3.Velocity, (float)velocity.X, (float)velocity.Y, (float)velocity.Z);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceFloat.Pitch, (float)source.Pitch);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceFloat.Gain, (float)gain);
 					if (source.State != SoundSourceState.Playing)
 					{
-						AL.Source(source.OpenAlSourceName, ALSourceb.Looping, source.Looped);
-						AL.SourcePlay(source.OpenAlSourceName);
+						SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceBoolean.Looping, source.Looped);
+						SoundManager.Al.Instance?.SourcePlay(source.OpenAlSourceName);
 						source.State = SoundSourceState.Playing;
 					}
 				}

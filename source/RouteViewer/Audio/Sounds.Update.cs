@@ -6,7 +6,6 @@ using OpenBveApi.Objects;
 using OpenBveApi.Runtime;
 using OpenBveApi.Sounds;
 using OpenBveApi.Trains;
-using OpenTK.Audio.OpenAL;
 using SoundManager;
 using TrainManager.Car;
 
@@ -42,10 +41,10 @@ namespace RouteViewer
 				listenerVelocity = Vector3.Zero;
 			}
 
-			AL.Listener(ALListener3f.Position, 0.0f, 0.0f, 0.0f);
-			AL.Listener(ALListener3f.Velocity, (float)listenerVelocity.X, (float)listenerVelocity.Y, (float)listenerVelocity.Z);
+			SoundManager.Al.Instance?.SetListenerProperty(Silk.NET.OpenAL.ListenerVector3.Position, 0.0f, 0.0f, 0.0f);
+			SoundManager.Al.Instance?.SetListenerProperty(Silk.NET.OpenAL.ListenerVector3.Velocity, (float)listenerVelocity.X, (float)listenerVelocity.Y, (float)listenerVelocity.Z);
 		    float[] Orientation = { (float) listenerOrientation.Z.X, (float) listenerOrientation.Z.Y, (float) listenerOrientation.Z.Z,-(float) listenerOrientation.Y.X, -(float) listenerOrientation.Y.Y, -(float) listenerOrientation.Y.Z };
-			AL.Listener(ALListenerfv.Orientation, ref Orientation);
+			unsafe { fixed (float* pin = Orientation) { SoundManager.Al.Instance?.SetListenerProperty(Silk.NET.OpenAL.ListenerFloatArray.Orientation, pin); } }
 			/*
 			 * Set up the atmospheric attributes.
 			 * */
@@ -55,7 +54,7 @@ namespace RouteViewer
 			double speedOfSound = Program.CurrentRoute.Atmosphere.GetSpeedOfSound(airPressure, airTemperature);
 			try
 			{
-				AL.SpeedOfSound((float)speedOfSound);
+				SoundManager.Al.Instance?.SpeedOfSound((float)speedOfSound);
 			}
 			catch
 			{
@@ -77,7 +76,7 @@ namespace RouteViewer
 						 * Stop the sound, then remove it from the list of
 						 * sound sources.
 						 * */
-						AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+						SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 						Sources[i].State = SoundSourceState.Stopped;
 						Sources[i].OpenAlSourceName = 0;
 						Sources[i] = Sources[SourceCount - 1];
@@ -85,11 +84,11 @@ namespace RouteViewer
 						i--;
 						break;
 					case SoundSourceState.PausePending:
-						AL.SourcePause(Sources[i].OpenAlSourceName);
+						SoundManager.Al.Instance?.SourcePause(Sources[i].OpenAlSourceName);
 						Sources[i].State = SoundSourceState.Paused;
 						break;
 					case SoundSourceState.ResumePending:
-						AL.SourcePlay(Sources[i].OpenAlSourceName);
+						SoundManager.Al.Instance?.SourcePlay(Sources[i].OpenAlSourceName);
 						Sources[i].State = SoundSourceState.Playing;
 						break;
 					case SoundSourceState.Stopped:
@@ -113,7 +112,7 @@ namespace RouteViewer
 							 * */
 							if (Sources[i].State == SoundSourceState.Playing)
 							{
-								AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+								SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 								Sources[i].State = SoundSourceState.PlayPending;
 								Sources[i].OpenAlSourceName = 0;
 							}
@@ -134,14 +133,15 @@ namespace RouteViewer
 							 * */
 							if (Sources[i].State == SoundSourceState.Playing)
 							{
-								AL.GetSource(Sources[i].OpenAlSourceName, ALGetSourcei.SourceState, out int state);
-								if (state != (int)ALSourceState.Initial && state != (int)ALSourceState.Playing)
+								int state = 0;
+								SoundManager.Al.Instance?.GetSourceProperty(Sources[i].OpenAlSourceName, Silk.NET.OpenAL.GetSourceInteger.SourceState, out state);
+								if (state != (int)Silk.NET.OpenAL.SourceState.Initial && state != (int)Silk.NET.OpenAL.SourceState.Playing)
 								{
 									/*
 									 * The sound is not playing any longer.
 									 * Remove it from the list of sound sources.
 									 * */
-									AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+									SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 									Sources[i].State = SoundSourceState.Stopped;
 									Sources[i].OpenAlSourceName = 0;
 									Sources[i] = Sources[SourceCount - 1];
@@ -201,7 +201,7 @@ namespace RouteViewer
 								 * */
 								if (Sources[i].State == SoundSourceState.Playing)
 								{
-									AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+									SoundManager.Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 									Sources[i].State = SoundSourceState.PlayPending;
 									Sources[i].OpenAlSourceName = 0;
 								}
@@ -313,7 +313,7 @@ namespace RouteViewer
 					 * */
 					if (source.State == SoundSourceState.Playing && source.State != SoundSourceState.Paused && source.State != SoundSourceState.PausePending)
 					{
-						AL.DeleteSources(1, ref source.OpenAlSourceName);
+						SoundManager.Al.Instance?.DeleteSource(source.OpenAlSourceName);
 						source.State = SoundSourceState.PlayPending;
 						source.OpenAlSourceName = 0;
 					}
@@ -335,8 +335,8 @@ namespace RouteViewer
 						switch (source.Buffer.Loaded)
 						{
 							case SoundBufferState.Loaded:
-								AL.GenSources(1, out source.OpenAlSourceName);
-								AL.Source(source.OpenAlSourceName, ALSourcei.Buffer, source.Buffer.OpenAlBufferName);
+								source.OpenAlSourceName = SoundManager.Al.Instance != null ? SoundManager.Al.Instance.GenSource() : 0;
+								SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceInteger.Buffer, source.Buffer.OpenAlBufferName);
 								break;
 							case SoundBufferState.Invalid:
 								// We cannot play the sound, as the buffer could not be loaded
@@ -369,14 +369,14 @@ namespace RouteViewer
 					}
 
 					position -= listenerPosition;
-					AL.Source(source.OpenAlSourceName, ALSource3f.Position, (float)position.X, (float)position.Y, (float)position.Z);
-					AL.Source(source.OpenAlSourceName, ALSource3f.Velocity, (float)velocity.X, (float)velocity.Y, (float)velocity.Z);
-					AL.Source(source.OpenAlSourceName, ALSourcef.Pitch, (float)source.Pitch);
-					AL.Source(source.OpenAlSourceName, ALSourcef.Gain, (float)gain);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceVector3.Position, (float)position.X, (float)position.Y, (float)position.Z);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceVector3.Velocity, (float)velocity.X, (float)velocity.Y, (float)velocity.Z);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceFloat.Pitch, (float)source.Pitch);
+					SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceFloat.Gain, (float)gain);
 					if (source.State != SoundSourceState.Playing && source.State != SoundSourceState.Paused && source.State != SoundSourceState.PausePending)
 					{
-						AL.Source(source.OpenAlSourceName, ALSourceb.Looping, source.Looped);
-						AL.SourcePlay(source.OpenAlSourceName);
+						SoundManager.Al.Instance?.SetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.SourceBoolean.Looping, source.Looped);
+						SoundManager.Al.Instance?.SourcePlay(source.OpenAlSourceName);
 						source.State = SoundSourceState.Playing;
 					}
 				}

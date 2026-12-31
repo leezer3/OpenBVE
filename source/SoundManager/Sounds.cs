@@ -1,17 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Windows.Forms;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
 using OpenBveApi.Sounds;
-using OpenTK;
-using OpenTK.Audio;
-using OpenTK.Audio.OpenAL;
 
 namespace SoundManager
 {
@@ -20,10 +16,13 @@ namespace SoundManager
 		// --- members ---
 
 		/// <summary>The current OpenAL device.</summary>
-		private IntPtr OpenAlDevice = IntPtr.Zero;
+		private unsafe Silk.NET.OpenAL.Device* OpenAlDevice;
 
 		/// <summary>The current OpenAL context.</summary>
-		private ContextHandle OpenAlContext;
+		private unsafe Silk.NET.OpenAL.Context* OpenAlContext;
+
+		/// <summary>Playback device handle for resolving alcCapture* entry points (MicCapture).</summary>
+		internal static IntPtr CaptureProcAddressDevice;
 
 		/// <summary>A list of all sound buffers.</summary>
 		private readonly List<SoundBuffer> Buffers = new List<SoundBuffer>();
@@ -49,8 +48,8 @@ namespace SoundManager
 		/// <summary>Buffer size of a microphone</summary>
 		private const int BufferSize = 4410;
 
-		/// <summary>The current OpenAL AudioCapture device.</summary>
-		protected AudioCapture OpenAlMic = null;
+		/// <summary>The current microphone capture device.</summary>
+		protected MicCapture OpenAlMic = null;
 
 		/// <summary>A list of all microphone sources.</summary>
 		protected readonly List<MicSource> MicSources = new List<MicSource>();
@@ -96,7 +95,7 @@ namespace SoundManager
 		/// <param name="initializeCapture">Whether to open the default audio capture device. Viewers do not need this.</param>
 		/// <returns>Whether initializing audio was successful.</returns>
 		/// <remarks>A call to DeInitialize should be made when closing the program to release any held resources</remarks>
-		public void Initialize(SoundRange range, bool initializeCapture = true)
+		public unsafe void Initialize(SoundRange range, bool initializeCapture = true)
 		{
 			if (CurrentHost.Platform == HostPlatform.MicrosoftWindows)
 			{
@@ -134,15 +133,18 @@ namespace SoundManager
 			}
 			OuterRadiusFactor = Math.Sqrt(OuterRadiusFactorMinimum * OuterRadiusFactorMaximum);
 			OuterRadiusFactorSpeed = 0.0;
-			OpenAlDevice = Alc.OpenDevice(null);
-			string deviceName = Alc.GetString(OpenAlDevice, AlcGetString.DefaultDeviceSpecifier);
+			// Silk bindings load here, after SetDllDirectory above has pointed the
+			// loader at the shipped OpenAL Soft binaries.
+			Al.Context = Silk.NET.OpenAL.ALContext.GetApi();
+			Al.Instance = Silk.NET.OpenAL.AL.GetApi();
+			OpenAlDevice = Al.Context.OpenDevice(null);
+			CaptureProcAddressDevice = (IntPtr)OpenAlDevice;
+			string deviceName = OpenAlDevice != null ? Al.Context.GetContextProperty(OpenAlDevice, Silk.NET.OpenAL.GetContextString.DeviceSpecifier) : null;
 			if ((Environment.OSVersion.Platform == PlatformID.Win32S | Environment.OSVersion.Platform == PlatformID.Win32Windows | Environment.OSVersion.Platform == PlatformID.Win32NT) && deviceName == "Generic Software")
 			{
 				/*
 				 * Creative OpenAL implementation on Windows seems to be limited to max 16 simultaneous sounds
 				 * Now shipping OpenAL Soft, but detect this and don't glitch
-				 * Further note that the current version of OpenAL Soft (1.20.0 at the time of writing) does not like OpenTK
-				 * The version in use is 1.17.0 found here: https://openal-soft.org/openal-binaries/
 				 */
 				SystemMaxSounds = 16;
 			}
@@ -150,7 +152,7 @@ namespace SoundManager
 			{
 				try
 				{
-					OpenAlMic = new AudioCapture(AudioCapture.DefaultDevice, SamplingRate, ALFormat.Mono16, BufferSize);
+					OpenAlMic = new MicCapture(SamplingRate, BufferSize);
 				}
 				catch
 				{
@@ -158,54 +160,54 @@ namespace SoundManager
 				}
 			}
 			SoundLoaderThread.Start();
-			if (OpenAlDevice != IntPtr.Zero)
+			if (OpenAlDevice != null)
 			{
-				OpenAlContext = Alc.CreateContext(OpenAlDevice, (int[])null);
-				if (OpenAlContext != ContextHandle.Zero)
+				OpenAlContext = Al.Context.CreateContext(OpenAlDevice, null);
+				if (OpenAlContext != null)
 				{
-					Alc.MakeContextCurrent(OpenAlContext);
+					Al.Context.MakeContextCurrent(OpenAlContext);
 					try
 					{
-						AL.SpeedOfSound(343.0f);
+						Al.Instance.SpeedOfSound(343.0f);
 					}
 					catch
 					{
-						MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve,  new[] {"errors","sound_openal_version"}), Translations.GetInterfaceString(CurrentHost.Application, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+						CurrentHost.AddMessage(MessageType.Error, false, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","sound_openal_version"}));
 					}
-					AL.DistanceModel(ALDistanceModel.None);
+					Al.Instance.DistanceModel(Silk.NET.OpenAL.DistanceModel.None);
 					return;
 				}
-				Alc.CloseDevice(OpenAlDevice);
-				OpenAlDevice = IntPtr.Zero;
+				Al.Context.CloseDevice(OpenAlDevice);
+				OpenAlDevice = null;
 				if (OpenAlMic != null)
 				{
 					OpenAlMic.Dispose();
 					OpenAlMic = null;
 				}
-				MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"errors","sound_openal_context"}), Translations.GetInterfaceString(CurrentHost.Application, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				CurrentHost.AddMessage(MessageType.Error, false, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","sound_openal_context"}));
 				return;
 			}
-			OpenAlContext = ContextHandle.Zero;
-			MessageBox.Show(Translations.GetInterfaceString(HostApplication.OpenBve, new [] {"errors","sound_openal_device"}), Translations.GetInterfaceString(CurrentHost.Application, new[] {"program","title"}), MessageBoxButtons.OK, MessageBoxIcon.Hand);
+			OpenAlContext = null;
+			CurrentHost.AddMessage(MessageType.Error, false, Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","sound_openal_device"}));
 		}
 
 		/// <summary>Deinitializes audio.</summary>
-		public void DeInitialize()
+		public unsafe void DeInitialize()
 		{
 			soundThread = false;
 			StopAllSounds();
 			UnloadAllBuffers();
 			UnloadAllMicBuffers();
-			if (OpenAlContext != ContextHandle.Zero)
+			if (OpenAlContext != null)
 			{
-				Alc.MakeContextCurrent(ContextHandle.Zero);
-				Alc.DestroyContext(OpenAlContext);
-				OpenAlContext = ContextHandle.Zero;
+				Al.Context.MakeContextCurrent(null);
+				Al.Context.DestroyContext(OpenAlContext);
+				OpenAlContext = null;
 			}
-			if (OpenAlDevice != IntPtr.Zero)
+			if (OpenAlDevice != null)
 			{
-				Alc.CloseDevice(OpenAlDevice);
-				OpenAlDevice = IntPtr.Zero;
+				Al.Context.CloseDevice(OpenAlDevice);
+				OpenAlDevice = null;
 			}
 			if (OpenAlMic != null)
 			{
@@ -319,12 +321,13 @@ namespace SoundManager
 		/// <summary>Unloads the specified microphone buffer.</summary>
 		/// <param name="source"></param>
 		/// <param name="number"></param>
-		protected void UnloadMicBuffers(int source, int number)
+		protected void UnloadMicBuffers(uint source, int number)
 		{
-			if (number > 0)
+			if (number > 0 && Al.Instance != null)
 			{
-				int[] buffers = AL.SourceUnqueueBuffers(source, number);
-				AL.DeleteBuffers(buffers);
+				uint[] buffers = new uint[number];
+				Al.Instance.SourceUnqueueBuffers(source, buffers);
+				Al.Instance.DeleteBuffers(buffers);
 			}
 		}
 
@@ -333,7 +336,8 @@ namespace SoundManager
 		{
 			foreach (MicSource source in MicSources)
 			{
-				AL.GetSource(source.OpenAlSourceName, ALGetSourcei.BuffersProcessed, out int state);
+				int state = 0;
+				if (Al.Instance != null) Al.Instance.GetSourceProperty(source.OpenAlSourceName, Silk.NET.OpenAL.GetSourceInteger.BuffersProcessed, out state);
 				UnloadMicBuffers(source.OpenAlSourceName, state);
 			}
 		}
@@ -388,7 +392,7 @@ namespace SoundManager
 			{
 				if (source.State == SoundSourceState.Playing)
 				{
-					AL.DeleteSources(1, ref source.OpenAlSourceName);
+					Al.Instance?.DeleteSource(source.OpenAlSourceName);
 					source.OpenAlSourceName = 0;
 				}
 				source.State = SoundSourceState.Stopped;
@@ -406,7 +410,7 @@ namespace SoundManager
 				}
 				if (Sources[i].State == SoundSourceState.Playing)
 				{
-					AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+					Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 					Sources[i].OpenAlSourceName = 0;
 				}
 				Sources[i].State = SoundSourceState.Stopped;
@@ -427,7 +431,7 @@ namespace SoundManager
 				{
 					if (Sources[i].State == SoundSourceState.Playing)
 					{
-						AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+						Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 						Sources[i].OpenAlSourceName = 0;
 					}
 					Sources[i].State = SoundSourceState.Stopped;
@@ -522,3 +526,5 @@ namespace SoundManager
 		private static extern bool SetDllDirectory(string path);
 	}
 }
+
+

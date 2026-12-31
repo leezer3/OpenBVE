@@ -1,7 +1,6 @@
 ﻿using System.Linq;
 using OpenBveApi.Hosts;
 using OpenBveApi.Sounds;
-using OpenTK.Audio.OpenAL;
 using SoundManager;
 using TrainManager.Trains;
 
@@ -23,7 +22,7 @@ namespace OpenBve
 				{
 					if (Sources[i].State == SoundSourceState.Playing)
 					{
-						AL.DeleteSources(1, ref Sources[i].OpenAlSourceName);
+						Al.Instance?.DeleteSource(Sources[i].OpenAlSourceName);
 						Sources[i].OpenAlSourceName = 0;
 					}
 					Sources[i].State = SoundSourceState.Stopped;
