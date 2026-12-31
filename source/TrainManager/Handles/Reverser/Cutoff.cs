@@ -60,6 +60,7 @@ namespace TrainManager.Handles
 		{
 			ForwardMax = forwardsMax;
 			ReverseMax = reverseMax;
+			MaximumDriverNotch = Math.Max(forwardsMax, reverseMax);
 			IneffectiveRange = ineffectiveRange;
 			Driver = 0;
 		}

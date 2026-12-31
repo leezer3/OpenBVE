@@ -20,47 +20,81 @@
 //(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+using OpenBveApi;
 using OpenBveApi.Interface;
-using SoundManager;
+using OpenBveApi.Motor;
+using TrainManager.SteamEngine;
 
 namespace TrainManager.Motor
 {
 	public class Blowers : AbstractComponent
 	{
-		public bool Active;
+		/// <summary>The steam used by the blowers in kg/s</summary>
+		public readonly double SteamUsage;
+		/// <summary>The efficiency modifier used when the blowers are active</summary>
+		/// <remarks>Range from 0 (no effect) to 1 (full blast effect)</remarks>
+		public readonly double EfficiencyModifier;
 
-		public CarSound ActivationSound;
-
-		public CarSound DeactivationSound;
-
-		public CarSound LoopSound;
-
-		public Blowers(TractionModel engine) : base(engine)
+		public Blowers(TractionModel engine, double steamUsage, double efficiencyModifier) : base(engine)
 		{
+			SteamUsage = steamUsage;
+			EfficiencyModifier = efficiencyModifier;
 		}
 
 		public override void ControlDown(Translations.Command command)
 		{
-			if (command == Translations.Command.Blowers)
+			switch (command)
 			{
-				if (Active)
-				{
-					DeactivationSound?.Play(baseEngine.BaseCar, false);
-				}
-				else
-				{
-					ActivationSound?.Play(baseEngine.BaseCar, false);
-				}
+				case Translations.Command.Blowers:
+					if (Active)
+					{
+						DeactivationSound?.Play(baseEngine.BaseCar, false);
+					}
+					else
+					{
+						ActivationSound?.Play(baseEngine.BaseCar, false);
+					}
 
-				Active = !Active;
+					Active = !Active;
+					break;
+				case Translations.Command.AutomaticFireman:
+					PlayerAutomatic = !PlayerAutomatic;
+					break;
 			}
 		}
 		
 		public override void Update(double timeElapsed)
 		{
-			if (Active && !ActivationSound.IsPlaying)
+			baseEngine.Components.TryGetTypedValue(EngineComponent.Boiler, out Boiler boiler);
+			baseEngine.Components.TryGetTypedValue(EngineComponent.CylinderChest, out CylinderChest cylinderChest);
+
+			if (Active)
 			{
-				LoopSound?.Play(baseEngine.BaseCar, true);
+				if (!ActivationSound.IsPlaying)
+				{
+					LoopSound?.Play(baseEngine.BaseCar, true);
+				}
+				boiler.CurrentSteamMass -= SteamUsage * timeElapsed;
+			}
+
+			if (Automatic == true && TrainManagerBase.currentHost.InGameTime - LastActivationTime > 10)
+			{
+				if ((boiler.CurrentOutput < cylinderChest.SteamMassFlow && boiler.CurrentPressure < boiler.MaxPressure * 0.75) || boiler.CurrentPressure < boiler.MaxPressure * 0.6)
+				{
+					if (Active == false)
+					{
+						ControlDown(Translations.Command.Blowers);
+					}
+				}
+				else
+				{
+					if (Active == true)
+					{
+						ControlDown(Translations.Command.Blowers);
+					}
+				}
+
+				LastActivationTime = TrainManagerBase.currentHost.InGameTime;
 			}
 		}
 	}

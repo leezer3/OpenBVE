@@ -41,6 +41,7 @@ using TrainManager.Handles;
 using TrainManager.Motor;
 using TrainManager.MsTsSounds;
 using TrainManager.SafetySystems;
+using TrainManager.SteamEngine;
 using SoundHandle = OpenBveApi.Sounds.SoundHandle;
 
 namespace Train.MsTs
@@ -354,9 +355,25 @@ namespace Train.MsTs
 					while(block.Length() - block.Position() >= 3)
 					{
 						// note: usually two triggers per sound set (start + stop), however one start only appears perfectly valid
-						newBlock = block.ReadSubBlock(new [] {KujuTokenID.Variable_Trigger, KujuTokenID.Initial_Trigger, KujuTokenID.Discrete_Trigger, KujuTokenID.Random_Trigger, KujuTokenID.Dist_Travelled_Trigger, KujuTokenID.Skip});
+						try
+						{
+							newBlock = block.ReadSubBlock(new[] { KujuTokenID.Variable_Trigger, KujuTokenID.Initial_Trigger, KujuTokenID.Discrete_Trigger, KujuTokenID.Random_Trigger, KujuTokenID.Dist_Travelled_Trigger, KujuTokenID.Skip, KujuTokenID.Stream });
+						}
+						catch
+						{
+							// ignore
+							break;
+						}
+						
+						
+						if (newBlock.Token == KujuTokenID.Stream)
+						{
+							// normally found when the triggers block has not been properly closed
+							Plugin.CurrentHost.AddMessage(MessageType.Warning, false, "Unexpected Stream found within a Triggers block in SMS " + currentFile);
+						}
+
 						ParseBlock(newBlock, ref currentSoundSet, ref currentSoundStream, ref car);
-						if (newBlock.Token != KujuTokenID.Skip)
+						if (newBlock.Token != KujuTokenID.Skip && newBlock.Token != KujuTokenID.Stream)
 						{
 							parsedTriggers++;
 						}
@@ -576,8 +593,8 @@ namespace Train.MsTs
 								{
 									if (currentSoundSet.CurrentSoundType == KujuTokenID.PlayOneShot)
 									{
-										cylinderCocks.OpenSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
-										cylinderCocks.CloseSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+										cylinderCocks.ActivationSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+										cylinderCocks.DeactivationSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
 									}
 									else
 									{
@@ -597,6 +614,54 @@ namespace Train.MsTs
 									{
 										blowers.LoopSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
 									}
+								}
+								break;
+							case SoundTrigger.SteamSafetyValveOn:
+								if (car.TractionModel.Components.TryGetTypedValue(EngineComponent.SafetyValve, out SafetyValve safetyValve))
+								{
+									if (currentSoundSet.CurrentSoundType == KujuTokenID.PlayOneShot)
+									{
+										safetyValve.ActivationSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+									}
+									else
+									{
+										safetyValve.LoopSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+									}
+								}
+								break;
+							case SoundTrigger.SteamSafetyValveOff:
+								if (car.TractionModel.Components.TryGetTypedValue(EngineComponent.SafetyValve, out safetyValve))
+								{
+									if (currentSoundSet.CurrentSoundType == KujuTokenID.PlayOneShot)
+									{
+										safetyValve.DeactivationSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+									}
+								}
+								break;
+							case SoundTrigger.SteamEjector1On:
+							case SoundTrigger.SteamEjector2On:
+							case SoundTrigger.SteamEjector1Off:
+							case SoundTrigger.SteamEjector2Off:
+								// Despite the name in the SMS, these are the injectors....
+								AbstractComponent injector = car.TractionModel.Components[currentSoundSet.CurrentTrigger == SoundTrigger.SteamEjector1On || currentSoundSet.CurrentTrigger == SoundTrigger.SteamEjector1Off ? EngineComponent.SteamInjector1 : EngineComponent.SteamInjector2];
+								if (injector == null)
+								{
+									break;
+								}
+								if (currentSoundSet.CurrentTrigger == SoundTrigger.SteamEjector1On || currentSoundSet.CurrentTrigger == SoundTrigger.SteamEjector2On)
+								{
+									if (currentSoundSet.CurrentSoundType == KujuTokenID.PlayOneShot)
+									{
+										injector.ActivationSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+									}
+									else
+									{
+										injector.LoopSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
+									}
+								}
+								else
+								{
+									injector.DeactivationSound = new CarSound(Plugin.CurrentHost, soundFile, 20.0, car.Driver);
 								}
 								break;
 							case SoundTrigger.DoorOpen:

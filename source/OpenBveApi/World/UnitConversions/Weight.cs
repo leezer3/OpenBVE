@@ -62,7 +62,9 @@ namespace OpenBveApi.World
 				 */
 				{"t", UnitOfWeight.MetricTonnes}, {"tonne", UnitOfWeight.MetricTonnes}, {"tonnes", UnitOfWeight.MetricTonnes},
 				{"ton", UnitOfWeight.ImperialTons}, {"tons", UnitOfWeight.ImperialTons}, {"t-uk", UnitOfWeight.ImperialTons},
-				{"lbs", UnitOfWeight.Pounds}, {"lb", UnitOfWeight.Pounds}, {"pounds", UnitOfWeight.Pounds}
+				{"lbs", UnitOfWeight.Pounds}, {"lb", UnitOfWeight.Pounds}, {"pounds", UnitOfWeight.Pounds},
+				// #MT_DD_4P_42421_C-B.eng, MaxFiringRate
+				{ "lbh", UnitOfWeight.Pounds }
 			};
 		}
 

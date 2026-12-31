@@ -24,6 +24,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using OpenBveApi.Interface;
 using OpenBveApi.Motor;
 using TrainManager.Car;
 using TrainManager.Power;
@@ -80,8 +82,28 @@ namespace TrainManager.Motor
 		/// <param name="timeElapsed"></param>
 		public abstract void Update(double timeElapsed);
 
-	    /// <summary>Gets the current power level</summary>
-	    public virtual double CurrentPower => 0;
+		/// <summary>Called when a control is pressed</summary>
+		public virtual void ControlUp(Translations.Command command)
+		{
+			for (int i = 0; i < Components.Count; i++)
+			{
+				EngineComponent component = Components.ElementAt(i).Key;
+				Components[component].ControlUp(command);
+			}
+		}
+
+		/// <summary>Called when a control is released</summary>
+		public virtual void ControlDown(Translations.Command command)
+		{
+			for (int i = 0; i < Components.Count; i++)
+			{
+				EngineComponent component = Components.ElementAt(i).Key;
+				Components[component].ControlDown(command);
+			}
+		}
+
+		/// <summary>Gets the current power level</summary>
+		public virtual double CurrentPower => 0;
 
 	    /// <summary>The target acceleration</summary>
 	    /// <remarks>Figure achievable before wheelslip etc. is applied</remarks>

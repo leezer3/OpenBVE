@@ -36,7 +36,9 @@ namespace OpenBveApi.World
 		/// <summary>Meters cubed</summary>
 		MetersCubed,
 		/// <summary>Feet cubed</summary>
-		FeetCubed
+		FeetCubed,
+		/// <summary>Inches cubed</summary>
+		InchesCubed
 	}
 
 	/// <summary>Implements the volume convertor</summary>
@@ -48,10 +50,11 @@ namespace OpenBveApi.World
 			RegisterConversion(UnitOfVolume.Gallons, v => v / 3.78541, v => v * 3.78541);
 			RegisterConversion(UnitOfVolume.MetersCubed, v => v / 1000, v => v * 1000);
 			RegisterConversion(UnitOfVolume.FeetCubed, v => v / 28.317, v => v * 28.317);
+			RegisterConversion(UnitOfVolume.InchesCubed, v => v / 61.024, v => v * 61.024);
 			KnownUnits = new Dictionary<string, UnitOfVolume>
 			{
 				{ "l", UnitOfVolume.Litres }, { "litres", UnitOfVolume.Litres }, { "gal", UnitOfVolume.Gallons }, { "gals", UnitOfVolume.Gallons }, { "gallons", UnitOfVolume.Gallons }, 
-				{"m3", UnitOfVolume.MetersCubed}, {"meterscubed", UnitOfVolume.MetersCubed}, {"ft^3", UnitOfVolume.FeetCubed}, { "* ( ft^3 )", UnitOfVolume.FeetCubed}
+				{"m3", UnitOfVolume.MetersCubed}, {"meterscubed", UnitOfVolume.MetersCubed}, {"ft^3", UnitOfVolume.FeetCubed}, { "* ( ft^3 )", UnitOfVolume.FeetCubed}, { "* ( in^3 )", UnitOfVolume.InchesCubed}
 			};
 		}
 

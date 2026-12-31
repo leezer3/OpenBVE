@@ -194,6 +194,7 @@ namespace OpenBveApi.Interface
 			{ Command.WiperSpeedUp, new CommandInfo(Command.WiperSpeedUp, CommandType.Digital, "WIPER_SPEED_UP") },
 			{ Command.WiperSpeedDown, new CommandInfo(Command.WiperSpeedDown, CommandType.Digital, "WIPER_SPEED_DOWN") },
 			{ Command.FillFuel, new CommandInfo(Command.FillFuel, CommandType.Digital, "FILL_FUEL") },
+			{ Command.AddFuel, new CommandInfo(Command.AddFuel, CommandType.Digital, "ADD_FUEL") },
 			{ Command.Headlights, new CommandInfo(Command.Headlights, CommandType.Digital, "HEADLIGHTS") },
 			//Steam locomotive
 			{ Command.LiveSteamInjector, new CommandInfo(Command.LiveSteamInjector, CommandType.Digital, "LIVE_STEAM_INJECTOR") },
@@ -204,6 +205,8 @@ namespace OpenBveApi.Interface
 			{ Command.CylinderCocks, new CommandInfo(Command.CylinderCocks, CommandType.Digital, "CYLINDER_COCKS") },
 			{ Command.FireboxDoorOpen, new CommandInfo(Command.FireboxDoorOpen, CommandType.Digital, "FIREBOX_DOOR_OPEN") },
 			{ Command.FireboxDoorClose, new CommandInfo(Command.FireboxDoorClose, CommandType.Digital, "FIREBOX_DOOR_CLOSE") },
+			{ Command.BypassValve, new CommandInfo(Command.FireboxDoorClose, CommandType.Digital, "BYPASS_VALVE") },
+			{ Command.AutomaticFireman, new CommandInfo(Command.FireboxDoorClose, CommandType.Digital, "AUTOMATIC_FIREMAN") },
 			//Diesel Locomotive
 			{ Command.EngineStart, new CommandInfo(Command.EngineStart, CommandType.Digital, "ENGINE_START") },
 			{ Command.EngineStop, new CommandInfo(Command.EngineStop, CommandType.Digital, "ENGINE_STOP") },

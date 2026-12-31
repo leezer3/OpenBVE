@@ -411,7 +411,12 @@ namespace OpenBve.Formats.MsTs
 				// A lot of MakingTracks stuff seems to have the same C+P error
 				return KujuTokenID.Skip;
 			}
-#if DEBUG 
+
+			if (s == "_skip")
+			{
+				return KujuTokenID.Skip;
+			}
+#if DEBUG
 			// In debug mode, always throw an exception
 			// this way, any new parameters can be added to our list for future
 			// possible usage
@@ -956,6 +961,17 @@ namespace OpenBve.Formats.MsTs
 					return val;
 				}
 			}
+
+			// hash comments within string (310.eng)
+			if (s.IndexOf('#') != -1)
+			{
+				string st2 = s.Substring(0, s.IndexOf('#'));
+				if (float.TryParse(st2, NumberStyles.Number | NumberStyles.AllowExponent, CultureInfo.InvariantCulture, out val))
+				{
+					return val;
+				}
+			}
+
 
 			if (s.IndexOf('/') != -1)
 			{
