@@ -160,21 +160,19 @@ namespace OpenBve {
             this.checkBoxAccessibilityTempoStopCue = new System.Windows.Forms.CheckBox();
             this.checkboxErrorMessages = new System.Windows.Forms.CheckBox();
             this.checkboxWarningMessages = new System.Windows.Forms.CheckBox();
-            this.groupboxSimulation = new System.Windows.Forms.GroupBox();
-            this.checkBoxLoadingSway = new System.Windows.Forms.CheckBox();
-            this.checkboxBlackBox = new System.Windows.Forms.CheckBox();
-            this.checkboxDerailments = new System.Windows.Forms.CheckBox();
-            this.checkboxCollisions = new System.Windows.Forms.CheckBox();
-            this.checkboxToppling = new System.Windows.Forms.CheckBox();
+            this.groupBoxKioskMode = new System.Windows.Forms.GroupBox();
+            this.labelKioskTimeout = new System.Windows.Forms.Label();
+            this.numericUpDownKioskTimeout = new System.Windows.Forms.NumericUpDown();
+            this.checkBoxEnableKiosk = new System.Windows.Forms.CheckBox();
             this.groupboxSound = new System.Windows.Forms.GroupBox();
             this.updownSoundNumber = new System.Windows.Forms.NumericUpDown();
             this.labelSoundNumber = new System.Windows.Forms.Label();
+            this.panelOptionsPage2 = new System.Windows.Forms.Panel();
             this.groupboxCamera = new System.Windows.Forms.GroupBox();
             this.checkboxCameraInteriorTransition = new System.Windows.Forms.CheckBox();
             this.checkboxCameraExteriorTransition = new System.Windows.Forms.CheckBox();
             this.labelCameraTransitionSpeed = new System.Windows.Forms.Label();
             this.updownCameraTransitionSpeed = new System.Windows.Forms.NumericUpDown();
-            this.panelOptionsPage2 = new System.Windows.Forms.Panel();
             this.groupboxDistance = new System.Windows.Forms.GroupBox();
             this.updownNearClipBase = new System.Windows.Forms.NumericUpDown();
             this.labelNearClipBase = new System.Windows.Forms.Label();
@@ -190,9 +188,6 @@ namespace OpenBve {
             this.groupboxShadows = new System.Windows.Forms.GroupBox();
             this.labelShadowResolution = new System.Windows.Forms.Label();
             this.comboboxShadowResolution = new System.Windows.Forms.ComboBox();
-            this.checkboxShadowFilterCascades = new System.Windows.Forms.CheckBox();
-            this.checkboxShadowAutoCascadeResolution = new System.Windows.Forms.CheckBox();
-            this.checkboxShadowSmooth = new System.Windows.Forms.CheckBox();
             this.labelShadowDistance = new System.Windows.Forms.Label();
             this.comboboxShadowDistance = new System.Windows.Forms.ComboBox();
             this.labelShadowCascades = new System.Windows.Forms.Label();
@@ -204,39 +199,11 @@ namespace OpenBve {
             this.updownShadowBias = new System.Windows.Forms.NumericUpDown();
             this.labelShadowNormalBias = new System.Windows.Forms.Label();
             this.updownShadowNormalBias = new System.Windows.Forms.NumericUpDown();
+            this.checkboxShadowSmooth = new System.Windows.Forms.CheckBox();
             this.labelShadowSoftness = new System.Windows.Forms.Label();
             this.comboboxShadowFilterRadius = new System.Windows.Forms.ComboBox();
-            this.buttonOptionsPrevious = new System.Windows.Forms.Button();
-            this.buttonOptionsNext = new System.Windows.Forms.Button();
-            this.panelOptionsPage3 = new System.Windows.Forms.Panel();
-            this.groupboxUpscaler = new System.Windows.Forms.GroupBox();
-            this.labelUpscaler = new System.Windows.Forms.Label();
-            this.comboboxUpscaler = new System.Windows.Forms.ComboBox();
-            this.labelUpscalerQuality = new System.Windows.Forms.Label();
-            this.comboboxUpscalerQuality = new System.Windows.Forms.ComboBox();
-            this.labelUpscalerSharpness = new System.Windows.Forms.Label();
-            this.trackbarUpscalerSharpness = new System.Windows.Forms.TrackBar();
-            this.labelUpscalerSharpnessValue = new System.Windows.Forms.Label();
-            this.labelUpscalerInfo = new System.Windows.Forms.Label();
-            this.groupBoxInputDevice = new System.Windows.Forms.GroupBox();
-            this.labelInputDevice = new System.Windows.Forms.Label();
-            this.listviewInputDevice = new System.Windows.Forms.ListView();
-            this.columnheaderInputDeviceName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnheaderInputDeviceStatus = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnheaderInputDeviceVersion = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnheaderInputDeviceProvider = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnheaderInputDeviceFileName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.checkBoxInputDeviceEnable = new System.Windows.Forms.CheckBox();
-            this.buttonInputDeviceConfig = new System.Windows.Forms.Button();
-            this.groupBoxObjectParser = new System.Windows.Forms.GroupBox();
-            this.labelObjparser = new System.Windows.Forms.Label();
-            this.comboBoxObjparser = new System.Windows.Forms.ComboBox();
-            this.labelXparser = new System.Windows.Forms.Label();
-            this.comboBoxXparser = new System.Windows.Forms.ComboBox();
-            this.groupBoxKioskMode = new System.Windows.Forms.GroupBox();
-            this.labelKioskTimeout = new System.Windows.Forms.Label();
-            this.numericUpDownKioskTimeout = new System.Windows.Forms.NumericUpDown();
-            this.checkBoxEnableKiosk = new System.Windows.Forms.CheckBox();
+            this.checkboxShadowFilterCascades = new System.Windows.Forms.CheckBox();
+            this.checkboxShadowAutoCascadeResolution = new System.Windows.Forms.CheckBox();
             this.groupBoxAdvancedOptions = new System.Windows.Forms.GroupBox();
             this.labelInstancedAlpha = new System.Windows.Forms.Label();
             this.comboboxInstancedAlpha = new System.Windows.Forms.ComboBox();
@@ -250,6 +217,39 @@ namespace OpenBve {
             this.labelTimeAcceleration = new System.Windows.Forms.Label();
             this.updownTimeAccelerationFactor = new System.Windows.Forms.NumericUpDown();
             this.checkBoxLoadInAdvance = new System.Windows.Forms.CheckBox();
+            this.groupBoxObjectParser = new System.Windows.Forms.GroupBox();
+            this.labelObjparser = new System.Windows.Forms.Label();
+            this.comboBoxObjparser = new System.Windows.Forms.ComboBox();
+            this.labelXparser = new System.Windows.Forms.Label();
+            this.comboBoxXparser = new System.Windows.Forms.ComboBox();
+            this.groupboxSimulation = new System.Windows.Forms.GroupBox();
+            this.checkBoxLoadingSway = new System.Windows.Forms.CheckBox();
+            this.checkboxBlackBox = new System.Windows.Forms.CheckBox();
+            this.checkboxDerailments = new System.Windows.Forms.CheckBox();
+            this.checkboxCollisions = new System.Windows.Forms.CheckBox();
+            this.checkboxToppling = new System.Windows.Forms.CheckBox();
+            this.groupboxUpscaler = new System.Windows.Forms.GroupBox();
+            this.labelUpscaler = new System.Windows.Forms.Label();
+            this.comboboxUpscaler = new System.Windows.Forms.ComboBox();
+            this.labelUpscalerQuality = new System.Windows.Forms.Label();
+            this.comboboxUpscalerQuality = new System.Windows.Forms.ComboBox();
+            this.labelUpscalerSharpness = new System.Windows.Forms.Label();
+            this.trackbarUpscalerSharpness = new System.Windows.Forms.TrackBar();
+            this.labelUpscalerSharpnessValue = new System.Windows.Forms.Label();
+            this.labelUpscalerInfo = new System.Windows.Forms.Label();
+            this.buttonOptionsPrevious = new System.Windows.Forms.Button();
+            this.buttonOptionsNext = new System.Windows.Forms.Button();
+            this.panelOptionsPage3 = new System.Windows.Forms.Panel();
+            this.groupBoxInputDevice = new System.Windows.Forms.GroupBox();
+            this.labelInputDevice = new System.Windows.Forms.Label();
+            this.listviewInputDevice = new System.Windows.Forms.ListView();
+            this.columnheaderInputDeviceName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnheaderInputDeviceStatus = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnheaderInputDeviceVersion = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnheaderInputDeviceProvider = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnheaderInputDeviceFileName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.checkBoxInputDeviceEnable = new System.Windows.Forms.CheckBox();
+            this.buttonInputDeviceConfig = new System.Windows.Forms.Button();
             this.groupBoxPackageOptions = new System.Windows.Forms.GroupBox();
             this.buttonMSTSTrainsetDirectory = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -559,12 +559,13 @@ namespace OpenBve {
             this.groupboxControls.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackbarJoystickAxisThreshold)).BeginInit();
             this.groupboxVerbosity.SuspendLayout();
-            this.groupboxSimulation.SuspendLayout();
+            this.groupBoxKioskMode.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownKioskTimeout)).BeginInit();
             this.groupboxSound.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.updownSoundNumber)).BeginInit();
+            this.panelOptionsPage2.SuspendLayout();
             this.groupboxCamera.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.updownCameraTransitionSpeed)).BeginInit();
-            this.panelOptionsPage2.SuspendLayout();
             this.groupboxDistance.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.updownNearClipBase)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownNearClipCab)).BeginInit();
@@ -574,15 +575,15 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.trackbarShadowStrength)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowBias)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowNormalBias)).BeginInit();
-            this.panelOptionsPage3.SuspendLayout();
-            this.groupboxUpscaler.SuspendLayout();
-            this.groupBoxInputDevice.SuspendLayout();
-            this.groupBoxObjectParser.SuspendLayout();
-            this.groupBoxKioskMode.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownKioskTimeout)).BeginInit();
             this.groupBoxAdvancedOptions.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureboxCursor)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownTimeAccelerationFactor)).BeginInit();
+            this.groupBoxObjectParser.SuspendLayout();
+            this.groupboxSimulation.SuspendLayout();
+            this.groupboxUpscaler.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackbarUpscalerSharpness)).BeginInit();
+            this.panelOptionsPage3.SuspendLayout();
+            this.groupBoxInputDevice.SuspendLayout();
             this.groupBoxPackageOptions.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureboxLanguage)).BeginInit();
             this.panelPanels.SuspendLayout();
@@ -1313,6 +1314,32 @@ namespace OpenBve {
             this.pictureboxRouteImage.TabStop = false;
             this.pictureboxRouteImage.Click += new System.EventHandler(this.pictureboxRouteImage_Click);
             // 
+            // labelRouteVariant
+            // 
+            this.labelRouteVariant.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelRouteVariant.AutoEllipsis = true;
+            this.labelRouteVariant.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.labelRouteVariant.Location = new System.Drawing.Point(11, 197);
+            this.labelRouteVariant.Name = "labelRouteVariant";
+            this.labelRouteVariant.Size = new System.Drawing.Size(96, 18);
+            this.labelRouteVariant.TabIndex = 10;
+            this.labelRouteVariant.Text = "Route variant:";
+            this.labelRouteVariant.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.labelRouteVariant.Visible = false;
+            // 
+            // comboboxRouteVariant
+            // 
+            this.comboboxRouteVariant.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboboxRouteVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboboxRouteVariant.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.comboboxRouteVariant.FormattingEnabled = true;
+            this.comboboxRouteVariant.Location = new System.Drawing.Point(107, 195);
+            this.comboboxRouteVariant.Name = "comboboxRouteVariant";
+            this.comboboxRouteVariant.Size = new System.Drawing.Size(180, 21);
+            this.comboboxRouteVariant.TabIndex = 11;
+            this.comboboxRouteVariant.Visible = false;
+            this.comboboxRouteVariant.SelectedIndexChanged += new System.EventHandler(this.comboboxRouteVariant_SelectedIndexChanged);
+            // 
             // tabpageRouteMap
             // 
             this.tabpageRouteMap.Controls.Add(this.pictureboxRouteMap);
@@ -1340,17 +1367,6 @@ namespace OpenBve {
             this.pictureboxRouteMap.TabStop = false;
             this.pictureboxRouteMap.Click += new System.EventHandler(this.pictureboxRouteMap_Click);
             // 
-            // buttonRouteMapExport
-            // 
-            this.buttonRouteMapExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonRouteMapExport.Location = new System.Drawing.Point(8, 196);
-            this.buttonRouteMapExport.Name = "buttonRouteMapExport";
-            this.buttonRouteMapExport.Size = new System.Drawing.Size(90, 23);
-            this.buttonRouteMapExport.TabIndex = 1;
-            this.buttonRouteMapExport.Text = "Export";
-            this.buttonRouteMapExport.UseVisualStyleBackColor = true;
-            this.buttonRouteMapExport.Click += new System.EventHandler(this.buttonRouteMapExport_Click);
-            // 
             // pictureBoxContextMenu
             // 
             this.pictureBoxContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -1364,6 +1380,17 @@ namespace OpenBve {
             this.toolStripExport.Size = new System.Drawing.Size(107, 22);
             this.toolStripExport.Text = "Export";
             this.toolStripExport.Click += new System.EventHandler(this.toolStripExport_Click);
+            // 
+            // buttonRouteMapExport
+            // 
+            this.buttonRouteMapExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.buttonRouteMapExport.Location = new System.Drawing.Point(8, 196);
+            this.buttonRouteMapExport.Name = "buttonRouteMapExport";
+            this.buttonRouteMapExport.Size = new System.Drawing.Size(90, 23);
+            this.buttonRouteMapExport.TabIndex = 1;
+            this.buttonRouteMapExport.Text = "Export";
+            this.buttonRouteMapExport.UseVisualStyleBackColor = true;
+            this.buttonRouteMapExport.Click += new System.EventHandler(this.buttonRouteMapExport_Click);
             // 
             // tabpageRouteGradient
             // 
@@ -1441,32 +1468,6 @@ namespace OpenBve {
             this.comboBoxCompatibilitySignals.Size = new System.Drawing.Size(180, 21);
             this.comboBoxCompatibilitySignals.TabIndex = 9;
             this.comboBoxCompatibilitySignals.SelectedIndexChanged += new System.EventHandler(this.comboBoxCompatibilitySignals_SelectedIndexChanged);
-            // 
-            // labelRouteVariant
-            // 
-            this.labelRouteVariant.AutoEllipsis = true;
-            this.labelRouteVariant.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.labelRouteVariant.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.labelRouteVariant.Location = new System.Drawing.Point(11, 197);
-            this.labelRouteVariant.Name = "labelRouteVariant";
-            this.labelRouteVariant.Size = new System.Drawing.Size(96, 18);
-            this.labelRouteVariant.TabIndex = 10;
-            this.labelRouteVariant.Text = "Route variant:";
-            this.labelRouteVariant.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            this.labelRouteVariant.Visible = false;
-            // 
-            // comboboxRouteVariant
-            // 
-            this.comboboxRouteVariant.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.comboboxRouteVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboboxRouteVariant.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.comboboxRouteVariant.FormattingEnabled = true;
-            this.comboboxRouteVariant.Location = new System.Drawing.Point(107, 195);
-            this.comboboxRouteVariant.Name = "comboboxRouteVariant";
-            this.comboboxRouteVariant.Size = new System.Drawing.Size(180, 21);
-            this.comboboxRouteVariant.TabIndex = 11;
-            this.comboboxRouteVariant.Visible = false;
-            this.comboboxRouteVariant.SelectedIndexChanged += new System.EventHandler(this.comboboxRouteVariant_SelectedIndexChanged);
             // 
             // panelRouteEncoding
             // 
@@ -2057,6 +2058,7 @@ namespace OpenBve {
             this.groupboxInterpolation.Text = "Interpolation";
             // 
             // comboboxAntiAliasing
+            // 
             this.comboboxAntiAliasing.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.comboboxAntiAliasing.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboboxAntiAliasing.Location = new System.Drawing.Point(156, 61);
@@ -2373,7 +2375,7 @@ namespace OpenBve {
             this.checkBoxAccessibilityTempoStopCue.AutoSize = true;
             this.checkBoxAccessibilityTempoStopCue.Location = new System.Drawing.Point(176, 38);
             this.checkBoxAccessibilityTempoStopCue.Name = "checkBoxAccessibilityTempoStopCue";
-            this.checkBoxAccessibilityTempoStopCue.Size = new System.Drawing.Size(106, 17);
+            this.checkBoxAccessibilityTempoStopCue.Size = new System.Drawing.Size(153, 17);
             this.checkBoxAccessibilityTempoStopCue.TabIndex = 3;
             this.checkBoxAccessibilityTempoStopCue.Text = "Use tempo-based stop cue";
             this.checkBoxAccessibilityTempoStopCue.UseVisualStyleBackColor = true;
@@ -2398,78 +2400,52 @@ namespace OpenBve {
             this.checkboxWarningMessages.Text = "Show warning messages";
             this.checkboxWarningMessages.UseVisualStyleBackColor = true;
             // 
-            // groupboxSimulation
+            // groupBoxKioskMode
             // 
-            this.groupboxSimulation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxKioskMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupboxSimulation.Controls.Add(this.checkBoxLoadingSway);
-            this.groupboxSimulation.Controls.Add(this.checkboxBlackBox);
-            this.groupboxSimulation.Controls.Add(this.checkboxDerailments);
-            this.groupboxSimulation.Controls.Add(this.checkboxCollisions);
-            this.groupboxSimulation.Controls.Add(this.checkboxToppling);
-            this.groupboxSimulation.ForeColor = System.Drawing.Color.Black;
-            this.groupboxSimulation.Location = new System.Drawing.Point(330, 459);
-            this.groupboxSimulation.Name = "groupboxSimulation";
-            this.groupboxSimulation.Size = new System.Drawing.Size(321, 80);
-            this.groupboxSimulation.TabIndex = 11;
-            this.groupboxSimulation.TabStop = false;
-            this.groupboxSimulation.Text = "Detail of simulation";
+            this.groupBoxKioskMode.Controls.Add(this.labelKioskTimeout);
+            this.groupBoxKioskMode.Controls.Add(this.numericUpDownKioskTimeout);
+            this.groupBoxKioskMode.Controls.Add(this.checkBoxEnableKiosk);
+            this.groupBoxKioskMode.ForeColor = System.Drawing.Color.Black;
+            this.groupBoxKioskMode.Location = new System.Drawing.Point(0, 203);
+            this.groupBoxKioskMode.Name = "groupBoxKioskMode";
+            this.groupBoxKioskMode.Size = new System.Drawing.Size(316, 92);
+            this.groupBoxKioskMode.TabIndex = 22;
+            this.groupBoxKioskMode.TabStop = false;
+            this.groupBoxKioskMode.Text = "Kiosk Mode";
             // 
-            // checkBoxLoadingSway
+            // labelKioskTimeout
             // 
-            this.checkBoxLoadingSway.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.checkBoxLoadingSway.AutoSize = true;
-            this.checkBoxLoadingSway.Location = new System.Drawing.Point(176, 21);
-            this.checkBoxLoadingSway.Name = "checkBoxLoadingSway";
-            this.checkBoxLoadingSway.Size = new System.Drawing.Size(123, 17);
-            this.checkBoxLoadingSway.TabIndex = 4;
-            this.checkBoxLoadingSway.Text = "Enable loading sway";
-            this.checkBoxLoadingSway.UseVisualStyleBackColor = true;
+            this.labelKioskTimeout.Location = new System.Drawing.Point(8, 37);
+            this.labelKioskTimeout.Name = "labelKioskTimeout";
+            this.labelKioskTimeout.Size = new System.Drawing.Size(155, 30);
+            this.labelKioskTimeout.TabIndex = 2;
+            this.labelKioskTimeout.Text = "Control timeout (s)";
+            this.labelKioskTimeout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // checkboxBlackBox
+            // numericUpDownKioskTimeout
             // 
-            this.checkboxBlackBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.checkboxBlackBox.AutoSize = true;
-            this.checkboxBlackBox.Location = new System.Drawing.Point(176, 38);
-            this.checkboxBlackBox.Name = "checkboxBlackBox";
-            this.checkboxBlackBox.Size = new System.Drawing.Size(108, 17);
-            this.checkboxBlackBox.TabIndex = 3;
-            this.checkboxBlackBox.Text = "Enable black box";
-            this.checkboxBlackBox.UseVisualStyleBackColor = true;
+            this.numericUpDownKioskTimeout.DecimalPlaces = 2;
+            this.numericUpDownKioskTimeout.Location = new System.Drawing.Point(166, 41);
+            this.numericUpDownKioskTimeout.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numericUpDownKioskTimeout.Name = "numericUpDownKioskTimeout";
+            this.numericUpDownKioskTimeout.Size = new System.Drawing.Size(131, 20);
+            this.numericUpDownKioskTimeout.TabIndex = 1;
             // 
-            // checkboxDerailments
+            // checkBoxEnableKiosk
             // 
-            this.checkboxDerailments.AutoSize = true;
-            this.checkboxDerailments.Location = new System.Drawing.Point(8, 55);
-            this.checkboxDerailments.Name = "checkboxDerailments";
-            this.checkboxDerailments.Size = new System.Drawing.Size(81, 17);
-            this.checkboxDerailments.TabIndex = 2;
-            this.checkboxDerailments.Text = "Derailments";
-            this.checkboxDerailments.UseVisualStyleBackColor = true;
-            // 
-            // checkboxCollisions
-            // 
-            this.checkboxCollisions.AutoSize = true;
-            this.checkboxCollisions.Location = new System.Drawing.Point(8, 38);
-            this.checkboxCollisions.Name = "checkboxCollisions";
-            this.checkboxCollisions.Size = new System.Drawing.Size(69, 17);
-            this.checkboxCollisions.TabIndex = 1;
-            this.checkboxCollisions.Text = "Collisions";
-            this.checkboxCollisions.UseVisualStyleBackColor = true;
-            // 
-            // checkboxToppling
-            // 
-            this.checkboxToppling.AutoSize = true;
-            this.checkboxToppling.Location = new System.Drawing.Point(8, 21);
-            this.checkboxToppling.Name = "checkboxToppling";
-            this.checkboxToppling.Size = new System.Drawing.Size(67, 17);
-            this.checkboxToppling.TabIndex = 0;
-            this.checkboxToppling.Text = "Toppling";
-            this.checkboxToppling.UseVisualStyleBackColor = true;
+            this.checkBoxEnableKiosk.AutoSize = true;
+            this.checkBoxEnableKiosk.Location = new System.Drawing.Point(9, 20);
+            this.checkBoxEnableKiosk.Name = "checkBoxEnableKiosk";
+            this.checkBoxEnableKiosk.Size = new System.Drawing.Size(118, 17);
+            this.checkBoxEnableKiosk.TabIndex = 0;
+            this.checkBoxEnableKiosk.Text = "Enable Kiosk Mode";
+            this.checkBoxEnableKiosk.UseVisualStyleBackColor = true;
             // 
             // groupboxSound
             // 
@@ -2533,6 +2509,77 @@ namespace OpenBve {
             this.panelOptionsPage2.Name = "panelOptionsPage2";
             this.panelOptionsPage2.Size = new System.Drawing.Size(683, 620);
             this.panelOptionsPage2.TabIndex = 21;
+            // 
+            // groupboxCamera
+            // 
+            this.groupboxCamera.Controls.Add(this.checkboxCameraInteriorTransition);
+            this.groupboxCamera.Controls.Add(this.checkboxCameraExteriorTransition);
+            this.groupboxCamera.Controls.Add(this.labelCameraTransitionSpeed);
+            this.groupboxCamera.Controls.Add(this.updownCameraTransitionSpeed);
+            this.groupboxCamera.ForeColor = System.Drawing.Color.Black;
+            this.groupboxCamera.Location = new System.Drawing.Point(0, 358);
+            this.groupboxCamera.Name = "groupboxCamera";
+            this.groupboxCamera.Size = new System.Drawing.Size(321, 91);
+            this.groupboxCamera.TabIndex = 22;
+            this.groupboxCamera.TabStop = false;
+            this.groupboxCamera.Text = "Camera options";
+            // 
+            // checkboxCameraInteriorTransition
+            // 
+            this.checkboxCameraInteriorTransition.AutoSize = true;
+            this.checkboxCameraInteriorTransition.Location = new System.Drawing.Point(8, 20);
+            this.checkboxCameraInteriorTransition.Name = "checkboxCameraInteriorTransition";
+            this.checkboxCameraInteriorTransition.Size = new System.Drawing.Size(141, 17);
+            this.checkboxCameraInteriorTransition.TabIndex = 0;
+            this.checkboxCameraInteriorTransition.Text = "Smooth interior transition";
+            this.checkboxCameraInteriorTransition.UseVisualStyleBackColor = true;
+            // 
+            // checkboxCameraExteriorTransition
+            // 
+            this.checkboxCameraExteriorTransition.AutoSize = true;
+            this.checkboxCameraExteriorTransition.Location = new System.Drawing.Point(8, 41);
+            this.checkboxCameraExteriorTransition.Name = "checkboxCameraExteriorTransition";
+            this.checkboxCameraExteriorTransition.Size = new System.Drawing.Size(144, 17);
+            this.checkboxCameraExteriorTransition.TabIndex = 1;
+            this.checkboxCameraExteriorTransition.Text = "Smooth exterior transition";
+            this.checkboxCameraExteriorTransition.UseVisualStyleBackColor = true;
+            // 
+            // labelCameraTransitionSpeed
+            // 
+            this.labelCameraTransitionSpeed.AutoSize = true;
+            this.labelCameraTransitionSpeed.Location = new System.Drawing.Point(8, 68);
+            this.labelCameraTransitionSpeed.Name = "labelCameraTransitionSpeed";
+            this.labelCameraTransitionSpeed.Size = new System.Drawing.Size(123, 13);
+            this.labelCameraTransitionSpeed.TabIndex = 2;
+            this.labelCameraTransitionSpeed.Text = "Transition duration (sec):";
+            // 
+            // updownCameraTransitionSpeed
+            // 
+            this.updownCameraTransitionSpeed.DecimalPlaces = 1;
+            this.updownCameraTransitionSpeed.Increment = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            this.updownCameraTransitionSpeed.Location = new System.Drawing.Point(200, 66);
+            this.updownCameraTransitionSpeed.Maximum = new decimal(new int[] {
+            50,
+            0,
+            0,
+            65536});
+            this.updownCameraTransitionSpeed.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            this.updownCameraTransitionSpeed.Name = "updownCameraTransitionSpeed";
+            this.updownCameraTransitionSpeed.Size = new System.Drawing.Size(52, 20);
+            this.updownCameraTransitionSpeed.TabIndex = 3;
+            this.updownCameraTransitionSpeed.Value = new decimal(new int[] {
+            4,
+            0,
+            0,
+            65536});
             // 
             // groupboxDistance
             // 
@@ -2772,77 +2819,6 @@ namespace OpenBve {
             this.groupboxShadows.TabStop = false;
             this.groupboxShadows.Text = "Shadows";
             // 
-            // groupboxCamera
-            // 
-            this.groupboxCamera.Controls.Add(this.checkboxCameraInteriorTransition);
-            this.groupboxCamera.Controls.Add(this.checkboxCameraExteriorTransition);
-            this.groupboxCamera.Controls.Add(this.labelCameraTransitionSpeed);
-            this.groupboxCamera.Controls.Add(this.updownCameraTransitionSpeed);
-            this.groupboxCamera.ForeColor = System.Drawing.Color.Black;
-            this.groupboxCamera.Location = new System.Drawing.Point(0, 358);
-            this.groupboxCamera.Name = "groupboxCamera";
-            this.groupboxCamera.Size = new System.Drawing.Size(321, 91);
-            this.groupboxCamera.TabIndex = 22;
-            this.groupboxCamera.TabStop = false;
-            this.groupboxCamera.Text = "Camera options";
-            // 
-            // checkboxCameraInteriorTransition
-            // 
-            this.checkboxCameraInteriorTransition.AutoSize = true;
-            this.checkboxCameraInteriorTransition.Location = new System.Drawing.Point(8, 20);
-            this.checkboxCameraInteriorTransition.Name = "checkboxCameraInteriorTransition";
-            this.checkboxCameraInteriorTransition.Size = new System.Drawing.Size(150, 17);
-            this.checkboxCameraInteriorTransition.TabIndex = 0;
-            this.checkboxCameraInteriorTransition.Text = "Smooth interior transition";
-            this.checkboxCameraInteriorTransition.UseVisualStyleBackColor = true;
-            // 
-            // checkboxCameraExteriorTransition
-            // 
-            this.checkboxCameraExteriorTransition.AutoSize = true;
-            this.checkboxCameraExteriorTransition.Location = new System.Drawing.Point(8, 41);
-            this.checkboxCameraExteriorTransition.Name = "checkboxCameraExteriorTransition";
-            this.checkboxCameraExteriorTransition.Size = new System.Drawing.Size(150, 17);
-            this.checkboxCameraExteriorTransition.TabIndex = 1;
-            this.checkboxCameraExteriorTransition.Text = "Smooth exterior transition";
-            this.checkboxCameraExteriorTransition.UseVisualStyleBackColor = true;
-            // 
-            // labelCameraTransitionSpeed
-            // 
-            this.labelCameraTransitionSpeed.AutoSize = true;
-            this.labelCameraTransitionSpeed.Location = new System.Drawing.Point(8, 68);
-            this.labelCameraTransitionSpeed.Name = "labelCameraTransitionSpeed";
-            this.labelCameraTransitionSpeed.Size = new System.Drawing.Size(130, 13);
-            this.labelCameraTransitionSpeed.TabIndex = 2;
-            this.labelCameraTransitionSpeed.Text = "Transition duration (sec):";
-            // 
-            // updownCameraTransitionSpeed
-            // 
-            this.updownCameraTransitionSpeed.DecimalPlaces = 1;
-            this.updownCameraTransitionSpeed.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.updownCameraTransitionSpeed.Location = new System.Drawing.Point(200, 66);
-            this.updownCameraTransitionSpeed.Maximum = new decimal(new int[] {
-            50,
-            0,
-            0,
-            65536});
-            this.updownCameraTransitionSpeed.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.updownCameraTransitionSpeed.Name = "updownCameraTransitionSpeed";
-            this.updownCameraTransitionSpeed.Size = new System.Drawing.Size(52, 20);
-            this.updownCameraTransitionSpeed.TabIndex = 3;
-            this.updownCameraTransitionSpeed.Value = new decimal(new int[] {
-            4,
-            0,
-            0,
-            65536});
-            // 
             // labelShadowResolution
             // 
             this.labelShadowResolution.AutoSize = true;
@@ -2867,46 +2843,6 @@ namespace OpenBve {
             this.comboboxShadowResolution.Size = new System.Drawing.Size(168, 21);
             this.comboboxShadowResolution.TabIndex = 1;
             this.comboboxShadowResolution.SelectedIndexChanged += new System.EventHandler(this.comboboxShadowResolution_SelectedIndexChanged);
-            // 
-            // checkboxShadowSmooth
-            // 
-            this.checkboxShadowSmooth.AutoSize = true;
-            this.checkboxShadowSmooth.Location = new System.Drawing.Point(8, 186);
-            this.checkboxShadowSmooth.Name = "checkboxShadowSmooth";
-            this.checkboxShadowSmooth.Size = new System.Drawing.Size(110, 17);
-            this.checkboxShadowSmooth.TabIndex = 13;
-            this.checkboxShadowSmooth.Text = "Smooth Shadow";
-            this.checkboxShadowSmooth.UseVisualStyleBackColor = true;
-            this.checkboxShadowSmooth.CheckedChanged += new System.EventHandler(this.checkboxShadowSmooth_CheckedChanged);
-            // 
-            // labelShadowSoftness
-            // 
-            this.labelShadowSoftness.AutoSize = true;
-            this.labelShadowSoftness.Location = new System.Drawing.Point(8, 208);
-            this.labelShadowSoftness.Name = "labelShadowSoftness";
-            this.labelShadowSoftness.Size = new System.Drawing.Size(50, 13);
-            this.labelShadowSoftness.TabIndex = 15;
-            this.labelShadowSoftness.Text = "Smooth Radius";
-            // 
-            // checkboxShadowFilterCascades
-            // 
-            this.checkboxShadowFilterCascades.AutoSize = true;
-            this.checkboxShadowFilterCascades.Location = new System.Drawing.Point(8, 231);
-            this.checkboxShadowFilterCascades.Name = "checkboxShadowFilterCascades";
-            this.checkboxShadowFilterCascades.Size = new System.Drawing.Size(150, 17);
-            this.checkboxShadowFilterCascades.TabIndex = 14;
-            this.checkboxShadowFilterCascades.Text = "Per-cascade culling";
-            this.checkboxShadowFilterCascades.UseVisualStyleBackColor = true;
-            // 
-            // checkboxShadowAutoCascadeResolution
-            // 
-            this.checkboxShadowAutoCascadeResolution.AutoSize = true;
-            this.checkboxShadowAutoCascadeResolution.Location = new System.Drawing.Point(8, 250);
-            this.checkboxShadowAutoCascadeResolution.Name = "checkboxShadowAutoCascadeResolution";
-            this.checkboxShadowAutoCascadeResolution.Size = new System.Drawing.Size(168, 17);
-            this.checkboxShadowAutoCascadeResolution.TabIndex = 16;
-            this.checkboxShadowAutoCascadeResolution.Text = "Auto cascade resolution";
-            this.checkboxShadowAutoCascadeResolution.UseVisualStyleBackColor = true;
             // 
             // labelShadowDistance
             // 
@@ -3049,6 +2985,26 @@ namespace OpenBve {
             131072});
             this.updownShadowNormalBias.ValueChanged += new System.EventHandler(this.updownShadowNormalBias_ValueChanged);
             // 
+            // checkboxShadowSmooth
+            // 
+            this.checkboxShadowSmooth.AutoSize = true;
+            this.checkboxShadowSmooth.Location = new System.Drawing.Point(8, 186);
+            this.checkboxShadowSmooth.Name = "checkboxShadowSmooth";
+            this.checkboxShadowSmooth.Size = new System.Drawing.Size(104, 17);
+            this.checkboxShadowSmooth.TabIndex = 13;
+            this.checkboxShadowSmooth.Text = "Smooth Shadow";
+            this.checkboxShadowSmooth.UseVisualStyleBackColor = true;
+            this.checkboxShadowSmooth.CheckedChanged += new System.EventHandler(this.checkboxShadowSmooth_CheckedChanged);
+            // 
+            // labelShadowSoftness
+            // 
+            this.labelShadowSoftness.AutoSize = true;
+            this.labelShadowSoftness.Location = new System.Drawing.Point(8, 208);
+            this.labelShadowSoftness.Name = "labelShadowSoftness";
+            this.labelShadowSoftness.Size = new System.Drawing.Size(79, 13);
+            this.labelShadowSoftness.TabIndex = 15;
+            this.labelShadowSoftness.Text = "Smooth Radius";
+            // 
             // comboboxShadowFilterRadius
             // 
             this.comboboxShadowFilterRadius.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -3063,355 +3019,25 @@ namespace OpenBve {
             this.comboboxShadowFilterRadius.TabIndex = 12;
             this.comboboxShadowFilterRadius.SelectedIndexChanged += new System.EventHandler(this.comboboxShadowFilterRadius_SelectedIndexChanged);
             // 
-            // buttonOptionsPrevious
+            // checkboxShadowFilterCascades
             // 
-            this.buttonOptionsPrevious.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonOptionsPrevious.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.buttonOptionsPrevious.Location = new System.Drawing.Point(484, 38);
-            this.buttonOptionsPrevious.Name = "buttonOptionsPrevious";
-            this.buttonOptionsPrevious.Size = new System.Drawing.Size(99, 26);
-            this.buttonOptionsPrevious.TabIndex = 19;
-            this.buttonOptionsPrevious.Text = "Previous Page...";
-            this.buttonOptionsPrevious.UseVisualStyleBackColor = true;
-            this.buttonOptionsPrevious.Click += new System.EventHandler(this.buttonOptionsPrevious_Click);
+            this.checkboxShadowFilterCascades.AutoSize = true;
+            this.checkboxShadowFilterCascades.Location = new System.Drawing.Point(8, 231);
+            this.checkboxShadowFilterCascades.Name = "checkboxShadowFilterCascades";
+            this.checkboxShadowFilterCascades.Size = new System.Drawing.Size(119, 17);
+            this.checkboxShadowFilterCascades.TabIndex = 14;
+            this.checkboxShadowFilterCascades.Text = "Per-cascade culling";
+            this.checkboxShadowFilterCascades.UseVisualStyleBackColor = true;
             // 
-            // buttonOptionsNext
+            // checkboxShadowAutoCascadeResolution
             // 
-            this.buttonOptionsNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonOptionsNext.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.buttonOptionsNext.Location = new System.Drawing.Point(589, 38);
-            this.buttonOptionsNext.Name = "buttonOptionsNext";
-            this.buttonOptionsNext.Size = new System.Drawing.Size(99, 26);
-            this.buttonOptionsNext.TabIndex = 18;
-            this.buttonOptionsNext.Text = "Next Page...";
-            this.buttonOptionsNext.UseVisualStyleBackColor = true;
-            this.buttonOptionsNext.Click += new System.EventHandler(this.buttonOptionsNext_Click);
-            // 
-            // panelOptionsPage3
-            // 
-            this.panelOptionsPage3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panelOptionsPage3.Controls.Add(this.groupBoxInputDevice);
-            this.panelOptionsPage3.Controls.Add(this.groupBoxPackageOptions);
-            this.panelOptionsPage3.Location = new System.Drawing.Point(0, 72);
-            this.panelOptionsPage3.Name = "panelOptionsPage3";
-            this.panelOptionsPage3.Size = new System.Drawing.Size(683, 583);
-            this.panelOptionsPage3.TabIndex = 20;
-            // 
-            // groupboxUpscaler
-            // 
-            this.groupboxUpscaler.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupboxUpscaler.Controls.Add(this.labelUpscaler);
-            this.groupboxUpscaler.Controls.Add(this.comboboxUpscaler);
-            this.groupboxUpscaler.Controls.Add(this.labelUpscalerQuality);
-            this.groupboxUpscaler.Controls.Add(this.comboboxUpscalerQuality);
-            this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpness);
-            this.groupboxUpscaler.Controls.Add(this.trackbarUpscalerSharpness);
-            this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpnessValue);
-            this.groupboxUpscaler.Controls.Add(this.labelUpscalerInfo);
-            this.groupboxUpscaler.Location = new System.Drawing.Point(330, 281);
-            this.groupboxUpscaler.Name = "groupboxUpscaler";
-            this.groupboxUpscaler.Size = new System.Drawing.Size(321, 174);
-            this.groupboxUpscaler.TabIndex = 31;
-            this.groupboxUpscaler.TabStop = false;
-            this.groupboxUpscaler.Text = "Upscaling";
-            // 
-            // labelUpscaler
-            // 
-            this.labelUpscaler.AutoEllipsis = true;
-            this.labelUpscaler.Location = new System.Drawing.Point(9, 25);
-            this.labelUpscaler.Name = "labelUpscaler";
-            this.labelUpscaler.Size = new System.Drawing.Size(135, 18);
-            this.labelUpscaler.TabIndex = 0;
-            this.labelUpscaler.Text = "Upscaler:";
-            this.labelUpscaler.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // comboboxUpscaler
-            // 
-            this.comboboxUpscaler.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboboxUpscaler.FormattingEnabled = true;
-            this.comboboxUpscaler.Items.AddRange(new object[] {
-            "Off",
-            "AMD FSR 1.0",
-            "Qualcomm SGSR v1"});
-            this.comboboxUpscaler.Location = new System.Drawing.Point(150, 22);
-            this.comboboxUpscaler.Name = "comboboxUpscaler";
-            this.comboboxUpscaler.Size = new System.Drawing.Size(160, 21);
-            this.comboboxUpscaler.TabIndex = 1;
-            this.comboboxUpscaler.SelectedIndexChanged += new System.EventHandler(this.comboboxUpscaler_SelectedIndexChanged);
-            // 
-            // labelUpscalerQuality
-            // 
-            this.labelUpscalerQuality.AutoEllipsis = true;
-            this.labelUpscalerQuality.Location = new System.Drawing.Point(9, 49);
-            this.labelUpscalerQuality.Name = "labelUpscalerQuality";
-            this.labelUpscalerQuality.Size = new System.Drawing.Size(135, 18);
-            this.labelUpscalerQuality.TabIndex = 2;
-            this.labelUpscalerQuality.Text = "Quality:";
-            this.labelUpscalerQuality.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // comboboxUpscalerQuality
-            // 
-            this.comboboxUpscalerQuality.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboboxUpscalerQuality.FormattingEnabled = true;
-            this.comboboxUpscalerQuality.Items.AddRange(new object[] {
-            "Native AA (100%)",
-            "Ultra Quality (77%)",
-            "Quality (67%)",
-            "Balanced (59%)",
-            "Performance (50%)",
-            "Ultra Performance (33%)"});
-            this.comboboxUpscalerQuality.Location = new System.Drawing.Point(150, 46);
-            this.comboboxUpscalerQuality.Name = "comboboxUpscalerQuality";
-            this.comboboxUpscalerQuality.Size = new System.Drawing.Size(160, 21);
-            this.comboboxUpscalerQuality.TabIndex = 3;
-            this.comboboxUpscalerQuality.SelectedIndexChanged += new System.EventHandler(this.comboboxUpscalerQuality_SelectedIndexChanged);
-            // 
-            // labelUpscalerSharpness
-            // 
-            this.labelUpscalerSharpness.AutoEllipsis = true;
-            this.labelUpscalerSharpness.Location = new System.Drawing.Point(9, 79);
-            this.labelUpscalerSharpness.Name = "labelUpscalerSharpness";
-            this.labelUpscalerSharpness.Size = new System.Drawing.Size(135, 18);
-            this.labelUpscalerSharpness.TabIndex = 4;
-            this.labelUpscalerSharpness.Text = "Sharpness:";
-            this.labelUpscalerSharpness.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // trackbarUpscalerSharpness
-            // 
-            this.trackbarUpscalerSharpness.Location = new System.Drawing.Point(150, 72);
-            this.trackbarUpscalerSharpness.Maximum = 100;
-            this.trackbarUpscalerSharpness.Name = "trackbarUpscalerSharpness";
-            this.trackbarUpscalerSharpness.Size = new System.Drawing.Size(110, 45);
-            this.trackbarUpscalerSharpness.TabIndex = 5;
-            this.trackbarUpscalerSharpness.TickFrequency = 25;
-            this.trackbarUpscalerSharpness.Scroll += new System.EventHandler(this.trackbarUpscalerSharpness_Scroll);
-            // 
-            // labelUpscalerSharpnessValue
-            // 
-            this.labelUpscalerSharpnessValue.AutoSize = true;
-            this.labelUpscalerSharpnessValue.Location = new System.Drawing.Point(266, 88);
-            this.labelUpscalerSharpnessValue.Name = "labelUpscalerSharpnessValue";
-            this.labelUpscalerSharpnessValue.Size = new System.Drawing.Size(27, 13);
-            this.labelUpscalerSharpnessValue.TabIndex = 6;
-            this.labelUpscalerSharpnessValue.Text = "20%";
-            // 
-            // labelUpscalerInfo
-            // 
-            this.labelUpscalerInfo.Location = new System.Drawing.Point(9, 120);
-            this.labelUpscalerInfo.Name = "labelUpscalerInfo";
-            this.labelUpscalerInfo.Size = new System.Drawing.Size(301, 48);
-            this.labelUpscalerInfo.TabIndex = 7;
-            this.labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. Cab, HUD and menus are always drawn at native resolution.";
-                        // 
-            // groupBoxInputDevice
-            // 
-            this.groupBoxInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBoxInputDevice.Controls.Add(this.labelInputDevice);
-            this.groupBoxInputDevice.Controls.Add(this.listviewInputDevice);
-            this.groupBoxInputDevice.Controls.Add(this.checkBoxInputDeviceEnable);
-            this.groupBoxInputDevice.Controls.Add(this.buttonInputDeviceConfig);
-            this.groupBoxInputDevice.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxInputDevice.Location = new System.Drawing.Point(0, 190);
-            this.groupBoxInputDevice.Name = "groupBoxInputDevice";
-            this.groupBoxInputDevice.Size = new System.Drawing.Size(674, 385);
-            this.groupBoxInputDevice.TabIndex = 24;
-            this.groupBoxInputDevice.TabStop = false;
-            this.groupBoxInputDevice.Text = "Input Device Plugin";
-            // 
-            // labelInputDevice
-            // 
-            this.labelInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.labelInputDevice.Location = new System.Drawing.Point(8, 17);
-            this.labelInputDevice.Name = "labelInputDevice";
-            this.labelInputDevice.Size = new System.Drawing.Size(658, 17);
-            this.labelInputDevice.TabIndex = 0;
-            this.labelInputDevice.Text = "WARNING: If you are turn on the Input Device Plugin(s), it may be happen the conf" +
-    "lict of input setting(s).";
-            // 
-            // listviewInputDevice
-            // 
-            this.listviewInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.listviewInputDevice.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnheaderInputDeviceName,
-            this.columnheaderInputDeviceStatus,
-            this.columnheaderInputDeviceVersion,
-            this.columnheaderInputDeviceProvider,
-            this.columnheaderInputDeviceFileName});
-            this.listviewInputDevice.FullRowSelect = true;
-            this.listviewInputDevice.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.listviewInputDevice.HideSelection = false;
-            this.listviewInputDevice.LabelWrap = false;
-            this.listviewInputDevice.Location = new System.Drawing.Point(8, 38);
-            this.listviewInputDevice.MultiSelect = false;
-            this.listviewInputDevice.Name = "listviewInputDevice";
-            this.listviewInputDevice.ShowGroups = false;
-            this.listviewInputDevice.Size = new System.Drawing.Size(658, 303);
-            this.listviewInputDevice.TabIndex = 1;
-            this.listviewInputDevice.UseCompatibleStateImageBehavior = false;
-            this.listviewInputDevice.View = System.Windows.Forms.View.Details;
-            this.listviewInputDevice.SelectedIndexChanged += new System.EventHandler(this.listviewInputDevice_SelectedIndexChanged);
-            this.listviewInputDevice.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listviewInputDevice_MouseDoubleClick);
-            // 
-            // columnheaderInputDeviceName
-            // 
-            this.columnheaderInputDeviceName.Text = "Name";
-            // 
-            // columnheaderInputDeviceStatus
-            // 
-            this.columnheaderInputDeviceStatus.Text = "Status";
-            // 
-            // columnheaderInputDeviceVersion
-            // 
-            this.columnheaderInputDeviceVersion.Text = "Version";
-            // 
-            // columnheaderInputDeviceProvider
-            // 
-            this.columnheaderInputDeviceProvider.Text = "Provider";
-            // 
-            // columnheaderInputDeviceFileName
-            // 
-            this.columnheaderInputDeviceFileName.Text = "File Name";
-            this.columnheaderInputDeviceFileName.Width = 200;
-            // 
-            // checkBoxInputDeviceEnable
-            // 
-            this.checkBoxInputDeviceEnable.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.checkBoxInputDeviceEnable.Enabled = false;
-            this.checkBoxInputDeviceEnable.Location = new System.Drawing.Point(8, 344);
-            this.checkBoxInputDeviceEnable.Name = "checkBoxInputDeviceEnable";
-            this.checkBoxInputDeviceEnable.Size = new System.Drawing.Size(230, 34);
-            this.checkBoxInputDeviceEnable.TabIndex = 2;
-            this.checkBoxInputDeviceEnable.Text = "Enable this Input Device Plugin";
-            this.checkBoxInputDeviceEnable.UseVisualStyleBackColor = true;
-            this.checkBoxInputDeviceEnable.CheckedChanged += new System.EventHandler(this.checkBoxInputDeviceEnable_CheckedChanged);
-            // 
-            // buttonInputDeviceConfig
-            // 
-            this.buttonInputDeviceConfig.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.buttonInputDeviceConfig.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.buttonInputDeviceConfig.Enabled = false;
-            this.buttonInputDeviceConfig.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.buttonInputDeviceConfig.Location = new System.Drawing.Point(270, 352);
-            this.buttonInputDeviceConfig.MaximumSize = new System.Drawing.Size(106, 25);
-            this.buttonInputDeviceConfig.Name = "buttonInputDeviceConfig";
-            this.buttonInputDeviceConfig.Size = new System.Drawing.Size(106, 25);
-            this.buttonInputDeviceConfig.TabIndex = 3;
-            this.buttonInputDeviceConfig.Text = "Config";
-            this.buttonInputDeviceConfig.UseVisualStyleBackColor = true;
-            this.buttonInputDeviceConfig.Click += new System.EventHandler(this.buttonInputDeviceConfig_Click);
-            // 
-            // groupBoxObjectParser
-            // 
-            this.groupBoxObjectParser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBoxObjectParser.Controls.Add(this.labelObjparser);
-            this.groupBoxObjectParser.Controls.Add(this.comboBoxObjparser);
-            this.groupBoxObjectParser.Controls.Add(this.labelXparser);
-            this.groupBoxObjectParser.Controls.Add(this.comboBoxXparser);
-            this.groupBoxObjectParser.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxObjectParser.Location = new System.Drawing.Point(0, 453);
-            this.groupBoxObjectParser.Name = "groupBoxObjectParser";
-            this.groupBoxObjectParser.Size = new System.Drawing.Size(321, 80);
-            this.groupBoxObjectParser.TabIndex = 23;
-            this.groupBoxObjectParser.TabStop = false;
-            this.groupBoxObjectParser.Text = "Object Parser";
-            // 
-            // labelObjparser
-            // 
-            this.labelObjparser.Location = new System.Drawing.Point(7, 44);
-            this.labelObjparser.Name = "labelObjparser";
-            this.labelObjparser.Size = new System.Drawing.Size(113, 26);
-            this.labelObjparser.TabIndex = 0;
-            this.labelObjparser.Text = "Obj Object Parser:";
-            this.labelObjparser.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // comboBoxObjparser
-            // 
-            this.comboBoxObjparser.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxObjparser.FormattingEnabled = true;
-            this.comboBoxObjparser.Items.AddRange(new object[] {
-            "Original",
-            "Assimp"});
-            this.comboBoxObjparser.Location = new System.Drawing.Point(127, 44);
-            this.comboBoxObjparser.Name = "comboBoxObjparser";
-            this.comboBoxObjparser.Size = new System.Drawing.Size(170, 21);
-            this.comboBoxObjparser.TabIndex = 1;
-            // 
-            // labelXparser
-            // 
-            this.labelXparser.Location = new System.Drawing.Point(7, 17);
-            this.labelXparser.Name = "labelXparser";
-            this.labelXparser.Size = new System.Drawing.Size(113, 26);
-            this.labelXparser.TabIndex = 0;
-            this.labelXparser.Text = "X Object Parser:";
-            this.labelXparser.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // comboBoxXparser
-            // 
-            this.comboBoxXparser.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxXparser.FormattingEnabled = true;
-            this.comboBoxXparser.Items.AddRange(new object[] {
-            "Original",
-            "NewXParser",
-            "Assimp"});
-            this.comboBoxXparser.Location = new System.Drawing.Point(127, 21);
-            this.comboBoxXparser.Name = "comboBoxXparser";
-            this.comboBoxXparser.Size = new System.Drawing.Size(170, 21);
-            this.comboBoxXparser.TabIndex = 1;
-            // 
-            // groupBoxKioskMode
-            // 
-            this.groupBoxKioskMode.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBoxKioskMode.Controls.Add(this.labelKioskTimeout);
-            this.groupBoxKioskMode.Controls.Add(this.numericUpDownKioskTimeout);
-            this.groupBoxKioskMode.Controls.Add(this.checkBoxEnableKiosk);
-            this.groupBoxKioskMode.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxKioskMode.Location = new System.Drawing.Point(0, 203);
-            this.groupBoxKioskMode.Name = "groupBoxKioskMode";
-            this.groupBoxKioskMode.Size = new System.Drawing.Size(316, 92);
-            this.groupBoxKioskMode.TabIndex = 22;
-            this.groupBoxKioskMode.TabStop = false;
-            this.groupBoxKioskMode.Text = "Kiosk Mode";
-            // 
-            // labelKioskTimeout
-            // 
-            this.labelKioskTimeout.Location = new System.Drawing.Point(8, 37);
-            this.labelKioskTimeout.Name = "labelKioskTimeout";
-            this.labelKioskTimeout.Size = new System.Drawing.Size(155, 30);
-            this.labelKioskTimeout.TabIndex = 2;
-            this.labelKioskTimeout.Text = "Control timeout (s)";
-            this.labelKioskTimeout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // numericUpDownKioskTimeout
-            // 
-            this.numericUpDownKioskTimeout.DecimalPlaces = 2;
-            this.numericUpDownKioskTimeout.Location = new System.Drawing.Point(166, 41);
-            this.numericUpDownKioskTimeout.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numericUpDownKioskTimeout.Name = "numericUpDownKioskTimeout";
-            this.numericUpDownKioskTimeout.Size = new System.Drawing.Size(131, 20);
-            this.numericUpDownKioskTimeout.TabIndex = 1;
-            // 
-            // checkBoxEnableKiosk
-            // 
-            this.checkBoxEnableKiosk.AutoSize = true;
-            this.checkBoxEnableKiosk.Location = new System.Drawing.Point(9, 20);
-            this.checkBoxEnableKiosk.Name = "checkBoxEnableKiosk";
-            this.checkBoxEnableKiosk.Size = new System.Drawing.Size(118, 17);
-            this.checkBoxEnableKiosk.TabIndex = 0;
-            this.checkBoxEnableKiosk.Text = "Enable Kiosk Mode";
-            this.checkBoxEnableKiosk.UseVisualStyleBackColor = true;
+            this.checkboxShadowAutoCascadeResolution.AutoSize = true;
+            this.checkboxShadowAutoCascadeResolution.Location = new System.Drawing.Point(8, 250);
+            this.checkboxShadowAutoCascadeResolution.Name = "checkboxShadowAutoCascadeResolution";
+            this.checkboxShadowAutoCascadeResolution.Size = new System.Drawing.Size(140, 17);
+            this.checkboxShadowAutoCascadeResolution.TabIndex = 16;
+            this.checkboxShadowAutoCascadeResolution.Text = "Auto cascade resolution";
+            this.checkboxShadowAutoCascadeResolution.UseVisualStyleBackColor = true;
             // 
             // groupBoxAdvancedOptions
             // 
@@ -3442,7 +3068,7 @@ namespace OpenBve {
             this.labelInstancedAlpha.AutoSize = true;
             this.labelInstancedAlpha.Location = new System.Drawing.Point(8, 167);
             this.labelInstancedAlpha.Name = "labelInstancedAlpha";
-            this.labelInstancedAlpha.Size = new System.Drawing.Size(130, 18);
+            this.labelInstancedAlpha.Size = new System.Drawing.Size(115, 13);
             this.labelInstancedAlpha.TabIndex = 40;
             this.labelInstancedAlpha.Text = "Instanced alpha faces:";
             this.labelInstancedAlpha.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -3561,6 +3187,383 @@ namespace OpenBve {
             this.checkBoxLoadInAdvance.Text = "Load in advance";
             this.checkBoxLoadInAdvance.UseVisualStyleBackColor = true;
             this.checkBoxLoadInAdvance.CheckedChanged += new System.EventHandler(this.checkBoxLoadInAdvance_CheckedChanged);
+            // 
+            // groupBoxObjectParser
+            // 
+            this.groupBoxObjectParser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxObjectParser.Controls.Add(this.labelObjparser);
+            this.groupBoxObjectParser.Controls.Add(this.comboBoxObjparser);
+            this.groupBoxObjectParser.Controls.Add(this.labelXparser);
+            this.groupBoxObjectParser.Controls.Add(this.comboBoxXparser);
+            this.groupBoxObjectParser.ForeColor = System.Drawing.Color.Black;
+            this.groupBoxObjectParser.Location = new System.Drawing.Point(0, 453);
+            this.groupBoxObjectParser.Name = "groupBoxObjectParser";
+            this.groupBoxObjectParser.Size = new System.Drawing.Size(321, 80);
+            this.groupBoxObjectParser.TabIndex = 23;
+            this.groupBoxObjectParser.TabStop = false;
+            this.groupBoxObjectParser.Text = "Object Parser";
+            // 
+            // labelObjparser
+            // 
+            this.labelObjparser.Location = new System.Drawing.Point(7, 44);
+            this.labelObjparser.Name = "labelObjparser";
+            this.labelObjparser.Size = new System.Drawing.Size(113, 26);
+            this.labelObjparser.TabIndex = 0;
+            this.labelObjparser.Text = "Obj Object Parser:";
+            this.labelObjparser.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // comboBoxObjparser
+            // 
+            this.comboBoxObjparser.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxObjparser.FormattingEnabled = true;
+            this.comboBoxObjparser.Items.AddRange(new object[] {
+            "Original",
+            "Assimp"});
+            this.comboBoxObjparser.Location = new System.Drawing.Point(127, 44);
+            this.comboBoxObjparser.Name = "comboBoxObjparser";
+            this.comboBoxObjparser.Size = new System.Drawing.Size(170, 21);
+            this.comboBoxObjparser.TabIndex = 1;
+            // 
+            // labelXparser
+            // 
+            this.labelXparser.Location = new System.Drawing.Point(7, 17);
+            this.labelXparser.Name = "labelXparser";
+            this.labelXparser.Size = new System.Drawing.Size(113, 26);
+            this.labelXparser.TabIndex = 0;
+            this.labelXparser.Text = "X Object Parser:";
+            this.labelXparser.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // comboBoxXparser
+            // 
+            this.comboBoxXparser.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxXparser.FormattingEnabled = true;
+            this.comboBoxXparser.Items.AddRange(new object[] {
+            "Original",
+            "NewXParser",
+            "Assimp"});
+            this.comboBoxXparser.Location = new System.Drawing.Point(127, 21);
+            this.comboBoxXparser.Name = "comboBoxXparser";
+            this.comboBoxXparser.Size = new System.Drawing.Size(170, 21);
+            this.comboBoxXparser.TabIndex = 1;
+            // 
+            // groupboxSimulation
+            // 
+            this.groupboxSimulation.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupboxSimulation.Controls.Add(this.checkBoxLoadingSway);
+            this.groupboxSimulation.Controls.Add(this.checkboxBlackBox);
+            this.groupboxSimulation.Controls.Add(this.checkboxDerailments);
+            this.groupboxSimulation.Controls.Add(this.checkboxCollisions);
+            this.groupboxSimulation.Controls.Add(this.checkboxToppling);
+            this.groupboxSimulation.ForeColor = System.Drawing.Color.Black;
+            this.groupboxSimulation.Location = new System.Drawing.Point(330, 459);
+            this.groupboxSimulation.Name = "groupboxSimulation";
+            this.groupboxSimulation.Size = new System.Drawing.Size(321, 80);
+            this.groupboxSimulation.TabIndex = 11;
+            this.groupboxSimulation.TabStop = false;
+            this.groupboxSimulation.Text = "Detail of simulation";
+            // 
+            // checkBoxLoadingSway
+            // 
+            this.checkBoxLoadingSway.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.checkBoxLoadingSway.AutoSize = true;
+            this.checkBoxLoadingSway.Location = new System.Drawing.Point(176, 21);
+            this.checkBoxLoadingSway.Name = "checkBoxLoadingSway";
+            this.checkBoxLoadingSway.Size = new System.Drawing.Size(123, 17);
+            this.checkBoxLoadingSway.TabIndex = 4;
+            this.checkBoxLoadingSway.Text = "Enable loading sway";
+            this.checkBoxLoadingSway.UseVisualStyleBackColor = true;
+            // 
+            // checkboxBlackBox
+            // 
+            this.checkboxBlackBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.checkboxBlackBox.AutoSize = true;
+            this.checkboxBlackBox.Location = new System.Drawing.Point(176, 38);
+            this.checkboxBlackBox.Name = "checkboxBlackBox";
+            this.checkboxBlackBox.Size = new System.Drawing.Size(108, 17);
+            this.checkboxBlackBox.TabIndex = 3;
+            this.checkboxBlackBox.Text = "Enable black box";
+            this.checkboxBlackBox.UseVisualStyleBackColor = true;
+            // 
+            // checkboxDerailments
+            // 
+            this.checkboxDerailments.AutoSize = true;
+            this.checkboxDerailments.Location = new System.Drawing.Point(8, 55);
+            this.checkboxDerailments.Name = "checkboxDerailments";
+            this.checkboxDerailments.Size = new System.Drawing.Size(81, 17);
+            this.checkboxDerailments.TabIndex = 2;
+            this.checkboxDerailments.Text = "Derailments";
+            this.checkboxDerailments.UseVisualStyleBackColor = true;
+            // 
+            // checkboxCollisions
+            // 
+            this.checkboxCollisions.AutoSize = true;
+            this.checkboxCollisions.Location = new System.Drawing.Point(8, 38);
+            this.checkboxCollisions.Name = "checkboxCollisions";
+            this.checkboxCollisions.Size = new System.Drawing.Size(69, 17);
+            this.checkboxCollisions.TabIndex = 1;
+            this.checkboxCollisions.Text = "Collisions";
+            this.checkboxCollisions.UseVisualStyleBackColor = true;
+            // 
+            // checkboxToppling
+            // 
+            this.checkboxToppling.AutoSize = true;
+            this.checkboxToppling.Location = new System.Drawing.Point(8, 21);
+            this.checkboxToppling.Name = "checkboxToppling";
+            this.checkboxToppling.Size = new System.Drawing.Size(67, 17);
+            this.checkboxToppling.TabIndex = 0;
+            this.checkboxToppling.Text = "Toppling";
+            this.checkboxToppling.UseVisualStyleBackColor = true;
+            // 
+            // groupboxUpscaler
+            // 
+            this.groupboxUpscaler.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupboxUpscaler.Controls.Add(this.labelUpscaler);
+            this.groupboxUpscaler.Controls.Add(this.comboboxUpscaler);
+            this.groupboxUpscaler.Controls.Add(this.labelUpscalerQuality);
+            this.groupboxUpscaler.Controls.Add(this.comboboxUpscalerQuality);
+            this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpness);
+            this.groupboxUpscaler.Controls.Add(this.trackbarUpscalerSharpness);
+            this.groupboxUpscaler.Controls.Add(this.labelUpscalerSharpnessValue);
+            this.groupboxUpscaler.Controls.Add(this.labelUpscalerInfo);
+            this.groupboxUpscaler.Location = new System.Drawing.Point(330, 281);
+            this.groupboxUpscaler.Name = "groupboxUpscaler";
+            this.groupboxUpscaler.Size = new System.Drawing.Size(321, 174);
+            this.groupboxUpscaler.TabIndex = 31;
+            this.groupboxUpscaler.TabStop = false;
+            this.groupboxUpscaler.Text = "Upscaling";
+            // 
+            // labelUpscaler
+            // 
+            this.labelUpscaler.AutoEllipsis = true;
+            this.labelUpscaler.Location = new System.Drawing.Point(9, 25);
+            this.labelUpscaler.Name = "labelUpscaler";
+            this.labelUpscaler.Size = new System.Drawing.Size(135, 18);
+            this.labelUpscaler.TabIndex = 0;
+            this.labelUpscaler.Text = "Upscaler:";
+            this.labelUpscaler.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // comboboxUpscaler
+            // 
+            this.comboboxUpscaler.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboboxUpscaler.FormattingEnabled = true;
+            this.comboboxUpscaler.Items.AddRange(new object[] {
+            "Off",
+            "AMD FSR 1.0",
+            "Qualcomm SGSR v1"});
+            this.comboboxUpscaler.Location = new System.Drawing.Point(150, 22);
+            this.comboboxUpscaler.Name = "comboboxUpscaler";
+            this.comboboxUpscaler.Size = new System.Drawing.Size(160, 21);
+            this.comboboxUpscaler.TabIndex = 1;
+            this.comboboxUpscaler.SelectedIndexChanged += new System.EventHandler(this.comboboxUpscaler_SelectedIndexChanged);
+            // 
+            // labelUpscalerQuality
+            // 
+            this.labelUpscalerQuality.AutoEllipsis = true;
+            this.labelUpscalerQuality.Location = new System.Drawing.Point(9, 49);
+            this.labelUpscalerQuality.Name = "labelUpscalerQuality";
+            this.labelUpscalerQuality.Size = new System.Drawing.Size(135, 18);
+            this.labelUpscalerQuality.TabIndex = 2;
+            this.labelUpscalerQuality.Text = "Quality:";
+            this.labelUpscalerQuality.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // comboboxUpscalerQuality
+            // 
+            this.comboboxUpscalerQuality.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboboxUpscalerQuality.FormattingEnabled = true;
+            this.comboboxUpscalerQuality.Items.AddRange(new object[] {
+            "Native AA (100%)",
+            "Ultra Quality (77%)",
+            "Quality (67%)",
+            "Balanced (59%)",
+            "Performance (50%)",
+            "Ultra Performance (33%)"});
+            this.comboboxUpscalerQuality.Location = new System.Drawing.Point(150, 46);
+            this.comboboxUpscalerQuality.Name = "comboboxUpscalerQuality";
+            this.comboboxUpscalerQuality.Size = new System.Drawing.Size(160, 21);
+            this.comboboxUpscalerQuality.TabIndex = 3;
+            this.comboboxUpscalerQuality.SelectedIndexChanged += new System.EventHandler(this.comboboxUpscalerQuality_SelectedIndexChanged);
+            // 
+            // labelUpscalerSharpness
+            // 
+            this.labelUpscalerSharpness.AutoEllipsis = true;
+            this.labelUpscalerSharpness.Location = new System.Drawing.Point(9, 79);
+            this.labelUpscalerSharpness.Name = "labelUpscalerSharpness";
+            this.labelUpscalerSharpness.Size = new System.Drawing.Size(135, 18);
+            this.labelUpscalerSharpness.TabIndex = 4;
+            this.labelUpscalerSharpness.Text = "Sharpness:";
+            this.labelUpscalerSharpness.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // trackbarUpscalerSharpness
+            // 
+            this.trackbarUpscalerSharpness.Location = new System.Drawing.Point(150, 72);
+            this.trackbarUpscalerSharpness.Maximum = 100;
+            this.trackbarUpscalerSharpness.Name = "trackbarUpscalerSharpness";
+            this.trackbarUpscalerSharpness.Size = new System.Drawing.Size(110, 45);
+            this.trackbarUpscalerSharpness.TabIndex = 5;
+            this.trackbarUpscalerSharpness.TickFrequency = 25;
+            this.trackbarUpscalerSharpness.Scroll += new System.EventHandler(this.trackbarUpscalerSharpness_Scroll);
+            // 
+            // labelUpscalerSharpnessValue
+            // 
+            this.labelUpscalerSharpnessValue.AutoSize = true;
+            this.labelUpscalerSharpnessValue.Location = new System.Drawing.Point(266, 88);
+            this.labelUpscalerSharpnessValue.Name = "labelUpscalerSharpnessValue";
+            this.labelUpscalerSharpnessValue.Size = new System.Drawing.Size(27, 13);
+            this.labelUpscalerSharpnessValue.TabIndex = 6;
+            this.labelUpscalerSharpnessValue.Text = "20%";
+            // 
+            // labelUpscalerInfo
+            // 
+            this.labelUpscalerInfo.Location = new System.Drawing.Point(9, 120);
+            this.labelUpscalerInfo.Name = "labelUpscalerInfo";
+            this.labelUpscalerInfo.Size = new System.Drawing.Size(301, 48);
+            this.labelUpscalerInfo.TabIndex = 7;
+            this.labelUpscalerInfo.Text = "Renders the world at a lower internal resolution and upscales it to the window. C" +
+    "ab, HUD and menus are always drawn at native resolution.";
+            // 
+            // buttonOptionsPrevious
+            // 
+            this.buttonOptionsPrevious.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonOptionsPrevious.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.buttonOptionsPrevious.Location = new System.Drawing.Point(484, 38);
+            this.buttonOptionsPrevious.Name = "buttonOptionsPrevious";
+            this.buttonOptionsPrevious.Size = new System.Drawing.Size(99, 26);
+            this.buttonOptionsPrevious.TabIndex = 19;
+            this.buttonOptionsPrevious.Text = "Previous Page...";
+            this.buttonOptionsPrevious.UseVisualStyleBackColor = true;
+            this.buttonOptionsPrevious.Click += new System.EventHandler(this.buttonOptionsPrevious_Click);
+            // 
+            // buttonOptionsNext
+            // 
+            this.buttonOptionsNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonOptionsNext.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.buttonOptionsNext.Location = new System.Drawing.Point(589, 38);
+            this.buttonOptionsNext.Name = "buttonOptionsNext";
+            this.buttonOptionsNext.Size = new System.Drawing.Size(99, 26);
+            this.buttonOptionsNext.TabIndex = 18;
+            this.buttonOptionsNext.Text = "Next Page...";
+            this.buttonOptionsNext.UseVisualStyleBackColor = true;
+            this.buttonOptionsNext.Click += new System.EventHandler(this.buttonOptionsNext_Click);
+            // 
+            // panelOptionsPage3
+            // 
+            this.panelOptionsPage3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelOptionsPage3.Controls.Add(this.groupBoxInputDevice);
+            this.panelOptionsPage3.Controls.Add(this.groupBoxPackageOptions);
+            this.panelOptionsPage3.Location = new System.Drawing.Point(0, 72);
+            this.panelOptionsPage3.Name = "panelOptionsPage3";
+            this.panelOptionsPage3.Size = new System.Drawing.Size(683, 583);
+            this.panelOptionsPage3.TabIndex = 20;
+            // 
+            // groupBoxInputDevice
+            // 
+            this.groupBoxInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxInputDevice.Controls.Add(this.labelInputDevice);
+            this.groupBoxInputDevice.Controls.Add(this.listviewInputDevice);
+            this.groupBoxInputDevice.Controls.Add(this.checkBoxInputDeviceEnable);
+            this.groupBoxInputDevice.Controls.Add(this.buttonInputDeviceConfig);
+            this.groupBoxInputDevice.ForeColor = System.Drawing.Color.Black;
+            this.groupBoxInputDevice.Location = new System.Drawing.Point(0, 190);
+            this.groupBoxInputDevice.Name = "groupBoxInputDevice";
+            this.groupBoxInputDevice.Size = new System.Drawing.Size(674, 385);
+            this.groupBoxInputDevice.TabIndex = 24;
+            this.groupBoxInputDevice.TabStop = false;
+            this.groupBoxInputDevice.Text = "Input Device Plugin";
+            // 
+            // labelInputDevice
+            // 
+            this.labelInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelInputDevice.Location = new System.Drawing.Point(8, 17);
+            this.labelInputDevice.Name = "labelInputDevice";
+            this.labelInputDevice.Size = new System.Drawing.Size(658, 17);
+            this.labelInputDevice.TabIndex = 0;
+            this.labelInputDevice.Text = "WARNING: If you are turn on the Input Device Plugin(s), it may be happen the conf" +
+    "lict of input setting(s).";
+            // 
+            // listviewInputDevice
+            // 
+            this.listviewInputDevice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.listviewInputDevice.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnheaderInputDeviceName,
+            this.columnheaderInputDeviceStatus,
+            this.columnheaderInputDeviceVersion,
+            this.columnheaderInputDeviceProvider,
+            this.columnheaderInputDeviceFileName});
+            this.listviewInputDevice.FullRowSelect = true;
+            this.listviewInputDevice.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.listviewInputDevice.HideSelection = false;
+            this.listviewInputDevice.LabelWrap = false;
+            this.listviewInputDevice.Location = new System.Drawing.Point(8, 38);
+            this.listviewInputDevice.MultiSelect = false;
+            this.listviewInputDevice.Name = "listviewInputDevice";
+            this.listviewInputDevice.ShowGroups = false;
+            this.listviewInputDevice.Size = new System.Drawing.Size(658, 303);
+            this.listviewInputDevice.TabIndex = 1;
+            this.listviewInputDevice.UseCompatibleStateImageBehavior = false;
+            this.listviewInputDevice.View = System.Windows.Forms.View.Details;
+            this.listviewInputDevice.SelectedIndexChanged += new System.EventHandler(this.listviewInputDevice_SelectedIndexChanged);
+            this.listviewInputDevice.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listviewInputDevice_MouseDoubleClick);
+            // 
+            // columnheaderInputDeviceName
+            // 
+            this.columnheaderInputDeviceName.Text = "Name";
+            // 
+            // columnheaderInputDeviceStatus
+            // 
+            this.columnheaderInputDeviceStatus.Text = "Status";
+            // 
+            // columnheaderInputDeviceVersion
+            // 
+            this.columnheaderInputDeviceVersion.Text = "Version";
+            // 
+            // columnheaderInputDeviceProvider
+            // 
+            this.columnheaderInputDeviceProvider.Text = "Provider";
+            // 
+            // columnheaderInputDeviceFileName
+            // 
+            this.columnheaderInputDeviceFileName.Text = "File Name";
+            this.columnheaderInputDeviceFileName.Width = 200;
+            // 
+            // checkBoxInputDeviceEnable
+            // 
+            this.checkBoxInputDeviceEnable.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.checkBoxInputDeviceEnable.Enabled = false;
+            this.checkBoxInputDeviceEnable.Location = new System.Drawing.Point(8, 344);
+            this.checkBoxInputDeviceEnable.Name = "checkBoxInputDeviceEnable";
+            this.checkBoxInputDeviceEnable.Size = new System.Drawing.Size(230, 34);
+            this.checkBoxInputDeviceEnable.TabIndex = 2;
+            this.checkBoxInputDeviceEnable.Text = "Enable this Input Device Plugin";
+            this.checkBoxInputDeviceEnable.UseVisualStyleBackColor = true;
+            this.checkBoxInputDeviceEnable.CheckedChanged += new System.EventHandler(this.checkBoxInputDeviceEnable_CheckedChanged);
+            // 
+            // buttonInputDeviceConfig
+            // 
+            this.buttonInputDeviceConfig.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.buttonInputDeviceConfig.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.buttonInputDeviceConfig.Enabled = false;
+            this.buttonInputDeviceConfig.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.buttonInputDeviceConfig.Location = new System.Drawing.Point(270, 352);
+            this.buttonInputDeviceConfig.MaximumSize = new System.Drawing.Size(106, 25);
+            this.buttonInputDeviceConfig.Name = "buttonInputDeviceConfig";
+            this.buttonInputDeviceConfig.Size = new System.Drawing.Size(106, 25);
+            this.buttonInputDeviceConfig.TabIndex = 3;
+            this.buttonInputDeviceConfig.Text = "Config";
+            this.buttonInputDeviceConfig.UseVisualStyleBackColor = true;
+            this.buttonInputDeviceConfig.Click += new System.EventHandler(this.buttonInputDeviceConfig_Click);
             // 
             // groupBoxPackageOptions
             // 
@@ -3959,7 +3962,7 @@ namespace OpenBve {
             this.groupboxReviewDateTime.ForeColor = System.Drawing.Color.Black;
             this.groupboxReviewDateTime.Location = new System.Drawing.Point(440, 72);
             this.groupboxReviewDateTime.Name = "groupboxReviewDateTime";
-            this.groupboxReviewDateTime.Size = new System.Drawing.Size(200, 56);
+            this.groupboxReviewDateTime.Size = new System.Drawing.Size(200, 62);
             this.groupboxReviewDateTime.TabIndex = 6;
             this.groupboxReviewDateTime.TabStop = false;
             this.groupboxReviewDateTime.Text = "Date and time";
@@ -3969,7 +3972,7 @@ namespace OpenBve {
             this.labelReviewTimeValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTimeValue.AutoEllipsis = true;
-            this.labelReviewTimeValue.Location = new System.Drawing.Point(104, 32);
+            this.labelReviewTimeValue.Location = new System.Drawing.Point(104, 38);
             this.labelReviewTimeValue.Name = "labelReviewTimeValue";
             this.labelReviewTimeValue.Size = new System.Drawing.Size(88, 18);
             this.labelReviewTimeValue.TabIndex = 3;
@@ -3978,7 +3981,7 @@ namespace OpenBve {
             // labelReviewTimeCaption
             // 
             this.labelReviewTimeCaption.AutoEllipsis = true;
-            this.labelReviewTimeCaption.Location = new System.Drawing.Point(8, 32);
+            this.labelReviewTimeCaption.Location = new System.Drawing.Point(8, 38);
             this.labelReviewTimeCaption.Name = "labelReviewTimeCaption";
             this.labelReviewTimeCaption.Size = new System.Drawing.Size(96, 18);
             this.labelReviewTimeCaption.TabIndex = 2;
@@ -3990,7 +3993,7 @@ namespace OpenBve {
             this.labelReviewDateValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewDateValue.AutoEllipsis = true;
-            this.labelReviewDateValue.Location = new System.Drawing.Point(104, 16);
+            this.labelReviewDateValue.Location = new System.Drawing.Point(104, 19);
             this.labelReviewDateValue.Name = "labelReviewDateValue";
             this.labelReviewDateValue.Size = new System.Drawing.Size(88, 18);
             this.labelReviewDateValue.TabIndex = 1;
@@ -3999,7 +4002,7 @@ namespace OpenBve {
             // labelReviewDateCaption
             // 
             this.labelReviewDateCaption.AutoEllipsis = true;
-            this.labelReviewDateCaption.Location = new System.Drawing.Point(8, 16);
+            this.labelReviewDateCaption.Location = new System.Drawing.Point(8, 19);
             this.labelReviewDateCaption.Name = "labelReviewDateCaption";
             this.labelReviewDateCaption.Size = new System.Drawing.Size(96, 18);
             this.labelReviewDateCaption.TabIndex = 0;
@@ -4042,9 +4045,9 @@ namespace OpenBve {
             this.groupboxScore.Controls.Add(this.buttonScoreExport);
             this.groupboxScore.Controls.Add(this.listviewScore);
             this.groupboxScore.ForeColor = System.Drawing.Color.Black;
-            this.groupboxScore.Location = new System.Drawing.Point(272, 176);
+            this.groupboxScore.Location = new System.Drawing.Point(272, 182);
             this.groupboxScore.Name = "groupboxScore";
-            this.groupboxScore.Size = new System.Drawing.Size(419, 413);
+            this.groupboxScore.Size = new System.Drawing.Size(419, 407);
             this.groupboxScore.TabIndex = 0;
             this.groupboxScore.TabStop = false;
             this.groupboxScore.Text = "Log";
@@ -4053,7 +4056,7 @@ namespace OpenBve {
             // 
             this.checkboxScorePenalties.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.checkboxScorePenalties.AutoSize = true;
-            this.checkboxScorePenalties.Location = new System.Drawing.Point(8, 386);
+            this.checkboxScorePenalties.Location = new System.Drawing.Point(8, 380);
             this.checkboxScorePenalties.Name = "checkboxScorePenalties";
             this.checkboxScorePenalties.Size = new System.Drawing.Size(120, 17);
             this.checkboxScorePenalties.TabIndex = 1;
@@ -4066,7 +4069,7 @@ namespace OpenBve {
             this.buttonScoreExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonScoreExport.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.buttonScoreExport.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.buttonScoreExport.Location = new System.Drawing.Point(291, 380);
+            this.buttonScoreExport.Location = new System.Drawing.Point(291, 374);
             this.buttonScoreExport.Name = "buttonScoreExport";
             this.buttonScoreExport.Size = new System.Drawing.Size(120, 26);
             this.buttonScoreExport.TabIndex = 2;
@@ -4093,7 +4096,7 @@ namespace OpenBve {
             this.listviewScore.MultiSelect = false;
             this.listviewScore.Name = "listviewScore";
             this.listviewScore.ShowGroups = false;
-            this.listviewScore.Size = new System.Drawing.Size(403, 357);
+            this.listviewScore.Size = new System.Drawing.Size(403, 351);
             this.listviewScore.TabIndex = 0;
             this.listviewScore.UseCompatibleStateImageBehavior = false;
             this.listviewScore.View = System.Windows.Forms.View.Details;
@@ -4130,7 +4133,7 @@ namespace OpenBve {
             this.groupboxReviewTrain.ForeColor = System.Drawing.Color.Black;
             this.groupboxReviewTrain.Location = new System.Drawing.Point(224, 72);
             this.groupboxReviewTrain.Name = "groupboxReviewTrain";
-            this.groupboxReviewTrain.Size = new System.Drawing.Size(208, 56);
+            this.groupboxReviewTrain.Size = new System.Drawing.Size(208, 62);
             this.groupboxReviewTrain.TabIndex = 5;
             this.groupboxReviewTrain.TabStop = false;
             this.groupboxReviewTrain.Text = "Train";
@@ -4140,7 +4143,7 @@ namespace OpenBve {
             this.labelReviewTrainValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewTrainValue.AutoEllipsis = true;
-            this.labelReviewTrainValue.Location = new System.Drawing.Point(8, 32);
+            this.labelReviewTrainValue.Location = new System.Drawing.Point(8, 38);
             this.labelReviewTrainValue.Name = "labelReviewTrainValue";
             this.labelReviewTrainValue.Size = new System.Drawing.Size(192, 18);
             this.labelReviewTrainValue.TabIndex = 1;
@@ -4149,7 +4152,7 @@ namespace OpenBve {
             // labelReviewTrainCaption
             // 
             this.labelReviewTrainCaption.AutoSize = true;
-            this.labelReviewTrainCaption.Location = new System.Drawing.Point(8, 16);
+            this.labelReviewTrainCaption.Location = new System.Drawing.Point(8, 19);
             this.labelReviewTrainCaption.Name = "labelReviewTrainCaption";
             this.labelReviewTrainCaption.Size = new System.Drawing.Size(39, 13);
             this.labelReviewTrainCaption.TabIndex = 0;
@@ -4162,7 +4165,7 @@ namespace OpenBve {
             this.groupboxReviewRoute.ForeColor = System.Drawing.Color.Black;
             this.groupboxReviewRoute.Location = new System.Drawing.Point(8, 72);
             this.groupboxReviewRoute.Name = "groupboxReviewRoute";
-            this.groupboxReviewRoute.Size = new System.Drawing.Size(208, 56);
+            this.groupboxReviewRoute.Size = new System.Drawing.Size(208, 62);
             this.groupboxReviewRoute.TabIndex = 4;
             this.groupboxReviewRoute.TabStop = false;
             this.groupboxReviewRoute.Text = "Route";
@@ -4172,7 +4175,7 @@ namespace OpenBve {
             this.labelReviewRouteValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelReviewRouteValue.AutoEllipsis = true;
-            this.labelReviewRouteValue.Location = new System.Drawing.Point(8, 32);
+            this.labelReviewRouteValue.Location = new System.Drawing.Point(8, 38);
             this.labelReviewRouteValue.Name = "labelReviewRouteValue";
             this.labelReviewRouteValue.Size = new System.Drawing.Size(192, 18);
             this.labelReviewRouteValue.TabIndex = 1;
@@ -4181,7 +4184,7 @@ namespace OpenBve {
             // labelReviewRouteCaption
             // 
             this.labelReviewRouteCaption.AutoSize = true;
-            this.labelReviewRouteCaption.Location = new System.Drawing.Point(8, 16);
+            this.labelReviewRouteCaption.Location = new System.Drawing.Point(8, 19);
             this.labelReviewRouteCaption.Name = "labelReviewRouteCaption";
             this.labelReviewRouteCaption.Size = new System.Drawing.Size(26, 13);
             this.labelReviewRouteCaption.TabIndex = 0;
@@ -4215,9 +4218,9 @@ namespace OpenBve {
             this.groupboxRating.Controls.Add(this.labelRatingDescription);
             this.groupboxRating.Controls.Add(this.labelRatingColor);
             this.groupboxRating.ForeColor = System.Drawing.Color.Black;
-            this.groupboxRating.Location = new System.Drawing.Point(8, 176);
+            this.groupboxRating.Location = new System.Drawing.Point(8, 182);
             this.groupboxRating.Name = "groupboxRating";
-            this.groupboxRating.Size = new System.Drawing.Size(256, 128);
+            this.groupboxRating.Size = new System.Drawing.Size(256, 146);
             this.groupboxRating.TabIndex = 8;
             this.groupboxRating.TabStop = false;
             this.groupboxRating.Text = "Rating";
@@ -4226,7 +4229,7 @@ namespace OpenBve {
             // 
             this.labelRatingRatioValue.AutoEllipsis = true;
             this.labelRatingRatioValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelRatingRatioValue.Location = new System.Drawing.Point(128, 104);
+            this.labelRatingRatioValue.Location = new System.Drawing.Point(128, 113);
             this.labelRatingRatioValue.Name = "labelRatingRatioValue";
             this.labelRatingRatioValue.Size = new System.Drawing.Size(120, 18);
             this.labelRatingRatioValue.TabIndex = 9;
@@ -4255,7 +4258,7 @@ namespace OpenBve {
             // 
             this.labelRatingRatioCaption.AutoEllipsis = true;
             this.labelRatingRatioCaption.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelRatingRatioCaption.Location = new System.Drawing.Point(8, 104);
+            this.labelRatingRatioCaption.Location = new System.Drawing.Point(8, 113);
             this.labelRatingRatioCaption.Name = "labelRatingRatioCaption";
             this.labelRatingRatioCaption.Size = new System.Drawing.Size(120, 18);
             this.labelRatingRatioCaption.TabIndex = 8;
@@ -4265,7 +4268,7 @@ namespace OpenBve {
             // labelRatingMaximumValue
             // 
             this.labelRatingMaximumValue.AutoEllipsis = true;
-            this.labelRatingMaximumValue.Location = new System.Drawing.Point(128, 88);
+            this.labelRatingMaximumValue.Location = new System.Drawing.Point(128, 94);
             this.labelRatingMaximumValue.Name = "labelRatingMaximumValue";
             this.labelRatingMaximumValue.Size = new System.Drawing.Size(120, 18);
             this.labelRatingMaximumValue.TabIndex = 7;
@@ -4274,7 +4277,7 @@ namespace OpenBve {
             // labelRatingMaximumCaption
             // 
             this.labelRatingMaximumCaption.AutoEllipsis = true;
-            this.labelRatingMaximumCaption.Location = new System.Drawing.Point(8, 88);
+            this.labelRatingMaximumCaption.Location = new System.Drawing.Point(8, 94);
             this.labelRatingMaximumCaption.Name = "labelRatingMaximumCaption";
             this.labelRatingMaximumCaption.Size = new System.Drawing.Size(120, 18);
             this.labelRatingMaximumCaption.TabIndex = 6;
@@ -4284,7 +4287,7 @@ namespace OpenBve {
             // labelRatingAchievedValue
             // 
             this.labelRatingAchievedValue.AutoEllipsis = true;
-            this.labelRatingAchievedValue.Location = new System.Drawing.Point(128, 72);
+            this.labelRatingAchievedValue.Location = new System.Drawing.Point(128, 75);
             this.labelRatingAchievedValue.Name = "labelRatingAchievedValue";
             this.labelRatingAchievedValue.Size = new System.Drawing.Size(120, 18);
             this.labelRatingAchievedValue.TabIndex = 5;
@@ -4293,7 +4296,7 @@ namespace OpenBve {
             // labelRatingAchievedCaption
             // 
             this.labelRatingAchievedCaption.AutoEllipsis = true;
-            this.labelRatingAchievedCaption.Location = new System.Drawing.Point(8, 72);
+            this.labelRatingAchievedCaption.Location = new System.Drawing.Point(8, 75);
             this.labelRatingAchievedCaption.Name = "labelRatingAchievedCaption";
             this.labelRatingAchievedCaption.Size = new System.Drawing.Size(120, 18);
             this.labelRatingAchievedCaption.TabIndex = 4;
@@ -4336,7 +4339,7 @@ namespace OpenBve {
             this.labelScore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(107)))), ((int)(((byte)(107)))));
             this.labelScore.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelScore.ForeColor = System.Drawing.Color.White;
-            this.labelScore.Location = new System.Drawing.Point(8, 144);
+            this.labelScore.Location = new System.Drawing.Point(8, 150);
             this.labelScore.Name = "labelScore";
             this.labelScore.Size = new System.Drawing.Size(683, 24);
             this.labelScore.TabIndex = 7;
@@ -6676,6 +6679,7 @@ namespace OpenBve {
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(859, 661);
             this.Controls.Add(this.labelVerticalSeparator);
+            this.Controls.Add(this.panelReview);
             this.Controls.Add(this.panelOptions);
             this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelStart);
@@ -6687,7 +6691,6 @@ namespace OpenBve {
             this.Controls.Add(this.labelFillerTwo);
             this.Controls.Add(this.labelFillerThree);
             this.Controls.Add(this.panelControls);
-            this.Controls.Add(this.panelReview);
             this.KeyPreview = true;
             this.Name = "formMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -6754,14 +6757,15 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.trackbarJoystickAxisThreshold)).EndInit();
             this.groupboxVerbosity.ResumeLayout(false);
             this.groupboxVerbosity.PerformLayout();
-            this.groupboxSimulation.ResumeLayout(false);
-            this.groupboxSimulation.PerformLayout();
+            this.groupBoxKioskMode.ResumeLayout(false);
+            this.groupBoxKioskMode.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownKioskTimeout)).EndInit();
             this.groupboxSound.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.updownSoundNumber)).EndInit();
+            this.panelOptionsPage2.ResumeLayout(false);
             this.groupboxCamera.ResumeLayout(false);
             this.groupboxCamera.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.updownCameraTransitionSpeed)).EndInit();
-            this.panelOptionsPage2.ResumeLayout(false);
             this.groupboxDistance.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.updownNearClipBase)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownNearClipCab)).EndInit();
@@ -6772,18 +6776,18 @@ namespace OpenBve {
             ((System.ComponentModel.ISupportInitialize)(this.trackbarShadowStrength)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowBias)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownShadowNormalBias)).EndInit();
-            this.panelOptionsPage3.ResumeLayout(false);
-            this.groupboxUpscaler.ResumeLayout(false);
-            this.groupboxUpscaler.PerformLayout();
-            this.groupBoxInputDevice.ResumeLayout(false);
-            this.groupBoxObjectParser.ResumeLayout(false);
-            this.groupBoxKioskMode.ResumeLayout(false);
-            this.groupBoxKioskMode.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownKioskTimeout)).EndInit();
             this.groupBoxAdvancedOptions.ResumeLayout(false);
             this.groupBoxAdvancedOptions.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureboxCursor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.updownTimeAccelerationFactor)).EndInit();
+            this.groupBoxObjectParser.ResumeLayout(false);
+            this.groupboxSimulation.ResumeLayout(false);
+            this.groupboxSimulation.PerformLayout();
+            this.groupboxUpscaler.ResumeLayout(false);
+            this.groupboxUpscaler.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackbarUpscalerSharpness)).EndInit();
+            this.panelOptionsPage3.ResumeLayout(false);
+            this.groupBoxInputDevice.ResumeLayout(false);
             this.groupBoxPackageOptions.ResumeLayout(false);
             this.groupBoxPackageOptions.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureboxLanguage)).EndInit();
