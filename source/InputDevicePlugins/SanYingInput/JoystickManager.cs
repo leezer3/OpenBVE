@@ -1,5 +1,5 @@
 using System;
-using OpenTK.Input;
+using OpenBveApi.Input;
 
 namespace SanYingInput {
 	/// <summary>Provides functions for dealing with joysticks.</summary>
@@ -48,21 +48,21 @@ namespace SanYingInput {
 		{
 			for (int i = 0; i < 10; i++)
 			{
-				//Load the list of attached openTK joysticks
-				var state = OpenTK.Input.Joystick.GetState(i);
-				var description = OpenTK.Input.Joystick.GetCapabilities(i).ToString();
+				//Load the list of attached joysticks
+				var state = OpenBveApi.Input.Joystick.GetState(i);
+				var description = OpenBveApi.Input.Joystick.GetCapabilities(i).ToString();
 				if (description == "{Axes: 0; Buttons: 0; Hats: 0; IsConnected: True}")
 				{
 					break;
 				}
-				//A joystick with 56 buttons and zero axis is likely the RailDriver, which is bugged in openTK
+				//A joystick with 56 buttons and zero axis is likely the RailDriver, which is not reported reliably by the input backend
 				if (state.IsConnected && description != "{Axes: 0; Buttons: 56; Hats: 0; IsConnected: True}")
 				{
 					StandardJoystick newJoystick = new StandardJoystick
 					{
 						Name = "Joystick" + i,
 						Handle = i,
-                        Guid = OpenTK.Input.Joystick.GetGuid(i)
+                        Guid = OpenBveApi.Input.Joystick.GetGuid(i)
 					};
 
 					bool alreadyFound = false;

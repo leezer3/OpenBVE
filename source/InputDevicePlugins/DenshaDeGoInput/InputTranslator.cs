@@ -24,7 +24,7 @@
 
 using System;
 using System.Collections.Generic;
-using OpenTK.Input;
+using OpenBveApi.Input;
 
 namespace DenshaDeGoInput
 {

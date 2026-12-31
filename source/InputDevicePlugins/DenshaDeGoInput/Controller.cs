@@ -1,4 +1,4 @@
-﻿//Simplified BSD License (BSD-2-Clause)
+//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2020-2024, Marc Riera, The OpenBVE Project
 //
@@ -144,12 +144,12 @@ namespace DenshaDeGoInput
 			/// <summary>The Revision</summary>
 			internal readonly int Rev;
 
-			/// <summary>Sets a controller's vendor and product ID from an OpenTK GUID.</summary>
-			/// <param name="guid">The OpenTK GUID of the joystick.</param>
+			/// <summary>Sets a controller's vendor and product ID from a joystick GUID.</summary>
+			/// <param name="guid">The joystick GUID of the joystick.</param>
 			internal ControllerID(Guid guid)
 			{
 				string id = guid.ToString("N");
-				// OpenTK joysticks have a GUID which contains the vendor and product ID. It differs between platforms.
+				// Joysticks provide a GUID which contains the vendor and product ID. It differs between platforms.
 				switch (DenshaDeGoInput.CurrentHost.Platform)
 				{
 					case OpenBveApi.Hosts.HostPlatform.MicrosoftWindows:
