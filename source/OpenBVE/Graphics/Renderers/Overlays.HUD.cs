@@ -343,7 +343,7 @@ namespace OpenBve.Graphics.Renderers
 						case GradientDisplayMode.Percentage:
 							if (Program.Renderer.CameraTrackFollower.Pitch != 0)
 							{
-								double pc = Program.Renderer.CameraTrackFollower.Pitch;
+								double pc = Program.Renderer.CameraTrackFollower.Pitch / 10;
 								t = Math.Abs(pc).ToString("0.00", Culture) + "%" + (Math.Abs(pc) == pc ? " ↗" : " ↘");
 							}
 							else
@@ -369,7 +369,7 @@ namespace OpenBve.Graphics.Renderers
 						case GradientDisplayMode.Permil:
 							if (Program.Renderer.CameraTrackFollower.Pitch != 0)
 							{
-								double pm = Program.Renderer.CameraTrackFollower.Pitch * 10;
+								double pm = Program.Renderer.CameraTrackFollower.Pitch;
 								t = Math.Abs(pm).ToString("0.00", Culture) + "‰" + (Math.Abs(pm) == pm ? " ↗" : " ↘");
 							}
 							else
