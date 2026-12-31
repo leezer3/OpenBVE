@@ -23,7 +23,6 @@
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 using LibRender2.Screens;
-using OpenTK;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -227,8 +226,8 @@ namespace LibRender2.Menu
 					BaseMenu.Renderer.SetWindowSize((int)(res.Width * BaseMenu.Renderer.ScaleFactor.X), (int)(res.Height * BaseMenu.Renderer.ScaleFactor.Y));
 					if (BaseMenu.CurrentOptions.FullscreenMode)
 					{
-						IList<DisplayResolution> resolutions = DisplayDevice.Default.AvailableResolutions;
-						foreach (DisplayResolution currentResolution in resolutions)
+						IList<ScreenResolution> resolutions = BaseMenu.Renderer.Screen.AvailableResolutions;
+						foreach (ScreenResolution currentResolution in resolutions)
 						{
 							//Test resolution
 							if (currentResolution.Width == BaseMenu.Renderer.Screen.Width / BaseMenu.Renderer.ScaleFactor.X &&
@@ -237,9 +236,9 @@ namespace LibRender2.Menu
 								try
 								{
 									//HACK: some resolutions will result in openBVE not appearing on screen in full screen, so restore resolution then change resolution
-									DisplayDevice.Default.RestoreResolution();
-									DisplayDevice.Default.ChangeResolution(currentResolution);
-									BaseMenu.Renderer.SetWindowState(WindowState.Fullscreen);
+									BaseMenu.Renderer.RestoreDisplayResolution();
+									BaseMenu.Renderer.TryChangeDisplayResolution(currentResolution.Width, currentResolution.Height);
+									BaseMenu.Renderer.SetWindowState(Silk.NET.Windowing.WindowState.Fullscreen);
 									BaseMenu.Renderer.SetWindowSize((int)(currentResolution.Width * BaseMenu.Renderer.ScaleFactor.X), (int)(currentResolution.Height * BaseMenu.Renderer.ScaleFactor.Y));
 									BaseMenu.CurrentOptions.FullscreenWidth = currentResolution.Width;
 									BaseMenu.CurrentOptions.FullscreenHeight = currentResolution.Height;
@@ -263,13 +262,13 @@ namespace LibRender2.Menu
 					BaseMenu.CurrentOptions.FullscreenMode = !BaseMenu.CurrentOptions.FullscreenMode;
 					if (!BaseMenu.CurrentOptions.FullscreenMode)
 					{
-						BaseMenu.Renderer.SetWindowState(WindowState.Normal);
-						DisplayDevice.Default.RestoreResolution();
+						BaseMenu.Renderer.SetWindowState(Silk.NET.Windowing.WindowState.Normal);
+						BaseMenu.Renderer.RestoreDisplayResolution();
 					}
 					else
 					{
-						IList<DisplayResolution> resolutions = DisplayDevice.Default.AvailableResolutions;
-						foreach (DisplayResolution currentResolution in resolutions)
+						IList<ScreenResolution> resolutions = BaseMenu.Renderer.Screen.AvailableResolutions;
+						foreach (ScreenResolution currentResolution in resolutions)
 						{
 							//Test resolution
 							if (currentResolution.Width == BaseMenu.Renderer.Screen.Width / BaseMenu.Renderer.ScaleFactor.X &&
@@ -278,9 +277,9 @@ namespace LibRender2.Menu
 								try
 								{
 									//HACK: some resolutions will result in openBVE not appearing on screen in full screen, so restore resolution then change resolution
-									DisplayDevice.Default.RestoreResolution();
-									DisplayDevice.Default.ChangeResolution(currentResolution);
-									BaseMenu.Renderer.SetWindowState(WindowState.Fullscreen);
+									BaseMenu.Renderer.RestoreDisplayResolution();
+									BaseMenu.Renderer.TryChangeDisplayResolution(currentResolution.Width, currentResolution.Height);
+									BaseMenu.Renderer.SetWindowState(Silk.NET.Windowing.WindowState.Fullscreen);
 									BaseMenu.Renderer.SetWindowSize((int)(currentResolution.Width * BaseMenu.Renderer.ScaleFactor.X), (int)(currentResolution.Height * BaseMenu.Renderer.ScaleFactor.Y));
 									return;
 								}
