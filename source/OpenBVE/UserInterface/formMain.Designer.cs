@@ -1649,9 +1649,9 @@ namespace OpenBve {
             this.panelOptions.Controls.Add(this.panelOptionsLeft);
             this.panelOptions.Controls.Add(this.panelOptionsRight);
             this.panelOptions.Controls.Add(this.panelOptionsPage2);
+            this.panelOptions.Controls.Add(this.panelOptionsPage3);
             this.panelOptions.Controls.Add(this.buttonOptionsPrevious);
             this.panelOptions.Controls.Add(this.buttonOptionsNext);
-            this.panelOptions.Controls.Add(this.panelOptionsPage3);
             this.panelOptions.Controls.Add(this.pictureboxLanguage);
             this.panelOptions.Controls.Add(this.comboboxLanguages);
             this.panelOptions.Controls.Add(this.labelOptionsTitleSeparator);
@@ -1783,7 +1783,7 @@ namespace OpenBve {
             this.labelVSync.AutoEllipsis = true;
             this.labelVSync.Location = new System.Drawing.Point(8, 72);
             this.labelVSync.Name = "labelVSync";
-            this.labelVSync.Size = new System.Drawing.Size(148, 18);
+            this.labelVSync.Size = new System.Drawing.Size(145, 18);
             this.labelVSync.TabIndex = 2;
             this.labelVSync.Text = "Vertical syncronization:";
             this.labelVSync.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -1811,7 +1811,7 @@ namespace OpenBve {
             this.labelFPSLimit.AutoEllipsis = true;
             this.labelFPSLimit.Location = new System.Drawing.Point(8, 99);
             this.labelFPSLimit.Name = "labelFPSLimit";
-            this.labelFPSLimit.Size = new System.Drawing.Size(148, 18);
+            this.labelFPSLimit.Size = new System.Drawing.Size(145, 18);
             this.labelFPSLimit.TabIndex = 3;
             this.labelFPSLimit.Text = "FPS Limit:";
             this.labelFPSLimit.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -1885,7 +1885,7 @@ namespace OpenBve {
             this.labelWindowHeight.AutoEllipsis = true;
             this.labelWindowHeight.Location = new System.Drawing.Point(8, 50);
             this.labelWindowHeight.Name = "labelWindowHeight";
-            this.labelWindowHeight.Size = new System.Drawing.Size(148, 18);
+            this.labelWindowHeight.Size = new System.Drawing.Size(145, 18);
             this.labelWindowHeight.TabIndex = 2;
             this.labelWindowHeight.Text = "Height:";
             this.labelWindowHeight.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -1920,7 +1920,7 @@ namespace OpenBve {
             this.labelWindowWidth.AutoEllipsis = true;
             this.labelWindowWidth.Location = new System.Drawing.Point(8, 26);
             this.labelWindowWidth.Name = "labelWindowWidth";
-            this.labelWindowWidth.Size = new System.Drawing.Size(148, 18);
+            this.labelWindowWidth.Size = new System.Drawing.Size(145, 18);
             this.labelWindowWidth.TabIndex = 0;
             this.labelWindowWidth.Text = "Width:";
             this.labelWindowWidth.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -1960,7 +1960,7 @@ namespace OpenBve {
             this.labelFullscreenBits.AutoEllipsis = true;
             this.labelFullscreenBits.Location = new System.Drawing.Point(8, 74);
             this.labelFullscreenBits.Name = "labelFullscreenBits";
-            this.labelFullscreenBits.Size = new System.Drawing.Size(148, 18);
+            this.labelFullscreenBits.Size = new System.Drawing.Size(145, 18);
             this.labelFullscreenBits.TabIndex = 4;
             this.labelFullscreenBits.Text = "Bits per pixel:";
             this.labelFullscreenBits.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -1995,7 +1995,7 @@ namespace OpenBve {
             this.labelFullscreenHeight.AutoEllipsis = true;
             this.labelFullscreenHeight.Location = new System.Drawing.Point(8, 50);
             this.labelFullscreenHeight.Name = "labelFullscreenHeight";
-            this.labelFullscreenHeight.Size = new System.Drawing.Size(148, 18);
+            this.labelFullscreenHeight.Size = new System.Drawing.Size(145, 18);
             this.labelFullscreenHeight.TabIndex = 2;
             this.labelFullscreenHeight.Text = "Height:";
             this.labelFullscreenHeight.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2030,7 +2030,7 @@ namespace OpenBve {
             this.labelFullscreenWidth.AutoEllipsis = true;
             this.labelFullscreenWidth.Location = new System.Drawing.Point(8, 26);
             this.labelFullscreenWidth.Name = "labelFullscreenWidth";
-            this.labelFullscreenWidth.Size = new System.Drawing.Size(148, 18);
+            this.labelFullscreenWidth.Size = new System.Drawing.Size(145, 18);
             this.labelFullscreenWidth.TabIndex = 0;
             this.labelFullscreenWidth.Text = "Width:";
             this.labelFullscreenWidth.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2073,7 +2073,7 @@ namespace OpenBve {
             this.labelAntiAliasing.AutoEllipsis = true;
             this.labelAntiAliasing.Location = new System.Drawing.Point(8, 63);
             this.labelAntiAliasing.Name = "labelAntiAliasing";
-            this.labelAntiAliasing.Size = new System.Drawing.Size(148, 18);
+            this.labelAntiAliasing.Size = new System.Drawing.Size(145, 18);
             this.labelAntiAliasing.TabIndex = 4;
             this.labelAntiAliasing.Text = "MSAA:";
             this.labelAntiAliasing.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2134,7 +2134,7 @@ namespace OpenBve {
             this.labelAnisotropic.Enabled = false;
             this.labelAnisotropic.Location = new System.Drawing.Point(8, 40);
             this.labelAnisotropic.Name = "labelAnisotropic";
-            this.labelAnisotropic.Size = new System.Drawing.Size(148, 18);
+            this.labelAnisotropic.Size = new System.Drawing.Size(145, 18);
             this.labelAnisotropic.TabIndex = 2;
             this.labelAnisotropic.Text = "Level of anisotropic filtering:";
             this.labelAnisotropic.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2157,7 +2157,7 @@ namespace OpenBve {
             this.labelInterpolation.AutoEllipsis = true;
             this.labelInterpolation.Location = new System.Drawing.Point(8, 16);
             this.labelInterpolation.Name = "labelInterpolation";
-            this.labelInterpolation.Size = new System.Drawing.Size(148, 18);
+            this.labelInterpolation.Size = new System.Drawing.Size(145, 18);
             this.labelInterpolation.TabIndex = 0;
             this.labelInterpolation.Text = "Mode:";
             this.labelInterpolation.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2193,7 +2193,7 @@ namespace OpenBve {
             this.groupBoxOther.Controls.Add(this.comboBoxTimeTableDisplayMode);
             this.groupBoxOther.Controls.Add(this.labelTimeTableDisplayMode);
             this.groupBoxOther.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxOther.Location = new System.Drawing.Point(0, 365);
+            this.groupBoxOther.Location = new System.Drawing.Point(0, 368);
             this.groupBoxOther.Name = "groupBoxOther";
             this.groupBoxOther.Size = new System.Drawing.Size(316, 48);
             this.groupBoxOther.TabIndex = 19;
@@ -2218,7 +2218,7 @@ namespace OpenBve {
             this.labelTimeTableDisplayMode.AutoEllipsis = true;
             this.labelTimeTableDisplayMode.Location = new System.Drawing.Point(3, 17);
             this.labelTimeTableDisplayMode.Name = "labelTimeTableDisplayMode";
-            this.labelTimeTableDisplayMode.Size = new System.Drawing.Size(153, 18);
+            this.labelTimeTableDisplayMode.Size = new System.Drawing.Size(150, 18);
             this.labelTimeTableDisplayMode.TabIndex = 0;
             this.labelTimeTableDisplayMode.Text = "Timetable Display Mode:";
             this.labelTimeTableDisplayMode.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -2232,7 +2232,7 @@ namespace OpenBve {
             this.groupBoxRailDriver.Controls.Add(this.comboBoxRailDriverUnits);
             this.groupBoxRailDriver.Controls.Add(this.labelRailDriverSpeedUnits);
             this.groupBoxRailDriver.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxRailDriver.Location = new System.Drawing.Point(0, 128);
+            this.groupBoxRailDriver.Location = new System.Drawing.Point(0, 131);
             this.groupBoxRailDriver.Name = "groupBoxRailDriver";
             this.groupBoxRailDriver.Size = new System.Drawing.Size(316, 75);
             this.groupBoxRailDriver.TabIndex = 21;
@@ -2277,7 +2277,7 @@ namespace OpenBve {
             // 
             this.labelRailDriverSpeedUnits.Location = new System.Drawing.Point(7, 14);
             this.labelRailDriverSpeedUnits.Name = "labelRailDriverSpeedUnits";
-            this.labelRailDriverSpeedUnits.Size = new System.Drawing.Size(130, 30);
+            this.labelRailDriverSpeedUnits.Size = new System.Drawing.Size(127, 30);
             this.labelRailDriverSpeedUnits.TabIndex = 2;
             this.labelRailDriverSpeedUnits.Text = "LED Display speed units:";
             this.labelRailDriverSpeedUnits.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2293,7 +2293,7 @@ namespace OpenBve {
             this.groupboxControls.ForeColor = System.Drawing.Color.Black;
             this.groupboxControls.Location = new System.Drawing.Point(0, 48);
             this.groupboxControls.Name = "groupboxControls";
-            this.groupboxControls.Size = new System.Drawing.Size(316, 80);
+            this.groupboxControls.Size = new System.Drawing.Size(316, 83);
             this.groupboxControls.TabIndex = 10;
             this.groupboxControls.TabStop = false;
             this.groupboxControls.Text = "Controls";
@@ -2314,7 +2314,7 @@ namespace OpenBve {
             this.trackbarJoystickAxisThreshold.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.trackbarJoystickAxisThreshold.LargeChange = 10;
-            this.trackbarJoystickAxisThreshold.Location = new System.Drawing.Point(200, 32);
+            this.trackbarJoystickAxisThreshold.Location = new System.Drawing.Point(200, 35);
             this.trackbarJoystickAxisThreshold.Maximum = 100;
             this.trackbarJoystickAxisThreshold.Name = "trackbarJoystickAxisThreshold";
             this.trackbarJoystickAxisThreshold.Size = new System.Drawing.Size(96, 45);
@@ -2337,7 +2337,7 @@ namespace OpenBve {
             // 
             this.labelJoystickAxisThreshold.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.labelJoystickAxisThreshold.AutoEllipsis = true;
-            this.labelJoystickAxisThreshold.Location = new System.Drawing.Point(110, 10);
+            this.labelJoystickAxisThreshold.Location = new System.Drawing.Point(110, 13);
             this.labelJoystickAxisThreshold.Name = "labelJoystickAxisThreshold";
             this.labelJoystickAxisThreshold.Size = new System.Drawing.Size(180, 18);
             this.labelJoystickAxisThreshold.TabIndex = 1;
@@ -2353,7 +2353,7 @@ namespace OpenBve {
             this.groupboxVerbosity.Controls.Add(this.checkboxErrorMessages);
             this.groupboxVerbosity.Controls.Add(this.checkboxWarningMessages);
             this.groupboxVerbosity.ForeColor = System.Drawing.Color.Black;
-            this.groupboxVerbosity.Location = new System.Drawing.Point(0, 298);
+            this.groupboxVerbosity.Location = new System.Drawing.Point(0, 301);
             this.groupboxVerbosity.Name = "groupboxVerbosity";
             this.groupboxVerbosity.Size = new System.Drawing.Size(316, 64);
             this.groupboxVerbosity.TabIndex = 12;
@@ -2408,7 +2408,7 @@ namespace OpenBve {
             this.groupBoxKioskMode.Controls.Add(this.numericUpDownKioskTimeout);
             this.groupBoxKioskMode.Controls.Add(this.checkBoxEnableKiosk);
             this.groupBoxKioskMode.ForeColor = System.Drawing.Color.Black;
-            this.groupBoxKioskMode.Location = new System.Drawing.Point(0, 203);
+            this.groupBoxKioskMode.Location = new System.Drawing.Point(0, 208);
             this.groupBoxKioskMode.Name = "groupBoxKioskMode";
             this.groupBoxKioskMode.Size = new System.Drawing.Size(316, 92);
             this.groupBoxKioskMode.TabIndex = 22;
@@ -2464,7 +2464,7 @@ namespace OpenBve {
             // updownSoundNumber
             // 
             this.updownSoundNumber.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.updownSoundNumber.Location = new System.Drawing.Point(140, 16);
+            this.updownSoundNumber.Location = new System.Drawing.Point(143, 16);
             this.updownSoundNumber.Maximum = new decimal(new int[] {
             128,
             0,
@@ -2640,7 +2640,7 @@ namespace OpenBve {
             this.labelNearClipBase.AutoEllipsis = true;
             this.labelNearClipBase.Location = new System.Drawing.Point(5, 117);
             this.labelNearClipBase.Name = "labelNearClipBase";
-            this.labelNearClipBase.Size = new System.Drawing.Size(136, 18);
+            this.labelNearClipBase.Size = new System.Drawing.Size(133, 18);
             this.labelNearClipBase.TabIndex = 9;
             this.labelNearClipBase.Text = "Near clip (Base):";
             this.labelNearClipBase.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2681,7 +2681,7 @@ namespace OpenBve {
             this.labelNearClipCab.AutoEllipsis = true;
             this.labelNearClipCab.Location = new System.Drawing.Point(5, 94);
             this.labelNearClipCab.Name = "labelNearClipCab";
-            this.labelNearClipCab.Size = new System.Drawing.Size(136, 18);
+            this.labelNearClipCab.Size = new System.Drawing.Size(133, 18);
             this.labelNearClipCab.TabIndex = 7;
             this.labelNearClipCab.Text = "Near clip (Cab):";
             this.labelNearClipCab.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2717,7 +2717,7 @@ namespace OpenBve {
             this.labelNearClipScenery.AutoEllipsis = true;
             this.labelNearClipScenery.Location = new System.Drawing.Point(5, 71);
             this.labelNearClipScenery.Name = "labelNearClipScenery";
-            this.labelNearClipScenery.Size = new System.Drawing.Size(136, 18);
+            this.labelNearClipScenery.Size = new System.Drawing.Size(133, 18);
             this.labelNearClipScenery.TabIndex = 5;
             this.labelNearClipScenery.Text = "Near clip (Scenery):";
             this.labelNearClipScenery.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -2739,7 +2739,7 @@ namespace OpenBve {
             this.labelMotionBlur.AutoEllipsis = true;
             this.labelMotionBlur.Location = new System.Drawing.Point(5, 48);
             this.labelMotionBlur.Name = "labelMotionBlur";
-            this.labelMotionBlur.Size = new System.Drawing.Size(145, 18);
+            this.labelMotionBlur.Size = new System.Drawing.Size(142, 18);
             this.labelMotionBlur.TabIndex = 3;
             this.labelMotionBlur.Text = "Motion blur:";
             this.labelMotionBlur.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -2784,7 +2784,7 @@ namespace OpenBve {
             this.labelDistance.AutoEllipsis = true;
             this.labelDistance.Location = new System.Drawing.Point(9, 24);
             this.labelDistance.Name = "labelDistance";
-            this.labelDistance.Size = new System.Drawing.Size(141, 18);
+            this.labelDistance.Size = new System.Drawing.Size(138, 18);
             this.labelDistance.TabIndex = 0;
             this.labelDistance.Text = "Viewing distance:";
             this.labelDistance.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -6679,9 +6679,9 @@ namespace OpenBve {
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(859, 661);
             this.Controls.Add(this.labelVerticalSeparator);
+            this.Controls.Add(this.panelOptions);
             this.Controls.Add(this.panelControls);
             this.Controls.Add(this.panelReview);
-            this.Controls.Add(this.panelOptions);
             this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelStart);
             this.Controls.Add(this.panelInfo);
