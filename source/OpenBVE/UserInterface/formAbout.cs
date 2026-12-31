@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
@@ -70,8 +70,8 @@ namespace OpenBve
 			builder.AppendLine(OpenBveApi.Resource.NVorbis);
 			builder.AppendLine();
 			builder.AppendLine(new string('-', 80));
-			builder.AppendLine("OpenTK:");
-			builder.AppendLine(OpenBveApi.Resource.OpenTK);
+			builder.AppendLine("Silk.NET:");
+			builder.AppendLine(OpenBveApi.Resource.Silk_NET);
 			builder.AppendLine();
 			builder.AppendLine(new string('-', 80));
 			builder.AppendLine("Prism:");
