@@ -202,7 +202,7 @@
 					</trans-unit>
 					<trans-unit id="controls_reset">
 						<source>The current key-configuration has been reset to defaults.</source>
-						<target state="translated">Текущият конфигурационен файл за управлението е нулиран.</target>
+						<target state="translated">Конфигурационният файл за управление е нулиран.</target>
 					</trans-unit>
 					<trans-unit id="controls_default_oldversion">
 						<source>The default key assingment file is an older version or corrupt.</source>
@@ -238,27 +238,27 @@
 					</trans-unit>
 					<trans-unit id="route_please_select">
 						<source>Please first select a route file to begin.</source>
-						<target state="translated">Моля, първо изберете маршрут, за да започнете.</target>
+						<target state="translated">Моля, първо изберете линия, за да започнете.</target>
 					</trans-unit>
 					<trans-unit id="route_corrupt_withtrack">
 						<source>The selected route is corrupt: \r\n WithTrack section missing.</source>
-						<target state="translated">Избраният маршрут е повреден: \r\n Секцията WithTrack липсва.</target>
+						<target state="translated">Избраната линия е повредена: \r\n Секцията WithTrack липсва.</target>
 					</trans-unit>
 					<trans-unit id="route_corrupt_nostations">
 						<source>The selected route is corrupt: \r\n No stations defined.</source>
-						<target state="translated">Избраният маршрут е повреден: \r\n Не са дефинирани станции.</target>
+						<target state="translated">Избраната линия е повредена: \r\n Не са дефинирани станции.</target>
 					</trans-unit>
 					<trans-unit id="route_corrupt_noobjects">
 						<source>The selected route is corrupt: \r\n No objects defined.</source>
-						<target state="translated">Избраният маршрут е повреден: \r\n Не са дефинирани обекти.</target>
+						<target state="translated">Избраната линия е повредена: \r\n Не са дефинирани обекти.</target>
 					</trans-unit>
 					<trans-unit id="route_corrupt_missingobjects">
 						<source>The selected route is corrupt: \r\n Unable to locate all defined objects.</source>
-						<target state="translated">Избраният маршрут е повреден: \r\n Не са открити всички дефинирани обекти.</target>
+						<target state="translated">Избраната линия е повредена: \r\n Не са открити всички дефинирани обекти.</target>
 					</trans-unit>
 					<trans-unit id="route_switch_turn">
 						<source>The .Turn command and the .Switch command may not be used in the same route.</source>
-						<target state="translated">Командите .Turn и .Switch не може да се използват в един и същи маршрут.</target>
+						<target state="translated">Командите .Turn и .Switch не може да се използват в една и съща линия.</target>
 					</trans-unit>
 					<trans-unit id="plugin_failure1">
 						<source>The train plugin [plugin] failed to load.</source>
@@ -300,7 +300,7 @@
 					</trans-unit>
 					<trans-unit id="route">
 						<source>Route</source>
-						<target state="translated">Маршрут</target>
+						<target state="translated">Линия</target>
 					</trans-unit>
 					<trans-unit id="route_selection">
 						<source>Selection</source>
@@ -348,7 +348,7 @@
 					</trans-unit>
 					<trans-unit id="route_settings_variant">
 						<source>Route variant:</source>
-						<target state="translated">Вариант на маршрута:</target>
+						<target state="translated">Вариант на линията:</target>
 					</trans-unit>
 					<trans-unit id="route_settings_variant_auto">
 						<source>Auto (random)</source>
@@ -356,7 +356,7 @@
 					</trans-unit>
 					<trans-unit id="route_processing">
 						<source>Processing route, please wait.....</source>
-						<target state="translated">Обработване на маршрута, моля изчакайте...</target>
+						<target state="translated">Обработване на линията, моля изчакайте...</target>
 					</trans-unit>
 					<trans-unit id="train">
 						<source>Train</source>
@@ -388,7 +388,7 @@
 					</trans-unit>
 					<trans-unit id="train_usedefault">
 						<source>Use the train suggested by the route</source>
-						<target state="translated">Използване на предложения влак от маршрута</target>
+						<target state="translated">Използване на предложения влак от линията</target>
 					</trans-unit>
 					<trans-unit id="train_details">
 						<source>Details</source>
@@ -444,6 +444,7 @@
 					</trans-unit>
 					<trans-unit id="log_error">
 						<source>Unable to display the previous log.</source>
+						<target state="translated">Показването на предишния дневник не е възможно.</target>
 					</trans-unit>
 				</group>
 				<group id="review">
@@ -457,7 +458,7 @@
 					</trans-unit>
 					<trans-unit id="conditions_route">
 						<source>Route</source>
-						<target state="translated">Маршрут</target>
+						<target state="translated">Линия</target>
 					</trans-unit>
 					<trans-unit id="conditions_route_file">
 						<source>Route file:</source>
@@ -537,7 +538,7 @@
 					</trans-unit>
 					<trans-unit id="score_log_export">
 						<source>Export...</source>
-						<target state="translated">Експортиране...</target>
+						<target state="translated">Експорт...</target>
 					</trans-unit>
 					<trans-unit id="blackbox">
 						<source>Black box</source>
@@ -557,7 +558,7 @@
 					</trans-unit>
 					<trans-unit id="blackbox_export">
 						<source>Export...</source>
-						<target state="translated">Експортиране...</target>
+						<target state="translated">Експорт...</target>
 					</trans-unit>
 				</group>
 				<group id="packages">
@@ -687,7 +688,7 @@
 					</trans-unit>
 					<trans-unit id="install_dependancies_unmet">
 						<source>The current package has unmet dependancies.</source>
-						<target state="translated">Текущият пакет има липсващи зависимости.</target>
+						<target state="translated">Пакетът има липсващи зависимости.</target>
 					</trans-unit>
 					<trans-unit id="install_dependancies_unmet_header">
 						<source>Dependancy Error</source>
@@ -879,7 +880,7 @@
 					</trans-unit>
 					<trans-unit id="type_route">
 						<source>Route</source>
-						<target state="translated">Маршрут</target>
+						<target state="translated">Линия</target>
 					</trans-unit>
 					<trans-unit id="type_train">
 						<source>Train</source>
@@ -927,11 +928,11 @@
 					</trans-unit>
 					<trans-unit id="uninstall_database_remove">
 						<source>Do you wish to remove this package from the database?</source>
-						<target state="translated">Искате ли да премахнете този пакет от базата с данни?</target>
+						<target state="translated">Искате ли да премахнете този пакет от базата данни?</target>
 					</trans-unit>
 					<trans-unit id="database_save_error">
 						<source>An error occured whilst saving the package database. \r\n Please check for write permissions.</source>
-						<target state="translated">Възникна грешка при запазването на базата с данни на пакетите. \r\n Моля, проверете правата си за запис.</target>
+						<target state="translated">Възникна грешка при запазването на базата данни на пакетите. \r\n Моля, проверете правата си за запис.</target>
 					</trans-unit>
 					<trans-unit id="version_new">
 						<source>New version:</source>
@@ -959,738 +960,979 @@
 					</trans-unit>
 					<trans-unit id="error_action">
 						<source>Please select the action you wish to take:</source>
+						<target state="translated">Моля, изберете действие:</target>
 					</trans-unit>
 					<trans-unit id="error_overwrite">
 						<source>Overwrite</source>
+						<target state="translated">Презаписване</target>
 					</trans-unit>
 					<trans-unit id="error_replace">
 						<source>Replace</source>
+						<target state="translated">Заместване</target>
 					</trans-unit>
 					<trans-unit id="button_next">
 						<source>Next &gt;</source>
+						<target state="translated">Напред &gt;</target>
 					</trans-unit>
 					<trans-unit id="button_back">
 						<source>&lt; Back</source>
+						<target state="translated">&lt; Назад</target>
 					</trans-unit>
 					<trans-unit id="button_cancel">
 						<source>Cancel</source>
+						<target state="translated">Отказ</target>
 					</trans-unit>
 					<trans-unit id="button_ok">
 						<source>OK</source>
+						<target state="translated">ОК</target>
 					</trans-unit>
 					<trans-unit id="button_install">
 						<source>Install</source>
+						<target state="translated">Инсталиране</target>
 					</trans-unit>
 					<trans-unit id="button_create">
 						<source>Create</source>
+						<target state="translated">Създаване</target>
 					</trans-unit>
 					<trans-unit id="button_ignore">
 						<source>Ignore</source>
+						<target state="translated">Игнориране</target>
 					</trans-unit>
 					<trans-unit id="button_abort">
 						<source>Abort</source>
+						<target state="translated">Отмяна</target>
 					</trans-unit>
 					<trans-unit id="filename_empty">
 						<source>Attempted to create a package with an empty filename.</source>
+						<target state="translated">Направен е опит да се създаде пакет с празно име.</target>
 					</trans-unit>
 					<trans-unit id="directory_missing">
 						<source>The directory in which you attempted to save the package file does not exist: \r \n</source>
+						<target state="translated">Директорията, в която искате да запазите пакета, не съществува: \r \n</target>
 					</trans-unit>
 					<trans-unit id="directory_nowrite">
 						<source>No write access available in the directory in which you attempted to save the package file: \r \n</source>
+						<target state="translated">Нямате права за запис в директорията, в която искате да запазите пакета: \r \n</target>
 					</trans-unit>
 					<trans-unit id="file_generic">
 						<source>Failed to create the following file: \r \n</source>
+						<target state="translated">Създаването на файла е неуспешно: \r \n</target>
 					</trans-unit>
 					<trans-unit id="database_newer_expected">
 						<source>The package database version appears to be a newer version than supported by this copy of OpenBVE.</source>
+						<target state="translated">Версията на базата данни на пакетите е по-нова от поддържаната версия на OpenBVE.</target>
 					</trans-unit>
 					<trans-unit id="database_invalid_xml">
 						<source>The package database XML was invalid, and has been re-created.</source>
+						<target state="translated">XML файлът на базата данни на пакетите е невалиден и е пресъздаден.</target>
 					</trans-unit>
 					<trans-unit id="error_busy_thread">
 						<source>The package worker thread is currently busy. Please wait a moment and try again.</source>
+						<target state="translated">Нишката за пакетиране в момента е заета. Моля, изчакайте малко и опитайте отново.</target>
 					</trans-unit>
 				</group>
 				<group id="controls">
 					<trans-unit id="title">
 						<source>Customize controls</source>
+						<target state="translated">Управление</target>
 					</trans-unit>
 					<trans-unit id="list_command">
 						<source>Command</source>
+						<target state="translated">Команда</target>
 					</trans-unit>
 					<trans-unit id="list_type">
 						<source>Type</source>
+						<target state="translated">Тип</target>
 					</trans-unit>
 					<trans-unit id="list_type_digital">
 						<source>Digital</source>
+						<target state="translated">Цифрова</target>
 					</trans-unit>
 					<trans-unit id="list_type_analoghalf">
 						<source>Analog (half axis)</source>
+						<target state="translated">Аналогова (полуос)</target>
 					</trans-unit>
 					<trans-unit id="list_type_analogfull">
 						<source>Analog (full axis)</source>
+						<target state="translated">Аналогова (пълна ос)</target>
 					</trans-unit>
 					<trans-unit id="list_description">
 						<source>Description</source>
+						<target state="translated">Описание</target>
 					</trans-unit>
 					<trans-unit id="list_assignment">
 						<source>Assignment</source>
+						<target state="translated">Назначение</target>
 					</trans-unit>
 					<trans-unit id="list_option">
 						<source>Command Option</source>
+						<target state="translated">Параметър</target>
 					</trans-unit>
 					<trans-unit id="add">
 						<source>Add control</source>
+						<target state="translated">Добавяне</target>
 					</trans-unit>
 					<trans-unit id="remove">
 						<source>Remove control</source>
+						<target state="translated">Премахване</target>
 					</trans-unit>
 					<trans-unit id="import">
 						<source>Import...</source>
+						<target state="translated">Импорт...</target>
 					</trans-unit>
 					<trans-unit id="export">
 						<source>Export...</source>
+						<target state="translated">Експорт...</target>
 					</trans-unit>
 					<trans-unit id="reset_question">
 						<source>Reset the current control configuration to the defaults?</source>
+						<target state="translated">Нулиране на конфигурационния файл за управление по подразбиране?</target>
 					</trans-unit>
 					<trans-unit id="reset">
 						<source>Reset to defaults</source>
+						<target state="translated">Нулиране</target>
 					</trans-unit>
 					<trans-unit id="up">
 						<source>Move up</source>
+						<target state="translated">Нагоре</target>
 					</trans-unit>
 					<trans-unit id="down">
 						<source>Move down</source>
+						<target state="translated">Надолу</target>
 					</trans-unit>
 					<trans-unit id="selection">
 						<source>Currently selected command</source>
+						<target state="translated">Избрана команда</target>
 					</trans-unit>
 					<trans-unit id="selection_command">
 						<source>Command:</source>
+						<target state="translated">Команда:</target>
 					</trans-unit>
 					<trans-unit id="selection_command_option">
 						<source>Command Option:</source>
+						<target state="translated">Параметър:</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard">
 						<source>Keyboard:</source>
+						<target state="translated">Клавиатура:</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_assignment_grab">
 						<source>Click here to enable keyboard grab to automatically select the desired key.</source>
+						<target state="translated">Натиснете тук, за да включите прихващането от клавиатурата за автоматичен избор на желания клавиш.</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_assignment_grabbing">
 						<source>Please press any key...</source>
+						<target state="translated">Моля, натиснете произволен клавиш...</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_key">
 						<source>Key:</source>
+						<target state="translated">Клавиш:</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_modifiers">
 						<source>Modifiers:</source>
+						<target state="translated">Заедно с:</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_modifiers_shift">
 						<source>Shift</source>
+						<target state="translated">Shift</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_modifiers_ctrl">
 						<source>Ctrl</source>
+						<target state="translated">Ctrl</target>
 					</trans-unit>
 					<trans-unit id="selection_keyboard_modifiers_alt">
 						<source>Alt</source>
+						<target state="translated">Alt</target>
 					</trans-unit>
 					<trans-unit id="selection_joystick">
 						<source>Joystick:</source>
+						<target state="translated">Джойстик:</target>
 					</trans-unit>
 					<trans-unit id="selection_joystick_assignment">
 						<source>Assignment:</source>
+						<target state="translated">Назначение:</target>
 					</trans-unit>
 					<trans-unit id="selection_joystick_assignment_grab">
 						<source>Click here to enable joystick grab to automatically select the desired axis, button or hat.</source>
+						<target state="translated">Натиснете тук, за да включите прихващането от джойстика за автоматичен избор на желаната ос, бутон или шапка.</target>
 					</trans-unit>
 					<trans-unit id="selection_joystick_assignment_grab_normal">
 						<source>Press a button or move an axis or hat into the desired direction...</source>
+						<target state="translated">Натиснете бутон или преместете ос, или шапка в желаната посока...</target>
 					</trans-unit>
 					<trans-unit id="selection_joystick_assignment_grab_fullaxis">
 						<source>Move an axis into the direction of "increase" or "power"...</source>
+						<target state="translated">Преместете оста в посока „увеличаване“ или „тяга“...</target>
 					</trans-unit>
 					<trans-unit id="attached">
 						<source>Attached joysticks</source>
+						<target state="translated">Свързани джойстици</target>
 					</trans-unit>
 					<trans-unit id="assignment_keyboard">
 						<source>Keyboard</source>
+						<target state="translated">Клавиатура</target>
 					</trans-unit>
 					<trans-unit id="assignment_keyboard_shift">
 						<source>Shift +\x20</source>
+						<target state="translated">Shift +\x20</target>
 					</trans-unit>
 					<trans-unit id="assignment_keyboard_ctrl">
 						<source>Ctrl +\x20</source>
+						<target state="translated">Ctrl +\x20</target>
 					</trans-unit>
 					<trans-unit id="assignment_keyboard_alt">
 						<source>Alt +\x20</source>
+						<target state="translated">Alt +\x20</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick">
 						<source>Joystick [index]</source>
+						<target state="translated">Джойстик [index]</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_axis">
 						<source>axis [index]</source>
+						<target state="translated">ос [index]</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_axis_negative">
 						<source>negative direction</source>
+						<target state="translated">отрицателна посока</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_axis_positive">
 						<source>positive direction</source>
+						<target state="translated">положителна посока</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_axis_invalid">
 						<source>invalid direction</source>
+						<target state="translated">невалидна посока</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_button">
 						<source>button [index]</source>
+						<target state="translated">бутон [index]</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat">
 						<source>hat [index]</source>
+						<target state="translated">шапка [index]</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_left">
 						<source>left</source>
+						<target state="translated">ляво</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_upleft">
 						<source>up-left</source>
+						<target state="translated">горе-ляво</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_up">
 						<source>up</source>
+						<target state="translated">горе</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_upright">
 						<source>up-right</source>
+						<target state="translated">горе-дясно</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_right">
 						<source>right</source>
+						<target state="translated">дясно</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_downright">
 						<source>down-right</source>
+						<target state="translated">долу-дясно</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_down">
 						<source>down</source>
+						<target state="translated">долу</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_downleft">
 						<source>down-left</source>
+						<target state="translated">долу-ляво</target>
 					</trans-unit>
 					<trans-unit id="assignment_joystick_hat_invalid">
 						<source>invalid</source>
+						<target state="translated">невалидно</target>
 					</trans-unit>
 					<trans-unit id="assignment_invalid">
 						<source>Not assigned</source>
+						<target state="translated">Не е зададено</target>
 					</trans-unit>
 					<trans-unit id="assignment_separator">
 						<source>,\x20</source>
+						<target state="translated">,\x20</target>
 					</trans-unit>
 				</group>
 				<group id="raildriver">
 					<trans-unit id="speedunits">
 						<source>LED Display speed units</source>
+						<target state="translated">LED мерни единици</target>
 					</trans-unit>
 					<trans-unit id="milesperhour">
 						<source>Miles per Hour (MPH)</source>
+						<target state="translated">Мили в час (мили/ч)</target>
 					</trans-unit>
 					<trans-unit id="kilometersperhour">
 						<source>Kilometers per Hour (KPH)</source>
+						<target state="translated">Километри в час (км/ч)</target>
 					</trans-unit>
 					<trans-unit id="setcalibration">
 						<source>Set Calibration:</source>
+						<target state="translated">Калибриране:</target>
 					</trans-unit>
 					<trans-unit id="launch">
 						<source>Launch</source>
+						<target state="translated">Начало</target>
 					</trans-unit>
 					<trans-unit id="notdetected">
 						<source>No RailDriver controllers detected.</source>
+						<target state="translated">Не е открит контролер на RailDriver.</target>
 					</trans-unit>
 					<trans-unit id="config_error">
 						<source>Error loading RailDriver calibration file.</source>
+						<target state="translated">Грешка при зареждане на файла за калибриране на RailDriver.</target>
 					</trans-unit>
 					<trans-unit id="calibration_start">
 						<source>Please press 'Next' to start calibration.</source>
+						<target state="translated">Моля, натиснете „Напред“, за да започнете калибрирането.</target>
 					</trans-unit>
 					<trans-unit id="calibration_a">
 						<source>Move the reverser lever to the full reverse position and press 'Next'.</source>
+						<target state="translated">Преместете реверсивния лост в крайно задно положение и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_b">
 						<source>Move the reverser lever to the full forward position and press 'Next'.</source>
+						<target state="translated">Преместете реверсивния лост в крайно предно положение и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_c">
 						<source>Move the combined brake / throttle lever to the full power position and press 'Next'.</source>
+						<target state="translated">Преместете комбинирания лост за тяга и спирачка в положение за максимална тяга и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_d">
 						<source>Move the combined brake / throttle lever to the full brake position and press 'Next'.</source>
+						<target state="translated">Преместете комбинирания лост за тяга и спирачка в положение за пълно спиране и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_e">
 						<source>Move the dynamic brake lever to the release position and press 'Next'.</source>
+						<target state="translated">Преместете лоста на динамичната спирачка в положение за освобождаване и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_f">
 						<source>Move the dynamic brake lever to the emergency position and press 'Next'.</source>
+						<target state="translated">Преместете лоста на динамичната спирачка в положение за екстрено спиране и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_g">
 						<source>Move the independant brake lever to the release position and press 'Next'.</source>
+						<target state="translated">Преместете лоста на локомотивната спирачка в положение за освобождаване и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_h">
 						<source>Move the independant brake lever to the full position and press 'Next'.</source>
+						<target state="translated">Преместете лоста на локомотивната спирачка в крайно положение и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_i">
 						<source>Move the bail-off lever to the release position and press 'Next'.</source>
+						<target state="translated">Преместете лоста за отпускане в положение за освобождаване и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_j">
 						<source>Move and hold the bail-off lever into the full position and press 'Next'.</source>
+						<target state="translated">Преместете и задръжте лоста за отпускане в крайно положение, след което натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_k">
 						<source>Move the wiper switch to OFF and press 'Next'.</source>
+						<target state="translated">Преместете превключвателя на чистачките в положение ИЗКЛ. и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_l">
 						<source>Move the wiper switch to FULL and press 'Next'.</source>
+						<target state="translated">Преместете превключвателя на чистачките в положение БЪРЗИ и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_m">
 						<source>Move the lights switch to OFF and press 'Next'.</source>
+						<target state="translated">Преместете превключвателя на фаровете в положение ИЗКЛ. и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_n">
 						<source>Move the lights switch to FULL and press 'Next'.</source>
+						<target state="translated">Преместете превключвателя на фаровете в положение ДЪЛГИ и натиснете „Напред“.</target>
 					</trans-unit>
 					<trans-unit id="calibration_o">
 						<source>Calibration complete.</source>
+						<target state="translated">Калибрирането завърши.</target>
 					</trans-unit>
 				</group>
 				<group id="options">
 					<trans-unit id="resolution">
 						<source>Resolution:</source>
+						<target state="translated">Резолюция:</target>
 					</trans-unit>
 					<trans-unit id="title">
 						<source>Options</source>
+						<target state="translated">Опции</target>
 					</trans-unit>
 					<trans-unit id="language">
 						<source>Language</source>
+						<target state="translated">Език</target>
 					</trans-unit>
 					<trans-unit id="display">
 						<source>Display</source>
+						<target state="translated">Дисплей</target>
 					</trans-unit>
 					<trans-unit id="display_mode">
 						<source>Display mode</source>
+						<target state="translated">Дисплей</target>
 					</trans-unit>
 					<trans-unit id="display_mode_window">
 						<source>Window mode</source>
+						<target state="translated">В прозорец</target>
 					</trans-unit>
 					<trans-unit id="display_mode_fullscreen">
 						<source>Fullscreen mode</source>
+						<target state="translated">На цял екран</target>
 					</trans-unit>
 					<trans-unit id="display_vsync">
 						<source>Vertical synchronization:</source>
+						<target state="translated">Вертикална синхронизация:</target>
 					</trans-unit>
 					<trans-unit id="display_vsync_off">
 						<source>Disabled</source>
+						<target state="translated">Изключена</target>
 					</trans-unit>
 					<trans-unit id="display_vsync_on">
 						<source>Enabled</source>
+						<target state="translated">Включена</target>
 					</trans-unit>
 					<trans-unit id="display_fpslimit">
 						<source>FPS Limit:</source>
+						<target state="translated">Лимит на ЧКС:</target>
 					</trans-unit>
 					<trans-unit id="display_fpslimit_unlimited">
 						<source>Unlimited</source>
+						<target state="translated">Неограничен</target>
 					</trans-unit>
 					<trans-unit id="display_window">
 						<source>Window mode</source>
+						<target state="translated">Прозорец</target>
 					</trans-unit>
 					<trans-unit id="display_window_width">
 						<source>Width:</source>
+						<target state="translated">Ширина:</target>
 					</trans-unit>
 					<trans-unit id="display_window_height">
 						<source>Height:</source>
+						<target state="translated">Височина:</target>
 					</trans-unit>
 					<trans-unit id="display_fullscreen">
 						<source>Fullscreen</source>
+						<target state="translated">Цял екран</target>
 					</trans-unit>
 					<trans-unit id="display_fullscreen_width">
 						<source>Width:</source>
+						<target state="translated">Ширина:</target>
 					</trans-unit>
 					<trans-unit id="display_fullscreen_height">
 						<source>Height:</source>
+						<target state="translated">Височина:</target>
 					</trans-unit>
 					<trans-unit id="display_fullscreen_bits">
 						<source>Bits per pixel:</source>
+						<target state="translated">Битове на пиксел:</target>
 					</trans-unit>
 					<trans-unit id="quality">
 						<source>Quality</source>
+						<target state="translated">Качество</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation">
 						<source>Interpolation</source>
+						<target state="translated">Интерполация</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode">
 						<source>Mode:</source>
+						<target state="translated">Режим:</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode_nearest">
 						<source>Nearest neighbor</source>
+						<target state="translated">Най-близък съсед</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode_bilinear">
 						<source>Bilinear</source>
+						<target state="translated">Билинейна</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode_nearestmipmap">
 						<source>Nearest neighbor (mipmapping)</source>
+						<target state="translated">Най-близък съсед (мипмапинг)</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode_bilinearmipmap">
 						<source>Bilinear (mipmapping)</source>
+						<target state="translated">Билинейна (мипмапинг)</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode_trilinearmipmap">
 						<source>Trilinear (mipmapping)</source>
+						<target state="translated">Трилинейна (мипмапинг)</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_mode_anisotropic">
 						<source>Anisotropic filtering</source>
+						<target state="translated">Анизотропен филтър</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_anisotropic_level">
 						<source>Level of anisotropic filtering:</source>
+						<target state="translated">Ниво на филтъра:</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_antialiasing_level">
 						<source>Level of anti-aliasing:</source>
+						<target state="translated">Ниво на заглаждане:</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_transparency">
 						<source>Transparency:</source>
+						<target state="translated">Прозрачност:</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_transparency_sharp">
 						<source>Sharp</source>
+						<target state="translated">Остра</target>
 					</trans-unit>
 					<trans-unit id="quality_interpolation_transparency_smooth">
 						<source>Smooth</source>
+						<target state="translated">Гладка</target>
 					</trans-unit>
 					<trans-unit id="quality_distance">
 						<source>Distance effects</source>
+						<target state="translated">Ефекти</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_viewingdistance">
 						<source>Viewing distance:</source>
+						<target state="translated">Видимост:</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_viewingdistance_meters">
 						<source>m</source>
+						<target state="translated">м</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_nearclip">
 						<source>Near clip:</source>
+						<target state="translated">Близко праг:</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_nearclip_scenery">
 						<source>Near clip (scenery):</source>
+						<target state="translated">Близък праг (пейзаж):</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_nearclip_cab">
 						<source>Near clip (cab):</source>
+						<target state="translated">Близък праг (кабина):</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_nearclip_base">
 						<source>Near clip (base):</source>
+						<target state="translated">Близък праг (основен):</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_motionblur">
 						<source>Motion blur:</source>
+						<target state="translated">Размазване:</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_motionblur_none">
 						<source>Disabled</source>
+						<target state="translated">Изключено</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_motionblur_low">
 						<source>Low</source>
+						<target state="translated">Ниско</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_motionblur_medium">
 						<source>Medium</source>
+						<target state="translated">Средно</target>
 					</trans-unit>
 					<trans-unit id="quality_distance_motionblur_high">
 						<source>High</source>
+						<target state="translated">Високо</target>
 					</trans-unit>
 					<trans-unit id="shadows_header">
 						<source>Shadows</source>
+						<target state="translated">Сенки</target>
 					</trans-unit>
 					<trans-unit id="shadows_resolution">
 						<source>Shadow Resolution:</source>
+						<target state="translated">Резолюция:</target>
 					</trans-unit>
 					<trans-unit id="shadows_resolution_off">
 						<source>Off</source>
+						<target state="translated">Изключена</target>
 					</trans-unit>
 					<trans-unit id="shadows_resolution_low">
 						<source>Low (512×512)</source>
+						<target state="translated">Ниска (512×512)</target>
 					</trans-unit>
 					<trans-unit id="shadows_resolution_medium">
 						<source>Medium (1024×1024)</source>
+						<target state="translated">Средна (1024×1024)</target>
 					</trans-unit>
 					<trans-unit id="shadows_resolution_high">
 						<source>High (2048×2048)</source>
+						<target state="translated">Висока (2048×2048)</target>
 					</trans-unit>
 					<trans-unit id="shadows_resolution_ultra">
 						<source>Ultra (4096×4096)</source>
+						<target state="translated">Ултра (4096×4096)</target>
 					</trans-unit>
 					<trans-unit id="shadows_distance">
 						<source>Shadow Distance:</source>
+						<target state="translated">Разстояние:</target>
 					</trans-unit>
 					<trans-unit id="shadows_distance_near">
 						<source>Near (150m)</source>
+						<target state="translated">Близко (150 м)</target>
 					</trans-unit>
 					<trans-unit id="shadows_distance_medium">
 						<source>Medium (300m)</source>
+						<target state="translated">Средно (300 м)</target>
 					</trans-unit>
 					<trans-unit id="shadows_distance_far">
 						<source>Far (500m)</source>
+						<target state="translated">Далечно (500 м)</target>
 					</trans-unit>
 					<trans-unit id="shadows_distance_veryfar">
 						<source>Very Far (800m)</source>
+						<target state="translated">Много далечно (800 м)</target>
 					</trans-unit>
 					<trans-unit id="shadows_distance_viewingdistance">
 						<source>Follow Viewing Distance</source>
+						<target state="translated">Според видимостта</target>
 					</trans-unit>
 					<trans-unit id="shadows_cascades">
 						<source>Shadow Cascades:</source>
+						<target state="translated">Каскади:</target>
 					</trans-unit>
 					<trans-unit id="shadows_cascades_2">
 						<source>2 Cascades (Fastest)</source>
+						<target state="translated">2 (Най-бързо)</target>
 					</trans-unit>
 					<trans-unit id="shadows_cascades_3">
 						<source>3 Cascades (Balanced)</source>
+						<target state="translated">3 (Балансирано)</target>
 					</trans-unit>
 					<trans-unit id="shadows_cascades_4">
 						<source>4 Cascades (Best Quality)</source>
+						<target state="translated">4 (Най-добро качество)</target>
 					</trans-unit>
 					<trans-unit id="shadows_strength">
 						<source>Shadow Strength:</source>
+						<target state="translated">Плътност:</target>
 					</trans-unit>
 					<trans-unit id="shadows_bias">
 						<source>Shadow Bias:</source>
+						<target state="translated">Отместване:</target>
 					</trans-unit>
 					<trans-unit id="misc">
 						<source>Miscellaneous</source>
+						<target state="translated">Разни</target>
 					</trans-unit>
 					<trans-unit id="camera">
 						<source>Camera options</source>
+						<target state="translated">Камера</target>
 					</trans-unit>
 					<trans-unit id="camera_interior_transition">
 						<source>Smooth interior transition</source>
+						<target state="translated">Плавен вътрешен преход</target>
 					</trans-unit>
 					<trans-unit id="camera_exterior_transition">
 						<source>Smooth exterior transition</source>
+						<target state="translated">Плавен външен преход</target>
 					</trans-unit>
 					<trans-unit id="camera_transition_duration">
 						<source>Transition duration (sec):</source>
+						<target state="translated">Продължителност (с):</target>
 					</trans-unit>
 					<trans-unit id="misc_simulation">
 						<source>Detail of simulation</source>
+						<target state="translated">Симулация</target>
 					</trans-unit>
 					<trans-unit id="misc_simulation_toppling">
 						<source>Toppling</source>
+						<target state="translated">Преобръщане</target>
 					</trans-unit>
 					<trans-unit id="misc_simulation_collisions">
 						<source>Collisions</source>
+						<target state="translated">Сблъсъци</target>
 					</trans-unit>
 					<trans-unit id="misc_simulation_derailments">
 						<source>Derailments</source>
+						<target state="translated">Дерайлиране</target>
 					</trans-unit>
 					<trans-unit id="misc_simulation_blackbox">
 						<source>Enable black box</source>
+						<target state="translated">Черна кутия</target>
 					</trans-unit>
 					<trans-unit id="misc_simulation_loadingsway">
 						<source>Enable loading sway</source>
+						<target state="translated">Люлеене</target>
 					</trans-unit>
 					<trans-unit id="misc_controls">
 						<source>Controls</source>
+						<target state="translated">Управление</target>
 					</trans-unit>
 					<trans-unit id="misc_controls_joysticks">
 						<source>Joysticks enabled</source>
+						<target state="translated">Джойстици</target>
 					</trans-unit>
 					<trans-unit id="misc_controls_threshold">
 						<source>Joystick threshold:</source>
+						<target state="translated">Праг:</target>
 					</trans-unit>
 					<trans-unit id="misc_controls_ebaxis">
 						<source>Allow EB on brake axis</source>
+						<target state="translated">Екстрено спиране с оста</target>
 					</trans-unit>
 					<trans-unit id="misc_sound">
 						<source>Sound</source>
+						<target state="translated">Звук</target>
 					</trans-unit>
 					<trans-unit id="misc_sound_range">
 						<source>Effective range:</source>
+						<target state="translated">Обхват:</target>
 					</trans-unit>
 					<trans-unit id="misc_sound_range_low">
 						<source>Low</source>
+						<target state="translated">Нисък</target>
 					</trans-unit>
 					<trans-unit id="misc_sound_range_medium">
 						<source>Medium</source>
+						<target state="translated">Среден</target>
 					</trans-unit>
 					<trans-unit id="misc_sound_range_high">
 						<source>High</source>
+						<target state="translated">Висок</target>
 					</trans-unit>
 					<trans-unit id="misc_sound_number">
 						<source>Number of allowed sounds:</source>
+						<target state="translated">Брой звуци:</target>
 					</trans-unit>
 					<trans-unit id="verbosity">
 						<source>Verbosity</source>
+						<target state="translated">Съобщения</target>
 					</trans-unit>
 					<trans-unit id="verbosity_warningmessages">
 						<source>Show warning messages</source>
+						<target state="translated">Предупреждения</target>
 					</trans-unit>
 					<trans-unit id="verbosity_errormessages">
 						<source>Show error messages</source>
+						<target state="translated">Грешки</target>
 					</trans-unit>
 					<trans-unit id="verbosity_accessibilityaids">
 						<source>Accessibility Aids</source>
+						<target state="translated">Средства за достъпност</target>
 					</trans-unit>
 					<trans-unit id="verbosity_accessibilitytempostopcue">
 						<source>Use tempo-based stop cue</source>
-						<target state="needs-translation"/>
+						<target state="translated">Темпов сигнал за спиране</target>
 					</trans-unit>
 					<trans-unit id="advanced">
 						<source>Advanced Options</source>
+						<target state="translated">Разширени</target>
 					</trans-unit>
 					<trans-unit id="advanced_load_advance">
 						<source>Load in advance</source>
+						<target state="translated">Предварително зареждане</target>
 					</trans-unit>
 					<trans-unit id="advanced_timefactor">
 						<source>Accelerated Time Factor</source>
+						<target state="translated">Ускорение на времето</target>
 					</trans-unit>
 					<trans-unit id="advanced_unload_textures">
 						<source>Unload unused textures</source>
+						<target state="translated">Освобождаване на неизползваните текстури</target>
 					</trans-unit>
 					<trans-unit id="advanced_cursor">
 						<source>Cursor</source>
+						<target state="translated">Курсор</target>
 					</trans-unit>
 					<trans-unit id="other">
 						<source>Other</source>
+						<target state="translated">Други</target>
 					</trans-unit>
 					<trans-unit id="other_timetable_mode">
 						<source>Timetable mode:</source>
+						<target state="translated">Разписание:</target>
 					</trans-unit>
 					<trans-unit id="other_timetable_mode_none">
 						<source>None</source>
+						<target state="translated">Няма</target>
 					</trans-unit>
 					<trans-unit id="other_timetable_mode_default">
 						<source>Default</source>
+						<target state="translated">По подразбиране</target>
 					</trans-unit>
 					<trans-unit id="other_timetable_mode_autogenerated">
 						<source>Auto-generated timetable</source>
+						<target state="translated">Автоматично</target>
 					</trans-unit>
 					<trans-unit id="other_timetable_mode_prefercustom">
 						<source>Prefer custom timetable</source>
+						<target state="translated">Потребителско</target>
 					</trans-unit>
 					<trans-unit id="package_choose">
 						<source>Choose...</source>
+						<target state="translated">Избор...</target>
 					</trans-unit>
 					<trans-unit id="package_route_directory">
 						<source>Route installation directory:</source>
+						<target state="translated">Директория на линиите:</target>
 					</trans-unit>
 					<trans-unit id="package_train_directory">
 						<source>Train installation directory:</source>
+						<target state="translated">Директория на влаковете:</target>
 					</trans-unit>
 					<trans-unit id="package_other_directory">
 						<source>Other items installation directory:</source>
+						<target state="translated">Директория на другите:</target>
 					</trans-unit>
 					<trans-unit id="package_msts_directory">
 						<source>MSTS installation directory:</source>
+						<target state="translated">Директория на MSTS:</target>
 					</trans-unit>
 					<trans-unit id="package_compression">
 						<source>Package compression format:</source>
+						<target state="translated">Формат на компресиране:</target>
 					</trans-unit>
 					<trans-unit id="page_previous">
 						<source>Previous Page...</source>
+						<target state="translated">Назад...</target>
 					</trans-unit>
 					<trans-unit id="page_next">
 						<source>Next Page...</source>
+						<target state="translated">Напред...</target>
 					</trans-unit>
 					<trans-unit id="kiosk_mode">
 						<source>Kiosk Mode</source>
+						<target state="translated">Киоск</target>
 					</trans-unit>
 					<trans-unit id="kiosk_mode_enable">
 						<source>Enable Kiosk Mode</source>
+						<target state="translated">Включване</target>
 					</trans-unit>
 					<trans-unit id="kiosk_mode_timer">
 						<source>Control Timeout (s)</source>
+						<target state="translated">Време на изчакване (с)</target>
 					</trans-unit>
 					<trans-unit id="hud_size">
 						<source>HUD Size</source>
+						<target state="translated">HUD</target>
 					</trans-unit>
 					<trans-unit id="hud_size_small">
 						<source>Small</source>
+						<target state="translated">Малък</target>
 					</trans-unit>
 					<trans-unit id="hud_size_normal">
 						<source>Normal</source>
+						<target state="translated">Нормален</target>
 					</trans-unit>
 					<trans-unit id="hud_size_large">
 						<source>Large</source>
+						<target state="translated">Голям</target>
 					</trans-unit>
 					<trans-unit id="font">
 						<source>Font:</source>
+						<target state="translated">Шрифт:</target>
 					</trans-unit>
 					<trans-unit id="transparencyfix">
 						<source>Attempt to fix transparency issues in older content.</source>
+						<target state="translated">Корекции за старо съдържание с прозрачност.</target>
 					</trans-unit>
 					<trans-unit id="hacks_enable">
 						<source>Enable hacks for buggy older content.</source>
+						<target state="translated">Корекции за старо съдържание с грешки.</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin">
 						<source>Input Device Plugin</source>
+						<target state="translated">Приставки за входни устройства</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_warning">
 						<source>WARNING: If you enable Input Device Plugin(s), these may conflict with one or more controls.</source>
+						<target state="translated">ВНИМАНИЕ: Ако включите някоя от тези приставки, тя може да пречи на някои от контролите.</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_name">
 						<source>Name</source>
+						<target state="translated">Име</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_status">
 						<source>Status</source>
+						<target state="translated">Състояние</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_status_failure">
 						<source>Failure</source>
+						<target state="translated">Грешка</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_status_disable">
 						<source>Disable</source>
+						<target state="translated">Изключена</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_status_enable">
 						<source>Enable</source>
+						<target state="translated">Включена</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_version">
 						<source>Version</source>
+						<target state="translated">Версия</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_provider">
 						<source>Provider</source>
+						<target state="translated">Разработчик</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_file_name">
 						<source>File Name</source>
+						<target state="translated">Име на файла</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_switch">
 						<source>Enable this Input Device Plugin</source>
+						<target state="translated">Включване на тази приставка</target>
 					</trans-unit>
 					<trans-unit id="input_device_plugin_config">
 						<source>Config</source>
+						<target state="translated">Опции</target>
 					</trans-unit>
 					<trans-unit id="panel2_extended">
 						<source>Enable Panel2 Extended Mode</source>
+						<target state="translated">Разширен режим на Panel2</target>
 					</trans-unit>
 					<trans-unit id="object_parser">
 						<source>Object Parser</source>
+						<target state="translated">Парсер на обекти</target>
 					</trans-unit>
 					<trans-unit id="xobject_parser">
 						<source>X Object Parser</source>
+						<target state="translated">Парсер X</target>
 					</trans-unit>
 					<trans-unit id="objobject_parser">
 						<source>OBJ Object Parser</source>
+						<target state="translated">Парсер OBJ</target>
 					</trans-unit>
 					<trans-unit id="compatibility_signals">
 						<source>Default Signals:</source>
+						<target state="translated">Сигнализация:</target>
 					</trans-unit>
 					<trans-unit id="ui_scalefactor">
 						<source>UI Scale Factor:</source>
+						<target state="translated">Мащабиране:</target>
 					</trans-unit>
 				</group>
 				<group id="tooltips">
 					<trans-unit id="vsync">
 						<source>Enable vertical synchronization to prevent screen tearing.\r\nWhen enabled, FPS is capped to your monitor's refresh rate\r\n(e.g. 60Hz = 60 FPS).\r\nFPS Limit is disabled when VSync is ON.</source>
+						<target state="translated">Включва вертикалната синхронизация, за да предотврати накъсването на картината.\r\nКогато е включена, ЧКС се ограничават до честотата на опресняване на монитора\r\n(например 60 Хц = 60 ЧКС).\r\nЛимитът на ЧКС е изключен, докато вертикалната синхронизация е включена.</target>
 					</trans-unit>
 					<trans-unit id="interpolation">
 						<source>The texture filtering mode used to smooth textures.</source>
+						<target state="translated">Режимът, използван за изглаждане на текстурите.</target>
 					</trans-unit>
 					<trans-unit id="anisotropic">
 						<source>Higher levels of anisotropic filtering improve texture quality when viewed at an angle.</source>
+						<target state="translated">По-високите нива на анизотропния филтър подобряват качеството на текстурите при гледане под ъгъл.</target>
 					</trans-unit>
 					<trans-unit id="antialiasing">
 						<source>Reduces jagged edges on polygons.</source>
+						<target state="translated">Намалява назъбените ръбове на полигоните.</target>
 					</trans-unit>
 					<trans-unit id="transparency">
 						<source>Sets the quality of transparency rendering.</source>
+						<target state="translated">Задава качеството на прозрачността.</target>
 					</trans-unit>
 					<trans-unit id="viewingdistance">
 						<source>The maximum distance at which objects are rendered.</source>
+						<target state="translated">Максималното разстояние, на което се изобразяват обектите.</target>
 					</trans-unit>
 					<trans-unit id="motionblur">
 						<source>Enables motion blur effects when moving at speed.</source>
+						<target state="translated">Включва ефекта на размазване при движение.</target>
 					</trans-unit>
 					<trans-unit id="fpslimit">
 						<source>Cap the maximum frames per second.\r\nSelect 'Unlimited' for no limit.\r\nDisabled when VSync is ON\r\n(the monitor refresh rate is used instead).</source>
+						<target state="translated">Ограничава максималния брой кадри в секунда.\r\nИзберете „Неограничен“, за да няма лимит.\r\nНеактивен е, докато вертикалната синхронизация е включена.\r\n(използва се честотата на опресняване на монитора).</target>
 					</trans-unit>
 				</group>
 				<group id="dialog">
