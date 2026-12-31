@@ -732,14 +732,6 @@ namespace LibRender2
 
 		{
 
-			catch
-
-			{
-
-				// Vulkan is optional; missing loader/driver must never stop the GL renderer.
-
-			}
-
 			try
 
 			{
