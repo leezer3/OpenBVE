@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -35,6 +36,346 @@ namespace OpenBve
 		private string currentTrainPackageFolder;
 
 		private readonly Dictionary<string, string> compatibilitySignals = new Dictionary<string, string>();
+		private readonly Dictionary<string, string> routeImagePaths = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+		private readonly Dictionary<string, string> trainImagePaths = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+		private sealed class BrowseEntry
+		{
+			public readonly string Text;
+			public readonly string Path;
+			public readonly string ImageKey;
+			public BrowseEntry(string text, string path, string imageKey)
+			{
+				Text = text;
+				Path = path;
+				ImageKey = imageKey;
+			}
+		}
+
+		private readonly List<BrowseEntry> routeItems = new List<BrowseEntry>();
+		private readonly List<BrowseEntry> trainItems = new List<BrowseEntry>();
+		private readonly Dictionary<string, System.Drawing.Image> thumbCache = new Dictionary<string, System.Drawing.Image>(StringComparer.OrdinalIgnoreCase);
+		private readonly Dictionary<string, System.Drawing.Image> cardIconCache = new Dictionary<string, System.Drawing.Image>(StringComparer.OrdinalIgnoreCase);
+		private readonly Queue<PictureBox> thumbQueue = new Queue<PictureBox>();
+		private readonly System.Windows.Forms.Timer thumbTimer;
+		private Panel selectedRouteCard;
+		private Panel selectedTrainCard;
+		private const int MaxCachedThumbs = 256;
+
+		/// <summary>Loads a fit-inside thumbnail (never cropped, transparent matte) at the exact box size, cached in memory.</summary>
+		private System.Drawing.Image GetRouteThumb(string path, int width, int height)
+		{
+			string cacheKey = width + "x" + height + ":" + path;
+			System.Drawing.Image cached;
+			if (thumbCache.TryGetValue(cacheKey, out cached)) return cached;
+			if (thumbCache.Count >= MaxCachedThumbs) ClearThumbCache();
+			try
+			{
+				using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+				using (System.Drawing.Image original = System.Drawing.Image.FromStream(fs))
+				{
+					Bitmap bmp = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+					using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
+					{
+						g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+						g.Clear(System.Drawing.Color.Transparent);
+						double scale = Math.Min((double)width / original.Width, (double)height / original.Height);
+						int dw = Math.Max(1, (int)(original.Width * scale));
+						int dh = Math.Max(1, (int)(original.Height * scale));
+						g.DrawImage(original, (width - dw) / 2, (height - dh) / 2, dw, dh);
+					}
+					thumbCache[cacheKey] = bmp;
+					return bmp;
+				}
+			}
+			catch
+			{
+				return null;
+			}
+		}
+
+		private void ClearThumbCache()
+		{
+			foreach (System.Drawing.Image image in thumbCache.Values) image.Dispose();
+			thumbCache.Clear();
+		}
+
+		/// <summary>Scales a base file/folder icon to a card-sized canvas so it never stays stuck at 16x16.</summary>
+		private static System.Drawing.Image CreateCardIcon(System.Drawing.Image icon, int width, int height)
+		{
+			Bitmap bmp = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+			using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
+			{
+				g.Clear(System.Drawing.Color.Transparent);
+				g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+				int side = Math.Max(16, Math.Min(width, height) / 2);
+				g.DrawImage(icon, (width - side) / 2, (height - side) / 2, side, side);
+			}
+			return bmp;
+		}
+
+		/// <summary>Cached version of CreateCardIcon; rebuilding cards on folder navigation must not allocate a new bitmap per item.</summary>
+		private System.Drawing.Image GetCardIcon(string imageKey, System.Drawing.Image icon, int width, int height)
+		{
+			string cacheKey = imageKey + ":" + width + "x" + height;
+			System.Drawing.Image cached;
+			if (cardIconCache.TryGetValue(cacheKey, out cached)) return cached;
+			cached = CreateCardIcon(icon, width, height);
+			cardIconCache[cacheKey] = cached;
+			return cached;
+		}
+
+		/// <summary>Fills route thumbnails in small idle chunks so switching view never blocks the UI thread.</summary>
+		private void ThumbTimer_Tick(object sender, EventArgs e)
+		{
+			for (int i = 0; i < 2 && thumbQueue.Count > 0; i++)
+			{
+				PictureBox pic = thumbQueue.Dequeue();
+				if (pic.IsDisposed) continue;
+				string imgPath = pic.Tag as string;
+				if (imgPath == null) continue;
+				System.Drawing.Image thumb = GetRouteThumb(imgPath, pic.Width, pic.Height);
+				if (thumb != null) pic.Image = thumb;
+			}
+			if (thumbQueue.Count == 0) thumbTimer.Stop();
+		}
+
+		private void SelectTrainPath(string path)
+		{
+			listviewTrainFolders.SelectedItems.Clear();
+			foreach (ListViewItem item in listviewTrainFolders.Items)
+			{
+				if (string.Equals(item.Tag as string, path, StringComparison.OrdinalIgnoreCase))
+				{
+					item.Selected = true;
+					break;
+				}
+			}
+			listviewTrainFolders_DoubleClick(null, null);
+		}
+
+		private void Card_Click(object sender, EventArgs e)
+		{
+			Panel card = sender as Panel;
+			string path = card?.Tag as string;
+			FlowLayoutPanel panel = card?.Parent as FlowLayoutPanel;
+			if (path == null || panel == null) return;
+			Panel previous = panel == routeCardPanel ? selectedRouteCard : selectedTrainCard;
+			if (previous != null) previous.Invalidate();
+			if (panel == routeCardPanel) selectedRouteCard = card;
+			else selectedTrainCard = card;
+			card.Invalidate();
+			if (panel == routeCardPanel)
+			{
+				string imgPath;
+				if (routeImagePaths.TryGetValue(path, out imgPath)) TryLoadImage(pictureboxRouteImage, imgPath);
+				if (File.Exists(path))
+				{
+					Result.RouteFile = path;
+					ShowRoute(false);
+				}
+			}
+			else
+			{
+				SelectTrainPath(path);
+			}
+		}
+
+		/// <summary>Double-clicking a card mirrors the ListView behaviour: folders are entered,
+		/// train entries use the normal selection path.</summary>
+		private void Card_DoubleClick(object sender, EventArgs e)
+		{
+			Panel card = sender as Panel;
+			string path = card?.Tag as string;
+			FlowLayoutPanel panel = card?.Parent as FlowLayoutPanel;
+			if (path == null || panel == null) return;
+			if (panel == routeCardPanel)
+			{
+				if (path.Length == 0 || Directory.Exists(path))
+				{
+					SetFolderPath(textboxRouteFolder, true, path);
+				}
+			}
+			else
+			{
+				SelectTrainPath(path);
+			}
+		}
+
+		/// <summary>Builds fixed-size cards with truncated labels and fit-inside thumbnails.</summary>
+		private void RebuildCards(FlowLayoutPanel panel, ListView source, Dictionary<string, string> imagePaths, bool large)
+		{
+			thumbTimer.Stop();
+			thumbQueue.Clear();
+			panel.SuspendLayout();
+			panel.Controls.Clear();
+			if (panel == routeCardPanel) selectedRouteCard = null;
+			else selectedTrainCard = null;
+			int cardW = large ? 148 : 100;
+			int picW = large ? 140 : 92;
+			int picH = large ? 96 : 56;
+			foreach (ListViewItem item in source.Items)
+			{
+				string path = item.Tag as string;
+				if (path == null) continue;
+				Panel card = new Panel
+				{
+					Width = cardW,
+					Height = picH + 34,
+					Margin = new Padding(3),
+					BackColor = SystemColors.Window,
+					Tag = path
+				};
+				PictureBox pic = new PictureBox
+				{
+					Location = new System.Drawing.Point((cardW - picW) / 2, 3),
+					Size = new System.Drawing.Size(picW, picH),
+					SizeMode = PictureBoxSizeMode.Zoom,
+					BackColor = SystemColors.Window
+				};
+				bool versionIcon = (item.ImageKey == @"bve5" || item.ImageKey == @"bve6") &&
+					source.SmallImageList != null && source.SmallImageList.Images.ContainsKey(item.ImageKey);
+				string imgPath;
+				if (imagePaths.TryGetValue(path, out imgPath))
+				{
+					pic.Tag = imgPath;
+					thumbQueue.Enqueue(pic);
+				}
+				else if (!versionIcon &&
+					source.SmallImageList != null &&
+					!string.IsNullOrEmpty(item.ImageKey) &&
+					source.SmallImageList.Images.ContainsKey(item.ImageKey))
+				{
+					pic.Image = GetCardIcon(item.ImageKey, source.SmallImageList.Images[item.ImageKey], picW, picH);
+					pic.SizeMode = PictureBoxSizeMode.Normal;
+				}
+				int labelX = versionIcon ? 22 : 3;
+				Label label = new Label
+				{
+					Location = new System.Drawing.Point(labelX, picH + 5),
+					Size = new System.Drawing.Size(cardW - labelX - 3, 26),
+					Text = item.Text,
+					AutoEllipsis = true
+				};
+				card.Controls.Add(pic);
+				card.Controls.Add(label);
+				if (versionIcon)
+				{
+					PictureBox versionBadge = new PictureBox
+					{
+						Location = new System.Drawing.Point(3, picH + 5),
+						Size = new System.Drawing.Size(16, 16),
+						SizeMode = PictureBoxSizeMode.CenterImage,
+						BackColor = System.Drawing.Color.Transparent,
+						Image = source.SmallImageList.Images[item.ImageKey]
+					};
+					versionBadge.Click += (s, ev) => Card_Click(card, ev);
+					versionBadge.DoubleClick += (s, ev) => Card_DoubleClick(card, ev);
+					card.Controls.Add(versionBadge);
+				}
+				card.Click += Card_Click;
+				card.DoubleClick += Card_DoubleClick;
+				card.Paint += (s, pe) =>
+				{
+					Panel self = (Panel)s;
+					Panel selected = panel == routeCardPanel ? selectedRouteCard : selectedTrainCard;
+					if (self != selected) return;
+					using (Pen pen = new Pen(SystemColors.Highlight, 2))
+						pe.Graphics.DrawRectangle(pen, 1, 1, self.Width - 2, self.Height - 2);
+				};
+				pic.Click += (s, ev) => Card_Click(card, ev);
+				pic.DoubleClick += (s, ev) => Card_DoubleClick(card, ev);
+				label.Click += (s, ev) => Card_Click(card, ev);
+				label.DoubleClick += (s, ev) => Card_DoubleClick(card, ev);
+				panel.Controls.Add(card);
+			}
+			panel.ResumeLayout();
+			if (thumbQueue.Count > 0) thumbTimer.Start();
+		}
+
+		// Indexes of comboBoxRouteViewMode / comboBoxTrainViewMode items.
+		private const int ViewModeSmallCards = 1;
+		private const int ViewModeLargeCards = 2;
+
+		/// <summary>Switches one browse tab between ListView and the fixed-size card panel.</summary>
+		private void SyncBrowseView(FlowLayoutPanel cardPanel, ListView listView, ComboBox modeBox, Dictionary<string, string> imagePaths)
+		{
+			if (cardPanel == null) return;
+			int mode = modeBox.SelectedIndex;
+			bool cards = mode >= ViewModeSmallCards;
+			listView.Visible = !cards;
+			cardPanel.Visible = cards;
+			if (cards) RebuildCards(cardPanel, listView, imagePaths, mode == ViewModeLargeCards);
+			else
+			{
+				thumbTimer.Stop();
+				thumbQueue.Clear();
+			}
+		}
+
+		/// <summary>Case-insensitive substring match for all whitespace-separated query tokens.</summary>
+		private static bool MatchesQuery(string text, string query)
+		{
+			if (string.IsNullOrWhiteSpace(query)) return true;
+			string hay = (text ?? "").ToLowerInvariant();
+			foreach (string token in query.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries))
+			{
+				if (hay.IndexOf(token.ToLowerInvariant(), StringComparison.Ordinal) < 0) return false;
+			}
+			return true;
+		}
+
+		private void ApplySearchFilter(ListView listView, List<BrowseEntry> allItems, string query)
+		{
+			listView.Items.Clear();
+			foreach (BrowseEntry entry in allItems)
+			{
+				if (MatchesQuery(entry.Text + " " + (entry.Path ?? ""), query))
+				{
+					ListViewItem item = listView.Items.Add(entry.Text);
+					item.ImageKey = entry.ImageKey;
+					item.Tag = entry.Path;
+				}
+			}
+		}
+
+		private void textboxRouteSearch_TextChanged(object sender, EventArgs e)
+		{
+			ApplySearchFilter(listviewRouteFiles, routeItems, textboxRouteSearch.Text);
+			SyncBrowseView(routeCardPanel, listviewRouteFiles, comboBoxRouteViewMode, routeImagePaths);
+		}
+
+		private void textboxTrainSearch_TextChanged(object sender, EventArgs e)
+		{
+			ApplySearchFilter(listviewTrainFolders, trainItems, textboxTrainSearch.Text);
+			SyncBrowseView(trainCardPanel, listviewTrainFolders, comboBoxTrainViewMode, trainImagePaths);
+		}
+
+		private void comboBoxVersionFilter_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			if (sender == comboBoxRouteVersionFilter && !string.IsNullOrEmpty(currentRouteFolder))
+				PopulateRouteList(currentRouteFolder, listviewRouteFiles, false);
+			else if (sender == comboBoxTrainVersionFilter && !string.IsNullOrEmpty(currentTrainFolder))
+				PopulateTrainList(currentTrainFolder, listviewTrainFolders, false);
+		}
+
+		private void comboBoxViewMode_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			bool route = sender == comboBoxRouteViewMode;
+			ComboBox modeBox = route ? comboBoxRouteViewMode : comboBoxTrainViewMode;
+			ListView listView = route ? listviewRouteFiles : listviewTrainFolders;
+			SyncBrowseView(route ? routeCardPanel : trainCardPanel, listView, modeBox, route ? routeImagePaths : trainImagePaths);
+		}
+
+		/// <summary>Adds a route entry if it passes the selected content filter.</summary>
+		private ListViewItem AddVersionedItem(ListView listView, string path, string displayName, string imageKey,
+			ContentFormat format, ContentFilter filter)
+		{
+			if (!ContentClassifier.PassesFilter(format, filter)) return null;
+			ListViewItem item = listView.Items.Add(displayName);
+			item.ImageKey = imageKey;
+			item.Tag = path;
+			return item;
+		}
 
 		private void LoadCompatibilitySignalSets()
 		{
@@ -62,11 +403,17 @@ namespace OpenBve
 
 		private void textboxRouteFolder_TextChanged(object sender, EventArgs e)
 		{
-			if (listviewRouteFiles.Columns.Count == 0 || Path.ContainsInvalidChars(textboxRouteFolder.Text))
+			if (folderPathHidden) return;
+			routeFolderRealPath = textboxRouteFolder.Text;
+			ApplyRouteFolder(routeFolderRealPath);
+		}
+
+		private void ApplyRouteFolder(string Folder)
+		{
+			if (listviewRouteFiles.Columns.Count == 0 || Path.ContainsInvalidChars(Folder))
 			{
 				return;
 			}
-			string Folder = textboxRouteFolder.Text;
 			while (!Directory.Exists(Folder) && Path.IsPathRooted(Folder))
 			{
 				try
@@ -94,6 +441,7 @@ namespace OpenBve
 				{
 					//BUG: Mono's filesystem watcher can exceed the OS-X handles limit on some systems
 					//Triggered by NWM which has 600+ files in the route folder
+					routeWatcher?.Dispose();
 					routeWatcher = new FileSystemWatcher
 					{
 						Path = Folder, 
@@ -146,6 +494,14 @@ namespace OpenBve
 		/// <param name="packages">Whether this is a packaged content folder</param>
 		private void PopulateRouteList(string routeFolder, ListView listView, bool packages)
 		{
+			bool browse = listView == listviewRouteFiles;
+			ContentFilter versionFilter = browse ? comboBoxRouteVersionFilter.SelectedItem as ContentFilter : null;
+			if (browse)
+			{
+				thumbTimer.Stop();
+				thumbQueue.Clear();
+				routeImagePaths.Clear();
+			}
 			try
 			{
 				if (routeFolder.Length == 0)
@@ -226,12 +582,16 @@ namespace OpenBve
 					// files
 					try
 					{
+						if (Program.CurrentHost.Plugins == null &&
+							!Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
+						{
+							throw new Exception("Unable to load the required plugins- Please reinstall OpenBVE");
+						}
 						string[] Files = Directory.GetFiles(routeFolder);
 						Array.Sort(Files, StringComparer.InvariantCultureIgnoreCase);
 						for (int i = 0; i < Files.Length; i++)
 						{
 							string fileName;
-							ListViewItem Item;
 							if (string.IsNullOrEmpty(Files[i])) return;
 							string Extension = System.IO.Path.GetExtension(Files[i]).ToLowerInvariant();
 							switch (Extension)
@@ -241,33 +601,8 @@ namespace OpenBve
 									fileName = System.IO.Path.GetFileName(Files[i]);
 									if (!string.IsNullOrEmpty(fileName) && fileName[0] != '.')
 									{
-										Item = listView.Items.Add(fileName);
-										if (Extension == ".csv")
-										{
-											try
-											{
-												using (StreamReader sr = new StreamReader(Files[i], Encoding.UTF8))
-												{
-													string text = sr.ReadToEnd();
-													if (text.IndexOf("With Track", StringComparison.OrdinalIgnoreCase) >= 0 ||
-													text.IndexOf("Track.", StringComparison.OrdinalIgnoreCase) >= 0 ||
-													text.IndexOf("$Include", StringComparison.OrdinalIgnoreCase) >= 0)
-													{
-														Item.ImageKey = @"csvroute";
-													}
-												}
-												
-											}
-											catch
-											{
-												//Most likely because the file is locked
-											}
-										}
-										else
-										{
-											Item.ImageKey = @"rwroute";
-										}
-										Item.Tag = Files[i];
+										AddVersionedItem(listView, Files[i], fileName, Extension == ".csv" ? @"csvroute" : @"rwroute",
+											ContentClassifier.DetectRoute(Files[i]), versionFilter);
 									}
 									break;
 								case ".dat":
@@ -276,18 +611,13 @@ namespace OpenBve
 									{
 										continue;
 									}
-
-									if (!Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
-									{
-										throw new Exception("Unable to load the required plugins- Please reinstall OpenBVE");
-									}
 									for (int j = 0; j < Program.CurrentHost.Plugins.Length; j++)
 									{
 										if (Program.CurrentHost.Plugins[j].Route != null && Program.CurrentHost.Plugins[j].Route.CanLoadRoute(Files[i]))
 										{
-											Item = listView.Items.Add(fileName);
-											Item.ImageKey = @"mechanik";
-											Item.Tag = Files[i];
+											AddVersionedItem(listView, Files[i], fileName, @"mechanik",
+												ContentClassifier.DetectRoute(Files[i]), versionFilter);
+											break;
 										}
 									}
 									break;
@@ -296,17 +626,19 @@ namespace OpenBve
 									{
 										continue;
 									}
-									if (!Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
-									{
-										throw new Exception("Unable to load the required plugins- Please reinstall OpenBVE");
-									}
 									for (int j = 0; j < Program.CurrentHost.Plugins.Length; j++)
 									{
 										if (Program.CurrentHost.Plugins[j].Route != null && Program.CurrentHost.Plugins[j].Route.CanLoadRoute(Files[i]))
 										{
-											Item = listviewRouteFiles.Items.Add(System.IO.Path.GetFileName(Files[i]));
-											Item.ImageKey = @"bve5";
-											Item.Tag = Files[i];
+											string imagePath;
+											ContentFormat format = ContentClassifier.DetectRoute(Files[i], out imagePath);
+											string iconKey = (format & ContentFormat.Bve6) != 0 ? @"bve6" : @"bve5";
+											if (AddVersionedItem(listView, Files[i], System.IO.Path.GetFileName(Files[i]), iconKey, format, versionFilter) != null &&
+												browse && !string.IsNullOrEmpty(imagePath))
+											{
+												routeImagePaths[Files[i]] = imagePath;
+											}
+											break;
 										}
 									}
 									break;
@@ -327,6 +659,14 @@ namespace OpenBve
 			if (listView.Columns.Count > 0)
 			{
 				listView.Columns[0].AutoResize(ColumnHeaderAutoResizeStyle.ColumnContent);
+			}
+			if (listView == listviewRouteFiles)
+			{
+				routeItems.Clear();
+				foreach (ListViewItem item in listView.Items)
+					routeItems.Add(new BrowseEntry(item.Text, item.Tag as string, item.ImageKey));
+				ApplySearchFilter(listView, routeItems, textboxRouteSearch.Text);
+				SyncBrowseView(routeCardPanel, listView, comboBoxRouteViewMode, routeImagePaths);
 			}
 		}
 		
@@ -370,7 +710,7 @@ namespace OpenBve
 				{
 					if (t.Length == 0 || Directory.Exists(t))
 					{
-						textboxRouteFolder.Text = t;
+						SetFolderPath(textboxRouteFolder, true, t);
 					}
 				}
 			}
@@ -388,7 +728,7 @@ namespace OpenBve
 					{
 						if (t.Length == 0 || Directory.Exists(t))
 						{
-							textboxRouteFolder.Text = t;
+							SetFolderPath(textboxRouteFolder, true, t);
 						}
 					}
 					break;
@@ -679,11 +1019,17 @@ namespace OpenBve
 
 		private void textboxTrainFolder_TextChanged(object sender, EventArgs e)
 		{
-			if (listviewTrainFolders.Columns.Count == 0 || Path.ContainsInvalidChars(textboxTrainFolder.Text))
+			if (folderPathHidden) return;
+			trainFolderRealPath = textboxTrainFolder.Text;
+			ApplyTrainFolder(trainFolderRealPath);
+		}
+
+		private void ApplyTrainFolder(string Folder)
+		{
+			if (listviewTrainFolders.Columns.Count == 0 || Path.ContainsInvalidChars(Folder))
 			{
 				return;
 			}
-			string Folder = textboxTrainFolder.Text;
 			while (!Directory.Exists(Folder) && Path.IsPathRooted(Folder) && Folder.Length > 2)
 			{
 				try
@@ -707,6 +1053,7 @@ namespace OpenBve
 			{
 				if (Program.CurrentHost.Platform != HostPlatform.AppleOSX && !string.IsNullOrEmpty(Folder) && Folder.Length > 2)
 				{
+					trainWatcher?.Dispose();
 					trainWatcher = new FileSystemWatcher
 					{
 						Path = Folder, 
@@ -755,6 +1102,7 @@ namespace OpenBve
 		/// <param name="packages">Whether this is a packaged content folder</param>
 		private void PopulateTrainList(string selectedFolder, ListView listView, bool packages)
 		{
+			ContentFilter versionFilter = listView == listviewTrainFolders ? comboBoxTrainVersionFilter.SelectedItem as ContentFilter : null;
 			// error ignored in this case, background thread
 			if (Program.CurrentHost.Plugins == null && !Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
 			{
@@ -832,12 +1180,13 @@ namespace OpenBve
 									string folderName = System.IO.Path.GetFileName(Folders[i]);
 									if (!string.IsNullOrEmpty(folderName) && folderName[0] != '.')
 									{
+										ContentFormat version = checkDirectories ? ContentFormat.Msts : ContentClassifier.DetectTrain(Folders[i]);
+										if (!ContentClassifier.PassesFilter(version, versionFilter)) continue;
 										ListViewItem Item = listView.Items.Add(folderName);
 										Item.ImageKey = @"folder";
 										if (checkDirectories == false)
 										{
 											string File = Path.CombineFile(Folders[i], "train.dat");
-											
 											if (!System.IO.File.Exists(File))
 											{
 												File = Path.CombineFile(Folders[i], "train.xml");
@@ -856,6 +1205,7 @@ namespace OpenBve
 
 						for (int i = 0; i < Files.Length; i++)
 						{
+							if (!ContentClassifier.PassesFilter(ContentFormat.Msts, versionFilter)) continue;
 							for (int j = 0; j < Program.CurrentHost.Plugins.Length; j++)
 							{
 								string fileName = Path.GetFileName(Files[i]);
@@ -867,9 +1217,9 @@ namespace OpenBve
 								}
 								if (Program.CurrentHost.Plugins[j].Train != null && Program.CurrentHost.Plugins[j].Train.CanLoadTrain(Files[i]))
 								{
-									ListViewItem Item = listviewTrainFolders.Items.Add(System.IO.Path.GetFileName(Files[i]));
-									Item.ImageKey = @"msts";
-									Item.Tag = Files[i];
+									ListViewItem item = listView.Items.Add(System.IO.Path.GetFileName(Files[i]));
+									item.ImageKey = @"msts";
+									item.Tag = Files[i];
 								}
 							}
 						}
@@ -887,6 +1237,18 @@ namespace OpenBve
 			if (listView.Columns.Count > 0)
 			{
 				listView.Columns[0].AutoResize(ColumnHeaderAutoResizeStyle.ColumnContent);
+			}
+			if (listView == listviewTrainFolders)
+			{
+				trainItems.Clear();
+				foreach (ListViewItem item in listView.Items)
+					trainItems.Add(new BrowseEntry(item.Text, item.Tag as string, item.ImageKey));
+				ApplySearchFilter(listView, trainItems, textboxTrainSearch.Text);
+				trainImagePaths.Clear();
+				string scenarioRoot = !string.IsNullOrEmpty(currentRouteFolder) ? currentRouteFolder : Program.FileSystem.RouteInstallationDirectory;
+				foreach (var pair in ContentClassifier.BuildVehicleImageMap(scenarioRoot))
+					trainImagePaths[pair.Key] = pair.Value;
+				SyncBrowseView(trainCardPanel, listView, comboBoxTrainViewMode, trainImagePaths);
 			}
 		}
 
@@ -954,7 +1316,7 @@ namespace OpenBve
 					if (t.Length == 0)
 					{
 						//Pop up to parent directory
-						textboxTrainFolder.Text = t;
+						SetFolderPath(textboxTrainFolder, false, t);
 						return;
 					}
 					if (Directory.Exists(t))
@@ -975,7 +1337,7 @@ namespace OpenBve
 							 * Either a train folder with more than 5 subdirs (false positive?)
 							 * Or a plain folder
 							 */
-							textboxTrainFolder.Text = t;
+							SetFolderPath(textboxTrainFolder, false, t);
 							return;
 						}
 
@@ -985,7 +1347,7 @@ namespace OpenBve
 							{
 								if (Program.CurrentHost.Plugins[i].Train != null && Program.CurrentHost.Plugins[i].Train.CanLoadTrain(dir))
 								{
-									textboxTrainFolder.Text = t;
+									SetFolderPath(textboxTrainFolder, false, t);
 									return;
 								}
 							}
@@ -994,7 +1356,7 @@ namespace OpenBve
 						if (splitPath.Length < 3)
 						{
 							//If we're on less than the 3rd level subdir assume it may be a false positive
-							textboxTrainFolder.Text = t;
+							SetFolderPath(textboxTrainFolder, false, t);
 						}
 					}
 				}
@@ -1117,7 +1479,7 @@ namespace OpenBve
 				case Keys.Back:
 					if (listviewTrainFolders.Tag is string t) {
 						if (t.Length == 0 || Directory.Exists(t)) {
-							textboxTrainFolder.Text = t;
+							SetFolderPath(textboxTrainFolder, false, t);
 						}
 					} break;
 			}
@@ -1240,29 +1602,33 @@ namespace OpenBve
 		// start
 		private readonly object StartGame = new object();
 
+		private const string Bve56TrainUnsupported = "BVE5/BVE6 trains unsupported. Select another train.";
+
+		private static bool CanLoadTrain(string folder)
+		{
+			if (string.IsNullOrEmpty(folder) || Program.CurrentHost.Plugins == null) return false;
+			for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++)
+			{
+				if (Program.CurrentHost.Plugins[i].Train != null && Program.CurrentHost.Plugins[i].Train.CanLoadTrain(folder))
+					return true;
+			}
+			return false;
+		}
+
 		private void buttonStart_Click(object sender, EventArgs e) {
 			if (Result.RouteFile != null && Result.TrainFolder != null)
 			{
-				bool canLoadRoute = false, canLoadTrain = false;
+				bool canLoadRoute = false;
 				for (int i = 0; i < Program.CurrentHost.Plugins.Length; i++)
 				{
-					if (canLoadRoute == false)
+					if (Program.CurrentHost.Plugins[i].Route != null && Program.CurrentHost.Plugins[i].Route.CanLoadRoute(Result.RouteFile))
 					{
-						if (Program.CurrentHost.Plugins[i].Route != null && Program.CurrentHost.Plugins[i].Route.CanLoadRoute(Result.RouteFile))
-						{
-							canLoadRoute = true;
-						}
-					}
-					if (canLoadTrain == false)
-					{
-						if (Program.CurrentHost.Plugins[i].Train != null && Program.CurrentHost.Plugins[i].Train.CanLoadTrain(Result.TrainFolder))
-						{
-							canLoadTrain = true;
-						}
+						canLoadRoute = true;
+						break;
 					}
 				}
 
-				if (canLoadRoute && canLoadTrain)
+				if (canLoadRoute && CanLoadTrain(Result.TrainFolder))
 				{
 					Result.Start = true;
 					buttonClose_Click(StartGame, e);
@@ -1496,6 +1862,33 @@ namespace OpenBve
 			}
 		}
 
+		/// <summary>Reads the BVE5 scenario header fields for the Details description pane (title, route, vehicle, author, comment).</summary>
+		private static string GetBve5ScenarioInfo(string scenarioPath)
+		{
+			string text = ContentClassifier.ReadScenarioText(scenarioPath);
+			if (text == null) return null;
+			StringBuilder sb = new StringBuilder();
+			foreach (string rawLine in text.Split('\n'))
+			{
+				string line = rawLine.Trim('\r').Trim();
+				int eq = line.IndexOf('=');
+				if (eq <= 0) continue;
+				string key = line.Substring(0, eq).Trim();
+				string value = line.Substring(eq + 1).Trim();
+				if (value.Length == 0) continue;
+				if (string.Equals(key, "Title", StringComparison.OrdinalIgnoreCase) ||
+					string.Equals(key, "RouteTitle", StringComparison.OrdinalIgnoreCase) ||
+					string.Equals(key, "VehicleTitle", StringComparison.OrdinalIgnoreCase) ||
+					string.Equals(key, "Author", StringComparison.OrdinalIgnoreCase) ||
+					string.Equals(key, "Comment", StringComparison.OrdinalIgnoreCase))
+				{
+					if (sb.Length > 0) sb.AppendLine();
+					sb.Append(key).Append(": ").Append(value);
+				}
+			}
+			return sb.Length > 0 ? sb.ToString().ConvertNewlinesToCrLf() : null;
+		}
+
 		private void ShowRouteInformation(Exception e, bool fullPreview)
 		{
 			lock (previewLock)
@@ -1508,7 +1901,12 @@ namespace OpenBve
 					}
 
 					// image
-					if (!string.IsNullOrEmpty(Program.CurrentRoute.Image))
+					string scenarioImage;
+					if (Result.RouteFile != null && routeImagePaths.TryGetValue(Result.RouteFile, out scenarioImage))
+					{
+						TryLoadImage(pictureboxRouteImage, scenarioImage);
+					}
+					else if (!string.IsNullOrEmpty(Program.CurrentRoute.Image))
 					{
 						TryLoadImage(pictureboxRouteImage, Program.CurrentRoute.Image);
 					}
@@ -1546,6 +1944,8 @@ namespace OpenBve
 
 					// description
 					string routeDescription = Program.CurrentRoute.Comment.ConvertNewlinesToCrLf();
+					string scenarioInfo = GetBve5ScenarioInfo(Result.RouteFile);
+					if (!string.IsNullOrEmpty(scenarioInfo)) routeDescription = scenarioInfo;
 					textboxRouteDescription.Text = routeDescription.Length != 0 ? routeDescription : System.IO.Path.GetFileNameWithoutExtension(Result.RouteFile);
 					textboxRouteEncodingPreview.Text = routeDescription.ConvertNewlinesToCrLf();
 					if (Interface.CurrentOptions.TrainName != null)
@@ -1594,7 +1994,7 @@ namespace OpenBve
 				}
 				UpdateRouteIllustrations();
 
-				buttonStart.Enabled = Result.RouteFile != null && Result.TrainFolder != null;
+				buttonStart.Enabled = Result.RouteFile != null && CanLoadTrain(Result.TrainFolder);
 			}
 		}
 
@@ -1695,6 +2095,7 @@ namespace OpenBve
 		{
 			lock (previewLock)
 			{
+				labelTrainWarning.Visible = false;
 				if (!Program.CurrentHost.LoadPlugins(Program.FileSystem, Interface.CurrentOptions, out _, Program.TrainManager, Program.Renderer))
 				{
 					throw new Exception("Unable to load the required plugins- Please reinstall OpenBVE");
@@ -1800,7 +2201,32 @@ namespace OpenBve
 
 		// show default train
 		private void ShowDefaultTrain() {
-			string trainFolder = Loading.GetDefaultTrainFolder(Result.RouteFile);
+			string vehicleTitle;
+			string trainFolder = ContentClassifier.GetDefaultTrainFolder(Result.RouteFile, out vehicleTitle);
+			if (!string.IsNullOrEmpty(trainFolder))
+			{
+				Result.TrainFolder = trainFolder;
+				ShowTrain(false);
+				if (!groupboxTrainDetails.Visible)
+				{
+					// No installed train plugin handles BVE5/6 vehicles; show the detected default instead of an error or blank panel.
+					lock (previewLock)
+					{
+					textboxTrainDescription.Text = string.IsNullOrEmpty(vehicleTitle) ? System.IO.Path.GetFileName(trainFolder) : vehicleTitle;
+					labelTrainWarning.Text = Bve56TrainUnsupported;
+					labelTrainWarning.Visible = true;
+					TryLoadImage(pictureboxTrainImage, "train_unknown.png");
+					labelTrainEncoding.Enabled = false;
+					panelTrainEncoding.Enabled = false;
+					labelTrainEncodingPreview.Enabled = false;
+					textboxTrainEncodingPreview.Enabled = false;
+					textboxTrainEncodingPreview.Text = "";
+					groupboxTrainDetails.Visible = Result.RouteFile != null;
+					}
+				}
+				return;
+			}
+			trainFolder = Loading.GetDefaultTrainFolder(Result.RouteFile);
 			if (!string.IsNullOrEmpty(trainFolder))
 			{
 				Result.TrainFolder = trainFolder;
@@ -1811,6 +2237,7 @@ namespace OpenBve
 			Result.TrainFolder = null;
 			lock (previewLock)
 			{
+				labelTrainWarning.Visible = false;
 				if (!string.IsNullOrEmpty(Interface.CurrentOptions.TrainDownloadLocation))
 				{
 					string s = (Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "start", "train_notfound_download" }) + Interface.CurrentOptions.TrainDownloadLocation).ConvertNewlinesToCrLf();
