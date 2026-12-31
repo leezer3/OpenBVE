@@ -24,7 +24,8 @@
 
 using OpenBveApi.Graphics;
 using OpenBveApi;
-using OpenTK.Graphics.OpenGL;
+using LibRender2.SilkNet;
+using Silk.NET.OpenGL;
 using System;
 
 namespace LibRender2.Upscaling
@@ -45,7 +46,7 @@ namespace LibRender2.Upscaling
 
 			try
 			{
-				int maximum = GL.GetInteger(GetPName.MaxSamples);
+				int maximum = SilkGl.Context.GetInteger(GetPName.MaxSamples);
 				if (maximum > 0)
 				{
 					requested = Math.Min(requested, maximum);

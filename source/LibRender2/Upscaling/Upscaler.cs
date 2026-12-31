@@ -26,12 +26,13 @@ using OpenBveApi;
 using OpenBveApi.Graphics;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
-using OpenTK;
-using OpenTK.Graphics.OpenGL;
+using LibRender2.SilkNet;
+using Silk.NET.OpenGL;
 using System;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using GLPixelFormat = Silk.NET.OpenGL.PixelFormat;
 
 namespace LibRender2.Upscaling
 {
@@ -189,7 +190,7 @@ namespace LibRender2.Upscaling
 								{
 										renderer.currentHost.AddMessage(MessageType.Error, false, "The upscaler failed to initialize and has been disabled: " + ex.Message);
 										Failed = true;
-										GL.GetError();
+										SilkGl.Context.GetError();
 										DisposeGlObjects();
 										return;
 								}
@@ -199,14 +200,14 @@ namespace LibRender2.Upscaling
 
 						if (samples > 1)
 						{
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, msaaFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, msaaFbo);
 						}
 						else
 						{
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, sceneFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, sceneFbo);
 						}
 
-						GL.Viewport(0, 0, sceneW, sceneH);
+						SilkGl.Context.Viewport(0, 0, sceneW, sceneH);
 				}
 
 				/// <summary>
@@ -223,14 +224,14 @@ namespace LibRender2.Upscaling
 
 						if (configuredSamples > 1)
 						{
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, msaaFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, msaaFbo);
 						}
 						else
 						{
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, sceneFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, sceneFbo);
 						}
 
-						GL.Viewport(0, 0, configuredSceneW, configuredSceneH);
+						SilkGl.Context.Viewport(0, 0, configuredSceneW, configuredSceneH);
 				}
 
 				/// <summary>
@@ -253,9 +254,9 @@ namespace LibRender2.Upscaling
 						// Resolve the MSAA scene into the single-sample scene texture.
 						if (configuredSamples > 1)
 						{
-								GL.BindFramebuffer(FramebufferTarget.ReadFramebuffer, msaaFbo);
-								GL.BindFramebuffer(FramebufferTarget.DrawFramebuffer, sceneFbo);
-								GL.BlitFramebuffer(0, 0, configuredSceneW, configuredSceneH, 0, 0, configuredSceneW, configuredSceneH,
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.ReadFramebuffer, msaaFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.DrawFramebuffer, sceneFbo);
+								SilkGl.Context.BlitFramebuffer(0, 0, configuredSceneW, configuredSceneH, 0, 0, configuredSceneW, configuredSceneH,
 										ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Nearest);
 						}
 
@@ -264,13 +265,13 @@ namespace LibRender2.Upscaling
 						BlendingFactor dstFactor = renderer.GetBlendDestFactor();
 						bool blendWasEnabled = renderer.IsBlendEnabled();
 
-						GL.Disable(EnableCap.DepthTest);
-						GL.DepthMask(false);
-						GL.Disable(EnableCap.CullFace);
-						GL.Disable(EnableCap.ScissorTest);
-						GL.Disable(EnableCap.AlphaTest);
-						GL.Disable(EnableCap.Blend);
-						GL.ColorMask(true, true, true, true);
+						SilkGl.Context.Disable(EnableCap.DepthTest);
+						SilkGl.Context.DepthMask(false);
+						SilkGl.Context.Disable(EnableCap.CullFace);
+						SilkGl.Context.Disable(EnableCap.ScissorTest);
+						SilkGl.Context.Disable(EnableCap.AlphaTest);
+						SilkGl.Context.Disable(EnableCap.Blend);
+						SilkGl.Context.ColorMask(true, true, true, true);
 
 						// Program switching must go through the renderer's current shader tracking.
 						// The active shader stays referenced (mirrors AbstractShader.Deactivate()):
@@ -283,7 +284,7 @@ namespace LibRender2.Upscaling
 						}
 						renderer.dummyVao.Bind();
 
-						GL.ActiveTexture(TextureUnit.Texture0);
+						SilkGl.Context.ActiveTexture(TextureUnit.Texture0);
 
 						if (configuredMode == UpscalerMode.Fsr1)
 						{
@@ -292,57 +293,57 @@ namespace LibRender2.Upscaling
 
 								if (configuredEasuNeeded)
 								{
-										GL.BindFramebuffer(FramebufferTarget.Framebuffer, easuFbo);
-										GL.Viewport(0, 0, windowW, windowH);
-										GL.UseProgram(programHandle);
-										GL.BindTexture(TextureTarget.Texture2D, sceneTexture);
-										GL.Uniform1(uSrcLoc, 0);
-										GL.Uniform4(uEasuCon0Loc, new Vector4(scaleX, scaleY, 0.5f * scaleX - 0.5f, 0.5f * scaleY - 0.5f));
-										GL.Uniform2(uTexelStepLoc, new Vector2(1.0f / configuredSceneW, 1.0f / configuredSceneH));
-										GL.DrawArrays(PrimitiveType.Triangles, 0, 3);
+										SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, easuFbo);
+										SilkGl.Context.Viewport(0, 0, windowW, windowH);
+										SilkGl.Context.UseProgram(programHandle);
+										SilkGl.Context.BindTexture(TextureTarget.Texture2D, sceneTexture);
+										SilkGl.Context.Uniform1(uSrcLoc, 0);
+										SilkGl.Context.Uniform4(uEasuCon0Loc, scaleX, scaleY, 0.5f * scaleX - 0.5f, 0.5f * scaleY - 0.5f);
+										SilkGl.Context.Uniform2(uTexelStepLoc, 1.0f / configuredSceneW, 1.0f / configuredSceneH);
+										SilkGl.Context.DrawArrays(PrimitiveType.Triangles, 0, 3);
 								}
 
 								// RCAS consumes the full-resolution EASU output. At Native AA
 								// the scene texture is already full resolution, so EASU is skipped.
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
-								GL.Viewport(0, 0, windowW, windowH);
-								GL.UseProgram(rcasProgramHandle);
-								GL.BindTexture(TextureTarget.Texture2D, configuredEasuNeeded ? easuTexture : sceneTexture);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+								SilkGl.Context.Viewport(0, 0, windowW, windowH);
+								SilkGl.Context.UseProgram(rcasProgramHandle);
+								SilkGl.Context.BindTexture(TextureTarget.Texture2D, configuredEasuNeeded ? easuTexture : sceneTexture);
 								double rcasSharpness = Math.Min(1.0, Math.Max(0.0, renderer.currentOptions.UpscalerSharpnessFsr));
-								GL.Uniform1(uRcasSrcLoc, 0);
-								GL.Uniform1(uRcasSharpnessLoc, (float)rcasSharpness);
-								GL.DrawArrays(PrimitiveType.Triangles, 0, 3);
+								SilkGl.Context.Uniform1(uRcasSrcLoc, 0);
+								SilkGl.Context.Uniform1(uRcasSharpnessLoc, (float)rcasSharpness);
+								SilkGl.Context.DrawArrays(PrimitiveType.Triangles, 0, 3);
 						}
 						else
 						{
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
-								GL.Viewport(0, 0, windowW, windowH);
-								GL.UseProgram(programHandle);
-								GL.BindTexture(TextureTarget.Texture2D, sceneTexture);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+								SilkGl.Context.Viewport(0, 0, windowW, windowH);
+								SilkGl.Context.UseProgram(programHandle);
+								SilkGl.Context.BindTexture(TextureTarget.Texture2D, sceneTexture);
 
 								// Qualcomm SGSR v1 (mobile + edge direction variant)
 								double sharpness = Math.Min(1.0, Math.Max(0.0, renderer.currentOptions.UpscalerSharpnessSgsr));
-								GL.Uniform1(uSrcLoc, 0);
-								GL.Uniform2(uInputSizeLoc, new Vector2(configuredSceneW, configuredSceneH));
-								GL.Uniform2(uTexelStepLoc, new Vector2(1.0f / configuredSceneW, 1.0f / configuredSceneH));
-								GL.Uniform1(uEdgeSharpnessLoc, (float)(1.0 + sharpness));
+								SilkGl.Context.Uniform1(uSrcLoc, 0);
+								SilkGl.Context.Uniform2(uInputSizeLoc, configuredSceneW, configuredSceneH);
+								SilkGl.Context.Uniform2(uTexelStepLoc, 1.0f / configuredSceneW, 1.0f / configuredSceneH);
+								SilkGl.Context.Uniform1(uEdgeSharpnessLoc, (float)(1.0 + sharpness));
 
-								GL.DrawArrays(PrimitiveType.Triangles, 0, 3);
+								SilkGl.Context.DrawArrays(PrimitiveType.Triangles, 0, 3);
 						}
 
 						// Restore state for the native-resolution overlay pass.
-						GL.BindTexture(TextureTarget.Texture2D, 0);
-						GL.ActiveTexture(TextureUnit.Texture1);
-						GL.BindTexture(TextureTarget.Texture2D, 0);
-						GL.ActiveTexture(TextureUnit.Texture0);
-						GL.UseProgram(0);
+						SilkGl.Context.BindTexture(TextureTarget.Texture2D, 0);
+						SilkGl.Context.ActiveTexture(TextureUnit.Texture1);
+						SilkGl.Context.BindTexture(TextureTarget.Texture2D, 0);
+						SilkGl.Context.ActiveTexture(TextureUnit.Texture0);
+						SilkGl.Context.UseProgram(0);
 						renderer.LastBoundTexture = null;
 						renderer.lastVAO = -1;
 
 						if (blendWasEnabled)
 						{
-								GL.Enable(EnableCap.Blend);
-								GL.BlendFunc(srcFactor, dstFactor);
+								SilkGl.Context.Enable(EnableCap.Blend);
+								SilkGl.Context.BlendFunc(srcFactor, dstFactor);
 						}
 				}
 
@@ -358,11 +359,11 @@ namespace LibRender2.Upscaling
 								programHandle = LinkProgram(vertexSource, LoadShaderResource("fsr1_easu.frag"));
 								rcasProgramHandle = LinkProgram(vertexSource, LoadShaderResource("fsr1_rcas.frag"));
 
-								uSrcLoc = GL.GetUniformLocation(programHandle, "uSrc");
-								uEasuCon0Loc = GL.GetUniformLocation(programHandle, "uEasuCon0");
-								uTexelStepLoc = GL.GetUniformLocation(programHandle, "uTexelStep");
-								uRcasSrcLoc = GL.GetUniformLocation(rcasProgramHandle, "uSrc");
-								uRcasSharpnessLoc = GL.GetUniformLocation(rcasProgramHandle, "uSharpness");
+								uSrcLoc = SilkGl.Context.GetUniformLocation(programHandle, "uSrc");
+								uEasuCon0Loc = SilkGl.Context.GetUniformLocation(programHandle, "uEasuCon0");
+								uTexelStepLoc = SilkGl.Context.GetUniformLocation(programHandle, "uTexelStep");
+								uRcasSrcLoc = SilkGl.Context.GetUniformLocation(rcasProgramHandle, "uSrc");
+								uRcasSharpnessLoc = SilkGl.Context.GetUniformLocation(rcasProgramHandle, "uSharpness");
 								return;
 						}
 
@@ -370,28 +371,28 @@ namespace LibRender2.Upscaling
 
 						programHandle = LinkProgram(vertexSource, fragmentSource);
 
-						uSrcLoc = GL.GetUniformLocation(programHandle, "uSrc");
-						uInputSizeLoc = GL.GetUniformLocation(programHandle, "uInputSize");
-						uTexelStepLoc = GL.GetUniformLocation(programHandle, "uTexelStep");
-						uEdgeSharpnessLoc = GL.GetUniformLocation(programHandle, "uEdgeSharpness");
+						uSrcLoc = SilkGl.Context.GetUniformLocation(programHandle, "uSrc");
+						uInputSizeLoc = SilkGl.Context.GetUniformLocation(programHandle, "uInputSize");
+						uTexelStepLoc = SilkGl.Context.GetUniformLocation(programHandle, "uTexelStep");
+						uEdgeSharpnessLoc = SilkGl.Context.GetUniformLocation(programHandle, "uEdgeSharpness");
 				}
 
 				private int LinkProgram(string vertexSource, string fragmentSource)
 				{
-						int handle = GL.CreateProgram();
+						int handle = SilkGl.Context.CreateProgram();
 						int vertexShader = CompileShader(ShaderType.VertexShader, vertexSource);
 						int fragmentShader = CompileShader(ShaderType.FragmentShader, fragmentSource);
-						GL.AttachShader(handle, vertexShader);
-						GL.AttachShader(handle, fragmentShader);
-						GL.BindFragDataLocation(handle, 0, "fragColor");
-						GL.LinkProgram(handle);
-						GL.GetProgram(handle, GetProgramParameterName.LinkStatus, out int success);
-						GL.DeleteShader(vertexShader);
-						GL.DeleteShader(fragmentShader);
+						SilkGl.Context.AttachShader(handle, vertexShader);
+						SilkGl.Context.AttachShader(handle, fragmentShader);
+						SilkGl.Context.BindFragDataLocation(handle, 0, "fragColor");
+						SilkGl.Context.LinkProgram(handle);
+						SilkGl.Context.GetProgram(handle, ProgramPropertyARB.LinkStatus, out int success);
+						SilkGl.Context.DeleteShader(vertexShader);
+						SilkGl.Context.DeleteShader(fragmentShader);
 						if (success == 0)
 						{
-								string infoLog = GL.GetProgramInfoLog(handle);
-								GL.DeleteProgram(handle);
+								string infoLog = SilkGl.Context.GetProgramInfoLog(handle);
+								SilkGl.Context.DeleteProgram(handle);
 								throw new Exception("Shader link error: " + infoLog);
 						}
 						return handle;
@@ -424,14 +425,14 @@ namespace LibRender2.Upscaling
 				/// <summary>Compiles an individual shader object</summary>
 				private int CompileShader(ShaderType type, string source)
 				{
-						int shader = GL.CreateShader(type);
-						GL.ShaderSource(shader, source);
-						GL.CompileShader(shader);
-						GL.GetShader(shader, ShaderParameter.CompileStatus, out int status);
+						int shader = SilkGl.Context.CreateShader(type);
+						SilkGl.Context.ShaderSource(shader, source);
+						SilkGl.Context.CompileShader(shader);
+						SilkGl.Context.GetShader(shader, ShaderParameterName.CompileStatus, out int status);
 						if (status == 0)
 						{
-								string infoLog = GL.GetShaderInfoLog(shader);
-								GL.DeleteShader(shader);
+								string infoLog = SilkGl.Context.GetShaderInfoLog(shader);
+								SilkGl.Context.DeleteShader(shader);
 								throw new Exception(type + " compile error: " + infoLog);
 						}
 						return shader;
@@ -440,70 +441,70 @@ namespace LibRender2.Upscaling
 				/// <summary>Creates the low-resolution scene texture and framebuffers</summary>
 				private void CreateSceneTargets(int width, int height, int samples)
 				{
-						GL.GenTextures(1, out sceneTexture);
-						GL.BindTexture(TextureTarget.Texture2D, sceneTexture);
-						GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgba8, width, height, 0,
-								OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, IntPtr.Zero);
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)TextureWrapMode.ClampToEdge);
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)TextureWrapMode.ClampToEdge);
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMaxLevel, 0);
+						SilkGl.Context.GenTextures(1, out sceneTexture);
+						SilkGl.Context.BindTexture(TextureTarget.Texture2D, sceneTexture);
+						SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba8, width, height, 0,
+								GLPixelFormat.Rgba, PixelType.UnsignedByte, IntPtr.Zero);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.Linear);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (float)TextureWrapMode.ClampToEdge);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.ClampToEdge);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, (TextureParameterName)GLEnum.TextureMaxLevel, 0);
 
-						GL.GenFramebuffers(1, out sceneFbo);
-						GL.BindFramebuffer(FramebufferTarget.Framebuffer, sceneFbo);
-						GL.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, sceneTexture, 0);
-						GL.GenRenderbuffers(1, out sceneDepthRbo);
-						GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, sceneDepthRbo);
-						GL.RenderbufferStorage(RenderbufferTarget.Renderbuffer, RenderbufferStorage.Depth24Stencil8, width, height);
-						GL.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, RenderbufferTarget.Renderbuffer, sceneDepthRbo);
+						SilkGl.Context.GenFramebuffers(1, out sceneFbo);
+						SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, sceneFbo);
+						SilkGl.Context.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, sceneTexture, 0);
+						SilkGl.Context.GenRenderbuffers(1, out sceneDepthRbo);
+						SilkGl.Context.BindRenderbuffer(RenderbufferTarget.Renderbuffer, sceneDepthRbo);
+						SilkGl.Context.RenderbufferStorage(RenderbufferTarget.Renderbuffer, InternalFormat.Depth24Stencil8, width, height);
+						SilkGl.Context.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, RenderbufferTarget.Renderbuffer, sceneDepthRbo);
 
-						if (GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != FramebufferErrorCode.FramebufferComplete)
+						if (SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != GLEnum.FramebufferComplete)
 						{
-								throw new Exception("Low-resolution scene framebuffer is incomplete: " + GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
+								throw new Exception("Low-resolution scene framebuffer is incomplete: " + SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
 						}
 
 						if (samples > 1)
 						{
-								GL.GenFramebuffers(1, out msaaFbo);
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, msaaFbo);
-								GL.GenRenderbuffers(1, out msaaColorRbo);
-								GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, msaaColorRbo);
-								GL.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, RenderbufferStorage.Rgba8, width, height);
-								GL.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, RenderbufferTarget.Renderbuffer, msaaColorRbo);
-								GL.GenRenderbuffers(1, out msaaDepthRbo);
-								GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, msaaDepthRbo);
-								GL.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, RenderbufferStorage.Depth24Stencil8, width, height);
-								GL.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, RenderbufferTarget.Renderbuffer, msaaDepthRbo);
+								SilkGl.Context.GenFramebuffers(1, out msaaFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, msaaFbo);
+								SilkGl.Context.GenRenderbuffers(1, out msaaColorRbo);
+								SilkGl.Context.BindRenderbuffer(RenderbufferTarget.Renderbuffer, msaaColorRbo);
+								SilkGl.Context.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, InternalFormat.Rgba8, width, height);
+								SilkGl.Context.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, RenderbufferTarget.Renderbuffer, msaaColorRbo);
+								SilkGl.Context.GenRenderbuffers(1, out msaaDepthRbo);
+								SilkGl.Context.BindRenderbuffer(RenderbufferTarget.Renderbuffer, msaaDepthRbo);
+								SilkGl.Context.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, InternalFormat.Depth24Stencil8, width, height);
+								SilkGl.Context.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, RenderbufferTarget.Renderbuffer, msaaDepthRbo);
 
-								if (GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != FramebufferErrorCode.FramebufferComplete)
+								if (SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != GLEnum.FramebufferComplete)
 								{
-										throw new Exception("MSAA scene framebuffer is incomplete: " + GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
+										throw new Exception("MSAA scene framebuffer is incomplete: " + SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
 								}
 						}
 
 						if (configuredMode == UpscalerMode.Fsr1 && configuredEasuNeeded)
 						{
-								GL.GenTextures(1, out easuTexture);
-								GL.BindTexture(TextureTarget.Texture2D, easuTexture);
-								GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgba8, configuredWindowW, configuredWindowH, 0,
-										OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, IntPtr.Zero);
-								GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Nearest);
-								GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Nearest);
-								GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)TextureWrapMode.ClampToEdge);
-								GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)TextureWrapMode.ClampToEdge);
-								GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMaxLevel, 0);
+								SilkGl.Context.GenTextures(1, out easuTexture);
+								SilkGl.Context.BindTexture(TextureTarget.Texture2D, easuTexture);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba8, configuredWindowW, configuredWindowH, 0,
+										GLPixelFormat.Rgba, PixelType.UnsignedByte, IntPtr.Zero);
+								SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.Nearest);
+								SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Nearest);
+								SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (float)TextureWrapMode.ClampToEdge);
+								SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.ClampToEdge);
+								SilkGl.Context.TexParameter(TextureTarget.Texture2D, (TextureParameterName)GLEnum.TextureMaxLevel, 0);
 
-								GL.GenFramebuffers(1, out easuFbo);
-								GL.BindFramebuffer(FramebufferTarget.Framebuffer, easuFbo);
-								GL.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, easuTexture, 0);
-								if (GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != FramebufferErrorCode.FramebufferComplete)
+								SilkGl.Context.GenFramebuffers(1, out easuFbo);
+								SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, easuFbo);
+								SilkGl.Context.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, easuTexture, 0);
+								if (SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != GLEnum.FramebufferComplete)
 								{
-										throw new Exception("EASU framebuffer is incomplete: " + GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
+										throw new Exception("EASU framebuffer is incomplete: " + SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
 								}
 						}
 
-						GL.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+						SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
 				}
 
 				/// <summary>Deletes all GL objects owned by this upscaler</summary>
@@ -511,52 +512,52 @@ namespace LibRender2.Upscaling
 				{
 						if (programHandle != 0)
 						{
-								GL.DeleteProgram(programHandle);
+								SilkGl.Context.DeleteProgram(programHandle);
 								programHandle = 0;
 						}
 						if (rcasProgramHandle != 0)
 						{
-								GL.DeleteProgram(rcasProgramHandle);
+								SilkGl.Context.DeleteProgram(rcasProgramHandle);
 								rcasProgramHandle = 0;
 						}
 						if (sceneFbo != 0)
 						{
-								GL.DeleteFramebuffer(sceneFbo);
+								SilkGl.Context.DeleteFramebuffer(sceneFbo);
 								sceneFbo = 0;
 						}
 						if (sceneDepthRbo != 0)
 						{
-								GL.DeleteRenderbuffer(sceneDepthRbo);
+								SilkGl.Context.DeleteRenderbuffer(sceneDepthRbo);
 								sceneDepthRbo = 0;
 						}
 						if (msaaFbo != 0)
 						{
-								GL.DeleteFramebuffer(msaaFbo);
+								SilkGl.Context.DeleteFramebuffer(msaaFbo);
 								msaaFbo = 0;
 						}
 						if (msaaColorRbo != 0)
 						{
-								GL.DeleteRenderbuffer(msaaColorRbo);
+								SilkGl.Context.DeleteRenderbuffer(msaaColorRbo);
 								msaaColorRbo = 0;
 						}
 						if (msaaDepthRbo != 0)
 						{
-								GL.DeleteRenderbuffer(msaaDepthRbo);
+								SilkGl.Context.DeleteRenderbuffer(msaaDepthRbo);
 								msaaDepthRbo = 0;
 						}
 						if (easuFbo != 0)
 						{
-								GL.DeleteFramebuffer(easuFbo);
+								SilkGl.Context.DeleteFramebuffer(easuFbo);
 								easuFbo = 0;
 						}
 						if (sceneTexture != 0)
 						{
-								GL.DeleteTexture(sceneTexture);
+								SilkGl.Context.DeleteTexture(sceneTexture);
 								sceneTexture = 0;
 						}
 						if (easuTexture != 0)
 						{
-								GL.DeleteTexture(easuTexture);
+								SilkGl.Context.DeleteTexture(easuTexture);
 								easuTexture = 0;
 						}
 				}

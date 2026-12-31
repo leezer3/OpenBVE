@@ -24,7 +24,8 @@
 
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
-using OpenTK.Graphics.OpenGL;
+using LibRender2.SilkNet;
+using Silk.NET.OpenGL;
 using System;
 
 namespace LibRender2.Upscaling
@@ -103,8 +104,8 @@ namespace LibRender2.Upscaling
 				}
 			}
 
-			GL.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
-			GL.Viewport(0, 0, width, height);
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
+			SilkGl.Context.Viewport(0, 0, width, height);
 			ScenePhaseActive = true;
 		}
 
@@ -118,8 +119,8 @@ namespace LibRender2.Upscaling
 				return;
 			}
 
-			GL.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
-			GL.Viewport(0, 0, configuredWidth, configuredHeight);
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
+			SilkGl.Context.Viewport(0, 0, configuredWidth, configuredHeight);
 		}
 
 		/// <summary>
@@ -135,53 +136,53 @@ namespace LibRender2.Upscaling
 
 			ScenePhaseActive = false;
 
-			GL.BindFramebuffer(FramebufferTarget.ReadFramebuffer, fbo);
-			GL.BindFramebuffer(FramebufferTarget.DrawFramebuffer, 0);
-			GL.BlitFramebuffer(0, 0, configuredWidth, configuredHeight, 0, 0, configuredWidth, configuredHeight,
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.ReadFramebuffer, fbo);
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.DrawFramebuffer, 0);
+			SilkGl.Context.BlitFramebuffer(0, 0, configuredWidth, configuredHeight, 0, 0, configuredWidth, configuredHeight,
 					ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Nearest);
-			GL.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
-			GL.Viewport(0, 0, configuredWidth, configuredHeight);
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+			SilkGl.Context.Viewport(0, 0, configuredWidth, configuredHeight);
 		}
 
 		private void CreateTargets(int width, int height, int samples)
 		{
-			GL.GenFramebuffers(1, out fbo);
-			GL.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
+			SilkGl.Context.GenFramebuffers(1, out fbo);
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, fbo);
 
-			GL.GenRenderbuffers(1, out colorRbo);
-			GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, colorRbo);
-			GL.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, RenderbufferStorage.Rgba8, width, height);
-			GL.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, RenderbufferTarget.Renderbuffer, colorRbo);
+			SilkGl.Context.GenRenderbuffers(1, out colorRbo);
+			SilkGl.Context.BindRenderbuffer(RenderbufferTarget.Renderbuffer, colorRbo);
+			SilkGl.Context.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, InternalFormat.Rgba8, width, height);
+			SilkGl.Context.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, RenderbufferTarget.Renderbuffer, colorRbo);
 
-			GL.GenRenderbuffers(1, out depthRbo);
-			GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, depthRbo);
-			GL.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, RenderbufferStorage.Depth24Stencil8, width, height);
-			GL.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, RenderbufferTarget.Renderbuffer, depthRbo);
+			SilkGl.Context.GenRenderbuffers(1, out depthRbo);
+			SilkGl.Context.BindRenderbuffer(RenderbufferTarget.Renderbuffer, depthRbo);
+			SilkGl.Context.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, samples, InternalFormat.Depth24Stencil8, width, height);
+			SilkGl.Context.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, RenderbufferTarget.Renderbuffer, depthRbo);
 
-			if (GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != FramebufferErrorCode.FramebufferComplete)
+			if (SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer) != GLEnum.FramebufferComplete)
 			{
-				throw new Exception("MSAA scene framebuffer is incomplete: " + GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
+				throw new Exception("MSAA scene framebuffer is incomplete: " + SilkGl.Context.CheckFramebufferStatus(FramebufferTarget.Framebuffer));
 			}
 
-			GL.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
-			GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, 0);
+			SilkGl.Context.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+			SilkGl.Context.BindRenderbuffer(RenderbufferTarget.Renderbuffer, 0);
 		}
 
 		private void DisposeGlObjects()
 		{
 			if (fbo != 0)
 			{
-				GL.DeleteFramebuffer(fbo);
+				SilkGl.Context.DeleteFramebuffer(fbo);
 				fbo = 0;
 			}
 			if (colorRbo != 0)
 			{
-				GL.DeleteRenderbuffer(colorRbo);
+				SilkGl.Context.DeleteRenderbuffer(colorRbo);
 				colorRbo = 0;
 			}
 			if (depthRbo != 0)
 			{
-				GL.DeleteRenderbuffer(depthRbo);
+				SilkGl.Context.DeleteRenderbuffer(depthRbo);
 				depthRbo = 0;
 			}
 			configured = false;
