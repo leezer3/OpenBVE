@@ -1,10 +1,12 @@
-using LibRender2.Shaders;
+﻿using LibRender2.Shaders;
+using LibRender2.SilkNet;
 using OpenBveApi.Colors;
 using OpenBveApi.Graphics;
-using OpenBveApi.Hosts;
 using OpenBveApi.Math;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Shader = LibRender2.Shaders.Shader;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace LibRender2.Text
 {
@@ -12,28 +14,49 @@ namespace LibRender2.Text
 	{
 		private readonly BaseRenderer renderer;
 
-		private readonly Shader Shader;
+		private Shader Shader;
 
 		internal OpenGlString(BaseRenderer renderer)
 		{
 			this.renderer = renderer;
-			try
+			EnsureShader();
+			if (Shader == null)
 			{
-				Shader = new Shader(renderer, "text", "rectangle", true);
-            }
-			catch
-			{
-				//
+				return;
 			}
-
 			Matrix4D.CreateOrthographicOffCenter(0.0f, renderer.Screen.Width, renderer.Screen.Height, 0.0f, -1.0f, 1.0f, out Matrix4D ProjectionMatrix);
 			Shader.Activate();
 			Shader.SetCurrentProjectionMatrix(ProjectionMatrix);
 			Shader.SetCurrentModelViewMatrix(Matrix4D.Identity);
 		}
 
+		/// <summary>
+		/// Creates the text shader on first use. Hosts such as TrainEditor2 construct the renderer
+		/// before a GL context exists, so construction-time creation may legitimately fail.
+		/// </summary>
+		private void EnsureShader()
+		{
+			if (Shader != null || !SilkGl.Available)
+			{
+				return;
+			}
+			try
+			{
+				Shader = new Shader(renderer, "text", "rectangle", true);
+			}
+			catch
+			{
+				//
+			}
+		}
+
 		public void Update()
 		{
+			EnsureShader();
+			if (Shader == null)
+			{
+				return;
+			}
 			Matrix4D.CreateOrthographicOffCenter(0.0f, renderer.Screen.Width, renderer.Screen.Height, 0.0f, -1.0f, 1.0f, out Matrix4D ProjectionMatrix);
 			Shader.Activate();
 			Shader.SetCurrentProjectionMatrix(ProjectionMatrix);
@@ -113,95 +136,12 @@ namespace LibRender2.Text
 				top = location.Y;
 			}
 
-			if (Shader != null && renderer.currentHost.Application != HostApplication.TrainEditor2)
+			EnsureShader();
+			if (Shader != null)
 			{
 				DrawWithShader(text, font, left, top, color);
 			}
-			else
-			{
-				DrawImmediate(text, font, left, top, color);
-			}
 
-		}
-
-		private void DrawImmediate(string text, OpenGlFont font, double left, double top, Color128 color)
-		{
-			/*
-			 * Render the string.
-			 * */
-			GL.Enable(EnableCap.Texture2D);
-
-			GL.MatrixMode(MatrixMode.Projection);
-			GL.PushMatrix();
-			unsafe
-			{
-				fixed (double* matrixPointer = &renderer.CurrentProjectionMatrix.Row0.X)
-				{
-					GL.LoadMatrix(matrixPointer);
-				}
-				GL.MatrixMode(MatrixMode.Modelview);
-				GL.PushMatrix();
-				fixed (double* matrixPointer = &renderer.CurrentViewMatrix.Row0.X)
-				{
-					GL.LoadMatrix(matrixPointer);
-				}
-			}
-			
-
-			for (int i = 0; i < text.Length; i++)
-			{
-				i += font.GetCharacterData(text, i, out Texture texture, out OpenGlFontChar data) - 1;
-
-				if (renderer.currentHost.LoadTexture(ref texture, OpenGlTextureWrapMode.ClampClamp))
-				{
-					GL.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
-
-					double x = left - (data.PhysicalSize.X - data.TypographicSize.X) / 2;
-					double y = top - (data.PhysicalSize.Y - data.TypographicSize.Y) / 2;
-
-					/*
-					 * In the first pass, mask off the background with pure black.
-					 * */
-					GL.BlendFunc(BlendingFactor.Zero, BlendingFactor.OneMinusSrcColor);
-					GL.Begin(PrimitiveType.Quads);
-					GL.Color4(color.A, color.A, color.A, 1.0f);
-					GL.TexCoord2(data.TextureCoordinates.X, data.TextureCoordinates.Y);
-					GL.Vertex2(x, y);
-					GL.TexCoord2(data.TextureCoordinates.X + data.TextureCoordinates.Z, data.TextureCoordinates.Y);
-					GL.Vertex2(x + data.PhysicalSize.X, y);
-					GL.TexCoord2(data.TextureCoordinates.X + data.TextureCoordinates.Z, data.TextureCoordinates.Y + data.TextureCoordinates.W);
-					GL.Vertex2(x + data.PhysicalSize.X, y + data.PhysicalSize.Y);
-					GL.TexCoord2(data.TextureCoordinates.X, data.TextureCoordinates.Y + data.TextureCoordinates.W);
-					GL.Vertex2(x, y + data.PhysicalSize.Y);
-					GL.End();
-
-					/*
-					 * In the second pass, add the character onto the background.
-					 * */
-					GL.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.One);
-					GL.Begin(PrimitiveType.Quads);
-					GL.Color4(color.R, color.G, color.B, color.A);
-					GL.TexCoord2(data.TextureCoordinates.X, data.TextureCoordinates.Y);
-					GL.Vertex2(x, y);
-					GL.TexCoord2(data.TextureCoordinates.X + data.TextureCoordinates.Z, data.TextureCoordinates.Y);
-					GL.Vertex2(x + data.PhysicalSize.X, y);
-					GL.TexCoord2(data.TextureCoordinates.X + data.TextureCoordinates.Z, data.TextureCoordinates.Y + data.TextureCoordinates.W);
-					GL.Vertex2(x + data.PhysicalSize.X, y + data.PhysicalSize.Y);
-					GL.TexCoord2(data.TextureCoordinates.X, data.TextureCoordinates.Y + data.TextureCoordinates.W);
-					GL.Vertex2(x, y + data.PhysicalSize.Y);
-					GL.End();
-				}
-
-				left += data.TypographicSize.X;
-			}
-
-			renderer.RestoreBlendFunc();
-			GL.Disable(EnableCap.Texture2D);
-
-			GL.PopMatrix();
-
-			GL.MatrixMode(MatrixMode.Projection);
-			GL.PopMatrix();
 		}
 
 		private void DrawWithShader(string text, OpenGlFont font, double left, double top, Color128 color)
@@ -210,7 +150,7 @@ namespace LibRender2.Text
 			renderer.CurrentShader = Shader;
 
 			/*
-			 * In order to call GL.DrawArrays with procedural data within the shader,
+			 * In order to call SilkGl.Context.DrawArrays with procedural data within the shader,
 			 * we first need to bind a dummy VAO
 			 * If this is not done, it will generate an InvalidOperation error code
 			 */
@@ -223,7 +163,7 @@ namespace LibRender2.Text
 				{
 					if (renderer.LastBoundTexture != texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp])
 					{
-						GL.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
+						SilkGl.Context.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
 						renderer.LastBoundTexture = texture.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp];
 					}
 					
@@ -234,15 +174,15 @@ namespace LibRender2.Text
 					/*
 					 * In the first pass, mask off the background with pure black.
 					 */
-					GL.BlendFunc(BlendingFactor.Zero, BlendingFactor.OneMinusSrcColor);
+					SilkGl.Context.BlendFunc(BlendingFactor.Zero, BlendingFactor.OneMinusSrcColor);
 					Shader.SetColor(new Color128(color.A, color.A, color.A, 1.0f));
 					Shader.SetPoint(new Vector2(x, y));
 					Shader.SetSize(data.PhysicalSize);
 					
-					GL.DrawArrays(PrimitiveType.TriangleStrip, 0, 6);
-					GL.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.One);
+					SilkGl.Context.DrawArrays(PrimitiveType.TriangleStrip, 0, 6);
+					SilkGl.Context.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.One);
 					Shader.SetColor(color);
-					GL.DrawArrays(PrimitiveType.TriangleStrip, 0, 6);
+					SilkGl.Context.DrawArrays(PrimitiveType.TriangleStrip, 0, 6);
 				}
 				left += data.TypographicSize.X;
 			}

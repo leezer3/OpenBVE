@@ -1,4 +1,4 @@
-//Simplified BSD License (BSD-2-Clause)
+﻿//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2024, Aditiya Afrizal, The OpenBVE Project
 //
@@ -22,8 +22,11 @@
 //(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+using LibRender2.SilkNet;
 using OpenBveApi.Objects;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Matrix4 = Silk.NET.Maths.Matrix4X4<float>;
+using Shader = LibRender2.Shaders.Shader;
 
 namespace LibRender2.Shaders
 {
@@ -44,47 +47,47 @@ namespace LibRender2.Shaders
 		{
 			// Explicitly bind the uniform block for matrices to binding point 0
 			// This matches BindBufferBase(..., 0, ...) in the rendering pass.
-			int matrixBlockIndex = GL.GetUniformBlockIndex(Handle, "matrices");
+			int matrixBlockIndex = SilkGl.Context.GetUniformBlockIndex(Handle, "matrices");
 			if (matrixBlockIndex != -1)
 			{
-				GL.UniformBlockBinding(Handle, matrixBlockIndex, 0);
+				SilkGl.Context.UniformBlockBinding(Handle, matrixBlockIndex, 0);
 			}
 
 			// Bind the per-instance matrix block to binding point 1, matching BaseRenderer's instance buffer.
-			int instanceMatrixBlockIndex = GL.GetUniformBlockIndex(Handle, "uInstanceMatricies");
+			int instanceMatrixBlockIndex = SilkGl.Context.GetUniformBlockIndex(Handle, "uInstanceMatricies");
 			if (instanceMatrixBlockIndex != -1)
 			{
-				GL.UniformBlockBinding(Handle, instanceMatrixBlockIndex, 1);
+				SilkGl.Context.UniformBlockBinding(Handle, instanceMatrixBlockIndex, 1);
 			}
 
 			// Cache uniform locations
-			uLightSpaceMatrix = GL.GetUniformLocation(Handle, "uLightSpaceMatrix");
-			uModelMatrix = GL.GetUniformLocation(Handle, "uModelMatrix");
-			uTexture = GL.GetUniformLocation(Handle, "uTexture");
-			uHasTexture = GL.GetUniformLocation(Handle, "uHasTexture");
-			uAlphaCutoff = GL.GetUniformLocation(Handle, "uAlphaCutoff");
-			uMaterialAlpha = GL.GetUniformLocation(Handle, "uMaterialAlpha"); // Cache the material alpha location
-			uMaterialFlags = GL.GetUniformLocation(Handle, "uMaterialFlags");
-			uTextureMatrix = GL.GetUniformLocation(Handle, "uTextureMatrix");
-			uInstanced = GL.GetUniformLocation(Handle, "uInstanced");
+			uLightSpaceMatrix = SilkGl.Context.GetUniformLocation(Handle, "uLightSpaceMatrix");
+			uModelMatrix = SilkGl.Context.GetUniformLocation(Handle, "uModelMatrix");
+			uTexture = SilkGl.Context.GetUniformLocation(Handle, "uTexture");
+			uHasTexture = SilkGl.Context.GetUniformLocation(Handle, "uHasTexture");
+			uAlphaCutoff = SilkGl.Context.GetUniformLocation(Handle, "uAlphaCutoff");
+			uMaterialAlpha = SilkGl.Context.GetUniformLocation(Handle, "uMaterialAlpha"); // Cache the material alpha location
+			uMaterialFlags = SilkGl.Context.GetUniformLocation(Handle, "uMaterialFlags");
+			uTextureMatrix = SilkGl.Context.GetUniformLocation(Handle, "uTextureMatrix");
+			uInstanced = SilkGl.Context.GetUniformLocation(Handle, "uInstanced");
 		}
 
 		public void SetLightSpaceMatrix(OpenBveApi.Math.Matrix4D m)
 		{
-			OpenTK.Matrix4 matrix = ConvertToMatrix4(m);
-			GL.UniformMatrix4(uLightSpaceMatrix, false, ref matrix);
+			Matrix4 matrix = ConvertToMatrix4(m);
+			SilkGl.Context.UniformMatrix4(uLightSpaceMatrix, false, ref matrix);
 		}
 
 		public void SetModelMatrix(OpenBveApi.Math.Matrix4D m)
 		{
-			OpenTK.Matrix4 matrix = ConvertToMatrix4(m);
-			GL.UniformMatrix4(uModelMatrix, false, ref matrix);
+			Matrix4 matrix = ConvertToMatrix4(m);
+			SilkGl.Context.UniformMatrix4(uModelMatrix, false, ref matrix);
 		}
 
 		public void SetTextureMatrix(OpenBveApi.Math.Matrix4D m)
 		{
-			OpenTK.Matrix4 matrix = ConvertToMatrix4(m);
-			GL.UniformMatrix4(uTextureMatrix, false, ref matrix);
+			Matrix4 matrix = ConvertToMatrix4(m);
+			SilkGl.Context.UniformMatrix4(uTextureMatrix, false, ref matrix);
 		}
 
 		/// <summary>Selects whether the vertex shader should read the per-instance matrix block (via gl_InstanceID) instead of the uniform model matrix.</summary>
@@ -92,40 +95,40 @@ namespace LibRender2.Shaders
 		{
 			if (uInstanced != -1)
 			{
-				GL.Uniform1(uInstanced, enabled ? 1 : 0);
+				SilkGl.Context.Uniform1(uInstanced, enabled ? 1 : 0);
 			}
 		}
 
 		public void SetTexture(int unit)
 		{
-			GL.Uniform1(uTexture, unit);
+			SilkGl.Context.Uniform1(uTexture, unit);
 		}
 
 		public void SetHasTexture(bool hasTexture)
 		{
-			GL.Uniform1(uHasTexture, hasTexture ? 1 : 0);
+			SilkGl.Context.Uniform1(uHasTexture, hasTexture ? 1 : 0);
 		}
 
 		public void SetAlphaCutoff(float cutoff)
 		{
-			GL.Uniform1(uAlphaCutoff, cutoff);
+			SilkGl.Context.Uniform1(uAlphaCutoff, cutoff);
 		}
 
 		/// <summary>Sets the material color alpha (0.0–1.0) for semi-transparent shadow discard</summary>
 		public void SetMaterialAlpha(float alpha)
 		{
-			GL.Uniform1(uMaterialAlpha, alpha);
+			SilkGl.Context.Uniform1(uMaterialAlpha, alpha);
 		}
 
 		/// <summary>Sets the material flags for shadow discard</summary>
 		public void SetMaterialFlags(MaterialFlags flags)
 		{
-			GL.Uniform1(uMaterialFlags, (int)flags);
+			SilkGl.Context.Uniform1(uMaterialFlags, (int)flags);
 		}
 
 		public void SetCurrentAnimationMatricies(ObjectState objectState)
 		{
-			OpenTK.Matrix4[] matriciesToShader = new OpenTK.Matrix4[objectState.Matricies.Length];
+			Matrix4[] matriciesToShader = new Matrix4[objectState.Matricies.Length];
 
 			for (int i = 0; i < objectState.Matricies.Length; i++)
 			{
@@ -136,17 +139,17 @@ namespace LibRender2.Shaders
 			{
 				if (objectState.MatrixBufferIndex == 0)
 				{
-					objectState.MatrixBufferIndex = GL.GenBuffer();
+					objectState.MatrixBufferIndex = (int)SilkGl.Context.GenBuffer();
 				}
 
-				GL.BindBuffer(BufferTarget.UniformBuffer, objectState.MatrixBufferIndex);
-				GL.BufferData(BufferTarget.UniformBuffer, sizeof(OpenTK.Matrix4) * matriciesToShader.Length, matriciesToShader, BufferUsageHint.StaticDraw);
+				SilkGl.Context.BindBuffer(BufferTargetARB.UniformBuffer, objectState.MatrixBufferIndex);
+				SilkGl.Context.BufferData(BufferTargetARB.UniformBuffer, sizeof(Matrix4) * matriciesToShader.Length, matriciesToShader, BufferUsageARB.StaticDraw);
 			}
 		}
 
-		private static OpenTK.Matrix4 ConvertToMatrix4(OpenBveApi.Math.Matrix4D mat)
+		private static Matrix4 ConvertToMatrix4(OpenBveApi.Math.Matrix4D mat)
 		{
-			return new OpenTK.Matrix4(
+			return new Matrix4(
 				(float)mat.Row0.X, (float)mat.Row0.Y, (float)mat.Row0.Z, (float)mat.Row0.W,
 				(float)mat.Row1.X, (float)mat.Row1.Y, (float)mat.Row1.Z, (float)mat.Row1.W,
 				(float)mat.Row2.X, (float)mat.Row2.Y, (float)mat.Row2.Z, (float)mat.Row2.W,
