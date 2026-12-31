@@ -73,7 +73,7 @@ namespace OpenBve
 			internal bool UnloadUnusedTextures;
 			/// <summary>Whether EB application is possible from the use of a joystick axis</summary>
 			internal bool AllowAxisEB;
-			/// <summary>Whether to prefer the native OpenTK operating system backend</summary>
+			/// <summary>Whether to prefer the native operating system backend</summary>
 			internal bool PreferNativeBackend = true;
 			/// <summary>Stores whether the RailDriver speed display is in MPH (true) or KPH (false)</summary>
 			internal bool RailDriverMPH;

@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using OpenBveApi.Hosts;
-using OpenTK;
 
 namespace LibRender2.Screens
 {
@@ -16,37 +15,34 @@ namespace LibRender2.Screens
 		public bool Fullscreen = false;
 		/// <summary>Whether the window is currently minimized</summary>
 		public bool Minimized = false;
-		/// <summary>Holds the available screen resolutions</summary>
-		public readonly List<ScreenResolution> AvailableResolutions;
+		private readonly BaseRenderer renderer;
+		private List<ScreenResolution> availableResolutions;
+
+		/// <summary>Holds the available screen resolutions. Populated lazily from the
+		/// renderer's Silk monitor on first access (the window may not exist yet
+		/// when the Screen is constructed).</summary>
+		public List<ScreenResolution> AvailableResolutions
+		{
+			get
+			{
+				if (availableResolutions == null)
+				{
+					availableResolutions = renderer.GetAvailableResolutions();
+				}
+				return availableResolutions;
+			}
+		}
 
 		internal Screen(BaseRenderer renderer)
 		{
-			/*
-			 * TrainEditor2 uses a GLControl
-			 * On the Linux SLD2 backend, this crashes when attempting to get the list of supported screen resolutions
-			 * As we don't care about fullscreen here, just ignore
-			 */
-			if (renderer.currentHost.Application != HostApplication.TrainEditor2 && renderer.currentHost.Application != HostApplication.TrainEditor)
+			this.renderer = renderer;
+			if (renderer.currentHost.Application == HostApplication.TrainEditor2 || renderer.currentHost.Application == HostApplication.TrainEditor)
 			{
-				//Find all resolutions our screen is capable of displaying, but don't store HZ info etc.
-				AvailableResolutions = new List<ScreenResolution>();
-				ScreenResolution lastResolution = new ScreenResolution(0, 0);
-				for (int i = 0; i < DisplayDevice.Default.AvailableResolutions.Count; i++)
-				{
-					if (DisplayDevice.Default.AvailableResolutions[i].Width != lastResolution.Width || DisplayDevice.Default.AvailableResolutions[i].Height != lastResolution.Height)
-					{
-						lastResolution = new ScreenResolution(DisplayDevice.Default.AvailableResolutions[i].Width, DisplayDevice.Default.AvailableResolutions[i].Height);
-						AvailableResolutions.Add(lastResolution);
-					}
-				}
-			}
-			else
-			{
-				// Default TE size
+				// TrainEditor2's preview window has no monitor to enumerate; fullscreen is irrelevant there.
+				availableResolutions = new List<ScreenResolution>();
 				Width = 568;
 				Height = 593;
 			}
-			
 		}
 	}
 }

@@ -1,10 +1,10 @@
-using OpenTK.Input;
+using OpenBveApi.Input;
 
 namespace SanYingInput
 {
 	internal partial class JoystickManager
 	{
-		/// <summary>Represents a standard joystick, handled via openTK</summary>
+		/// <summary>Represents a standard joystick, handled via Silk.NET</summary>
 		internal class StandardJoystick : Joystick
 		{
 			private JoystickState state;
@@ -25,22 +25,22 @@ namespace SanYingInput
 
 			internal override int AxisCount()
 			{
-				return OpenTK.Input.Joystick.GetCapabilities(Handle).AxisCount;
+				return OpenBveApi.Input.Joystick.GetCapabilities(Handle).AxisCount;
 			}
 
 			internal override int ButtonCount()
 			{
-				return OpenTK.Input.Joystick.GetCapabilities(Handle).ButtonCount;
+				return OpenBveApi.Input.Joystick.GetCapabilities(Handle).ButtonCount;
 			}
 
 			internal override int HatCount()
 			{
-				return OpenTK.Input.Joystick.GetCapabilities(Handle).HatCount;
+				return OpenBveApi.Input.Joystick.GetCapabilities(Handle).HatCount;
 			}
 
 			internal override void Poll()
 			{
-				state = OpenTK.Input.Joystick.GetState(Handle);
+				state = OpenBveApi.Input.Joystick.GetState(Handle);
 			}
 		}
 	}

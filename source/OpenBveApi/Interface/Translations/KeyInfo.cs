@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using OpenBveApi.Input;
 // ReSharper disable MergeCastWithTypeCheck
 
@@ -9,7 +9,7 @@ namespace OpenBveApi.Interface
 		/// <summary>Defines an available keyboard key</summary>
 		public struct KeyInfo
 		{
-			/// <summary>The key (OpenTK.Input.Key enum member)</summary>
+			/// <summary>The key (OpenBveApi.Input.Key enum member)</summary>
 			public readonly Key Key;
 			/// <summary>The internal key name</summary>
 			internal readonly string Name;

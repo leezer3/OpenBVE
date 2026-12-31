@@ -1,7 +1,6 @@
 ﻿using OpenBveApi.FunctionScripting;
 using OpenBveApi.Hosts;
 using OpenBveApi.Sounds;
-using OpenTK.Audio.OpenAL;
 
 namespace SoundManager
 {
@@ -16,7 +15,7 @@ namespace SoundManager
 		/// <summary>Whether the sound is loaded and the OpenAL sound name is valid.</summary>
 		public SoundBufferState Loaded;
 		/// <summary>The OpenAL sound name. Only valid if the sound is loaded.</summary>
-		public int OpenAlBufferName;
+		public uint OpenAlBufferName;
 		/// <summary>Backing property for duration</summary>
 		private double duration;
 		/// <summary>The duration of the sound in seconds. Only valid if the sound is loaded.</summary>
@@ -136,9 +135,9 @@ namespace SoundManager
 				if (sound.BitsPerSample == 8 | sound.BitsPerSample == 16)
 				{
 					byte[] bytes = sound.GetMonoMix();
-					AL.GenBuffers(1, out OpenAlBufferName);
-					ALFormat format = sound.BitsPerSample == 8 ? ALFormat.Mono8 : ALFormat.Mono16;
-					AL.BufferData(OpenAlBufferName, format, bytes, bytes.Length, sound.SampleRate);
+					OpenAlBufferName = Al.Instance != null ? Al.Instance.GenBuffer() : 0;
+					Silk.NET.OpenAL.BufferFormat format = sound.BitsPerSample == 8 ? Silk.NET.OpenAL.BufferFormat.Mono8 : Silk.NET.OpenAL.BufferFormat.Mono16;
+					Al.Instance?.BufferData(OpenAlBufferName, format, bytes, sound.SampleRate);
 					duration = sound.Duration;
 					Loaded = SoundBufferState.Loaded;
 					return;
@@ -152,7 +151,7 @@ namespace SoundManager
 		{
 			if (Loaded == SoundBufferState.Loaded)
 			{
-				AL.DeleteBuffers(1, ref OpenAlBufferName);
+				Al.Instance?.DeleteBuffer(OpenAlBufferName);
 				OpenAlBufferName = 0;
 				Loaded = SoundBufferState.NotLoaded;
 				Ignore = false;

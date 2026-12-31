@@ -1,12 +1,14 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using LibRender2.Objects;
 using LibRender2.Shaders;
+using LibRender2.SilkNet;
 using OpenBveApi.Interface;
 using OpenBveApi.Math;
 using OpenBveApi.Objects;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Shader = LibRender2.Shaders.Shader;
 
 namespace LibRender2.ShadowMapping
 {
@@ -103,7 +105,7 @@ namespace LibRender2.ShadowMapping
 			{
 				renderer.fileSystem.AppendToLogFile($"[CSM] Init failed: {ex.Message}");
 				Enabled = false;
-				GL.GetError();
+				SilkGl.Context.GetError();
 			}
 		}
 
@@ -148,24 +150,24 @@ namespace LibRender2.ShadowMapping
 			// 3. Setup state for depth pass
 			renderer.CurrentShader?.Deactivate();
 			DepthShader.Activate();
-			GL.Enable(EnableCap.DepthTest);
-			GL.DepthFunc(DepthFunction.Less);
+			SilkGl.Context.Enable(EnableCap.DepthTest);
+			SilkGl.Context.DepthFunc(DepthFunction.Less);
 			if (renderer.OptionBackFaceCulling)
 			{
-				GL.Enable(EnableCap.CullFace);
-				GL.CullFace(CullFaceMode.Front); // OpenBVE culls Front faces by default
+				SilkGl.Context.Enable(EnableCap.CullFace);
+				SilkGl.Context.CullFace(TriangleFace.Front); // OpenBVE culls Front faces by default
 			}
 			else
 			{
-				GL.Disable(EnableCap.CullFace);
+				SilkGl.Context.Disable(EnableCap.CullFace);
 			}
-			GL.DepthMask(true);
+			SilkGl.Context.DepthMask(true);
 			DepthShader.SetTexture(0);
 
 			for (int i = 0; i < Caster.CascadeCount; i++)
 			{
 				Map.BindCascadeForWriting(i);
-				GL.Clear(ClearBufferMask.DepthBufferBit);
+				SilkGl.Context.Clear(ClearBufferMask.DepthBufferBit);
 				DepthShader.SetLightSpaceMatrix(Caster.LightSpaceMatrices[i]);
 
 				lock (renderer.VisibleObjects.LockObject)
@@ -186,8 +188,8 @@ namespace LibRender2.ShadowMapping
 			}
 
 			// 4. Restore state
-			GL.DepthFunc(DepthFunction.Lequal);
-			GL.CullFace(CullFaceMode.Front);
+			SilkGl.Context.DepthFunc(DepthFunction.Lequal);
+			SilkGl.Context.CullFace(TriangleFace.Front);
 			renderer.UpdateGlViewport();
 			// Shadow pass corrupts the GL texture state, so ensure we null it out
 			// so the next render pass re-binds what it needs.
@@ -246,8 +248,8 @@ namespace LibRender2.ShadowMapping
 				}
 				if (material.DaytimeTexture != null && renderer.currentHost.LoadTexture(ref material.DaytimeTexture, (OpenGlTextureWrapMode)(material.WrapMode ?? OpenGlTextureWrapMode.ClampClamp)))
 				{
-					GL.ActiveTexture(TextureUnit.Texture0);
-					GL.BindTexture(TextureTarget.Texture2D, material.DaytimeTexture.OpenGlTextures[(int)(material.WrapMode ?? OpenGlTextureWrapMode.ClampClamp)].Name);
+					SilkGl.Context.ActiveTexture(TextureUnit.Texture0);
+					SilkGl.Context.BindTexture(TextureTarget.Texture2D, material.DaytimeTexture.OpenGlTextures[(int)(material.WrapMode ?? OpenGlTextureWrapMode.ClampClamp)].Name);
 					DepthShader.SetHasTexture(true);
 				}
 				else
@@ -262,7 +264,7 @@ namespace LibRender2.ShadowMapping
 				if (state.Matricies != null && state.Matricies.Length > 0)
 				{
 					DepthShader.SetCurrentAnimationMatricies(state);
-					GL.BindBufferBase(BufferTarget.UniformBuffer, 0, state.MatrixBufferIndex);
+					SilkGl.Context.BindBufferBase(BufferTargetARB.UniformBuffer, 0, state.MatrixBufferIndex);
 				}
 
 				VertexArrayObject vao = (VertexArrayObject)face.Object.Prototype.Mesh.VAO;
@@ -276,15 +278,15 @@ namespace LibRender2.ShadowMapping
 					if ((face.Face.Flags & FaceFlags.Face2Mask) != 0)
 					{
 						// Double-sided faces (Face2) must not be culled to ensure they cast shadows from both sides
-						GL.Disable(EnableCap.CullFace);
+						SilkGl.Context.Disable(EnableCap.CullFace);
 					}
 					else
 					{
-						GL.Enable(EnableCap.CullFace);
+						SilkGl.Context.Enable(EnableCap.CullFace);
 					}
 				}
 				PrimitiveType drawMode = renderer.GetPrimitiveType(face.Face.Flags);
-				vao.Draw(drawMode, face.Face.IboStartIndex, face.Face.Vertices.Length);
+				vao.Draw(drawMode, face.Face.IboStartIndex, face.Face.IboCount);
 			}
 		}
 
@@ -300,10 +302,10 @@ namespace LibRender2.ShadowMapping
 				// even if shadow is disabled, to avoid "sampler collision" errors.
 				for (int i = 0; i < 4; i++)
 				{
-					GL.ActiveTexture(TextureUnit.Texture4 + i);
-					GL.BindTexture(TextureTarget.Texture2D, renderer.nullDepthMap);
+					SilkGl.Context.ActiveTexture(TextureUnit.Texture4 + i);
+					SilkGl.Context.BindTexture(TextureTarget.Texture2D, renderer.nullDepthMap);
 				}
-				GL.ActiveTexture(TextureUnit.Texture0);
+				SilkGl.Context.ActiveTexture(TextureUnit.Texture0);
 				return;
 			}
 

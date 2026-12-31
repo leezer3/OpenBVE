@@ -2,8 +2,6 @@
 using OpenBveApi.Objects;
 using OpenBveApi.Sounds;
 using OpenBveApi.Trains;
-using OpenTK.Audio;
-using OpenTK.Audio.OpenAL;
 
 namespace SoundManager
 {
@@ -28,7 +26,7 @@ namespace SoundManager
 		/// <summary>The current state of the sound. Determines if the OpenAL sound name is valid.</summary>
 		public SoundSourceState State;
 		/// <summary>The OpenAL source name. Only valid if the sound is playing.</summary>
-		public int OpenAlSourceName;
+		public uint OpenAlSourceName;
 		/// <summary>The type of sound</summary>
 		public readonly SoundType Type;
 
@@ -158,7 +156,7 @@ namespace SoundManager
 	{
 		// --- members ---
 		/// <summary>The OpenAL source name. Only valid if the sound is playing.</summary>
-		public int OpenAlSourceName;
+		public uint OpenAlSourceName;
 		/// <summary>The position.</summary>
 		public readonly Vector3 Position;
 		/// <summary>Backward tolerance of position</summary>
@@ -173,20 +171,20 @@ namespace SoundManager
 		/// <param name="position">The position.</param>
 		/// <param name="backwardTolerance">allowed tolerance in the backward direction</param>
 		/// <param name="forwardTolerance">allowed tolerance in the forward direction</param>
-		internal MicSource(AudioCapture openAlMic, byte[] micStore, Vector3 position, double backwardTolerance, double forwardTolerance)
+		internal MicSource(MicCapture openAlMic, byte[] micStore, Vector3 position, double backwardTolerance, double forwardTolerance)
 		{
 			Position = position;
 			BackwardTolerance = backwardTolerance;
 			ForwardTolerance = forwardTolerance;
-			AL.GenSources(1, out OpenAlSourceName);
+			OpenAlSourceName = Al.Instance != null ? Al.Instance.GenSource() : 0;
 
 			// Prepare for monitoring the playback state.
-			int dummyBuffer = AL.GenBuffer();
-			AL.BufferData(dummyBuffer, openAlMic.SampleFormat, micStore, 0, openAlMic.SampleFrequency);
-			AL.SourceQueueBuffer(OpenAlSourceName, dummyBuffer);
-			AL.SourcePlay(OpenAlSourceName);
+			uint dummyBuffer = Al.Instance != null ? Al.Instance.GenBuffer() : 0;
+			unsafe { fixed (byte* pin = micStore) { Al.Instance?.BufferData(dummyBuffer, openAlMic.SampleFormat, pin, 0, openAlMic.SampleFrequency); } }
+			Al.Instance?.SourceQueueBuffers(OpenAlSourceName, new uint[] { dummyBuffer });
+			Al.Instance?.SourcePlay(OpenAlSourceName);
 
-			AL.Source(OpenAlSourceName, ALSourceb.SourceRelative, true);
+			Al.Instance?.SetSourceProperty(OpenAlSourceName, Silk.NET.OpenAL.SourceBoolean.SourceRelative, true);
 		}
 	}
 }

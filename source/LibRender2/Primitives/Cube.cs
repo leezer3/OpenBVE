@@ -1,4 +1,4 @@
-//Simplified BSD License (BSD-2-Clause)
+﻿//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2022, The OpenBVE Project
 //
@@ -22,15 +22,17 @@
 //(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-
 using System.Linq;
 using LibRender2.Shaders;
+using LibRender2.SilkNet;
 using OpenBveApi.Colors;
 using OpenBveApi.Math;
 using OpenBveApi.Objects;
 using OpenBveApi.Textures;
 using OpenBveApi.World;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Shader = LibRender2.Shaders.Shader;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace LibRender2.Primitives
 {
@@ -322,8 +324,8 @@ namespace LibRender2.Primitives
 			vertexCount = vertexData.Length;
 			defaultVAO = new VertexArrayObject();
 			defaultVAO.Bind();
-			defaultVAO.SetVBO(new VertexBufferObject(vertexData, BufferUsageHint.StaticDraw));
-			defaultVAO.SetIBO(new IndexBufferObjectUS(Enumerable.Range(0, vertexData.Length).Select(x => (ushort)x).ToArray(), BufferUsageHint.StaticDraw));
+			defaultVAO.SetVBO(new VertexBufferObject(vertexData, BufferUsageARB.StaticDraw));
+			defaultVAO.SetIBO(new IndexBufferObjectUS(Enumerable.Range(0, vertexData.Length).Select(x => (ushort)x).ToArray(), BufferUsageARB.StaticDraw));
 			defaultVAO.SetAttributes(renderer.DefaultShader.VertexLayout);
 			defaultVAO.UnBind();
         }
@@ -431,18 +433,16 @@ namespace LibRender2.Primitives
 			// texture
 			if (TextureIndex != null && renderer.currentHost.LoadTexture(ref TextureIndex, OpenGlTextureWrapMode.ClampClamp))
 			{
-				GL.Enable(EnableCap.Texture2D);
-				GL.BindTexture(TextureTarget.Texture2D, TextureIndex.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
+				SilkGl.Context.BindTexture(TextureTarget.Texture2D, TextureIndex.OpenGlTextures[(int)OpenGlTextureWrapMode.ClampClamp].Name);
 			}
 			else
 			{
-				GL.Disable(EnableCap.Texture2D);
+				renderer.DefaultShader.DisableTexturing();
 			}
 
 			// render polygon
 			VAO.Bind();
 			VAO.Draw(PrimitiveType.Triangles);
-			GL.Disable(EnableCap.Texture2D);
 		}
 	}
 }

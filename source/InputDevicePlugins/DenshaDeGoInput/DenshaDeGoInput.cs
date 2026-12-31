@@ -29,6 +29,8 @@ using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using OpenBveApi.FileSystem;
+using OpenBveApi.Input;
+using ButtonState = OpenBveApi.Input.ButtonState;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
 using OpenBveApi.Runtime;
@@ -221,7 +223,7 @@ namespace DenshaDeGoInput
 		public void OnUpdateFrame()
 		{
 			// Store previous state of the buttons
-			OpenTK.Input.ButtonState[] previousButtonState = (OpenTK.Input.ButtonState[])InputTranslator.ControllerButtons.Clone();
+			ButtonState[] previousButtonState = (ButtonState[])InputTranslator.ControllerButtons.Clone();
 
 			// Brake handle (release)
 			if (brakeHandleMoved)
@@ -248,7 +250,7 @@ namespace DenshaDeGoInput
 			// Buttons (release)
 			for (int i = 0; i < ButtonCommands.Length; i++)
 			{
-				if (InputTranslator.ControllerButtons[i] == OpenTK.Input.ButtonState.Released && previousButtonState[i] == OpenTK.Input.ButtonState.Pressed)
+				if (InputTranslator.ControllerButtons[i] == ButtonState.Released && previousButtonState[i] == ButtonState.Pressed)
 				{
 					KeyUp(this, new InputEventArgs(ButtonCommands[i]));
 				}
@@ -277,7 +279,7 @@ namespace DenshaDeGoInput
 				// Buttons (apply)
 				for (int i = 0; i < ButtonCommands.Length; i++)
 				{
-					if (InputTranslator.ControllerButtons[i] == OpenTK.Input.ButtonState.Pressed && previousButtonState[i] == OpenTK.Input.ButtonState.Released)
+					if (InputTranslator.ControllerButtons[i] == ButtonState.Pressed && previousButtonState[i] == ButtonState.Released)
 					{
 						KeyDown(this, new InputEventArgs(ButtonCommands[i]));
 					}

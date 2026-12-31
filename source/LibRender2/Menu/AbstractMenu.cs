@@ -215,7 +215,7 @@ namespace LibRender2.Menu
 		}
 
 		/// <summary>Processes a file drop event</summary>
-		public virtual void DragFile(object sender, OpenTK.Input.FileDropEventArgs e)
+		public virtual void DragFile(object sender, string[] files)
 		{
 
 		}

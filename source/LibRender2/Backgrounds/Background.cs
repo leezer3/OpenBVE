@@ -1,8 +1,10 @@
+﻿using LibRender2.SilkNet;
 using OpenBveApi.Math;
 using OpenBveApi.Objects;
 using OpenBveApi.Routes;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace LibRender2.Backgrounds
 {
@@ -116,11 +118,11 @@ namespace LibRender2.Backgrounds
 				renderer.LastBoundTexture = t.OpenGlTextures[(int)OpenGlTextureWrapMode.RepeatClamp];
 				if (alpha == 1.0f)
 				{
-					GL.Disable(EnableCap.Blend);
+					SilkGl.Context.Disable(EnableCap.Blend);
 				}
 				else
 				{
-					GL.Enable(EnableCap.Blend);
+					SilkGl.Context.Enable(EnableCap.Blend);
 				}
 
 				if (data.VAO == null)
@@ -148,7 +150,7 @@ namespace LibRender2.Backgrounds
 				}
 
 				// texture
-				GL.BindTexture(TextureTarget.Texture2D, t.OpenGlTextures[(int)OpenGlTextureWrapMode.RepeatClamp].Name);
+				SilkGl.Context.BindTexture(TextureTarget.Texture2D, t.OpenGlTextures[(int)OpenGlTextureWrapMode.RepeatClamp].Name);
 				renderer.LastBoundTexture = null;
 
 				// alpha test
@@ -175,7 +177,7 @@ namespace LibRender2.Backgrounds
 		/// <param name="data">The background object</param>
 		private void RenderBackgroundObject(BackgroundObject data)
 		{
-			GL.Enable(EnableCap.Blend);
+			SilkGl.Context.Enable(EnableCap.Blend);
 			// alpha test
 			renderer.SetAlphaFunc(AlphaFunction.Greater, 0.0f);
 			renderer.DefaultShader.Activate();
@@ -215,9 +217,9 @@ namespace LibRender2.Backgrounds
 								state.Prototype.Mesh.Materials[face.Material].WrapMode = wrap;
 							}
 						}
-						GL.Enable(EnableCap.DepthClamp);
+						SilkGl.Context.Enable(EnableCap.DepthClamp);
 						renderer.RenderFace(renderer.DefaultShader, state, face, Matrix4D.NoTransformation, Matrix4D.Scale(1.0) * renderer.CurrentViewMatrix);
-						GL.Disable(EnableCap.DepthClamp);
+						SilkGl.Context.Disable(EnableCap.DepthClamp);
 					}
 				}
 				return;
@@ -254,9 +256,9 @@ namespace LibRender2.Backgrounds
 							staticObject.Mesh.Materials[face.Material].WrapMode = wrap;
 						}
 					}
-					GL.Enable(EnableCap.DepthClamp);
+					SilkGl.Context.Enable(EnableCap.DepthClamp);
 					renderer.RenderFace(renderer.DefaultShader, data.ObjectState, face, Matrix4D.NoTransformation, Matrix4D.Scale(1.0) * renderer.CurrentViewMatrix);
-					GL.Disable(EnableCap.DepthClamp);
+					SilkGl.Context.Disable(EnableCap.DepthClamp);
 				}
 			}
 		}

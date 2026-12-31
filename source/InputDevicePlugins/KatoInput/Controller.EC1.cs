@@ -1,4 +1,4 @@
-﻿//Copyright (c) 2026, Marc Riera, The OpenBVE Project
+//Copyright (c) 2026, Marc Riera, The OpenBVE Project
 //
 //Redistribution and use in source and binary forms, with or without
 //modification, are permitted provided that the following conditions are met:
@@ -22,7 +22,7 @@
 
 using System;
 using System.Collections.Generic;
-using OpenTK.Input;
+using OpenBveApi.Input;
 
 namespace KatoInput
 {
@@ -117,7 +117,7 @@ namespace KatoInput
 		/// <summary>The controller model.</summary>
 		private ControllerModels controllerModel;
 
-		/// <summary>The controller index in OpenTK.</summary>
+		/// <summary>The controller index.</summary>
 		private int controllerIndex;
 
 		private EC1Controller(Guid guid, string name, int index, ControllerModels model, int brakeNotches, int powerNotches, bool hasReverser)

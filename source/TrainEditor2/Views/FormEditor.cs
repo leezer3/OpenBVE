@@ -8,11 +8,11 @@ using System.Reactive.Linq;
 using System.Security.Permissions;
 using System.Windows.Forms;
 using OpenBveApi.Interface;
-using OpenTK.Graphics.OpenGL;
 using Reactive.Bindings;
 using Reactive.Bindings.Binding;
 using Reactive.Bindings.Extensions;
 using TrainEditor2.Extensions;
+using TrainEditor2.Models.Others;
 using TrainEditor2.Models.Trains;
 using TrainEditor2.Systems;
 using TrainEditor2.ViewModels;
@@ -459,6 +459,14 @@ namespace TrainEditor2.Views
 		{
 			MinimumSize = Size;
 
+			motorPreviewSyncContext = System.Threading.SynchronizationContext.Current;
+			buttonMotorPreview = new Button();
+			buttonMotorPreview.Dock = DockStyle.Fill;
+			buttonMotorPreview.Text = "Open Motor Preview";
+			buttonMotorPreview.Click += delegate { ToggleMotorPreview(); };
+			panelMotorPreview.Controls.Add(buttonMotorPreview);
+			ToggleMotorPreview();
+
 			ComboBox comboBox = toolStripComboBoxIndex.ComboBox;
 
 			if (comboBox != null)
@@ -596,7 +604,6 @@ namespace TrainEditor2.Views
 					{
 						app.SaveAsFile.Execute();
 					}
-					glControlMotor.MakeCurrent();
 					return true;
 				default:
 					return true;
@@ -729,87 +736,115 @@ namespace TrainEditor2.Views
 			e.Graphics.DrawString(toolStripComboBoxIndex.Items[e.Index].ToString(), e.Font, new SolidBrush(e.ForeColor), e.Bounds.X + e.Bounds.Height + 10, e.Bounds.Y);
 		}
 
-		private void GlControlMotor_Load(object sender, EventArgs e)
-		{
-			glControlMotor.MakeCurrent();
-			Program.Renderer.Initialize();
-		}
+		private LibRender2.SilkNet.SilkPreviewWindow motorPreview;
+		private bool motorPreviewInitialized;
+		private Button buttonMotorPreview;
+		private System.Threading.SynchronizationContext motorPreviewSyncContext;
 
-		private void GlControlMotor_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e)
+		/// <summary>Opens/closes the separate Silk motor-preview window (the embedded
+		/// OpenTK GLControl host is gone; drawing/input already run on Silk).</summary>
+		private void ToggleMotorPreview()
 		{
-			switch (e.KeyCode)
+			if (motorPreview != null && motorPreview.IsRunning)
 			{
-				case Keys.Up:
-				case Keys.Left:
-				case Keys.Right:
-				case Keys.Down:
-					e.IsInputKey = true;
-					break;
+				motorPreview.Dispose();
+				motorPreview = null;
+				if (buttonMotorPreview != null)
+				{
+					buttonMotorPreview.Text = "Open Motor Preview";
+				}
+				return;
+			}
+			motorPreview = new LibRender2.SilkNet.SilkPreviewWindow("Motor Preview", 800, 600,
+				delegate
+				{
+					if (!motorPreviewInitialized)
+					{
+						motorPreviewInitialized = true;
+						Program.Renderer.Initialize();
+					}
+				},
+				delegate(int width, int height)
+				{
+					MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
+					if (car != null)
+					{
+						car.Motor.Value.GlControlWidth.Value = width;
+						car.Motor.Value.GlControlHeight.Value = height;
+						car.Motor.Value.DrawGlControl.Execute();
+					}
+					else
+					{
+						LibRender2.SilkNet.SilkGl.Context?.ClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+						LibRender2.SilkNet.SilkGl.Context?.Clear(Silk.NET.OpenGL.ClearBufferMask.ColorBufferBit | Silk.NET.OpenGL.ClearBufferMask.DepthBufferBit);
+					}
+				},
+				HandleMotorPreviewInput);
+			motorPreview.Show();
+			if (buttonMotorPreview != null)
+			{
+				buttonMotorPreview.Text = "Close Motor Preview";
 			}
 		}
 
-		private void GlControlMotor_KeyDown(object sender, KeyEventArgs e)
+		private void HandleMotorPreviewInput(LibRender2.SilkNet.PreviewInput input)
 		{
-			MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
-
-			switch (e.KeyCode)
+			if (motorPreviewSyncContext == null)
 			{
-				case Keys.Left:
-					car?.Motor.Value.MoveLeft.Execute();
-					break;
-				case Keys.Right:
-					car?.Motor.Value.MoveRight.Execute();
-					break;
-				case Keys.Down:
-					car?.Motor.Value.MoveBottom.Execute();
-					break;
-				case Keys.Up:
-					car?.Motor.Value.MoveTop.Execute();
-					break;
+				return;
 			}
-		}
-
-		private void GlControlMotor_MouseEnter(object sender, EventArgs e)
-		{
-			glControlMotor.Focus();
-		}
-
-		private void GlControlMotor_MouseDown(object sender, MouseEventArgs e)
-		{
-			MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
-
-			car?.Motor.Value.MouseDown.Execute(MouseEventArgsToModel(e));
-		}
-
-		private void GlControlMotor_MouseMove(object sender, MouseEventArgs e)
-		{
-			MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
-
-			car?.Motor.Value.MouseMove.Execute(MouseEventArgsToModel(e));
-		}
-
-		private void GlControlMotor_MouseUp(object sender, MouseEventArgs e)
-		{
-			MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
-
-			car?.Motor.Value.MouseUp.Execute();
-		}
-
-		private void GlControlMotor_Paint(object sender, PaintEventArgs e)
-		{
-			glControlMotor.MakeCurrent();
-
-			if (app.Train.Value.SelectedCar.Value is MotorCarViewModel car)
+			motorPreviewSyncContext.Post(delegate
 			{
-				car.Motor.Value.DrawGlControl.Execute();
-			}
-			else
-			{
-				GL.ClearColor(Color.Black);
-				GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
-			}
-
-			glControlMotor.SwapBuffers();
+				MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
+				if (car == null)
+				{
+					return;
+				}
+				InputEventModel.ModifierKeys modifiers = InputEventModel.ModifierKeys.None;
+				if (input.Alt)
+				{
+					modifiers |= InputEventModel.ModifierKeys.Alt;
+				}
+				if (input.Control)
+				{
+					modifiers |= InputEventModel.ModifierKeys.Control;
+				}
+				if (input.Shift)
+				{
+					modifiers |= InputEventModel.ModifierKeys.Shift;
+				}
+				car.Motor.Value.CurrentModifierKeys.Value = modifiers;
+				MouseButtons buttons = input.LeftButton ? MouseButtons.Left : input.MiddleButton ? MouseButtons.Middle : input.RightButton ? MouseButtons.Right : MouseButtons.None;
+				switch (input.Kind)
+				{
+					case LibRender2.SilkNet.PreviewInputKind.MouseDown:
+						car.Motor.Value.MouseDown.Execute(MouseEventArgsToModel(new MouseEventArgs(buttons, input.X, input.Y, 1, 0)));
+						break;
+					case LibRender2.SilkNet.PreviewInputKind.MouseMove:
+						car.Motor.Value.MouseMove.Execute(MouseEventArgsToModel(new MouseEventArgs(buttons, input.X, input.Y, 0, 0)));
+						break;
+					case LibRender2.SilkNet.PreviewInputKind.MouseUp:
+						car.Motor.Value.MouseUp.Execute();
+						break;
+					case LibRender2.SilkNet.PreviewInputKind.KeyDown:
+						switch (input.Key)
+						{
+							case LibRender2.SilkNet.PreviewKey.Left:
+								car.Motor.Value.MoveLeft.Execute();
+								break;
+							case LibRender2.SilkNet.PreviewKey.Right:
+								car.Motor.Value.MoveRight.Execute();
+								break;
+							case LibRender2.SilkNet.PreviewKey.Down:
+								car.Motor.Value.MoveBottom.Execute();
+								break;
+							case LibRender2.SilkNet.PreviewKey.Up:
+								car.Motor.Value.MoveTop.Execute();
+								break;
+						}
+						break;
+				}
+			}, null);
 		}
 
 		private void ButtonCouplerObject_Click(object sender, EventArgs e)
@@ -964,6 +999,11 @@ namespace TrainEditor2.Views
 		{
 			if (ShowSaveDialog())
 			{
+				if (motorPreview != null)
+				{
+					motorPreview.Dispose();
+					motorPreview = null;
+				}
 				Program.Renderer.DeInitialize();
 				Interface.CurrentOptions.Save(OpenBveApi.Path.CombineFile(Program.FileSystem.SettingsFolder, "1.5.0/options_te2.cfg"));
 			}

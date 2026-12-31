@@ -21,6 +21,8 @@
 
 using System;
 using System.Windows.Forms;
+using OpenBveApi.Input;
+using ButtonState = OpenBveApi.Input.ButtonState;
 using OpenBveApi.FileSystem;
 using OpenBveApi.Interface;
 using OpenBveApi.Runtime;
@@ -215,7 +217,7 @@ namespace SanYingInput
 			{
 				if (currentButtonState[i] != JoystickApi.lastButtonState[i])
 				{
-					if (currentButtonState[i] == OpenTK.Input.ButtonState.Pressed)
+					if (currentButtonState[i] == ButtonState.Pressed)
 					{
 						int keyIdx = GetKeyIdx(i);
 						if (keyIdx != -1)
@@ -223,7 +225,7 @@ namespace SanYingInput
 							OnKeyDown(new InputEventArgs(Controls[keyIdx]));
 						}
 					}
-					else if (currentButtonState[i] == OpenTK.Input.ButtonState.Released)
+					else if (currentButtonState[i] == ButtonState.Released)
 					{
 						int keyIdx = GetKeyIdx(i);
 						if (keyIdx != -1)

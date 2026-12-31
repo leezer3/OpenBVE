@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Globalization;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
@@ -37,7 +37,7 @@ namespace TrainEditor2.Views
 					toolTipVertexPitchDisposable.Dispose();
 					toolTipVertexPitchDisposable = new CompositeDisposable().AddTo(motorDisposable);
 
-					BindToToolTip(w, glControlMotor).AddTo(toolTipVertexPitchDisposable);
+					BindToToolTip(w, panelMotorPreview).AddTo(toolTipVertexPitchDisposable);
 				})
 				.AddTo(motorDisposable);
 
@@ -47,13 +47,13 @@ namespace TrainEditor2.Views
 					toolTipVertexVolumeDisposable.Dispose();
 					toolTipVertexVolumeDisposable = new CompositeDisposable().AddTo(motorDisposable);
 
-					BindToToolTip(w, glControlMotor).AddTo(toolTipVertexVolumeDisposable);
+					BindToToolTip(w, panelMotorPreview).AddTo(toolTipVertexVolumeDisposable);
 				})
 				.AddTo(motorDisposable);
 
 			z.CurrentCursorType
 				.BindTo(
-					glControlMotor,
+					panelMotorPreview,
 					w => w.Cursor,
 					CursorTypeToCursor
 				)
@@ -733,46 +733,9 @@ namespace TrainEditor2.Views
 				.BindToErrorProvider(errorProvider, textBoxDirectY)
 				.AddTo(motorDisposable);
 
-			z.GlControlWidth
-				.BindTo(
-					glControlMotor,
-					w => w.Width,
-					BindingMode.OneWayToSource,
-					null,
-					null,
-					Observable.FromEvent<EventHandler, EventArgs>(
-							h => (s, e) => h(e),
-							h => Resize += h,
-							h => Resize -= h
-						)
-						.ToUnit()
-				)
-				.AddTo(motorDisposable);
+			// GlControlWidth/Height are driven by the Silk preview window size in its draw callback.
 
-			z.GlControlWidth.Value = glControlMotor.Width;
-
-			z.GlControlHeight
-				.BindTo(
-					glControlMotor,
-					w => w.Height,
-					BindingMode.OneWayToSource,
-					null,
-					null,
-					Observable.FromEvent<EventHandler, EventArgs>(
-							h => (s, e) => h(e),
-							h => Resize += h,
-							h => Resize -= h
-						)
-						.ToUnit()
-				)
-				.AddTo(motorDisposable);
-
-			z.GlControlHeight.Value = glControlMotor.Height;
-
-			z.IsRefreshGlControl
-				.Where(x => x)
-				.Subscribe(_ => glControlMotor.Invalidate())
-				.AddTo(motorDisposable);
+			// (IsRefreshGlControl invalidation is unnecessary: the preview window loops continuously.)
 
 			z.Undo.BindToButton(toolStripMenuItemUndo).AddTo(motorDisposable);
 			z.Redo.BindToButton(toolStripMenuItemRedo).AddTo(motorDisposable);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -7,6 +7,7 @@ using LibRender2;
 using LibRender2.Objects;
 using LibRender2.Primitives;
 using LibRender2.Screens;
+using LibRender2.SilkNet;
 using LibRender2.Viewports;
 using OpenBveApi;
 using OpenBveApi.Colors;
@@ -17,7 +18,8 @@ using OpenBveApi.Interface;
 using OpenBveApi.Math;
 using OpenBveApi.Objects;
 using OpenBveApi.Routes;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using MatrixMode = LibRender2.MatrixMode;
 using Vector2 = OpenBveApi.Math.Vector2;
 using Vector3 = OpenBveApi.Math.Vector3;
 
@@ -62,12 +64,12 @@ namespace ObjectViewer.Graphics
 
 		internal void ApplyBackgroundColor()
 		{
-			GL.ClearColor(Interface.CurrentOptions.BackgroundColor.R * inv255, Interface.CurrentOptions.BackgroundColor.G * inv255, Interface.CurrentOptions.BackgroundColor.B * inv255, 1.0f);
+			SilkGl.Context.ClearColor(Interface.CurrentOptions.BackgroundColor.R * inv255, Interface.CurrentOptions.BackgroundColor.G * inv255, Interface.CurrentOptions.BackgroundColor.B * inv255, 1.0f);
 		}
 
 		internal void ApplyBackgroundColor(byte red, byte green, byte blue)
 		{
-			GL.ClearColor(red / 255.0f, green / 255.0f, blue / 255.0f, 1.0f);
+			SilkGl.Context.ClearColor(red / 255.0f, green / 255.0f, blue / 255.0f, 1.0f);
 		}
 
 		// render scene
@@ -83,7 +85,7 @@ namespace ObjectViewer.Graphics
 			// at native resolution after EndScenePass().
 			BeginScenePass();
 
-			GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
+			SilkGl.Context.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 			UpdateViewport(ViewportChangeMode.ChangeToScenery);
 			CurrentViewMatrix = Matrix4D.LookAt(Vector3.Zero, new Vector3(Camera.AbsoluteDirection.X, Camera.AbsoluteDirection.Y, -Camera.AbsoluteDirection.Z), new Vector3(Camera.AbsoluteUp.X, Camera.AbsoluteUp.Y, -Camera.AbsoluteUp.Z));
 			TransformedLightPosition = new Vector3(Lighting.OptionLightPosition.X, Lighting.OptionLightPosition.Y, -Lighting.OptionLightPosition.Z);
@@ -155,7 +157,7 @@ namespace ObjectViewer.Graphics
 			{
 				SetBlendFunc();
 				SetAlphaFunc(AlphaFunction.Greater, 0.0f);
-				GL.DepthMask(false);
+				SilkGl.Context.DepthMask(false);
 
 				RenderAlphaFaces(alphaFaces);
 			}
@@ -163,13 +165,13 @@ namespace ObjectViewer.Graphics
 			{
 				UnsetBlendFunc();
 				SetAlphaFunc(AlphaFunction.Equal, 1.0f);
-				GL.DepthMask(true);
+				SilkGl.Context.DepthMask(true);
 
 				RenderAlphaFaces(alphaFaces, true);
 
 				SetBlendFunc();
 				SetAlphaFunc(AlphaFunction.Less, 1.0f);
-				GL.DepthMask(false);
+				SilkGl.Context.DepthMask(false);
 				RenderAlphaFaces(alphaFaces, qualityBlendPass: true);
 			}
 
@@ -184,7 +186,7 @@ namespace ObjectViewer.Graphics
             ResetOpenGlState();
 			OptionLighting = false;
 			UnsetAlphaFunc();
-			GL.Disable(EnableCap.DepthTest);
+			SilkGl.Context.Disable(EnableCap.DepthTest);
 			// Overlays use this as the ambient blend state, which they restore after drawing
 			SetBlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
 			RenderOverlays(timeElapsed);

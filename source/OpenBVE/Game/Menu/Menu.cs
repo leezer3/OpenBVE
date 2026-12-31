@@ -7,7 +7,6 @@ using LibRender2.Primitives;
 using LibRender2.Screens;
 using OpenBve.Input;
 using OpenBveApi.Input;
-using OpenTK;
 using TrainManager;
 using Path = OpenBveApi.Path;
 using Vector2 = OpenBveApi.Math.Vector2;
@@ -170,7 +169,7 @@ namespace OpenBve
 			if (Program.Renderer.CurrentInterface < InterfaceType.Menu)
 			{
 				// Deliberately set to the standard cursor, as touch controls may have set to something else
-				Program.Renderer.SetCursor(MouseCursor.Default);
+				Program.Renderer.SetCursor(LibRender2.CursorImage.Default);
 			}
 			if (!IsInitialized)
 				Initialize();
@@ -264,11 +263,11 @@ namespace OpenBve
 			base.ProcessMouseScroll(Scroll);
 		}
 
-		public override void DragFile(object sender, OpenTK.Input.FileDropEventArgs e)
+		public override void DragFile(object sender, string[] files)
 		{
 			if (Menus[CurrMenu].Type == MenuType.PackageInstall)
 			{
-				currentFile = e.FileName;
+				currentFile = files != null && files.Length > 0 ? files[0] : null;
 				if (!packageWorkerThread.IsBusy)
 				{
 					packageWorkerThread.RunWorkerAsync();
@@ -278,7 +277,7 @@ namespace OpenBve
 
 		public override bool ProcessMouseMove(int x, int y)
 		{
-			Program.Renderer.GameWindow.CursorVisible = true;
+			Program.SetCursorVisible(true);
 			if (CurrMenu < 0)
 			{
 				return false;

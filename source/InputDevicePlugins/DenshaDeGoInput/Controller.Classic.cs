@@ -1,4 +1,4 @@
-﻿//Simplified BSD License (BSD-2-Clause)
+//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2020-2021, Marc Riera, The OpenBVE Project
 //
@@ -27,7 +27,8 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
-using OpenTK.Input;
+using OpenBveApi.Input;
+using ButtonState = OpenBveApi.Input.ButtonState;
 
 namespace DenshaDeGoInput
 {
@@ -51,7 +52,7 @@ namespace DenshaDeGoInput
 		/// <summary>The index of the axis used to map the direction buttons.</summary>
 		internal static int AxisIndex;
 
-		/// <summary>The OpenTK joystick index for this controller.</summary>
+		/// <summary>The joystick index for this controller.</summary>
 		private int joystickIndex;
 
 		/// <summary>Hack: Brake handle delay for certain buggy adapters.</summary>
@@ -361,8 +362,8 @@ namespace DenshaDeGoInput
 			UsesAxis = false;
 			AxisIndex = -1;
 
-			List<OpenTK.Input.ButtonState> buttonState = GetButtonsState();
-			List<OpenTK.Input.ButtonState> PreviousButtonState;
+			List<ButtonState> buttonState = GetButtonsState();
+			List<ButtonState> PreviousButtonState;
 			List<HatPosition> hatPositions = GetHatPositions();
 			List<HatPosition> previousHatPositions;
 			List<float> axisValues = GetAxisValues();
@@ -483,9 +484,9 @@ namespace DenshaDeGoInput
 		/// Gets the state of the buttons of the current controller
 		/// </summary>
 		/// <returns>State of the buttons of the current controller</returns>
-		private static List<OpenTK.Input.ButtonState> GetButtonsState()
+		private static List<ButtonState> GetButtonsState()
 		{
-			List<OpenTK.Input.ButtonState> buttonsState = new List<OpenTK.Input.ButtonState>();
+			List<ButtonState> buttonsState = new List<ButtonState>();
 
 			if (InputTranslator.IsControllerConnected)
 			{
@@ -543,7 +544,7 @@ namespace DenshaDeGoInput
 		/// <param name="newState">The new state of the buttons.</param>
 		/// <param name="ignored">The list of ignored buttons.</param>
 		/// <returns>Index of the button that has been pressed.</returns>
-		private static int GetDifferentPressedIndex(List<OpenTK.Input.ButtonState> previousState, List<OpenTK.Input.ButtonState> newState, List<int> ignored)
+		private static int GetDifferentPressedIndex(List<ButtonState> previousState, List<ButtonState> newState, List<int> ignored)
 		{
 			for (int i = 0; i < newState.Count; i++)
 			{

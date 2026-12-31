@@ -1,4 +1,4 @@
-﻿using OpenBveApi.Textures;
+using OpenBveApi.Textures;
 
 namespace OpenBveApi.Routes
 {
@@ -15,7 +15,7 @@ namespace OpenBveApi.Routes
 		public double TransitionTime;
 		/// <summary> The time at which this background should be displayed (Expressed as the number of seconds since midnight)</summary>
 		public double Time;
-		/// <summary>If using GL3.0, the OpenGL/OpenTK VAO for the background</summary>
+		/// <summary>If using GL3.0, the OpenGL VAO for the background</summary>
 		public object VAO;
 		/// <summary>If using GL1.2, the index of the display list</summary>
 		public int DisplayList = 0;

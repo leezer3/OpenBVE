@@ -1,4 +1,4 @@
-﻿using OpenBveApi.Colors;
+using OpenBveApi.Colors;
 using OpenBveApi.Math;
 using OpenBveApi.Textures;
 using System.Collections.Generic;
@@ -18,9 +18,9 @@ namespace OpenBveApi.Objects
 		/// <summary>The bounding box for the mesh</summary>
 		/// <remarks>Not currently implemented</remarks>
 		public Vector3[] BoundingBox;
-		/// <summary>The OpenGL/OpenTK VAO for the mesh</summary>
+		/// <summary>The OpenGL VAO for the mesh</summary>
 		public object VAO;
-		/// <summary>The OpenGL/OpenTK VAO for the normals</summary>
+		/// <summary>The OpenGL VAO for the normals</summary>
 		public object NormalsVAO;
 
 		/// <summary>Creates a new empty mesh</summary>

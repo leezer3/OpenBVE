@@ -1,7 +1,6 @@
 using OpenBveApi.FileSystem;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
-using OpenTK;
 using Reactive.Bindings;
 using SoundManager;
 using System;
@@ -49,22 +48,7 @@ namespace TrainEditor2
 				return;
 			}
 
-			//Switch between SDL2 and native backends; use native backend by default
-			var options = new ToolkitOptions();
-
-			if (CurrentHost.Platform == HostPlatform.FreeBSD)
-			{
-				// The OpenTK X11 backend is broken on FreeBSD, so force SDL2
-				options.Backend = PlatformBackend.Default;
-			}
-			else if (CurrentHost.Platform == HostPlatform.GNULinux)
-			{
-				// Otherwise, prefer native where possible
-				// (timing seems to work a little better- https://github.com/leezer3/OpenBVE/issues/1335 )
-				options.Backend = PlatformBackend.PreferNative;
-			}
-			
-			Toolkit.Init(options);
+			// Silk.NET (GLFW) handles platform windowing for the preview window; no toolkit init needed.
 
 			Interface.LoadOptions();
 

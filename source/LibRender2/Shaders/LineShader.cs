@@ -1,4 +1,4 @@
-//Simplified BSD License (BSD-2-Clause)
+﻿//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2026, The OpenBVE Project
 //
@@ -22,10 +22,12 @@
 //(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+using LibRender2.SilkNet;
 using OpenBveApi.Colors;
 using OpenBveApi.Math;
-using OpenTK;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Matrix4 = Silk.NET.Maths.Matrix4X4<float>;
+using Shader = LibRender2.Shaders.Shader;
 
 namespace LibRender2.Shaders
 {
@@ -40,12 +42,12 @@ namespace LibRender2.Shaders
 
 		public LineShader(BaseRenderer renderer) : base(renderer, "line", "line", true, true)
 		{
-			uCurrentProjectionMatrix = GL.GetUniformLocation(Handle, "uCurrentProjectionMatrix");
-			uCurrentModelViewMatrix = GL.GetUniformLocation(Handle, "uCurrentModelViewMatrix");
-			uColor = GL.GetUniformLocation(Handle, "uColor");
+			uCurrentProjectionMatrix = SilkGl.Context.GetUniformLocation(Handle, "uCurrentProjectionMatrix");
+			uCurrentModelViewMatrix = SilkGl.Context.GetUniformLocation(Handle, "uCurrentModelViewMatrix");
+			uColor = SilkGl.Context.GetUniformLocation(Handle, "uColor");
 			VertexLayout = new VertexLayout
 			{
-				Position = (short)GL.GetAttribLocation(Handle, "iPosition")
+				Position = (short)SilkGl.Context.GetAttribLocation(Handle, "iPosition")
 			};
 		}
 
@@ -61,7 +63,7 @@ namespace LibRender2.Shaders
 
 		public void SetColor(Color128 color)
 		{
-			GL.ProgramUniform4(Handle, uColor, color.R, color.G, color.B, color.A);
+			SilkGl.Context.ProgramUniform4(Handle, uColor, color.R, color.G, color.B, color.A);
 		}
 
 		private void SetMatrix(int location, Matrix4D mat)
@@ -72,7 +74,7 @@ namespace LibRender2.Shaders
 				(float)mat.Row2.X, (float)mat.Row2.Y, (float)mat.Row2.Z, (float)mat.Row2.W,
 				(float)mat.Row3.X, (float)mat.Row3.Y, (float)mat.Row3.Z, (float)mat.Row3.W
 			);
-			GL.ProgramUniformMatrix4(Handle, location, false, ref matrix);
+			SilkGl.Context.ProgramUniformMatrix4(Handle, location, false, ref matrix);
 		}
 	}
 }

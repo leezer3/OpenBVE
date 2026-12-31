@@ -1,16 +1,19 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using LibRender2.Screens;
+using LibRender2.SilkNet;
 using OpenBveApi;
 using OpenBveApi.Hosts;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using GLPixelFormat = Silk.NET.OpenGL.PixelFormat;
 using InterpolationMode = OpenBveApi.Graphics.InterpolationMode;
 using PixelFormat = OpenBveApi.Textures.PixelFormat;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace LibRender2.Textures
 {
@@ -372,7 +375,7 @@ namespace LibRender2.Textures
 					if (oldFrame != texture.CurrentFrame && texture.OpenGlTextures[(int)wrap].Valid && handle.OpenGlTextures[(int)wrap].Valid)
 					{
 						// Reuse same GL name across frames, update existing texture
-						GL.BindTexture(TextureTarget.Texture2D, handle.OpenGlTextures[(int)wrap].Name);
+						SilkGl.Context.BindTexture(TextureTarget.Texture2D, handle.OpenGlTextures[(int)wrap].Name);
 						byte[] subBytes = texture.Bytes; // current frame's bytes (paletted or RGBA)
 						// For paletted, expand via reused static buffer to avoid per-frame new byte[] GC pressure. (I think this how web browser do frame discarding)
 						if (texture.PixelFormat == PixelFormat.Paletted)
@@ -398,8 +401,8 @@ namespace LibRender2.Textures
 										pooled[p * 3 + 2] = c.B;
 									}
 
-									GL.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
-									GL.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, OpenTK.Graphics.OpenGL.PixelFormat.Rgb, PixelType.UnsignedByte, pooled);
+									SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
+									SilkGl.Context.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, GLPixelFormat.Rgb, PixelType.UnsignedByte, pooled);
 								}
 								else
 								{
@@ -413,34 +416,34 @@ namespace LibRender2.Textures
 										pooled[p * 4 + 3] = c.A;
 									}
 
-									GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-									GL.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height,
-										OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, pooled);
+									SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+									SilkGl.Context.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height,
+										GLPixelFormat.Rgba, PixelType.UnsignedByte, pooled);
 								}
 							}
 
-							GL.GenerateMipmap(GenerateMipmapTarget.Texture2D);
+							SilkGl.Context.GenerateMipmap(TextureTarget.Texture2D);
 						}
 						else
 						{
 							// RGB/RGBA direct – no expansion
 							if (texture.PixelFormat == PixelFormat.RGBAlpha || texture.GetTransparencyType() != TextureTransparencyType.Opaque)
 							{
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, subBytes);
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, GLPixelFormat.Rgba, PixelType.UnsignedByte, subBytes);
 							}
 							else if (texture.PixelFormat == PixelFormat.RGB)
 							{
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
-								GL.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, OpenTK.Graphics.OpenGL.PixelFormat.Rgb, PixelType.UnsignedByte, subBytes);
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
+								SilkGl.Context.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, GLPixelFormat.Rgb, PixelType.UnsignedByte, subBytes);
 							}
 							else
 							{
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, subBytes);
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, texture.Width, texture.Height, GLPixelFormat.Rgba, PixelType.UnsignedByte, subBytes);
 							}
 
-							GL.GenerateMipmap(GenerateMipmapTarget.Texture2D);
+							SilkGl.Context.GenerateMipmap(TextureTarget.Texture2D);
 						}
 
 						// Keep the stable handle in sync without swapping identity: the handle keeps
@@ -558,8 +561,8 @@ namespace LibRender2.Textures
 				//if (texture.BitsPerPixel == 32)
 				{
 					int[] names = new int[1];
-					GL.GenTextures(1, names);
-					GL.BindTexture(TextureTarget.Texture2D, names[0]);
+					SilkGl.Context.GenTextures(1, names);
+					SilkGl.Context.BindTexture(TextureTarget.Texture2D, names[0]);
 					handle.OpenGlTextures[(int)wrap].Name = names[0];
 					if (texture.MultipleFrames)
 					{
@@ -574,60 +577,60 @@ namespace LibRender2.Textures
 					{
 						// Nothing valid to upload: release the half-created GL texture and get out
 						// before GenerateMipmap below can raise GL_INVALID_OPERATION on it
-						GL.BindTexture(TextureTarget.Texture2D, 0);
-						GL.DeleteTexture(names[0]);
+						SilkGl.Context.BindTexture(TextureTarget.Texture2D, 0);
+						SilkGl.Context.DeleteTexture(names[0]);
 						handle.OpenGlTextures[(int)wrap].Name = 0;
 						return false;
 					}
 					switch (Interpolation)
 					{
 						case InterpolationMode.NearestNeighbor:
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.Nearest);
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Nearest);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.Nearest);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Nearest);
 							break;
 						case InterpolationMode.Bilinear:
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.Linear);
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.Linear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
 							break;
 						case InterpolationMode.NearestNeighborMipmapped:
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.NearestMipmapNearest);
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Nearest);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.NearestMipmapNearest);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Nearest);
 							break;
 						case InterpolationMode.BilinearMipmapped:
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.NearestMipmapLinear);
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.NearestMipmapLinear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
 							break;
 						case InterpolationMode.TrilinearMipmapped:
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.LinearMipmapLinear);
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.LinearMipmapLinear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
 							break;
 						default:
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.LinearMipmapLinear);
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (float)TextureMinFilter.LinearMipmapLinear);
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (float)TextureMagFilter.Linear);
 							break;
 					}
 
 					if ((wrap & OpenGlTextureWrapMode.RepeatClamp) != 0)
 					{
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (float)TextureWrapMode.Repeat);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (float)TextureWrapMode.Repeat);
 					}
 					else
 					{
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (float)TextureWrapMode.ClampToEdge);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (float)TextureWrapMode.ClampToEdge);
 					}
 
 					if ((wrap & OpenGlTextureWrapMode.ClampRepeat) != 0)
 					{
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.Repeat);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.Repeat);
 					}
 					else
 					{
-						GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.ClampToEdge);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (float)TextureWrapMode.ClampToEdge);
 					}
 
 					if (Interpolation == InterpolationMode.AnisotropicFiltering && AnisotropicFilteringLevel > 0)
 					{
-						GL.TexParameter(TextureTarget.Texture2D, (TextureParameterName)ExtTextureFilterAnisotropic.TextureMaxAnisotropyExt, AnisotropicFilteringLevel);
+						SilkGl.Context.TexParameter(TextureTarget.Texture2D, (TextureParameterName)GLEnum.TextureMaxAnisotropy, AnisotropicFilteringLevel);
 					}
 					
 					if (handle.Transparency == TextureTransparencyType.Opaque)
@@ -645,25 +648,25 @@ namespace LibRender2.Textures
 										var c = pal != null && idx < pal.Length ? pal[idx] : new OpenBveApi.Colors.Color32(0,0,0,255);
 										expanded[p*3] = c.R; expanded[p*3+1] = c.G; expanded[p*3+2] = c.B;
 									}
-									GL.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
-									GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgb8, texture.Width, texture.Height, 0, OpenTK.Graphics.OpenGL.PixelFormat.Rgb, PixelType.UnsignedByte, expanded);
+									SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
+									SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgb8, texture.Width, texture.Height, 0, GLPixelFormat.Rgb, PixelType.UnsignedByte, expanded);
 									break;
 								}
 						case PixelFormat.Grayscale:
 							// LUMINANCE was removed from GL core profiles (3.1+), and our shaders are
 							// #version 410 core, so always upload via the Red channel with a swizzle
 							// n.b. Make sure to set the unpack alignment as otherwise we corrupt textures where stride > width
-							GL.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
-							GL.TexImage2D(TextureTarget.Texture2D, 0,
-								PixelInternalFormat.R8,
+							SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
+							SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0,
+								InternalFormat.R8,
 								texture.Width, texture.Height, 0,
-								OpenTK.Graphics.OpenGL.PixelFormat.Red,
+								GLPixelFormat.Red,
 								PixelType.UnsignedByte, textureBytes);
 
 							// Replicate the single red channel into RGB and force alpha to 1 (opaque).
 							// TEXTURE_SWIZZLE_* only accepts the symbolic values ZERO/ONE/RED/GREEN/BLUE/ALPHA
 							// (see the glTexParameter reference); All.Red is 0x1903 (was hardcoded as 6403) and All.One is 1.
-							GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureSwizzleRgba, new[] { (int)All.Red, (int)All.Red, (int)All.Red, (int)All.One });
+							SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureSwizzleRgba, new[] { (int)GLEnum.Red, (int)GLEnum.Red, (int)GLEnum.Red, (int)GLEnum.One });
 							break;
 						case PixelFormat.GrayscaleAlpha:
 							// Opaque use: alpha channel is discarded, upload the gray bytes via the Red channel
@@ -673,23 +676,23 @@ namespace LibRender2.Textures
 								{
 									gray[p] = textureBytes[2 * p];
 								}
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
-								GL.TexImage2D(TextureTarget.Texture2D, 0,
-									PixelInternalFormat.R8,
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0,
+									InternalFormat.R8,
 									texture.Width, texture.Height, 0,
-									OpenTK.Graphics.OpenGL.PixelFormat.Red,
+									GLPixelFormat.Red,
 									PixelType.UnsignedByte, gray);
-								GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureSwizzleRgba, new[] { (int)All.Red, (int)All.Red, (int)All.Red, (int)All.One });
+								SilkGl.Context.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureSwizzleRgba, new[] { (int)GLEnum.Red, (int)GLEnum.Red, (int)GLEnum.Red, (int)GLEnum.One });
 								break;
 							}
 							case PixelFormat.RGB:
 								// send as is
 								// n.b. Make sure to set the unpack alignment as otherwise we corrupt textures where stride > width
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
-								GL.TexImage2D(TextureTarget.Texture2D, 0,
-									PixelInternalFormat.Rgb8,
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0,
+									InternalFormat.Rgb8,
 									texture.Width, texture.Height, 0,
-									OpenTK.Graphics.OpenGL.PixelFormat.Rgb,
+									GLPixelFormat.Rgb,
 									PixelType.UnsignedByte, textureBytes);
 								break;
 							case PixelFormat.RGBAlpha:
@@ -697,17 +700,17 @@ namespace LibRender2.Textures
 								 * Opaque texture, so the alpha channel is discarded by the RGB8 internal format.
 								 * Upload the RGBA data directly rather than stripping it CPU-side.
 								 */
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexImage2D(TextureTarget.Texture2D, 0,
-									PixelInternalFormat.Rgb8,
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0,
+									InternalFormat.Rgb8,
 									texture.Width, texture.Height, 0,
-									OpenTK.Graphics.OpenGL.PixelFormat.Rgba,
+									GLPixelFormat.Rgba,
 									PixelType.UnsignedByte, textureBytes);
 								break;
 							default:
 								// Unknown / invalid format: must not reach GenerateMipmap with no level-0 image
-								GL.BindTexture(TextureTarget.Texture2D, 0);
-								GL.DeleteTexture(names[0]);
+								SilkGl.Context.BindTexture(TextureTarget.Texture2D, 0);
+								SilkGl.Context.DeleteTexture(names[0]);
 								handle.OpenGlTextures[(int)wrap].Name = 0;
 								return false;
 						}
@@ -726,8 +729,8 @@ namespace LibRender2.Textures
 									var c = pal != null && idx < pal.Length ? pal[idx] : new OpenBveApi.Colors.Color32(0,0,0,255);
 									expanded[p*4] = c.R; expanded[p*4+1] = c.G; expanded[p*4+2] = c.B; expanded[p*4+3] = c.A;
 								}
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgba8, texture.Width, texture.Height, 0, OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, expanded);
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba8, texture.Width, texture.Height, 0, GLPixelFormat.Rgba, PixelType.UnsignedByte, expanded);
 								break;
 							}
 					case PixelFormat.GrayscaleAlpha:
@@ -751,11 +754,11 @@ namespace LibRender2.Textures
 
 								j += stride - 4 * texture.Width;
 							}
-							GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-							GL.TexImage2D(TextureTarget.Texture2D, 0,
-								PixelInternalFormat.Rgba8,
+							SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+							SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0,
+								InternalFormat.Rgba8,
 								texture.Width, texture.Height, 0,
-								OpenTK.Graphics.OpenGL.PixelFormat.Rgba,
+								GLPixelFormat.Rgba,
 								PixelType.UnsignedByte, newBytes);
 						}
 						break;
@@ -770,8 +773,8 @@ namespace LibRender2.Textures
 									expanded[p * 4 + 2] = textureBytes[p];
 									expanded[p * 4 + 3] = 255;
 								}
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgba8, texture.Width, texture.Height, 0, OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, expanded);
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba8, texture.Width, texture.Height, 0, GLPixelFormat.Rgba, PixelType.UnsignedByte, expanded);
 								break;
 							}
 						case PixelFormat.RGB:
@@ -785,8 +788,8 @@ namespace LibRender2.Textures
 									expanded[p * 4 + 2] = textureBytes[p * 3 + 2];
 									expanded[p * 4 + 3] = 255;
 								}
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgba8, texture.Width, texture.Height, 0, OpenTK.Graphics.OpenGL.PixelFormat.Rgba, PixelType.UnsignedByte, expanded);
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba8, texture.Width, texture.Height, 0, GLPixelFormat.Rgba, PixelType.UnsignedByte, expanded);
 								break;
 							}
 							case PixelFormat.RGBAlpha:
@@ -795,23 +798,23 @@ namespace LibRender2.Textures
 								* in 32-bits per channel as-is.
 								* */
 								// n.b. Must reset the unpack alignment in case of changes
-								GL.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
-								GL.TexImage2D(TextureTarget.Texture2D, 0,
-									PixelInternalFormat.Rgba8,
+								SilkGl.Context.PixelStore(PixelStoreParameter.UnpackAlignment, 4);
+								SilkGl.Context.TexImage2D(TextureTarget.Texture2D, 0,
+									InternalFormat.Rgba8,
 									texture.Width, texture.Height, 0,
-									OpenTK.Graphics.OpenGL.PixelFormat.Rgba,
+									GLPixelFormat.Rgba,
 									PixelType.UnsignedByte, textureBytes);
 								break;
 							default:
 								// Unknown / invalid format: must not reach GenerateMipmap with no level-0 image
-								GL.BindTexture(TextureTarget.Texture2D, 0);
-								GL.DeleteTexture(names[0]);
+								SilkGl.Context.BindTexture(TextureTarget.Texture2D, 0);
+								SilkGl.Context.DeleteTexture(names[0]);
 								handle.OpenGlTextures[(int)wrap].Name = 0;
 								return false;
 						}
 						
 					}
-					GL.GenerateMipmap(GenerateMipmapTarget.Texture2D);
+					SilkGl.Context.GenerateMipmap(TextureTarget.Texture2D);
                     handle.OpenGlTextures[(int)wrap].Valid = true;
 					if (texture.MultipleFrames)
 					{
@@ -894,7 +897,7 @@ namespace LibRender2.Textures
 					{
 						if (t.Valid)
 						{
-							GL.DeleteTextures(1, new[] { t.Name });
+							SilkGl.Context.DeleteTextures(1, new[] { t.Name });
 							t.Valid = false;
 						}
 					}
@@ -917,7 +920,7 @@ namespace LibRender2.Textures
 				{
 					if (t.Valid)
 					{
-						GL.DeleteTextures(1, new[] { t.Name });
+						SilkGl.Context.DeleteTextures(1, new[] { t.Name });
 						t.Valid = false;
 					}
 				}

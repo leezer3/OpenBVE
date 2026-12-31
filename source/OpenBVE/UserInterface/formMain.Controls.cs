@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -7,7 +7,6 @@ using OpenBve.UserInterface;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
 using OpenBveApi.Math;
-using OpenTK.Input;
 using Key = OpenBveApi.Input.Key;
 using MouseEventArgs = System.Windows.Forms.MouseEventArgs;
 
@@ -549,10 +548,9 @@ namespace OpenBve {
 
 		private void textboxJoystickGrab_KeyDown(object sender, KeyEventArgs e)
 		{
-			//Required to avoid race condition with openTK recieving the same event internally
+			//Required to avoid race condition with the Silk.NET input context receiving the same event internally
 			blockComboBoxIndexEvent = true;
 			System.Threading.Thread.Sleep(1);
-			var kbState = Keyboard.GetState();
 			if (KeyGrab == false)
 			{
 				return;
@@ -564,7 +562,7 @@ namespace OpenBve {
 				{
 					continue;
 				}
-				if (kbState.IsKeyDown((OpenTK.Input.Key)k))
+				if (SilkKeyTranslation.IsApiKeyPressed(k))
 				{
 					int i = listviewControls.SelectedIndices[0];
 					Interface.CurrentControls[i].Key = k;
@@ -664,7 +662,7 @@ namespace OpenBve {
 					configureLinkLocations[i] = new[] {new Vector2(x + w + 8.0f + joystickSize.Width - configureSize.Width, y + numberSize.Height), new Vector2(x + w + 8.0f + joystickSize.Width + configureSize.Width, y + numberSize.Height + configureSize.Height)};
 				}
 				
-				if (OpenTK.Configuration.RunningOnSdl2)
+				if (Program.RunningOnSdl2)
 				{
 					//HACK: Control configuration doesn't work in-form on SDL2
 					string error = Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","controls_ingame"});

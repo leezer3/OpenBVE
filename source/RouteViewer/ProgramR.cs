@@ -1,4 +1,4 @@
-// ╔═════════════════════════════════════════════════════════════╗
+﻿// ╔═════════════════════════════════════════════════════════════╗
 // ║ Program.cs for the Route Viewer                             ║
 // ╠═════════════════════════════════════════════════════════════╣
 // ║ This file cannot be used in the openBVE main program.       ║
@@ -15,13 +15,10 @@ using OpenBveApi;
 using OpenBveApi.Colors;
 using OpenBveApi.FileSystem;
 using OpenBveApi.Hosts;
+using OpenBveApi.Input;
 using OpenBveApi.Interface;
 using OpenBveApi.Objects;
 using OpenBveApi.Routes;
-using OpenTK;
-using OpenTK.Graphics;
-using OpenTK.Graphics.OpenGL;
-using OpenTK.Input;
 using RouteManager2;
 using System;
 using System.Diagnostics;
@@ -31,7 +28,6 @@ using System.Runtime;
 using System.Text;
 using System.Windows.Forms;
 using Buffer = System.Buffer;
-using ButtonState = OpenTK.Input.ButtonState;
 
 namespace RouteViewer
 {
@@ -58,6 +54,57 @@ namespace RouteViewer
 		internal static Host CurrentHost = null;
 
 		internal static NewRenderer Renderer;
+
+		/// <summary>The Silk window host; null until created in Main.</summary>
+		internal static RouteViewer MainWindow;
+
+		/// <summary>The Silk mouse, for cursor visibility.</summary>
+		internal static Silk.NET.Input.IMouse SilkMouse;
+
+		/// <summary>Title requested from any thread; applied on the render thread (GLFW titles are main-thread only).</summary>
+		private static volatile string pendingWindowTitle;
+
+		internal static void SetWindowTitle(string title)
+		{
+			pendingWindowTitle = title;
+		}
+
+		internal static void ApplyPendingTitle(Silk.NET.Windowing.IWindow window)
+		{
+			string title = pendingWindowTitle;
+			if (title != null)
+			{
+				window.Title = title;
+				pendingWindowTitle = null;
+			}
+		}
+
+		internal static void SetCursorVisible(bool visible)
+		{
+			if (SilkMouse != null && SilkMouse.Cursor != null)
+			{
+				SilkMouse.Cursor.CursorMode = visible ? Silk.NET.Input.CursorMode.Normal : Silk.NET.Input.CursorMode.Hidden;
+			}
+		}
+
+		/// <summary>Presents the back buffer now (explicit presents; auto-swap is off for this host).</summary>
+		internal static void SwapBuffers()
+		{
+			if (MainWindow != null)
+			{
+				try { MainWindow.Window.GLContext.SwapBuffers(); }
+				catch (ObjectDisposedException) { }
+				catch (InvalidOperationException) { }
+			}
+		}
+
+		/// <summary>Applies the VSync/FPS-limit options to the live Silk window.</summary>
+		internal static void ApplyVSyncAndFpsLimit()
+		{
+			if (MainWindow == null) return;
+			MainWindow.Window.VSync = Interface.CurrentOptions.VerticalSynchronization;
+			MainWindow.Window.FramesPerSecond = !Interface.CurrentOptions.VerticalSynchronization && Interface.CurrentOptions.FPSLimit > 0 ? Interface.CurrentOptions.FPSLimit : 0;
+		}
 
 		internal static CurrentRoute CurrentRoute;
 
@@ -110,20 +157,11 @@ namespace RouteViewer
 			FileSystem.CreateFileSystem();
 			Sounds = new Sounds(CurrentHost);
 			Options.LoadOptions();
-			// n.b. Init the toolkit before the renderer
-			ToolkitOptions options = new ToolkitOptions
-			{
-				Backend = PlatformBackend.PreferX11
-			};
-
 			if (CurrentHost.Platform == HostPlatform.MicrosoftWindows)
 			{
 				// We're managing our own DPI
-				options.EnableHighResolution = false;
 				SetProcessDPIAware();
 			}
-
-			Toolkit.Init(options);
 
 			Renderer = new NewRenderer(CurrentHost, Interface.CurrentOptions, FileSystem);
 			CurrentRoute = new CurrentRoute(CurrentHost, Renderer);
@@ -222,8 +260,6 @@ namespace RouteViewer
 			string folder = FileSystem.GetDataFolder("Languages");
 			Translations.LoadLanguageFiles(folder, Interface.CurrentOptions?.LanguageCode);
 			// application
-			// MSAA is applied by an offscreen target so it can be changed at runtime.
-			Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, 0);
 			if (Renderer.Screen.Width == 0 || Renderer.Screen.Height == 0)
 			{
 				//Duff values saved, so reset to something sensible else we crash
@@ -231,20 +267,23 @@ namespace RouteViewer
 				Renderer.Screen.Height = 768;
 			}
 			Renderer.CameraTrackFollower = new TrackFollower(CurrentHost);
-			Renderer.GameWindow = RouteViewer.Create(Renderer.Screen.Width, Renderer.Screen.Height, Renderer.GraphicsMode, "Route Viewer");
-			Renderer.GameWindow.Visible = true;
-			Renderer.GameWindow.TargetUpdateFrequency = 0;
-			Renderer.GameWindow.TargetRenderFrequency = 0;
-			Renderer.GameWindow.Title = "Route Viewer";
-			Renderer.GameWindow.VSync = Interface.CurrentOptions.VerticalSynchronization ? VSyncMode.On : VSyncMode.Off;
-			if (Interface.CurrentOptions.FPSLimit > 0)
-			{
-				Renderer.GameWindow.TargetRenderFrequency = Interface.CurrentOptions.FPSLimit;
-			}
+			MainWindow = RouteViewer.Create(Renderer.Screen.Width, Renderer.Screen.Height, "Route Viewer");
+			LibRender2.SilkNet.SilkGl.BindToWindow(MainWindow.Window);
+			MainWindow.Window.IsVisible = true;
 			processCommandLineArgs = true;
-			Renderer.GameWindow.Run();
-			//Unload
-			Sounds.DeInitialize();
+			try
+			{
+				Silk.NET.Windowing.WindowExtensions.Run(MainWindow.Window);
+			}
+			catch (ObjectDisposedException)
+			{
+				// A close racing the event loop can dispose the native window mid-dispatch.
+			}
+			finally
+			{
+				//Unload
+				Sounds.DeInitialize();
+			}
 		}
 		
 		// crash handling
@@ -570,7 +609,7 @@ namespace RouteViewer
 			{
 				CurrentlyLoading = true;
 				Renderer.RenderScene(0.0);
-				Renderer.GameWindow.SwapBuffers();
+				SwapBuffers();
 				CameraAlignment a = Renderer.Camera.Alignment;
 				if (LoadRoute())
 				{
@@ -586,55 +625,58 @@ namespace RouteViewer
 			}
 		}
 
-		internal static void MouseWheelEvent(object sender, MouseWheelEventArgs e)
+		internal static void MouseWheelEvent(int delta)
 		{
 			switch (Renderer.CurrentInterface)
 			{
 				case InterfaceType.Menu:
 				case InterfaceType.GLMainMenu:
-					Game.Menu.ProcessMouseScroll(e.Delta);
+					Game.Menu.ProcessMouseScroll(delta);
 					break;
 			}
 		}
 
-		internal static void MouseMoveEvent(object sender, MouseMoveEventArgs e)
+		internal static void MouseMoveEvent(int x, int y)
 		{
 			switch (Renderer.CurrentInterface)
 			{
 				case InterfaceType.Menu:
 				case InterfaceType.GLMainMenu:
-					Game.Menu.ProcessMouseMove(e.X, e.Y);
+					Game.Menu.ProcessMouseMove(x, y);
 					break;
 			}
 		}
 
-		internal static void MouseEvent(object sender, MouseButtonEventArgs e)
+		internal static void MouseEvent(int x, int y, bool pressed, Silk.NET.Input.MouseButton button)
 		{
+			CurrentMouseX = x;
+			CurrentMouseY = y;
 			switch (Renderer.CurrentInterface)
 			{
 				case InterfaceType.Menu:
 				case InterfaceType.GLMainMenu:
-					if (e.IsPressed)
+					if (pressed)
 					{
 						// viewer hooks up and down to same event
-						Game.Menu.ProcessMouseDown(e.X, e.Y);
+						Game.Menu.ProcessMouseDown(x, y);
 					}
 					break;
 				default:
-					switch (e.Button)
+					switch (button)
 					{
-						case OpenTK.Input.MouseButton.Left:
-							MouseButton = e.Mouse.LeftButton == ButtonState.Pressed ? 1 : 0;
+						case Silk.NET.Input.MouseButton.Left:
+							MouseButton = pressed ? 1 : 0;
 							break;
-						case OpenTK.Input.MouseButton.Right:
-							MouseButton = e.Mouse.RightButton == ButtonState.Pressed ? 2 : 0;
+						case Silk.NET.Input.MouseButton.Right:
+							MouseButton = pressed ? 2 : 0;
 							break;
-						case OpenTK.Input.MouseButton.Middle:
-							MouseButton = e.Mouse.RightButton == ButtonState.Pressed ? 3 : 0;
+						case Silk.NET.Input.MouseButton.Middle:
+							MouseButton = pressed ? 3 : 0;
 							break;
 					}
 
-					previousMouseState = Mouse.GetState();
+					PreviousMouseX = x;
+					PreviousMouseY = y;
 					if (MouseButton == 0)
 					{
 						Renderer.Camera.AlignmentDirection.Yaw = 0.0;
@@ -644,18 +686,32 @@ namespace RouteViewer
 					}
 					break;
 			}
-			
 		}
 
-		internal static MouseState currentMouseState;
-		internal static MouseState previousMouseState;
+		// Silk-tracked mouse state (set from IMouse events in the window host;
+		// replaces the OpenTK Mouse.GetState() polling).
+		internal static int CurrentMouseX;
+		internal static int CurrentMouseY;
+		internal static int PreviousMouseX;
+		internal static int PreviousMouseY;
+		internal static bool MouseLeftDown;
+		internal static bool MouseRightDown;
+		internal static bool MouseMiddleDown;
 
 		internal static void MouseMovement()
 		{
 			if (MouseButton == 0 || Renderer.CurrentInterface != InterfaceType.Normal) return;
 
-			currentMouseState = Mouse.GetState();
-			if (currentMouseState != previousMouseState)
+			if (!MouseLeftDown && !MouseRightDown && !MouseMiddleDown)
+			{
+				MouseButton = 0;
+				Renderer.Camera.AlignmentDirection.Yaw = 0.0;
+				Renderer.Camera.AlignmentDirection.Pitch = 0.0;
+				Renderer.Camera.AlignmentDirection.Position.X = 0.0;
+				Renderer.Camera.AlignmentDirection.Position.Y = 0.0;
+				return;
+			}
+			if (CurrentMouseX != PreviousMouseX || CurrentMouseY != PreviousMouseY)
 			{
 				Renderer.Camera.AlignmentDirection.Yaw = 0.0;
 				Renderer.Camera.AlignmentDirection.Pitch = 0.0;
@@ -663,24 +719,28 @@ namespace RouteViewer
 				Renderer.Camera.AlignmentDirection.Position.Y = 0.0;
 				if (MouseButton == 1)
 				{
-					Renderer.Camera.AlignmentDirection.Yaw = 0.025 * (previousMouseState.X - currentMouseState.X);
-					Renderer.Camera.AlignmentDirection.Pitch = 0.025 * (previousMouseState.Y - currentMouseState.Y);
+					Renderer.Camera.AlignmentDirection.Yaw = 0.025 * (PreviousMouseX - CurrentMouseX);
+					Renderer.Camera.AlignmentDirection.Pitch = 0.025 * (PreviousMouseY - CurrentMouseY);
 				}
 				else if (MouseButton == 2)
 				{
-					Renderer.Camera.AlignmentDirection.Position.X = 0.1 * (previousMouseState.X - currentMouseState.X);
-					Renderer.Camera.AlignmentDirection.Position.Y = 0.1 * (previousMouseState.Y - currentMouseState.Y);
+					Renderer.Camera.AlignmentDirection.Position.X = 0.1 * (PreviousMouseX - CurrentMouseX);
+					Renderer.Camera.AlignmentDirection.Position.Y = 0.1 * (PreviousMouseY - CurrentMouseY);
 				}
 				
 			}
 		}
 
-		internal static void FileDrop(object sender, FileDropEventArgs e)
+		internal static void FileDrop(string[] files)
 		{
+			if (files == null || files.Length == 0 || string.IsNullOrEmpty(files[0]))
+			{
+				return;
+			}
 			//Seem to need to flush the WM queue after dropping a file, else it crashes nastily after load on Mono
 			Application.DoEvents();
 			CurrentlyLoading = true;
-			CurrentRouteFile = e.FileName;
+			CurrentRouteFile = files[0];
 			lock (Renderer.VisibilityUpdateLock)
 			{
 				UpdateCaption();
@@ -694,10 +754,10 @@ namespace RouteViewer
 
 		}
 
-		internal static void KeyDownEvent(object sender, KeyboardKeyEventArgs e)
+		internal static void KeyDownEvent(OpenBveApi.Input.Key key)
 		{
 			double speedModified = (ShiftPressed ? 2.0 : 1.0) * (ControlPressed ? 4.0 : 1.0) * (AltPressed ? 8.0 : 1.0);
-			switch (e.Key)
+			switch (key)
 			{
 				case Key.ShiftLeft:
 				case Key.ShiftRight:
@@ -733,9 +793,19 @@ namespace RouteViewer
 							if (!Interface.CurrentOptions.LoadingBackground)
 							{
 								Renderer.RenderScene(0.0);
-								Renderer.GameWindow.SwapBuffers();
+								SwapBuffers();
 								textureBytes = new byte[Renderer.Screen.Width * Renderer.Screen.Height * 4];
-								GL.ReadPixels(0, 0, Renderer.Screen.Width, Renderer.Screen.Height, PixelFormat.Rgba, PixelType.UnsignedByte, textureBytes);
+								Silk.NET.OpenGL.GL gl = LibRender2.SilkNet.SilkGl.Context;
+								if (gl != null)
+								{
+									unsafe
+									{
+										fixed (byte* pin = textureBytes)
+										{
+											gl.ReadPixels(0, 0, (uint)Renderer.Screen.Width, (uint)Renderer.Screen.Height, (Silk.NET.OpenGL.GLEnum)(int)Silk.NET.OpenGL.PixelFormat.Rgba, (Silk.NET.OpenGL.GLEnum)(int)Silk.NET.OpenGL.PixelType.UnsignedByte, pin);
+										}
+									}
+								}
 								// GL.ReadPixels is reversed for what it wants as a texture, so we've got to flip it
 								byte[] tmp = new byte[Renderer.Screen.Width * 4]; // temp row
 								int currentLine = 0;
@@ -1038,7 +1108,7 @@ namespace RouteViewer
 						JumpToPositionEnabled = true;
 						JumpToPositionValue = string.Empty;
 					}
-					JumpToPositionValue += char.ConvertFromUtf32(48 + e.Key - Key.Number0);
+					JumpToPositionValue += char.ConvertFromUtf32(48 + key - Key.Number0);
 					break;
 				case Key.Period:
 					if (!JumpToPositionEnabled)
@@ -1111,7 +1181,7 @@ namespace RouteViewer
 					{
 						if (CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4)
 						{
-							Renderer.GameWindow.TargetRenderFrequency = 0;
+							if (MainWindow != null) MainWindow.Window.FramesPerSecond = 0;
 							Renderer.CurrentInterface = InterfaceType.Menu;
 							Game.Menu.PushMenu(MenuType.GameStart);
 						}
@@ -1149,9 +1219,9 @@ namespace RouteViewer
 			}
 		}
 
-		internal static void KeyUpEvent(object sender, KeyboardKeyEventArgs e)
+		internal static void KeyUpEvent(OpenBveApi.Input.Key key)
 		{
-			switch (e.Key)
+			switch (key)
 			{
 				case Key.LShift:
 				case Key.RShift:
@@ -1204,10 +1274,10 @@ namespace RouteViewer
 		internal static void UpdateCaption() {
 			if (CurrentRouteFile != null)
 			{
-				Renderer.GameWindow.Title = CurrentlyLoading ? @"Loading: " + System.IO.Path.GetFileName(CurrentRouteFile) + " - " + Application.ProductName : System.IO.Path.GetFileName(CurrentRouteFile) + " - " + Application.ProductName;
+				SetWindowTitle(CurrentlyLoading ? @"Loading: " + System.IO.Path.GetFileName(CurrentRouteFile) + " - " + Application.ProductName : System.IO.Path.GetFileName(CurrentRouteFile) + " - " + Application.ProductName);
 			} else
 			{
-				Renderer.GameWindow.Title = Application.ProductName;
+				SetWindowTitle(Application.ProductName);
 			}
 		}
 	}

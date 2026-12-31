@@ -14,6 +14,8 @@ namespace OpenBveApi.Objects
 		public FaceFlags Flags;
 		/// <summary>The starting position for the face in the VAO</summary>
 		public int IboStartIndex;
+		/// <summary>The number of indices this face occupies in the VAO index buffer (triangulated)</summary>
+		public int IboCount;
 		/// <summary>The starting position for the normals in the VAO</summary>
 		public int NormalsIboStartIndex;
 
@@ -43,6 +45,7 @@ namespace OpenBveApi.Objects
 			Material = material;
 			Flags = 0;
 			IboStartIndex = 0;
+			IboCount = 0;
 			NormalsIboStartIndex = 0;
 			if (Type != FaceFlags.NotSet)
 			{
@@ -67,6 +70,7 @@ namespace OpenBveApi.Objects
 			Material = material;
 			Flags = 0;
 			IboStartIndex = 0;
+			IboCount = 0;
 			NormalsIboStartIndex = 0;
 		}
 
@@ -77,6 +81,7 @@ namespace OpenBveApi.Objects
 			Material = 0;
 			Flags = 0;
 			IboStartIndex = 0;
+			IboCount = 0;
 			NormalsIboStartIndex = 0;
 		}
 

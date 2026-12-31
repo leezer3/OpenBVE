@@ -70,7 +70,7 @@ namespace ObjectViewer
 			if (Renderer.CurrentInterface < InterfaceType.Menu)
 			{
 				// Deliberately set to the standard cursor, as touch controls may have set to something else
-				Renderer.SetCursor(OpenTK.MouseCursor.Default);
+				Renderer.SetCursor(LibRender2.CursorImage.Default);
 			}
 			if (!IsInitialized)
 				Initialize();
@@ -225,7 +225,7 @@ namespace ObjectViewer
 
 		public override bool ProcessMouseMove(int x, int y)
 		{
-			Program.Renderer.GameWindow.CursorVisible = true;
+			Program.SetCursorVisible(true);
 			if (CurrMenu < 0)
 			{
 				return false;

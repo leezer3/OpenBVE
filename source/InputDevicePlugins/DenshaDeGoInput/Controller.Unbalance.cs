@@ -1,4 +1,4 @@
-﻿//Simplified BSD License (BSD-2-Clause)
+//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2020-2024, Marc Riera, The OpenBVE Project
 //
@@ -24,7 +24,7 @@
 
 using System;
 using System.Collections.Generic;
-using OpenTK.Input;
+using OpenBveApi.Input;
 
 namespace DenshaDeGoInput
 {
@@ -36,7 +36,7 @@ namespace DenshaDeGoInput
 		/// <summary>A cached list of supported connected controllers.</summary>
 		private static readonly Dictionary<Guid, Controller> cachedControllers = new Dictionary<Guid, Controller>();
 
-		/// <summary>The OpenTK joystick index for this controller.</summary>
+		/// <summary>The joystick index for this controller.</summary>
 		private int joystickIndex;
 
 		/// <summary>Whether the controller has a hat switch.</summary>
@@ -115,10 +115,10 @@ namespace DenshaDeGoInput
 			if (hasHat)
 			{
 				// Read the first hat
-				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Up] = (ButtonState)(joystick.GetHat(JoystickHat.Hat0).IsUp ? 1 : 0);
-				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Down] = (ButtonState)(joystick.GetHat(JoystickHat.Hat0).IsDown ? 1 : 0);
-				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Left] = (ButtonState)(joystick.GetHat(JoystickHat.Hat0).IsLeft ? 1 : 0);
-				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Right] = (ButtonState)(joystick.GetHat(JoystickHat.Hat0).IsRight ? 1 : 0);
+				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Up] = (ButtonState)(joystick.GetHat(0).IsUp ? 1 : 0);
+				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Down] = (ButtonState)(joystick.GetHat(0).IsDown ? 1 : 0);
+				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Left] = (ButtonState)(joystick.GetHat(0).IsLeft ? 1 : 0);
+				InputTranslator.ControllerButtons[(int)InputTranslator.ControllerButton.Right] = (ButtonState)(joystick.GetHat(0).IsRight ? 1 : 0);
 			}
 			else
 			{

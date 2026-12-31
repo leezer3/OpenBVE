@@ -1,4 +1,4 @@
-﻿//Copyright (c) 2026, Marc Riera, The OpenBVE Project
+//Copyright (c) 2026, Marc Riera, The OpenBVE Project
 //
 //Redistribution and use in source and binary forms, with or without
 //modification, are permitted provided that the following conditions are met:
@@ -22,7 +22,7 @@
 
 using System;
 using System.Collections.Generic;
-using OpenTK.Input;
+using OpenBveApi.Input;
 using OpenBveApi.Runtime;
 using HidSharp;
 
@@ -51,7 +51,7 @@ namespace ZuikiInput
 		/// <summary>The min/max value for each power notch, from N to maximum. Each notch consists of two values.</summary>
 		private readonly double[] powerValues;
 
-		/// <summary>The controller index in OpenTK.</summary>
+		/// <summary>The controller index.</summary>
 		private int controllerIndex;
 
 		/// <summary>The controller HID stream.</summary>

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
-using OpenTK;
 using TrainEditor2.Extensions;
 using TrainEditor2.Models.Dialogs;
 using TrainEditor2.Models.Others;
@@ -11,6 +10,24 @@ using TrainManager.Motor;
 
 namespace TrainEditor2.Models.Trains
 {
+	/// <summary>Axis-aligned 2D box (local replacement for OpenTK.Box2d:
+	/// Left/Top/Right/Bottom edges, as used by the motor graph selection range).</summary>
+	internal struct Box2d
+	{
+		internal readonly double Left;
+		internal readonly double Top;
+		internal readonly double Right;
+		internal readonly double Bottom;
+
+		internal Box2d(double left, double top, double right, double bottom)
+		{
+			Left = left;
+			Top = top;
+			Right = right;
+			Bottom = bottom;
+		}
+	}
+
 	internal partial class Motor : BindableBase, ICloneable
 	{
 		internal class Vertex : BindableBase, ICloneable

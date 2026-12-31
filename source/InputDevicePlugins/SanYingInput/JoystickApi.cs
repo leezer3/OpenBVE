@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using OpenTK.Input;
+using OpenBveApi.Input;
 
 namespace SanYingInput
 {
@@ -64,7 +64,7 @@ namespace SanYingInput
 		{
 			lastButtonState = GetButtonsState();
 
-			if (CurrentDevice < 0 || CurrentDevice >= JoystickManager.AttachedJoysticks.Length || !OpenTK.Input.Joystick.GetCapabilities(CurrentDevice).IsConnected)
+			if (CurrentDevice < 0 || CurrentDevice >= JoystickManager.AttachedJoysticks.Length || !OpenBveApi.Input.Joystick.GetCapabilities(CurrentDevice).IsConnected)
 			{
 				CurrentDevice = -1;
 				return;

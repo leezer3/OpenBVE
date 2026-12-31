@@ -1,82 +1,56 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using LibRender2;
 using LibRender2.Viewports;
 using OpenBveApi.Hosts;
-using OpenTK;
-using OpenTK.Graphics;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.Maths;
+using Silk.NET.Windowing;
 using OpenBveApi.Interface;
 using OpenBveApi.Math;
 using OpenBveApi.Runtime;
+using MatrixMode = LibRender2.MatrixMode;
 
 namespace OpenBve
 {
+	/// <summary>Silk windowing screen management: window creation via OpenBVEGame.Create,
+	/// exclusive fullscreen requested at creation time via WindowOptions.VideoMode, runtime
+	/// fullscreen toggles are borderless at the current monitor mode.</summary>
 	internal static class Screen
 	{
+		private static bool ForwardCompatibleContext()
+		{
+			/*
+			 * OS-X is a fickle beast
+			 * In order to get a functioning GL3 context, we appear to need to be running as 64-bit & explicitly specify the forwards compatible flag
+			 */
+			return Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4 || Interface.CurrentOptions.ForceForwardsCompatibleContext;
+		}
+
+		private static OpenBVEGame CreateGameWindow(int width, int height, bool forwardCompatible, VideoMode? videoMode = null)
+		{
+			OpenBVEGame host = OpenBVEGame.Create(width, height, forwardCompatible, videoMode);
+			Program.MainWindow = host;
+			Program.Renderer.SilkWindow = host.Window;
+			return host;
+		}
+
 		/// <summary>Initializes the default values of the screen.</summary>
 		internal static void Initialize()
 		{
-            //Initialize the values used by the renderer
-            Program.Renderer.Screen.Width = Interface.CurrentOptions.FullscreenMode ? Interface.CurrentOptions.FullscreenWidth : Interface.CurrentOptions.WindowWidth;
-            Program.Renderer.Screen.Height = Interface.CurrentOptions.FullscreenMode ? Interface.CurrentOptions.FullscreenHeight : Interface.CurrentOptions.WindowHeight;
-            Program.Renderer.Screen.Fullscreen = Interface.CurrentOptions.FullscreenMode;
-			//Set a new graphics mode, using 8 bits for R,G,B,A & a 8 bit stencil buffer (Currently unused)
-			// MSAA is applied by an offscreen target so it can be changed at runtime.
-			Program.Renderer.GraphicsMode = new GraphicsMode(new ColorFormat(8, 8, 8, 8), 24, 8, 0);
+			//Initialize the values used by the renderer
+			Program.Renderer.Screen.Width = Interface.CurrentOptions.FullscreenMode ? Interface.CurrentOptions.FullscreenWidth : Interface.CurrentOptions.WindowWidth;
+			Program.Renderer.Screen.Height = Interface.CurrentOptions.FullscreenMode ? Interface.CurrentOptions.FullscreenHeight : Interface.CurrentOptions.WindowHeight;
+			Program.Renderer.Screen.Fullscreen = Interface.CurrentOptions.FullscreenMode;
 			if (Interface.CurrentOptions.FullscreenMode)
 			{
-				IList<DisplayResolution> resolutions = DisplayDevice.Default.AvailableResolutions;
-				bool resolutionFound = false;
-				foreach (DisplayResolution currentResolution in resolutions)
+				try
 				{
-					//Test resolution
-					if (currentResolution.Width == Interface.CurrentOptions.FullscreenWidth &&
-					    currentResolution.Height == Interface.CurrentOptions.FullscreenHeight &&
-					    currentResolution.BitsPerPixel == Interface.CurrentOptions.FullscreenBits)
-					{
-						try
-						{
-							DisplayDevice.Default.ChangeResolution(currentResolution);
-							if ((Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4 || Interface.CurrentOptions.ForceForwardsCompatibleContext))
-							{
-								/*
-								 * OS-X is a fickle beast
-								 * In order to get a functioning GL3 context, we appear to need to be running as 64-bit & explicitly specify the forwards compatible flag
-								 */
-								Program.Renderer.GameWindow = new OpenBVEGame(currentResolution.Width, currentResolution.Height, Program.Renderer.GraphicsMode,
-									GameWindowFlags.Default, GraphicsContextFlags.ForwardCompatible)
-								{
-									Visible = true,
-									WindowState = WindowState.Fullscreen
-								};
-							}
-							else
-							{
-								Program.Renderer.GameWindow = new OpenBVEGame(currentResolution.Width, currentResolution.Height, Program.Renderer.GraphicsMode,
-									GameWindowFlags.Default)
-								{
-									Visible = true,
-									WindowState = WindowState.Fullscreen
-								};	
-							}
-							
-							resolutionFound = true;
-							break;
-						}
-						catch
-						{
-							//A candidate resolution was found, but we failed to switch to it
-							//Carry on enumerating through the rest of the resolutions, in case one with
-							//a different refresh rate but identical properties works
-							resolutionFound = false;
-						}
-					}
+					VideoMode mode = new VideoMode(new Vector2D<int>(Interface.CurrentOptions.FullscreenWidth, Interface.CurrentOptions.FullscreenHeight), null);
+					CreateGameWindow(Interface.CurrentOptions.FullscreenWidth, Interface.CurrentOptions.FullscreenHeight, ForwardCompatibleContext(), mode);
 				}
-				if (resolutionFound == false)
+				catch
 				{
-					//Our resolution was not found at all
+					//The requested fullscreen mode could not be created
 					Program.ShowMessageBox(
 						"The graphics card driver reported that the selected resolution was not supported:" + Environment.NewLine +
 						Interface.CurrentOptions.FullscreenWidth + @" x " + Interface.CurrentOptions.FullscreenHeight + " " +
@@ -90,27 +64,7 @@ namespace OpenBve
 			{
 				try
 				{
-					if ((Program.CurrentHost.Platform == HostPlatform.AppleOSX && IntPtr.Size != 4 || Interface.CurrentOptions.ForceForwardsCompatibleContext))
-					{
-						/*
-						 * OS-X is a fickle beast
-						 * In order to get a functioning GL3 context, we appear to need to be running as 64-bit & explicitly specify the forwards compatible flag
-						 */
-						Program.Renderer.GameWindow = new OpenBVEGame(Interface.CurrentOptions.WindowWidth,
-							Interface.CurrentOptions.WindowHeight, Program.Renderer.GraphicsMode, GameWindowFlags.Default, GraphicsContextFlags.ForwardCompatible)
-						{
-							Visible = true
-						};
-					}
-					else
-					{
-						Program.Renderer.GameWindow = new OpenBVEGame(Interface.CurrentOptions.WindowWidth,
-							Interface.CurrentOptions.WindowHeight, Program.Renderer.GraphicsMode, GameWindowFlags.Default)
-						{
-							Visible = true
-						};
-					}
-					
+					CreateGameWindow(Interface.CurrentOptions.WindowWidth, Interface.CurrentOptions.WindowHeight, ForwardCompatibleContext());
 				}
 				catch
 				{
@@ -123,7 +77,7 @@ namespace OpenBve
 					return;
 				}
 			}
-			if (Program.Renderer.GameWindow == null)
+			if (Program.MainWindow == null)
 			{
 				//We should never really get an unspecified error here, but it's good manners to handle all cases
 				Program.ShowMessageBox("An unspecified error occured whilst attempting to launch the graphics subsystem.",
@@ -131,45 +85,48 @@ namespace OpenBve
 				Program.RestartArguments = " ";
 				return;
 			}
+			Program.Renderer.SilkWindow.IsVisible = true;
 
 			// Cap the render rate only, leaving the update rate uncapped.
 			// Setting the update rate too caused train shaking and dropped input device plugin events (issue #957)
-			Program.Renderer.GameWindow.TargetUpdateFrequency = 0;
-			Program.Renderer.GameWindow.TargetRenderFrequency = Interface.CurrentOptions.FPSLimit > 0 ? Interface.CurrentOptions.FPSLimit : 0;
-			Program.Renderer.GameWindow.VSync = Interface.CurrentOptions.VerticalSynchronization ? VSyncMode.On : VSyncMode.Off;
-			
+			// FPS Limit is disabled when VSync is ON (monitor refresh rate is used instead)
+			Program.MainWindow.Window.UpdatesPerSecond = 0;
+			Program.MainWindow.Window.FramesPerSecond = !Interface.CurrentOptions.VerticalSynchronization && Interface.CurrentOptions.FPSLimit > 0 ? Interface.CurrentOptions.FPSLimit : 0;
+			Program.MainWindow.Window.VSync = Interface.CurrentOptions.VerticalSynchronization;
 		}
-		
-        /// <summary>Resizes the OpenGL viewport if the window is resized</summary>
-	    internal static void WindowResize(int newWidth, int newHeight)
-        {
-	        Program.Renderer.Screen.Width = newWidth;
-	        Program.Renderer.Screen.Height = newHeight;
-            if (Loading.Complete)
-            {
-	            Program.Renderer.UpdateViewport(ViewportChangeMode.NoChange);
-                World.InitializeCameraRestriction();
-                if (Program.Renderer.OptionBackFaceCulling)
-                {
-                    GL.Enable(EnableCap.CullFace);
-                }
-                else
-                {
-                    GL.Disable(EnableCap.CullFace);
-                }
-            }
-			else
-            {
-	            GL.Viewport(0, 0, Program.Renderer.Screen.Width, Program.Renderer.Screen.Height);
-	            Program.Renderer.PopMatrix(MatrixMode.Modelview);
-	            Matrix4D.CreateOrthographicOffCenter(0.0f, Program.Renderer.Screen.Width, Program.Renderer.Screen.Height, 0.0f, -1.0f, 1.0f, out Program.Renderer.CurrentProjectionMatrix);
-	            Program.Renderer.PushMatrix(MatrixMode.Modelview);
-	            Program.Renderer.CurrentViewMatrix = Matrix4D.Identity;
-				Program.Renderer.ResetOpenGlState();
-            }
-	    }
 
-		/// <summary>Changes to or from fullscreen mode.</summary>
+		/// <summary>Resizes the OpenGL viewport if the window is resized</summary>
+		internal static void WindowResize(int newWidth, int newHeight)
+		{
+			Program.Renderer.Screen.Width = newWidth;
+			Program.Renderer.Screen.Height = newHeight;
+			if (Loading.Complete)
+			{
+				Program.Renderer.UpdateViewport(ViewportChangeMode.NoChange);
+				World.InitializeCameraRestriction();
+				if (Program.Renderer.OptionBackFaceCulling)
+				{
+					LibRender2.SilkNet.SilkGl.Context?.Enable(Silk.NET.OpenGL.EnableCap.CullFace);
+				}
+				else
+				{
+					LibRender2.SilkNet.SilkGl.Context?.Disable(Silk.NET.OpenGL.EnableCap.CullFace);
+				}
+			}
+			else
+			{
+				LibRender2.SilkNet.SilkGl.Context?.Viewport(0, 0, (uint)Program.Renderer.Screen.Width, (uint)Program.Renderer.Screen.Height);
+				Program.Renderer.PopMatrix(MatrixMode.Modelview);
+				Matrix4D.CreateOrthographicOffCenter(0.0f, Program.Renderer.Screen.Width, Program.Renderer.Screen.Height, 0.0f, -1.0f, 1.0f, out Program.Renderer.CurrentProjectionMatrix);
+				Program.Renderer.PushMatrix(MatrixMode.Modelview);
+				Program.Renderer.CurrentViewMatrix = Matrix4D.Identity;
+				Program.Renderer.ResetOpenGlState();
+			}
+		}
+
+		/// <summary>Changes to or from fullscreen mode. Runtime toggles are borderless at the
+		/// current monitor mode (Silk cannot switch video modes on a live window);
+		/// exclusive mode is only requested at creation from the saved settings.</summary>
 		internal static void ToggleFullscreen()
 		{
 			Program.Renderer.Screen.Fullscreen = !Program.Renderer.Screen.Fullscreen;
@@ -180,41 +137,14 @@ namespace OpenBve
 
 			if (Program.Renderer.Screen.Fullscreen)
 			{
-				IList<DisplayResolution> resolutions = DisplayDevice.Default.AvailableResolutions;
-                
-			    for (int i = 0; i < resolutions.Count; i++)
-			    {
-			        //Test each resolution
-			        if (resolutions[i].Width == Interface.CurrentOptions.FullscreenWidth &&
-			            resolutions[i].Height == Interface.CurrentOptions.FullscreenHeight &&
-			            resolutions[i].BitsPerPixel == Interface.CurrentOptions.FullscreenBits)
-			        {
-			            DisplayDevice.Default.ChangeResolution(resolutions[i]);
-			            Program.Renderer.GameWindow.Width = resolutions[i].Width;
-			            Program.Renderer.GameWindow.Height = resolutions[i].Height;
-			            Program.Renderer.Screen.Width = Interface.CurrentOptions.FullscreenWidth;
-			            Program.Renderer.Screen.Height = Interface.CurrentOptions.FullscreenHeight;
-                        Program.Renderer.GameWindow.WindowState = WindowState.Fullscreen;
-				        break;
-			        }
-			    }
-			    System.Threading.Thread.Sleep(20);
-			    if (Program.Renderer.GameWindow.WindowState != WindowState.Fullscreen)
-			    {
-                    Program.ShowMessageBox(Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","fullscreen_switch1"}) + Environment.NewLine +
-                        Translations.GetInterfaceString(HostApplication.OpenBve, new[] {"errors","fullscreen_switch2"}), Application.ProductName);
-					Program.Renderer.SetWindowState(WindowState.Fullscreen);
-				}
+				Program.Renderer.SetWindowState(Silk.NET.Windowing.WindowState.Fullscreen);
+				Program.Renderer.Screen.Width = Program.MainWindow.Window.Size.X;
+				Program.Renderer.Screen.Height = Program.MainWindow.Window.Size.Y;
 			}
 			else
 			{
-                DisplayDevice.Default.RestoreResolution();
-				Program.Renderer.SetWindowState(WindowState.Normal);
-				Program.Renderer.GameWindow.Width = Interface.CurrentOptions.WindowWidth;
-                Program.Renderer.GameWindow.Height = Interface.CurrentOptions.WindowHeight;
-
-                Program.Renderer.Screen.Width = Interface.CurrentOptions.WindowWidth;
-                Program.Renderer.Screen.Height = Interface.CurrentOptions.WindowHeight;
+				Program.Renderer.SetWindowState(Silk.NET.Windowing.WindowState.Normal);
+				Program.Renderer.SetWindowSize(Interface.CurrentOptions.WindowWidth, Interface.CurrentOptions.WindowHeight);
 			}
 			Program.Renderer.Lighting.Initialize();
 			Program.Renderer.UpdateViewport(ViewportChangeMode.NoChange);
@@ -224,29 +154,27 @@ namespace OpenBve
 				Timetable.CreateTimetable();
 			}
 			Timetable.UpdateCustomTimetable(null, null);
-			
+
 			World.InitializeCameraRestriction();
 			if (Program.Renderer.OptionBackFaceCulling)
 			{
-			    GL.Enable(EnableCap.CullFace);
+				LibRender2.SilkNet.SilkGl.Context?.Enable(Silk.NET.OpenGL.EnableCap.CullFace);
 			}
 			else
 			{
-				GL.Disable(EnableCap.CullFace);
+				LibRender2.SilkNet.SilkGl.Context?.Disable(Silk.NET.OpenGL.EnableCap.CullFace);
 			}
 			// end HACK //
 
-            //Reset the camera when switching between fullscreen and windowed mode
-            //Otherwise, if the aspect ratio changes distortion will occur until the view is changed or the camera reset
-            if (Program.Renderer.Camera.CurrentMode == CameraViewMode.Interior || Program.Renderer.Camera.CurrentMode == CameraViewMode.InteriorLookAhead)
-            {
-	            Program.Renderer.Camera.Alignment.Position = OpenBveApi.Math.Vector3.Zero;
-            }
-            Program.Renderer.Camera.Alignment.Yaw = 0.0;
-            Program.Renderer.Camera.Alignment.Pitch = 0.0;
-            Program.Renderer.Camera.Alignment.Roll = 0.0;
+			//Reset the camera when switching between fullscreen and windowed mode
+			//Otherwise, if the aspect ratio changes distortion will occur until the view is changed or the camera reset
+			if (Program.Renderer.Camera.CurrentMode == CameraViewMode.Interior || Program.Renderer.Camera.CurrentMode == CameraViewMode.InteriorLookAhead)
+			{
+				Program.Renderer.Camera.Alignment.Position = OpenBveApi.Math.Vector3.Zero;
+			}
+			Program.Renderer.Camera.Alignment.Yaw = 0.0;
+			Program.Renderer.Camera.Alignment.Pitch = 0.0;
+			Program.Renderer.Camera.Alignment.Roll = 0.0;
 		}
-        
-		
 	}
 }

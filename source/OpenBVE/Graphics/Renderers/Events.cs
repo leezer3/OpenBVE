@@ -1,13 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
 using LibRender2;
+using LibRender2.SilkNet;
 using OpenBveApi;
 using OpenBveApi.Math;
 using OpenBveApi.Routes;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
 using RouteManager2.Events;
 using RouteManager2.Tracks;
-using System;
-using System.Collections.Generic;
+using Silk.NET.OpenGL;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace OpenBve.Graphics.Renderers
 {
@@ -69,9 +71,9 @@ namespace OpenBve.Graphics.Renderers
 				return;
 			}
 
-			GL.Enable(EnableCap.CullFace);
-			GL.Enable(EnableCap.DepthTest);
-			GL.DepthMask(true);
+			SilkGl.Context.Enable(EnableCap.CullFace);
+			SilkGl.Context.Enable(EnableCap.DepthTest);
+			SilkGl.Context.DepthMask(true);
 
 			double da = -renderer.Camera.BackwardViewingDistance - renderer.Camera.ExtraViewingDistance;
 			double db = renderer.Camera.ForwardViewingDistance + renderer.Camera.ExtraViewingDistance;

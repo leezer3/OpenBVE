@@ -1,10 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using LibRender2.SilkNet;
 using OpenBveApi.Colors;
 using OpenBveApi.Hosts;
 using OpenBveApi.Math;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
 
 namespace LibRender2.Overlays
 {
@@ -155,12 +156,12 @@ namespace LibRender2.Overlays
 			pathVao.UpdateVBO(pathVertices);
 			Renderer.LineShader.SetColor(new Color128(Color));
 
-			GL.LineWidth(LineWidth);
+			SilkGl.Context.LineWidth(LineWidth);
 			for (int i = 0; i < sectionStarts.Count; i++)
 			{
 				pathVao.DrawArrays(PrimitiveType.LineStrip, sectionStarts[i], sectionCounts[i]);
 			}
-			GL.LineWidth(1);
+			SilkGl.Context.LineWidth(1);
 		}
 
 		/// <summary>Creates or grows the VAO used to draw the line strips.</summary>
@@ -181,7 +182,7 @@ namespace LibRender2.Overlays
 			pathVertices = new LibRenderVertex[pathVaoCapacity];
 			pathVao = new VertexArrayObject();
 			pathVao.Bind();
-			pathVao.SetVBO(new VertexBufferObject(pathVertices, BufferUsageHint.DynamicDraw));
+			pathVao.SetVBO(new VertexBufferObject(pathVertices, BufferUsageARB.DynamicDraw));
 			pathVao.SetAttributes(Renderer.LineShader.VertexLayout);
 			Renderer.lastVAO = -1;
 		}
