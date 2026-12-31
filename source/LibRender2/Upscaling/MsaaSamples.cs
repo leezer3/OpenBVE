@@ -46,7 +46,7 @@ namespace LibRender2.Upscaling
 
 			try
 			{
-				int maximum = SilkGl.Context.GetInteger(GetPName.MaxSamples);
+				int maximum = SilkGl.Context.GetInteger((GetPName)GLEnum.MaxSamples);
 				if (maximum > 0)
 				{
 					requested = Math.Min(requested, maximum);

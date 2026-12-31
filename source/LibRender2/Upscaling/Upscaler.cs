@@ -269,7 +269,6 @@ namespace LibRender2.Upscaling
 						SilkGl.Context.DepthMask(false);
 						SilkGl.Context.Disable(EnableCap.CullFace);
 						SilkGl.Context.Disable(EnableCap.ScissorTest);
-						SilkGl.Context.Disable(EnableCap.AlphaTest);
 						SilkGl.Context.Disable(EnableCap.Blend);
 						SilkGl.Context.ColorMask(true, true, true, true);
 
@@ -379,7 +378,7 @@ namespace LibRender2.Upscaling
 
 				private int LinkProgram(string vertexSource, string fragmentSource)
 				{
-						int handle = SilkGl.Context.CreateProgram();
+						int handle = (int)SilkGl.Context.CreateProgram();
 						int vertexShader = CompileShader(ShaderType.VertexShader, vertexSource);
 						int fragmentShader = CompileShader(ShaderType.FragmentShader, fragmentSource);
 						SilkGl.Context.AttachShader(handle, vertexShader);
@@ -425,7 +424,7 @@ namespace LibRender2.Upscaling
 				/// <summary>Compiles an individual shader object</summary>
 				private int CompileShader(ShaderType type, string source)
 				{
-						int shader = SilkGl.Context.CreateShader(type);
+						int shader = (int)SilkGl.Context.CreateShader(type);
 						SilkGl.Context.ShaderSource(shader, source);
 						SilkGl.Context.CompileShader(shader);
 						SilkGl.Context.GetShader(shader, ShaderParameterName.CompileStatus, out int status);
