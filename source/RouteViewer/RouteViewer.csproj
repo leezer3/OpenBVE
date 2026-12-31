@@ -16,6 +16,7 @@
     <ApplicationIcon>..\..\assets\icon.ico</ApplicationIcon>
     <NoStdLib>False</NoStdLib>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ResolveNuGetPackages>false</ResolveNuGetPackages>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <TargetFrameworkProfile />
   </PropertyGroup>
@@ -74,10 +75,65 @@
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="OpenTK, Version=3.3.3.0, Culture=neutral, PublicKeyToken=bad199fe84eb3df4, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\OpenTK-OpenBVE.1.0.7\lib\net20\OpenTK.dll</HintPath>
+    <Reference Include="Silk.NET.OpenAL">
+      <HintPath>..\..\packages\Silk.NET.OpenAL.2.23.0\lib\netstandard2.0\Silk.NET.OpenAL.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Core">
+      <HintPath>..\..\packages\Silk.NET.Core.2.23.0\lib\netstandard2.0\Silk.NET.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Maths">
+      <HintPath>..\..\packages\Silk.NET.Maths.2.23.0\lib\netstandard2.0\Silk.NET.Maths.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.OpenGL">
+      <HintPath>..\..\packages\Silk.NET.OpenGL.2.23.0\lib\netstandard2.0\Silk.NET.OpenGL.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.GLFW">
+      <HintPath>..\..\packages\Silk.NET.GLFW.2.23.0\lib\netstandard2.0\Silk.NET.GLFW.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Input.Common">
+      <HintPath>..\..\packages\Silk.NET.Input.Common.2.23.0\lib\netstandard2.0\Silk.NET.Input.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Input.Glfw">
+      <HintPath>..\..\packages\Silk.NET.Input.Glfw.2.23.0\lib\netstandard2.0\Silk.NET.Input.Glfw.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Windowing.Common">
+      <HintPath>..\..\packages\Silk.NET.Windowing.Common.2.23.0\lib\netstandard2.0\Silk.NET.Windowing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Windowing.Glfw">
+      <HintPath>..\..\packages\Silk.NET.Windowing.Glfw.2.23.0\lib\netstandard2.0\Silk.NET.Windowing.Glfw.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>..\..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Core">
+      <HintPath>..\..\packages\Silk.NET.Core.2.23.0\lib\netstandard2.0\Silk.NET.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Maths">
+      <HintPath>..\..\packages\Silk.NET.Maths.2.23.0\lib\netstandard2.0\Silk.NET.Maths.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.OpenGL">
+      <HintPath>..\..\packages\Silk.NET.OpenGL.2.23.0\lib\netstandard2.0\Silk.NET.OpenGL.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.GLFW">
+      <HintPath>..\..\packages\Silk.NET.GLFW.2.23.0\lib\netstandard2.0\Silk.NET.GLFW.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Input.Common">
+      <HintPath>..\..\packages\Silk.NET.Input.Common.2.23.0\lib\netstandard2.0\Silk.NET.Input.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Input.Glfw">
+      <HintPath>..\..\packages\Silk.NET.Input.Glfw.2.23.0\lib\netstandard2.0\Silk.NET.Input.Glfw.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Windowing.Common">
+      <HintPath>..\..\packages\Silk.NET.Windowing.Common.2.23.0\lib\netstandard2.0\Silk.NET.Windowing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Silk.NET.Windowing.Glfw">
+      <HintPath>..\..\packages\Silk.NET.Windowing.Glfw.2.23.0\lib\netstandard2.0\Silk.NET.Windowing.Glfw.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>..\..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Numerics" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
@@ -137,9 +193,6 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <None Include="app.config" />
-    <None Include="OpenTK.dll.config">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -192,6 +245,26 @@
     </ItemGroup>
     <Copy SkipUnchangedFiles="true" SourceFiles="@(AssetFiles)" DestinationFiles="@(AssetFiles->'$(TargetDir)Data\%(RecursiveDir)%(Filename)%(Extension)')" />
   </Target>
+  <ItemGroup>
+    <Content Include="..\..\packages\Ultz.Native.GLFW.3.4.0\runtimes\win-x86\native\glfw3.dll" Condition="'$(PlatformTarget)' == 'x86'">
+      <Link>glfw3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\packages\Ultz.Native.GLFW.3.4.0\runtimes\win-x64\native\glfw3.dll" Condition="'$(PlatformTarget)' != 'x86'">
+      <Link>glfw3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\packages\Ultz.Native.GLFW.3.4.0\runtimes\win-x86\native\glfw3.dll" Condition="'$(PlatformTarget)' == 'x86'">
+      <Link>glfw3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\packages\Ultz.Native.GLFW.3.4.0\runtimes\win-x64\native\glfw3.dll" Condition="'$(PlatformTarget)' != 'x86'">
+      <Link>glfw3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
   <Import Project="..\..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets" Condition="Exists('..\..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
