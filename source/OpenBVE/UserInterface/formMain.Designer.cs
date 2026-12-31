@@ -5072,7 +5072,7 @@ namespace OpenBve {
             this.buttonSelectPackage.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.buttonSelectPackage.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonSelectPackage.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.buttonSelectPackage.Location = new System.Drawing.Point(134, 565);
+            this.buttonSelectPackage.Location = new System.Drawing.Point(134, 571);
             this.buttonSelectPackage.Name = "buttonSelectPackage";
             this.buttonSelectPackage.Size = new System.Drawing.Size(180, 28);
             this.buttonSelectPackage.TabIndex = 14;
@@ -5086,7 +5086,7 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageDescription.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageDescription.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.textBoxPackageDescription.Location = new System.Drawing.Point(134, 447);
+            this.textBoxPackageDescription.Location = new System.Drawing.Point(134, 456);
             this.textBoxPackageDescription.Multiline = true;
             this.textBoxPackageDescription.Name = "textBoxPackageDescription";
             this.textBoxPackageDescription.ReadOnly = true;
@@ -5099,9 +5099,9 @@ namespace OpenBve {
             // 
             this.labelPackageDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.labelPackageDescription.ForeColor = System.Drawing.Color.Black;
-            this.labelPackageDescription.Location = new System.Drawing.Point(8, 450);
+            this.labelPackageDescription.Location = new System.Drawing.Point(8, 459);
             this.labelPackageDescription.Name = "labelPackageDescription";
-            this.labelPackageDescription.Size = new System.Drawing.Size(120, 18);
+            this.labelPackageDescription.Size = new System.Drawing.Size(117, 18);
             this.labelPackageDescription.TabIndex = 12;
             this.labelPackageDescription.Text = "Package Description:";
             this.labelPackageDescription.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -5110,7 +5110,7 @@ namespace OpenBve {
             // 
             this.linkLabelPackageWebsite.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.linkLabelPackageWebsite.AutoSize = true;
-            this.linkLabelPackageWebsite.Location = new System.Drawing.Point(134, 427);
+            this.linkLabelPackageWebsite.Location = new System.Drawing.Point(134, 430);
             this.linkLabelPackageWebsite.Name = "linkLabelPackageWebsite";
             this.linkLabelPackageWebsite.Size = new System.Drawing.Size(112, 13);
             this.linkLabelPackageWebsite.TabIndex = 11;
@@ -5122,9 +5122,9 @@ namespace OpenBve {
             // 
             this.labelPackageWebsite.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.labelPackageWebsite.ForeColor = System.Drawing.Color.Black;
-            this.labelPackageWebsite.Location = new System.Drawing.Point(8, 427);
+            this.labelPackageWebsite.Location = new System.Drawing.Point(8, 430);
             this.labelPackageWebsite.Name = "labelPackageWebsite";
-            this.labelPackageWebsite.Size = new System.Drawing.Size(120, 18);
+            this.labelPackageWebsite.Size = new System.Drawing.Size(117, 18);
             this.labelPackageWebsite.TabIndex = 10;
             this.labelPackageWebsite.Text = "Package Website:";
             this.labelPackageWebsite.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -5147,7 +5147,7 @@ namespace OpenBve {
             this.labelPackageVersion.ForeColor = System.Drawing.Color.Black;
             this.labelPackageVersion.Location = new System.Drawing.Point(8, 402);
             this.labelPackageVersion.Name = "labelPackageVersion";
-            this.labelPackageVersion.Size = new System.Drawing.Size(120, 18);
+            this.labelPackageVersion.Size = new System.Drawing.Size(117, 18);
             this.labelPackageVersion.TabIndex = 8;
             this.labelPackageVersion.Text = "Package Version:";
             this.labelPackageVersion.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -5158,7 +5158,7 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageAuthor.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageAuthor.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.textBoxPackageAuthor.Location = new System.Drawing.Point(134, 375);
+            this.textBoxPackageAuthor.Location = new System.Drawing.Point(134, 372);
             this.textBoxPackageAuthor.Name = "textBoxPackageAuthor";
             this.textBoxPackageAuthor.Size = new System.Drawing.Size(423, 20);
             this.textBoxPackageAuthor.TabIndex = 7;
@@ -5168,9 +5168,9 @@ namespace OpenBve {
             // 
             this.labelPackageAuthor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.labelPackageAuthor.ForeColor = System.Drawing.Color.Black;
-            this.labelPackageAuthor.Location = new System.Drawing.Point(8, 378);
+            this.labelPackageAuthor.Location = new System.Drawing.Point(8, 375);
             this.labelPackageAuthor.Name = "labelPackageAuthor";
-            this.labelPackageAuthor.Size = new System.Drawing.Size(120, 18);
+            this.labelPackageAuthor.Size = new System.Drawing.Size(117, 18);
             this.labelPackageAuthor.TabIndex = 6;
             this.labelPackageAuthor.Text = "Package Author:";
             this.labelPackageAuthor.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -5181,7 +5181,7 @@ namespace OpenBve {
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxPackageName.BackColor = System.Drawing.SystemColors.Control;
             this.textBoxPackageName.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.textBoxPackageName.Location = new System.Drawing.Point(134, 351);
+            this.textBoxPackageName.Location = new System.Drawing.Point(134, 345);
             this.textBoxPackageName.Name = "textBoxPackageName";
             this.textBoxPackageName.Size = new System.Drawing.Size(423, 20);
             this.textBoxPackageName.TabIndex = 5;
@@ -5191,9 +5191,9 @@ namespace OpenBve {
             // 
             this.labelPackageName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.labelPackageName.ForeColor = System.Drawing.Color.Black;
-            this.labelPackageName.Location = new System.Drawing.Point(8, 354);
+            this.labelPackageName.Location = new System.Drawing.Point(8, 348);
             this.labelPackageName.Name = "labelPackageName";
-            this.labelPackageName.Size = new System.Drawing.Size(120, 18);
+            this.labelPackageName.Size = new System.Drawing.Size(117, 18);
             this.labelPackageName.TabIndex = 4;
             this.labelPackageName.Text = "Package Name:";
             this.labelPackageName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -6679,10 +6679,10 @@ namespace OpenBve {
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(859, 661);
             this.Controls.Add(this.labelVerticalSeparator);
+            this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelOptions);
             this.Controls.Add(this.panelControls);
             this.Controls.Add(this.panelReview);
-            this.Controls.Add(this.panelPackages);
             this.Controls.Add(this.panelStart);
             this.Controls.Add(this.panelInfo);
             this.Controls.Add(this.buttonClose);
