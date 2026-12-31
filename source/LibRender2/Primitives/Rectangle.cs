@@ -1,4 +1,4 @@
-//Simplified BSD License (BSD-2-Clause)
+﻿//Simplified BSD License (BSD-2-Clause)
 //
 //Copyright (c) 2022, The OpenBVE Project
 //
@@ -23,10 +23,13 @@
 //SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 using LibRender2.Shaders;
+using LibRender2.SilkNet;
 using OpenBveApi.Colors;
 using OpenBveApi.Math;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Shader = LibRender2.Shaders.Shader;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace LibRender2.Primitives
 {
@@ -35,28 +38,49 @@ namespace LibRender2.Primitives
 		/// <summary>Holds a reference to the base renderer</summary>
 		private readonly BaseRenderer renderer;
 		/// <summary>If using GL3, the shader to draw the rectangle with</summary>
-		private readonly Shader Shader;
+		private Shader Shader;
 
 		internal Rectangle(BaseRenderer renderer)
 		{
 			this.renderer = renderer;
-			try
+			EnsureShader();
+			if (Shader == null)
 			{
-				Shader = new Shader(renderer, "rectangle", "rectangle", true);
-            }
-			catch
-			{
-				//
+				return;
 			}
-
 			Matrix4D.CreateOrthographicOffCenter(0.0f, renderer.Screen.Width, renderer.Screen.Height, 0.0f, -1.0f, 1.0f, out Matrix4D ProjectionMatrix);
 			Shader.Activate();
 			Shader.SetCurrentProjectionMatrix(ProjectionMatrix);
 			Shader.SetCurrentModelViewMatrix(Matrix4D.Identity);
 		}
 
+		/// <summary>
+		/// Creates the rectangle shader on first use. Hosts such as TrainEditor2 construct the renderer
+		/// before a GL context exists, so construction-time creation may legitimately fail.
+		/// </summary>
+		private void EnsureShader()
+		{
+			if (Shader != null || !SilkGl.Available)
+			{
+				return;
+			}
+			try
+			{
+				Shader = new Shader(renderer, "rectangle", "rectangle", true);
+			}
+			catch
+			{
+				//
+			}
+		}
+
 		public void Update()
 		{
+			EnsureShader();
+			if (Shader == null)
+			{
+				return;
+			}
 			Matrix4D.CreateOrthographicOffCenter(0.0f, renderer.Screen.Width, renderer.Screen.Height, 0.0f, -1.0f, 1.0f, out Matrix4D ProjectionMatrix);
 			Shader.Activate();
 			Shader.SetCurrentProjectionMatrix(ProjectionMatrix);
@@ -73,11 +97,11 @@ namespace LibRender2.Primitives
 		{
 			renderer.UnsetBlendFunc();
 			renderer.SetAlphaFunc(AlphaFunction.Equal, 1.0f);
-			GL.DepthMask(true);
+			SilkGl.Context.DepthMask(true);
 			Draw(texture, point, size, color, textureCoordinates, wrapMode);
 			renderer.SetBlendFunc();
 			renderer.SetAlphaFunc(AlphaFunction.Less, 1.0f);
-			GL.DepthMask(false);
+			SilkGl.Context.DepthMask(false);
 			Draw(texture, point, size, color, textureCoordinates, wrapMode);
 			renderer.SetAlphaFunc(AlphaFunction.Equal, 1.0f);
 		}
@@ -95,11 +119,11 @@ namespace LibRender2.Primitives
 			}
 			renderer.UnsetBlendFunc();
 			renderer.SetAlphaFunc(AlphaFunction.Equal, 1.0f);
-			GL.DepthMask(true);
+			SilkGl.Context.DepthMask(true);
 			Draw(texture, point, texture.Size, color, textureCoordinates);
 			renderer.SetBlendFunc();
 			renderer.SetAlphaFunc(AlphaFunction.Less, 1.0f);
-			GL.DepthMask(false);
+			SilkGl.Context.DepthMask(false);
 			Draw(texture, point, texture.Size, color, textureCoordinates);
 			renderer.SetAlphaFunc(AlphaFunction.Equal, 1.0f);
 		}
@@ -134,6 +158,7 @@ namespace LibRender2.Primitives
 			{
 				return;
 			}
+			EnsureShader();
 			if (Shader != null)
 			{
 				if (textureCoordinates == null)
@@ -149,6 +174,11 @@ namespace LibRender2.Primitives
 
 		private void DrawWithShader(Texture texture, Vector2 point, Vector2 size, Color128? color, Vector2 coordinates, OpenGlTextureWrapMode? wrapMode = null)
 		{
+			EnsureShader();
+			if (Shader == null)
+			{
+				return;
+			}
 			Shader.Activate();
 			if (wrapMode == null)
 			{
@@ -159,7 +189,7 @@ namespace LibRender2.Primitives
 			{
 				if (renderer.LastBoundTexture != texture.OpenGlTextures[(int)wrapMode])
 				{
-					GL.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)wrapMode].Name);
+					SilkGl.Context.BindTexture(TextureTarget.Texture2D, texture.OpenGlTextures[(int)wrapMode].Name);
 					renderer.LastBoundTexture = texture.OpenGlTextures[(int)wrapMode];
 				}
 			}
@@ -173,12 +203,12 @@ namespace LibRender2.Primitives
 			Shader.SetSize(size);
 			Shader.SetCoordinates(coordinates);
 			/*
-			 * In order to call GL.DrawArrays with procedural data within the shader,
+			 * In order to call SilkGl.Context.DrawArrays with procedural data within the shader,
 			 * we first need to bind a dummy VAO
 			 * If this is not done, it will generate an InvalidOperation error code
 			 */
 			renderer.dummyVao.Bind();
-			GL.DrawArrays(PrimitiveType.TriangleStrip, 0, 6);
+			SilkGl.Context.DrawArrays(PrimitiveType.TriangleStrip, 0, 6);
 		}
 	}
 }

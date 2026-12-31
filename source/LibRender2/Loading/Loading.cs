@@ -1,5 +1,6 @@
 ﻿using System;
 using LibRender2.Screens;
+using LibRender2.SilkNet;
 using LibRender2.Text;
 using LibRender2.Textures;
 using OpenBveApi.Colors;
@@ -8,7 +9,8 @@ using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
 using OpenBveApi.Math;
 using OpenBveApi.Textures;
-using OpenTK.Graphics.OpenGL;
+using Silk.NET.OpenGL;
+using Texture = OpenBveApi.Textures.Texture;
 
 namespace LibRender2.Loadings
 {
@@ -89,7 +91,7 @@ namespace LibRender2.Loadings
 		{
 			renderer.CurrentInterface = InterfaceType.LoadScreen;
 			renderer.SetBlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha); //FIXME: Remove when text switches between two renderer types
-			GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
+			SilkGl.Context.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
 			renderer.Rectangle.Draw(null, Vector2.Null, new Vector2(renderer.Screen.Width, renderer.Screen.Height), bkg);
 
