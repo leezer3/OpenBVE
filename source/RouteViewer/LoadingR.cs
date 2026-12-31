@@ -64,7 +64,7 @@ namespace RouteViewer {
 		// load
 		internal static void Load(string routeFile, Encoding routeEncoding, byte[] textureBytes)
 		{
-			Program.Renderer.GameWindow.TargetRenderFrequency = 0;
+			if (Program.MainWindow != null) Program.MainWindow.Window.FramesPerSecond = 0;
 			// Switching to a different route must fully release the previous route:
 			// object caches, decoded textures and sound buffers. Same-file reload
 			// keeps the partial reset so unchanged textures stay resident.
