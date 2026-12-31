@@ -119,7 +119,7 @@ namespace TrainEditor2.Views
 		{
 			MotorCarViewModel car = app.Train.Value.SelectedCar.Value as MotorCarViewModel;
 
-			if (glControlMotor.Focused)
+			if (true) // preview window events arrive already focused; form keys tracked too
 			{
 				if (car != null)
 				{

@@ -1,5 +1,4 @@
 using System.Windows.Forms;
-using OpenTK;
 
 namespace TrainEditor2.Views
 {
@@ -336,7 +335,7 @@ namespace TrainEditor2.Views
             this.tabPageMotor = new System.Windows.Forms.TabPage();
             this.panelMotorSound = new System.Windows.Forms.Panel();
             this.toolStripContainerDrawArea = new System.Windows.Forms.ToolStripContainer();
-            this.glControlMotor = new GLControl();
+            this.panelMotorPreview = new System.Windows.Forms.Panel();
             this.toolStripToolBar = new System.Windows.Forms.ToolStrip();
             this.toolStripButtonUndo = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonRedo = new System.Windows.Forms.ToolStripButton();
@@ -3618,7 +3617,7 @@ namespace TrainEditor2.Views
 			// 
 			// toolStripContainerDrawArea.ContentPanel
 			// 
-			this.toolStripContainerDrawArea.ContentPanel.Controls.Add(this.glControlMotor);
+			this.toolStripContainerDrawArea.ContentPanel.Controls.Add(this.panelMotorPreview);
 			this.toolStripContainerDrawArea.ContentPanel.Size = new System.Drawing.Size(568, 593);
 			this.toolStripContainerDrawArea.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.toolStripContainerDrawArea.Location = new System.Drawing.Point(0, 24);
@@ -3631,23 +3630,13 @@ namespace TrainEditor2.Views
 			// 
 			this.toolStripContainerDrawArea.TopToolStripPanel.Controls.Add(this.toolStripToolBar);
 			// 
-			// glControlMotor
-			// 
-			this.glControlMotor.BackColor = System.Drawing.Color.Black;
-			this.glControlMotor.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.glControlMotor.Location = new System.Drawing.Point(0, 0);
-			this.glControlMotor.Name = "glControlMotor";
-			this.glControlMotor.Size = new System.Drawing.Size(568, 593);
-			this.glControlMotor.TabIndex = 0;
-			this.glControlMotor.VSync = false;
-			this.glControlMotor.Load += new System.EventHandler(this.GlControlMotor_Load);
-			this.glControlMotor.Paint += new System.Windows.Forms.PaintEventHandler(this.GlControlMotor_Paint);
-			this.glControlMotor.KeyDown += new System.Windows.Forms.KeyEventHandler(this.GlControlMotor_KeyDown);
-			this.glControlMotor.MouseDown += new System.Windows.Forms.MouseEventHandler(this.GlControlMotor_MouseDown);
-			this.glControlMotor.MouseEnter += new System.EventHandler(this.GlControlMotor_MouseEnter);
-			this.glControlMotor.MouseMove += new System.Windows.Forms.MouseEventHandler(this.GlControlMotor_MouseMove);
-			this.glControlMotor.MouseUp += new System.Windows.Forms.MouseEventHandler(this.GlControlMotor_MouseUp);
-			this.glControlMotor.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.GlControlMotor_PreviewKeyDown);
+			// panelMotorPreview
+			this.panelMotorPreview.BackColor = System.Drawing.Color.Black;
+			this.panelMotorPreview.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.panelMotorPreview.Location = new System.Drawing.Point(0, 0);
+			this.panelMotorPreview.Name = "panelMotorPreview";
+			this.panelMotorPreview.Size = new System.Drawing.Size(568, 593);
+			this.panelMotorPreview.TabIndex = 0;
 			// 
 			// toolStripToolBar
 			// 
@@ -7111,7 +7100,7 @@ namespace TrainEditor2.Views
 		private TabPage tabPageMotor;
 		private Panel panelMotorSound;
 		private ToolStripContainer toolStripContainerDrawArea;
-		private OpenTK.GLControl glControlMotor;
+		private System.Windows.Forms.Panel panelMotorPreview;
 		private ToolStrip toolStripToolBar;
 		private ToolStripButton toolStripButtonUndo;
 		private ToolStripButton toolStripButtonRedo;
