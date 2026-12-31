@@ -1,4 +1,4 @@
-﻿using LibRender2.Primitives;
+using LibRender2.Primitives;
 using OpenBveApi.Colors;
 using OpenBveApi.Hosts;
 using OpenBveApi.Interface;
@@ -46,7 +46,7 @@ namespace OpenBve
 //						str = str;
 //						break;
 					case JoystickComponent.Hat:
-						str += " " + (OpenTK.Input.HatPosition)loadedControl.Direction;
+						str += " " + (OpenBve.Input.HatPosition)loadedControl.Direction;
 						break;
 					case JoystickComponent.Invalid:
 						str = Translations.GetInterfaceString(HostApplication.OpenBve, new[] { "menu", "joystick_notavailable" });
