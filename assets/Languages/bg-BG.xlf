@@ -518,7 +518,7 @@
 					</trans-unit>
 					<trans-unit id="score_log_list_position">
 						<source>Position (m)</source>
-						<target state="translated">Позиция (м.)</target>
+						<target state="translated">Позиция (м)</target>
 					</trans-unit>
 					<trans-unit id="score_log_list_value">
 						<source>Value</source>
@@ -1938,1374 +1938,1821 @@
 				<group id="dialog">
 					<trans-unit id="csvfiles">
 						<source>CSV files</source>
+						<target state="translated">CSV файлове</target>
 					</trans-unit>
 					<trans-unit id="textfiles">
 						<source>Text files</source>
+						<target state="translated">Текстови файлове</target>
 					</trans-unit>
 					<trans-unit id="controlsfiles">
 						<source>Controls</source>
+						<target state="translated">Управление</target>
 					</trans-unit>
 					<trans-unit id="allfiles">
 						<source>All files</source>
+						<target state="translated">Всички файлове</target>
 					</trans-unit>
 				</group>
 				<group id="log">
 					<trans-unit id="time">
 						<source>Time</source>
+						<target state="translated">Час</target>
 					</trans-unit>
 					<trans-unit id="position">
 						<source>Position (m)</source>
+						<target state="translated">Позиция (м)</target>
 					</trans-unit>
 					<trans-unit id="value">
 						<source>Value</source>
+						<target state="translated">Стойност</target>
 					</trans-unit>
 					<trans-unit id="cumulative">
 						<source>Cumulative</source>
+						<target state="translated">Общо</target>
 					</trans-unit>
 					<trans-unit id="reason">
 						<source>Reason</source>
+						<target state="translated">Причина</target>
 					</trans-unit>
 					<trans-unit id="speed">
 						<source>Speed (m/s)</source>
+						<target state="translated">Скорост (м/с)</target>
 					</trans-unit>
 					<trans-unit id="acceleration">
 						<source>Acceleration (m/s²)</source>
+						<target state="translated">Ускорение (м/с²)</target>
 					</trans-unit>
 					<trans-unit id="reverser">
 						<source>Reverser</source>
+						<target state="translated">Реверс</target>
 					</trans-unit>
 					<trans-unit id="power">
 						<source>Power</source>
+						<target state="translated">Тяга</target>
 					</trans-unit>
 					<trans-unit id="brake">
 						<source>Brake</source>
+						<target state="translated">Спирачка</target>
 					</trans-unit>
 					<trans-unit id="event">
 						<source>Event</source>
+						<target state="translated">Събитие</target>
 					</trans-unit>
 					<trans-unit id="route">
 						<source>Route:</source>
+						<target state="translated">Линия:</target>
 					</trans-unit>
 					<trans-unit id="train">
 						<source>Train:</source>
+						<target state="translated">Влак:</target>
 					</trans-unit>
 					<trans-unit id="date">
 						<source>Date:</source>
+						<target state="translated">Дата:</target>
 					</trans-unit>
 					<trans-unit id="mode">
 						<source>Mode:</source>
+						<target state="translated">Режим:</target>
 					</trans-unit>
 					<trans-unit id="score">
 						<source>Score:</source>
+						<target state="translated">Точки:</target>
 					</trans-unit>
 					<trans-unit id="rating">
 						<source>Rating:</source>
+						<target state="translated">Рейтинг:</target>
 					</trans-unit>
 				</group>
 				<group id="loading">
 					<trans-unit id="loading">
 						<source>Loading</source>
+						<target state="translated">Зареждане</target>
 					</trans-unit>
 					<trans-unit id="loading_route">
 						<source>Loading route...</source>
+						<target state="translated">Зареждане на линията...</target>
 					</trans-unit>
 					<trans-unit id="loading_train">
 						<source>Loading train...</source>
+						<target state="translated">Зареждане на влака...</target>
 					</trans-unit>
 					<trans-unit id="almost">
 						<source>Almost ready to start</source>
+						<target state="translated">Почти готово</target>
 					</trans-unit>
 					<trans-unit id="almost_filesnotfound">
 						<source>Files not found:</source>
+						<target state="translated">Липсващи файлове:</target>
 					</trans-unit>
 					<trans-unit id="almost_help_filesnotfound">
 						<source>Some issues were encountered while loading the route and train.\r\n\r\nAs some files could not be found, the route or train might not appear as intended. Try to redownload the route and train packages in order to ensure that you have a complete distribution.\r\n\r\nThe following list of issues might give additional information. You can still start the route by selecting "Ignore" from below.</source>
+						<target state="translated">Възникнаха проблеми при зареждането на линията и влака.\r\n\r\nТъй като някои файлове липсват, линията или влакът може да не изглеждат както трябва. Опитайте да изтеглите отново пакетите на линията и влака, за да сте сигурни, че разполагате с пълната версия.\r\n\r\nСписъкът с проблеми по-долу може да ви даде допълнителна информация. Все пак можете да стартирате линията, като изберете „Игнориране“ по-долу.</target>
 					</trans-unit>
 					<trans-unit id="almost_help_general">
 						<source>Some issues were encountered while loading the route and train. If you are the route or train developer, it might be worth taking a look at the following list of issues.\r\n\r\nAs a regular user, you can select "Ignore" at this point to start the game.</source>
+						<target state="translated">Възникнаха проблеми при зареждането на линията и влака. Ако сте разработчик на линията или влака, може да прегледате списъка с проблеми по-долу.\r\n\r\nАко сте обикновен потребител, можете да изберете „Игнориране“, за да стартирате играта.</target>
 					</trans-unit>
 					<trans-unit id="almost_show">
 						<source>Show issues</source>
+						<target state="translated">Показване на проблемите</target>
 					</trans-unit>
 					<trans-unit id="problems">
 						<source>Problems</source>
+						<target state="translated">Проблеми</target>
 					</trans-unit>
 					<trans-unit id="problems_type">
 						<source>Type</source>
+						<target state="translated">Тип</target>
 					</trans-unit>
 					<trans-unit id="problems_description">
 						<source>Description</source>
+						<target state="translated">Описание</target>
 					</trans-unit>
 					<trans-unit id="save">
 						<source>Save report...</source>
+						<target state="translated">Запазване на доклада...</target>
 					</trans-unit>
 					<trans-unit id="ignore">
 						<source>Ignore</source>
+						<target state="translated">Игнориране</target>
 					</trans-unit>
 					<trans-unit id="cancel">
 						<source>Cancel</source>
+						<target state="translated">Отказ</target>
 					</trans-unit>
 				</group>
 				<group id="timetable">
 					<trans-unit id="highestspeed">
 						<source>Max.\r\nspd.</source>
+						<target state="translated">Макс.\r\nск.</target>
 					</trans-unit>
 					<trans-unit id="drivingtime">
 						<source>Drv.\r\ntime</source>
+						<target state="translated">Вр.\r\nпът</target>
 					</trans-unit>
 					<trans-unit id="stationname">
 						<source>Station name</source>
+						<target state="translated">Име на станцията</target>
 					</trans-unit>
 					<trans-unit id="arrivaltime">
 						<source>Arrival</source>
+						<target state="translated">Пристига</target>
 					</trans-unit>
 					<trans-unit id="departuretime">
 						<source>Departure</source>
+						<target state="translated">Тръгва</target>
 					</trans-unit>
 				</group>
 				<group id="message">
 					<trans-unit id="delimiter">
 						<source>\x20</source>
+						<target state="translated">\x20</target>
 					</trans-unit>
 					<trans-unit id="signal_access_invalid">
 						<source>The next section is not a permissive section.</source>
+						<target state="translated">Следващият блок-участък не е разрешителен.</target>
 					</trans-unit>
 					<trans-unit id="signal_access_denied">
 						<source>The next section is a permissive section, but access is not currently possible. Please wait and retry.</source>
+						<target state="translated">Следващият блок-участък е разрешителен, но в момента достъпът не е възможен. Моля, изчакайте и опитайте отново.</target>
 					</trans-unit>
 					<trans-unit id="signal_access_granted">
 						<source>Access to the next section has been granted.</source>
+						<target state="translated">Разрешено е навлизането в следващия блок-участък.</target>
 					</trans-unit>
 					<trans-unit id="signal_proceed">
 						<source>You may proceed at [speed] [unit] with extreme caution.</source>
+						<target state="translated">Можете да продължите с [speed] [unit] с повишено внимание.</target>
 					</trans-unit>
 					<trans-unit id="signal_stop">
 						<source>You have passed a stop signal. Please apply the emergency brakes immediately and come to a complete hold.</source>
+						<target state="translated">Подминахте забранителен сигнал. Моля, задействайте незабавно екстрената спирачка и спрете до пълен покой.</target>
 					</trans-unit>
 					<trans-unit id="signal_overspeed">
 						<source>The signal indicates a speed limit of [limit] [unit]. You are currently traveling at [speed] [unit]. Please slow down.</source>
+						<target state="translated">Сигналът указва ограничение на скоростта от [limit] [unit]. В момента се движите с [speed] [unit]. Моля, намалете скоростта.</target>
 					</trans-unit>
 					<trans-unit id="route_overspeed">
 						<source>The speed post indicates a speed limit of [limit] [unit]. You are currently traveling at [speed] [unit]. Please slow down.</source>
+						<target state="translated">Сигналният знак указва ограничение на скоростта от [limit] [unit]. В момента се движите с [speed] [unit]. Моля, намалете скоростта.</target>
 					</trans-unit>
 					<trans-unit id="route_newlimit">
 						<source>New speed limit: [limit] [unit].</source>
+						<target state="translated">Ново ограничение на скоростта: [limit] [unit].</target>
 					</trans-unit>
 					<trans-unit id="route_nextsection">
 						<source>Next signal in [distance]</source>
+						<target state="translated">Следващ сигнал след [distance]</target>
 					</trans-unit>
 					<trans-unit id="route_nextsection_aspect">
 						<source>Next signal in [distance], with aspect [aspect]</source>
+						<target state="translated">Следващ сигнал след [distance] с показание [aspect]</target>
 					</trans-unit>
 					<trans-unit id="route_nextstation">
 						<source>Next station is [name] in [distance]</source>
+						<target state="translated">Следваща станция: [name] след [distance]</target>
 					</trans-unit>
 					<trans-unit id="route_nextstation_stop">
 						<source>This train stops here.</source>
+						<target state="translated">Влакът спира тук.</target>
 					</trans-unit>
 					<trans-unit id="route_nextstation_pass">
 						<source>This train does not stop here.</source>
+						<target state="translated">Влакът не спира тук.</target>
 					</trans-unit>
 					<trans-unit id="route_nextlimit">
 						<source>The current speed limit is [limit] [limitunit]. The next speed limit is [nextlimit] [limitunit] in [limitdistance] m</source>
+						<target state="translated">Текущото ограничение на скоростта е [limit] [limitunit]. Следващото ограничение на скоростта е [nextlimit] [limitunit] след [limitdistance] м</target>
 					</trans-unit>
 					<trans-unit id="station_arrival">
 						<source>You have arrived at [name].</source>
+						<target state="translated">Пристигнахте на [name].</target>
 					</trans-unit>
 					<trans-unit id="station_arrival_late">
 						<source>You have arrived at [name] and are [time] late.</source>
+						<target state="translated">Пристигнахте на [name] с [time] по-късно.</target>
 					</trans-unit>
 					<trans-unit id="station_arrival_early">
 						<source>You have arrived at [name] and are [time] early.</source>
+						<target state="translated">Пристигнахте на [name] с [time] по-рано.</target>
 					</trans-unit>
 					<trans-unit id="station_overrun">
 						<source>Overrun: [difference] m.</source>
+						<target state="translated">След маркера: [difference] м.</target>
 					</trans-unit>
 					<trans-unit id="station_underrun">
 						<source>Underrun: [difference] m.</source>
+						<target state="translated">Преди маркера: [difference] м.</target>
 					</trans-unit>
 					<trans-unit id="station_terminal">
 						<source>This is the terminal station.</source>
+						<target state="translated">Това е крайната станция.</target>
 					</trans-unit>
 					<trans-unit id="station_deadline">
 						<source>Departure is expected in [time].</source>
+						<target state="translated">Тръгването е след [time].</target>
 					</trans-unit>
 					<trans-unit id="station_security">
 						<source>Please activate [system].</source>
+						<target state="translated">Моля, активирайте [system].</target>
 					</trans-unit>
 					<trans-unit id="station_correct">
 						<source>Please correct your stop position.</source>
+						<target state="translated">Моля, коригирайте позицията на спиране.</target>
 					</trans-unit>
 					<trans-unit id="station_depart_closedoors">
 						<source>Boarding complete. You may close the doors now.</source>
+						<target state="translated">Качването приключи. Вече можете да затворите вратите.</target>
 					</trans-unit>
 					<trans-unit id="station_depart">
 						<source>Boarding complete.</source>
+						<target state="translated">Качването приключи.</target>
 					</trans-unit>
 					<trans-unit id="station_passed">
 						<source>You have passed [name] where you should have stopped.</source>
+						<target state="translated">Подминахте [name], където трябваше да спрете.</target>
 					</trans-unit>
 					<trans-unit id="station_passed_boarding">
 						<source>You have passed [name] while still boarding. Please come to a complete hold immediately.</source>
+						<target state="translated">Подминахте [name] по време на качването. Моля, спрете незабавно до пълен покой.</target>
 					</trans-unit>
 					<trans-unit id="train_currentspeed">
 						<source>The train's current speed is [speed]</source>
+						<target state="translated">Текущата скорост на влака е [speed]</target>
 					</trans-unit>
 					<trans-unit id="loading">
 						<source>Loading. Please wait...</source>
+						<target state="translated">Зареждане. Моля, изчакайте...</target>
 					</trans-unit>
 				</group>
 				<group id="notification">
 					<trans-unit id="interior">
 						<source>Interior camera</source>
+						<target state="translated">Вътрешна камера</target>
 					</trans-unit>
 					<trans-unit id="interior_lookahead">
 						<source>Interior camera (look ahead)</source>
+						<target state="translated">Вътрешна камера (поглед напред)</target>
 					</trans-unit>
 					<trans-unit id="exterior">
 						<source>Exterior camera</source>
+						<target state="translated">Външна камера</target>
 					</trans-unit>
 					<trans-unit id="track">
 						<source>Track camera</source>
+						<target state="translated">Камера до коловоза</target>
 					</trans-unit>
 					<trans-unit id="flybynormal">
 						<source>Fly-by camera (normal)</source>
+						<target state="translated">Проследяваща камера (нормална)</target>
 					</trans-unit>
 					<trans-unit id="flybyzooming">
 						<source>Fly-by camera (zooming)</source>
+						<target state="translated">Проследяваща камера (с приближаване)</target>
 					</trans-unit>
 					<trans-unit id="cpu_normal">
 						<source>CPU: normal</source>
+						<target state="translated">Натоварване на процесора: нормално</target>
 					</trans-unit>
 					<trans-unit id="cpu_low">
 						<source>CPU: low</source>
+						<target state="translated">Натоварване на процесора: ниско</target>
 					</trans-unit>
 					<trans-unit id="backfaceculling_on">
 						<source>Backface culling: on</source>
+						<target state="translated">Скриване на задни повърхности: включено</target>
 					</trans-unit>
 					<trans-unit id="backfaceculling_off">
 						<source>Backface culling: off</source>
+						<target state="translated">Скриване на задни повърхности: изключено</target>
 					</trans-unit>
 					<trans-unit id="notavailableexpert">
 						<source>This feature is not available in Expert mode.</source>
+						<target state="translated">Тази функция не е налична в режим Експерт.</target>
 					</trans-unit>
 					<trans-unit id="aiunable">
 						<source>The AI might be unable to fully operate this train.</source>
+						<target state="translated">Изкуственият интелект може да има затруднения при управлението на този влак.</target>
 					</trans-unit>
 					<trans-unit id="camerarestriction_on">
 						<source>Camera restriction: on</source>
+						<target state="translated">Ограничение на камерата: включено</target>
 					</trans-unit>
 					<trans-unit id="camerarestriction_off">
 						<source>Camera restriction: off</source>
+						<target state="translated">Ограничение на камерата: изключено</target>
 					</trans-unit>
 					<trans-unit id="mousegrab_on">
 						<source>Mouse grab: on</source>
+						<target state="translated">Прихващане на мишката: включено</target>
 					</trans-unit>
 					<trans-unit id="mousegrab_off">
 						<source>Mouse grab: off</source>
+						<target state="translated">Прихващане на мишката: изключено</target>
 					</trans-unit>
 					<trans-unit id="switchexterior_uncouple">
 						<source>Please switch to exterior view to uncouple.</source>
+						<target state="translated">Моля, превключете на външен изглед, за да разкачите.</target>
 					</trans-unit>
 					<trans-unit id="unable_uncouple">
 						<source>Unable to uncouple this car.</source>
+						<target state="translated">Този вагон не може да бъде разкачен.</target>
 					</trans-unit>
 					<trans-unit id="exterior_uncouplerear">
 						<source>Uncoupling the rear of car number</source>
+						<target state="translated">Разкачване от задната страна на вагон №</target>
 					</trans-unit>
 					<trans-unit id="exterior_uncouplefront">
 						<source>Uncoupling the front of car number</source>
+						<target state="translated">Разкачване от предната страна на вагон №</target>
 					</trans-unit>
 					<trans-unit id="fixed_uncouple">
 						<source>This coupler is fixed, and cannot uncouple.</source>
+						<target state="translated">Този сцеп е неподвижен и не може да се разкачва.</target>
 					</trans-unit>
 					<trans-unit id="couple_front">
 						<source>Coupled [number] of cars to the front of the train.</source>
+						<target state="translated">Прикачени са [number] вагона в предната част на влака.</target>
 					</trans-unit>
 					<trans-unit id="couple_rear">
 						<source>Coupled [number] of cars to the rear of the train.</source>
+						<target state="translated">Прикачени са [number] вагона в задната част на влака.</target>
 					</trans-unit>
 				</group>
 				<group id="score">
 					<trans-unit id="overspeed">
 						<source>Overspeed</source>
+						<target state="translated">Превишена скорост</target>
 					</trans-unit>
 					<trans-unit id="redsignal">
 						<source>Passed red signal</source>
+						<target state="translated">Подминат червен сигнал</target>
 					</trans-unit>
 					<trans-unit id="toppling">
 						<source>Toppling</source>
+						<target state="translated">Преобръщане</target>
 					</trans-unit>
 					<trans-unit id="derailed">
 						<source>Derailed</source>
+						<target state="translated">Дерайлиране</target>
 					</trans-unit>
 					<trans-unit id="discomfort">
 						<source>Passenger discomfort</source>
+						<target state="translated">Дискомфорт на пътниците</target>
 					</trans-unit>
 					<trans-unit id="doors">
 						<source>Doors opened</source>
+						<target state="translated">Отворени врати</target>
 					</trans-unit>
 					<trans-unit id="station_arrived">
 						<source>Arrived at station</source>
+						<target state="translated">Пристигане на станция</target>
 					</trans-unit>
 					<trans-unit id="station_perfecttime">
 						<source>Perfect time bonus</source>
+						<target state="translated">Бонус точност</target>
 					</trans-unit>
 					<trans-unit id="station_late">
 						<source>Late</source>
+						<target state="translated">Закъснение</target>
 					</trans-unit>
 					<trans-unit id="station_perfectstop">
 						<source>Perfect stop bonus</source>
+						<target state="translated">Бонус прецизност</target>
 					</trans-unit>
 					<trans-unit id="station_stop">
 						<source>Stop</source>
+						<target state="translated">Спиране</target>
 					</trans-unit>
 					<trans-unit id="station_departure">
 						<source>Premature departure</source>
+						<target state="translated">Ранно тръгване</target>
 					</trans-unit>
 					<trans-unit id="station_total">
 						<source>Total</source>
+						<target state="translated">Общо</target>
 					</trans-unit>
 					<trans-unit id="rating">
 						<source>Your rating:</source>
+						<target state="translated">Вашият рейтинг:</target>
 					</trans-unit>
 				</group>
 				<group id="rating">
 					<trans-unit id="0">
 						<source>Abysmal</source>
+						<target state="translated">Катастрофална</target>
 					</trans-unit>
 					<trans-unit id="1">
 						<source>Terrible</source>
+						<target state="translated">Много слаба</target>
 					</trans-unit>
 					<trans-unit id="2">
 						<source>Bad</source>
+						<target state="translated">Слаба</target>
 					</trans-unit>
 					<trans-unit id="3">
 						<source>Poor</source>
+						<target state="translated">Незадоволителна</target>
 					</trans-unit>
 					<trans-unit id="4">
 						<source>Fair</source>
+						<target state="translated">Задоволителна</target>
 					</trans-unit>
 					<trans-unit id="5">
 						<source>Mediocre</source>
+						<target state="translated">Средна</target>
 					</trans-unit>
 					<trans-unit id="6">
 						<source>Good</source>
+						<target state="translated">Добра</target>
 					</trans-unit>
 					<trans-unit id="7">
 						<source>Great</source>
+						<target state="translated">Много добра</target>
 					</trans-unit>
 					<trans-unit id="8">
 						<source>Superb</source>
+						<target state="translated">Превъзходна</target>
 					</trans-unit>
 					<trans-unit id="9">
 						<source>Excellent</source>
+						<target state="translated">Отлична</target>
 					</trans-unit>
 					<trans-unit id="unknown">
 						<source>Unknown</source>
+						<target state="translated">Неизвестна</target>
 					</trans-unit>
 				</group>
 				<group id="menu">
 					<trans-unit id="title">
 						<source>In-Game Menu</source>
+						<target state="translated">Меню на играта</target>
 					</trans-unit>
 					<trans-unit id="pause_title">
 						<source>PAUSE</source>
+						<target state="translated">НА ПАУЗА</target>
 					</trans-unit>
 					<trans-unit id="resume">
 						<source>Resume simulation</source>
+						<target state="translated">Възобновяване на симулацията</target>
 					</trans-unit>
 					<trans-unit id="jump">
 						<source>Jump to station</source>
+						<target state="translated">Избиране на станция</target>
 					</trans-unit>
 					<trans-unit id="exit">
 						<source>Exit to main menu</source>
+						<target state="translated">Главно меню</target>
 					</trans-unit>
 					<trans-unit id="exit_question">
 						<source>Do you really want to exit to the main menu?</source>
+						<target state="translated">Искате ли да излезете в главното меню?</target>
 					</trans-unit>
 					<trans-unit id="exit_no">
 						<source>No</source>
+						<target state="translated">Не</target>
 					</trans-unit>
 					<trans-unit id="exit_yes">
 						<source>Yes</source>
+						<target state="translated">Да</target>
 					</trans-unit>
 					<trans-unit id="quit">
 						<source>Quit</source>
+						<target state="translated">Изход</target>
 					</trans-unit>
 					<trans-unit id="quit_question">
 						<source>Do you really want to quit?</source>
+						<target state="translated">Искате ли да излезете?</target>
 					</trans-unit>
 					<trans-unit id="quit_no">
 						<source>No</source>
+						<target state="translated">Не</target>
 					</trans-unit>
 					<trans-unit id="quit_yes">
 						<source>Yes</source>
+						<target state="translated">Да</target>
 					</trans-unit>
 					<trans-unit id="back">
 						<source>← Back</source>
+						<target state="translated">← Назад</target>
 					</trans-unit>
 					<trans-unit id="tools">
 						<source>Tools</source>
+						<target state="translated">Инструменти</target>
 					</trans-unit>
 					<trans-unit id="customize_controls">
 						<source>Customise controls</source>
+						<target state="translated">Персонализиране на управлението</target>
 					</trans-unit>
 					<trans-unit id="assign">
 						<source>Please press any key or move a joystick axis to set this control...</source>
+						<target state="translated">Моля, натиснете произволен клавиш или преместете ос на джойстика...</target>
 					</trans-unit>
 					<trans-unit id="keyboard">
 						<source>Keyboard</source>
+						<target state="translated">Клавиатура</target>
 					</trans-unit>
 					<trans-unit id="joystick">
 						<source>Joystick</source>
+						<target state="translated">Джойстик</target>
 					</trans-unit>
 					<trans-unit id="joystick_notavailable">
 						<source>Joystick (Not currently connected)</source>
+						<target state="translated">Джойстик (не е свързан в момента)</target>
 					</trans-unit>
 					<trans-unit id="joystickdirection_positive">
 						<source>Positive</source>
+						<target state="translated">Позитивна</target>
 					</trans-unit>
 					<trans-unit id="joystickdirection_negative">
 						<source>Negative</source>
+						<target state="translated">Негативна</target>
 					</trans-unit>
 					<trans-unit id="assignment_current">
 						<source>Current assignment:</source>
+						<target state="translated">Текущо назначение:</target>
 					</trans-unit>
 					<trans-unit id="train_default">
 						<source>Do you wish to use the default train?</source>
+						<target state="translated">Искате ли да използвате влака по подразбиране?</target>
 					</trans-unit>
 					<trans-unit id="train_default_no">
 						<source>No</source>
+						<target state="translated">Не</target>
 					</trans-unit>
 					<trans-unit id="train_default_yes">
 						<source>Yes</source>
+						<target state="translated">Да</target>
 					</trans-unit>
 				</group>
 				<group id="switchmenu">
 					<trans-unit id="title">
 						<source>Select a Switch To Change: </source>
+						<target state="translated">Избиране на стрелка за превключване: </target>
 					</trans-unit>
 					<trans-unit id="selected">
 						<source>Selected Switch: </source>
+						<target state="translated">Избрана стрелка: </target>
 					</trans-unit>
 					<trans-unit id="current">
 						<source>Current Setting: </source>
+						<target state="translated">Текуща настройка: </target>
 					</trans-unit>
 					<trans-unit id="distance">
 						<source>Distance from Player: </source>
+						<target state="translated">Разстояние от играча: </target>
 					</trans-unit>
 					<trans-unit id="zoom_in">
 						<source>Zoom In</source>
+						<target state="translated">Приближаване</target>
 					</trans-unit>
 					<trans-unit id="zoom_out">
 						<source>Zoom Out</source>
+						<target state="translated">Отдалечаване</target>
 					</trans-unit>
 				</group>
 				<group id="lamps">
 					<trans-unit id="ats">
 						<source>ATS</source>
+						<target state="translated">ATS</target>
 					</trans-unit>
 					<trans-unit id="atsoperation">
 						<source>ATS RUN</source>
+						<target state="translated">ATS ВКЛ</target>
 					</trans-unit>
 					<trans-unit id="atsppower">
 						<source>P POWER</source>
+						<target state="translated">P ЗАХР</target>
 					</trans-unit>
 					<trans-unit id="atsppattern">
 						<source>PTN APPROACH</source>
+						<target state="translated">ПРИБЛИЖАВАНЕ</target>
 					</trans-unit>
 					<trans-unit id="atspbrakeoverride">
 						<source>BRAKE RELEASE</source>
+						<target state="translated">ОТХЛАБВАНЕ</target>
 					</trans-unit>
 					<trans-unit id="atspbrakeoperation">
 						<source>BRAKE APPLY</source>
+						<target state="translated">СПИРАНЕ</target>
 					</trans-unit>
 					<trans-unit id="atsp">
 						<source>ATS-P</source>
+						<target state="translated">ATS-P</target>
 					</trans-unit>
 					<trans-unit id="atspfailure">
 						<source>FAILURE</source>
+						<target state="translated">ПОВРЕДА</target>
 					</trans-unit>
 					<trans-unit id="atc">
 						<source>ATC</source>
+						<target state="translated">ATC</target>
 					</trans-unit>
 					<trans-unit id="atcpower">
 						<source>ATC POWER</source>
+						<target state="translated">ATC ВКЛ</target>
 					</trans-unit>
 					<trans-unit id="atcuse">
 						<source>ATC SRV</source>
+						<target state="translated">ATC СЛУЖ</target>
 					</trans-unit>
 					<trans-unit id="atcemergency">
 						<source>ATC EMG</source>
+						<target state="translated">ATC ЕКСТР</target>
 					</trans-unit>
 					<trans-unit id="eb">
 						<source>EB</source>
+						<target state="translated">ЕКСТР</target>
 					</trans-unit>
 					<trans-unit id="constspeed">
 						<source>CONST SPEED</source>
+						<target state="translated">ПОСТ СКОРОСТ</target>
 					</trans-unit>
 				</group>
 				<group id="handles">
 					<trans-unit id="forward">
 						<source>F</source>
+						<target state="translated">П</target>
 					</trans-unit>
 					<trans-unit id="neutral">
 						<source>N</source>
+						<target state="translated">Н</target>
 					</trans-unit>
 					<trans-unit id="backward">
 						<source>B</source>
+						<target state="translated">З</target>
 					</trans-unit>
 					<trans-unit id="power">
 						<source>P</source>
+						<target state="translated">Т</target>
 					</trans-unit>
 					<trans-unit id="powernull">
 						<source>N</source>
+						<target state="translated">Н</target>
 					</trans-unit>
 					<trans-unit id="brake">
 						<source>B</source>
+						<target state="translated">С</target>
 					</trans-unit>
 					<trans-unit id="locobrake">
 						<source>L</source>
+						<target state="translated">Л</target>
 					</trans-unit>
 					<trans-unit id="brakenull">
 						<source>N</source>
+						<target state="translated">Н</target>
 					</trans-unit>
 					<trans-unit id="release">
 						<source>REL</source>
+						<target state="translated">ОТХЛ</target>
 					</trans-unit>
 					<trans-unit id="lap">
 						<source>LAP</source>
+						<target state="translated">ПЕР</target>
 					</trans-unit>
 					<trans-unit id="service">
 						<source>SRV</source>
+						<target state="translated">СЛУЖ</target>
 					</trans-unit>
 					<trans-unit id="emergency">
 						<source>EMG</source>
+						<target state="translated">ЕКСТР</target>
 					</trans-unit>
 					<trans-unit id="holdbrake">
 						<source>HLD</source>
+						<target state="translated">ЗАДР</target>
 					</trans-unit>
 				</group>
 				<group id="doors">
 					<trans-unit id="left">
 						<source>L</source>
+						<target state="translated">Л</target>
 					</trans-unit>
 					<trans-unit id="right">
 						<source>R</source>
+						<target state="translated">Д</target>
 					</trans-unit>
 				</group>
 				<group id="misc">
 					<trans-unit id="score">
 						<source>Score:\x20</source>
+						<target state="translated">Точки:\x20</target>
 					</trans-unit>
 				</group>
 				<group id="commands">
 					<trans-unit id="power_increase">
 						<source>Increases power by one notch for trains with two handles</source>
+						<target state="translated">Увеличава тягата с една степен при влакове с два контролера</target>
 					</trans-unit>
 					<trans-unit id="power_decrease">
 						<source>Decreases power by one notch for trains with two handles</source>
+						<target state="translated">Намалява тягата с една степен при влакове с два контролера</target>
 					</trans-unit>
 					<trans-unit id="power_halfaxis">
 						<source>Controls power for trains with two handles on half of a joystick axis</source>
+						<target state="translated">Управлява тягата при влакове с два контролера чрез половината ход на ос от джойстика</target>
 					</trans-unit>
 					<trans-unit id="power_fullaxis">
 						<source>Controls power for trains with two handles on a full joystick axis</source>
+						<target state="translated">Управлява тягата при влакове с два контролера чрез пълния ход на ос от джойстика</target>
 					</trans-unit>
 					<trans-unit id="brake_decrease">
 						<source>Decreases brake by one notch for trains with two handles</source>
+						<target state="translated">Намалява спирачката с една степен при влакове с два контролера</target>
 					</trans-unit>
 					<trans-unit id="brake_increase">
 						<source>Increases brake by one notch for trains with two handles</source>
+						<target state="translated">Увеличава спирачката с една степен при влакове с два контролера</target>
 					</trans-unit>
 					<trans-unit id="locobrake_decrease">
 						<source>Decreases the locomotive brake by one notch</source>
+						<target state="translated">Намалява локомотивната спирачка с една степен</target>
 					</trans-unit>
 					<trans-unit id="locobrake_increase">
 						<source>Increases the locomotive brake by one notch</source>
+						<target state="translated">Увеличава локомотивната спирачка с една степен</target>
 					</trans-unit>
 					<trans-unit id="brake_halfaxis">
 						<source>Controls brake for trains with two handles on half of a joystick axis</source>
+						<target state="translated">Управлява спирачката при влакове с два контролера чрез половината ход на ос от джойстика</target>
 					</trans-unit>
 					<trans-unit id="brake_fullaxis">
 						<source>Controls brake for trains with two handles on a full joystick axis</source>
+						<target state="translated">Управлява спирачката при влакове с два контролера чрез пълния ход на ос от джойстика</target>
 					</trans-unit>
 					<trans-unit id="brake_emergency">
 						<source>Activates emergency brakes for trains with two handles</source>
+						<target state="translated">Задейства екстрената спирачка при влакове с два контролера</target>
 					</trans-unit>
 					<trans-unit id="single_power">
 						<source>Moves handle toward power by one notch for trains with one handle</source>
+						<target state="translated">Премества ръкохватката към тяга с една степен при влакове с един контролер</target>
 					</trans-unit>
 					<trans-unit id="single_neutral">
 						<source>Moves handle toward neutral by one notch for trains with one handle</source>
+						<target state="translated">Премества ръкохватката към неутрално положение с една степен при влакове с един контролер</target>
 					</trans-unit>
 					<trans-unit id="single_brake">
 						<source>Moves handle toward brake by one notch for trains with one handle</source>
+						<target state="translated">Премества ръкохватката към спирачка с една степен при влакове с един контролер</target>
 					</trans-unit>
 					<trans-unit id="single_emergency">
 						<source>Activates emergency brake for trains with one handle</source>
+						<target state="translated">Задейства екстрената спирачка при влакове с един контролер</target>
 					</trans-unit>
 					<trans-unit id="single_fullaxis">
 						<source>Controls power and brake for trains with one handle on a full joystick axis</source>
+						<target state="translated">Управлява тягата и спирачката при влакове с един контролер чрез пълния ход на ос от джойстика</target>
 					</trans-unit>
 					<trans-unit id="power_any_notch">
 						<source>Adjusts the power notch directly from a command option value.</source>
+						<target state="translated">Задава директно степента на тягата чрез стойност от команден параметър.</target>
 					</trans-unit>
 					<trans-unit id="brake_any_notch">
 						<source>Adjusts the brake notch directly from a command option value.</source>
+						<target state="translated">Задава директно степента на спирачката чрез стойност от команден параметър.</target>
 					</trans-unit>
 					<trans-unit id="reverser_any_position">
 						<source>Adjusts the reverser directly from a command option value.</source>
+						<target state="translated">Задава директно положението на реверса чрез стойност от команден параметър.</target>
 					</trans-unit>
 					<trans-unit id="hold_brake">
 						<source>Hold Brake</source>
+						<target state="translated">Задържаща спирачка</target>
 					</trans-unit>
 					<trans-unit id="reverser_forward">
 						<source>Moves reverser forward by one notch</source>
+						<target state="translated">Премества реверса напред с една степен</target>
 					</trans-unit>
 					<trans-unit id="reverser_backward">
 						<source>Moves reverser backward by one notch</source>
+						<target state="translated">Премества реверса назад с една степен</target>
 					</trans-unit>
 					<trans-unit id="reverser_fullaxis">
 						<source>Controls reverser on a full joystick axis</source>
+						<target state="translated">Управлява реверса чрез пълния ход на ос от джойстика</target>
 					</trans-unit>
 					<trans-unit id="doors_left">
 						<source>Opens or closes the left doors</source>
+						<target state="translated">Отваря или затваря левите врати</target>
 					</trans-unit>
 					<trans-unit id="doors_right">
 						<source>Opens or closes the right doors</source>
+						<target state="translated">Отваря или затваря десните врати</target>
 					</trans-unit>
 					<trans-unit id="horn_primary">
 						<source>Plays the primary horn</source>
+						<target state="translated">Подава сигнал с основната свирка</target>
 					</trans-unit>
 					<trans-unit id="horn_secondary">
 						<source>Plays the secondary horn</source>
+						<target state="translated">Подава сигнал с допълнителната свирка</target>
 					</trans-unit>
 					<trans-unit id="horn_music">
 						<source>Plays or stops the music horn</source>
+						<target state="translated">Пуска или спира музикалната свирка</target>
 					</trans-unit>
 					<trans-unit id="device_constspeed">
 						<source>Activates or deactivates the constant speed device</source>
+						<target state="translated">Включва или изключва устройството за постоянна скорост</target>
 					</trans-unit>
 					<trans-unit id="play_mic_sounds">
 						<source>Activates or deactivates the system microphone soundsource</source>
+						<target state="translated">Включва или изключва звуковия източник от системния микрофон</target>
 					</trans-unit>
 					<trans-unit id="sanders">
 						<source>Activates or deactivates the sanders</source>
+						<target state="translated">Включва или изключва пясъчниците</target>
 					</trans-unit>
 					<trans-unit id="security_power">
 						<source>Activates or deactivates the security system on some trains</source>
+						<target state="translated">Включва или изключва системата за безопасност при някои влакове</target>
 					</trans-unit>
 					<trans-unit id="security_s">
 						<source>The S function of the security system</source>
+						<target state="translated">Функцията S на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_a1">
 						<source>The A1 function of the security system</source>
+						<target state="translated">Функцията A1 на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_a2">
 						<source>The A2 function of the security system</source>
+						<target state="translated">Функцията A2 на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_b1">
 						<source>The B1 function of the security system</source>
+						<target state="translated">Функцията B1 на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_b2">
 						<source>The B2 function of the security system</source>
+						<target state="translated">Функцията B2 на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_c1">
 						<source>The C1 function of the security system</source>
+						<target state="translated">Функцията C1 на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_c2">
 						<source>The C2 function of the security system</source>
+						<target state="translated">Функцията C2 на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_d">
 						<source>The D function of the security system</source>
+						<target state="translated">Функцията D на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_e">
 						<source>The E function of the security system</source>
+						<target state="translated">Функцията E на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_f">
 						<source>The F function of the security system</source>
+						<target state="translated">Функцията F на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_g">
 						<source>The G function of the security system</source>
+						<target state="translated">Функцията G на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_h">
 						<source>The H function of the security system</source>
+						<target state="translated">Функцията H на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_i">
 						<source>The I function of the security system</source>
+						<target state="translated">Функцията I на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_j">
 						<source>The J function of the security system</source>
+						<target state="translated">Функцията J на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_k">
 						<source>The K function of the security system</source>
+						<target state="translated">Функцията K на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_l">
 						<source>The L function of the security system</source>
+						<target state="translated">Функцията L на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_m">
 						<source>The M function of the security system</source>
+						<target state="translated">Функцията M на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_n">
 						<source>The N function of the security system</source>
+						<target state="translated">Функцията N на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_o">
 						<source>The O function of the security system</source>
+						<target state="translated">Функцията O на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="security_p">
 						<source>The P function of the security system</source>
+						<target state="translated">Функцията P на системата за безопасност</target>
 					</trans-unit>
 					<trans-unit id="camera_interior">
 						<source>Switches to the train's interior view</source>
+						<target state="translated">Превключва към вътрешния изглед на влака</target>
 					</trans-unit>
 					<trans-unit id="camera_interior_nopanel">
 						<source>Switches to the train's interior view. However, the panel is not displayed.</source>
+						<target state="translated">Превключва към вътрешния изглед на влака. Панелът остава скрит.</target>
 					</trans-unit>
 					<trans-unit id="camera_exterior">
 						<source>Switches to the train's exterior view</source>
+						<target state="translated">Превключва към външния изглед на влака</target>
 					</trans-unit>
 					<trans-unit id="camera_headout_left">
 						<source>Switches to the train's head-out (left) view</source>
+						<target state="translated">Превключва към изгледа през прозореца (вляво)</target>
 					</trans-unit>
 					<trans-unit id="camera_headout_right">
 						<source>Switches to the train's head-out (right) view</source>
+						<target state="translated">Превключва към изгледа през прозореца (вдясно)</target>
 					</trans-unit>
 					<trans-unit id="camera_track">
 						<source>Switches to the track view</source>
+						<target state="translated">Превключва към изгледа до коловоза</target>
 					</trans-unit>
 					<trans-unit id="camera_flyby">
 						<source>Switches between different fly-by views</source>
+						<target state="translated">Превключва между различните проследяващи изгледи</target>
 					</trans-unit>
 					<trans-unit id="camera_move_forward">
 						<source>Moves the camera forward</source>
+						<target state="translated">Премества камерата напред</target>
 					</trans-unit>
 					<trans-unit id="camera_move_backward">
 						<source>Moves the camera backward</source>
+						<target state="translated">Премества камерата назад</target>
 					</trans-unit>
 					<trans-unit id="camera_move_left">
 						<source>Moves the camera left</source>
+						<target state="translated">Премества камерата наляво</target>
 					</trans-unit>
 					<trans-unit id="camera_move_right">
 						<source>Moves the camera right</source>
+						<target state="translated">Премества камерата надясно</target>
 					</trans-unit>
 					<trans-unit id="camera_move_up">
 						<source>Moves the camera up</source>
+						<target state="translated">Премества камерата нагоре</target>
 					</trans-unit>
 					<trans-unit id="camera_move_down">
 						<source>Moves the camera down</source>
+						<target state="translated">Премества камерата надолу</target>
 					</trans-unit>
 					<trans-unit id="camera_rotate_left">
 						<source>Rotates the camera left</source>
+						<target state="translated">Завърта камерата наляво</target>
 					</trans-unit>
 					<trans-unit id="camera_rotate_right">
 						<source>Rotates the camera right</source>
+						<target state="translated">Завърта камерата надясно</target>
 					</trans-unit>
 					<trans-unit id="camera_rotate_up">
 						<source>Rotates the camera up</source>
+						<target state="translated">Завърта камерата нагоре</target>
 					</trans-unit>
 					<trans-unit id="camera_rotate_down">
 						<source>Rotates the camera down</source>
+						<target state="translated">Завърта камерата надолу</target>
 					</trans-unit>
 					<trans-unit id="camera_rotate_ccw">
 						<source>Rotates the camera counter-clockwise</source>
+						<target state="translated">Завърта камерата обратно на часовниковата стрелка</target>
 					</trans-unit>
 					<trans-unit id="camera_rotate_cw">
 						<source>Rotates the camera clockwise</source>
+						<target state="translated">Завърта камерата по часовниковата стрелка</target>
 					</trans-unit>
 					<trans-unit id="camera_zoom_in">
 						<source>Zooms the camera in</source>
+						<target state="translated">Приближава камерата</target>
 					</trans-unit>
 					<trans-unit id="camera_zoom_out">
 						<source>Zooms the camera out</source>
+						<target state="translated">Отдалечава камерата</target>
 					</trans-unit>
 					<trans-unit id="camera_poi_previous">
 						<source>Jumps to the previous point of interest in the route.</source>
+						<target state="translated">Преминава към предишната интересна точка по линията.</target>
 					</trans-unit>
 					<trans-unit id="camera_poi_next">
 						<source>Jumps to the next point of interest in the route.</source>
+						<target state="translated">Преминава към следващата интересна точка по линията.</target>
 					</trans-unit>
 					<trans-unit id="camera_reset">
 						<source>Resets the camera view to default values</source>
+						<target state="translated">Нулира изгледа на камерата до стойностите по подразбиране</target>
 					</trans-unit>
 					<trans-unit id="camera_restriction">
 						<source>Activates or deactivates interior view camera restriction</source>
+						<target state="translated">Включва или изключва ограничението на камерата във вътрешния изглед</target>
 					</trans-unit>
 					<trans-unit id="timetable_toggle">
 						<source>Toggles through different timetable modes</source>
+						<target state="translated">Превключва между различните режими на разписанието</target>
 					</trans-unit>
 					<trans-unit id="timetable_up">
 						<source>Scrolls the timetable up</source>
+						<target state="translated">Превърта разписанието нагоре</target>
 					</trans-unit>
 					<trans-unit id="timetable_down">
 						<source>Scrolls the timetable down</source>
+						<target state="translated">Превърта разписанието надолу</target>
 					</trans-unit>
 					<trans-unit id="menu_activate">
 						<source>Displays the in-game menu</source>
+						<target state="translated">Показва менюто</target>
 					</trans-unit>
 					<trans-unit id="menu_up">
 						<source>Moves the cursor up within the in-game menu</source>
+						<target state="translated">Премества курсора нагоре в менюто на играта</target>
 					</trans-unit>
 					<trans-unit id="menu_down">
 						<source>Moves the cursor down within the in-game menu</source>
+						<target state="translated">Премества курсора надолу в менюто на играта</target>
 					</trans-unit>
 					<trans-unit id="menu_enter">
 						<source>Performs the selected command within the in-game menu</source>
+						<target state="translated">Изпълнява избраната команда в менюто на играта</target>
 					</trans-unit>
 					<trans-unit id="menu_back">
 						<source>Goes back within the in-game menu</source>
+						<target state="translated">Връща назад в менюто на играта</target>
 					</trans-unit>
 					<trans-unit id="misc_clock">
 						<source>Shows or hides the clock</source>
+						<target state="translated">Показва или скрива часовника</target>
 					</trans-unit>
 					<trans-unit id="misc_speed">
 						<source>Toggles through different speed display modes</source>
+						<target state="translated">Превключва между различните режими за показване на скоростта</target>
 					</trans-unit>
 					<trans-unit id="misc_gradient">
 						<source>Toggles through different gradient display modes</source>
+						<target state="translated">Превключва между различните режими за показване на наклона</target>
 					</trans-unit>
 					<trans-unit id="misc_dist_next_station">
 						<source>Toggles through different next station remain distance display modes</source>
+						<target state="translated">Превключва между различните режими за показване на оставащото разстояние до следващата станция</target>
 					</trans-unit>
 					<trans-unit id="misc_timefactor">
 						<source>Toggles through different time acceleration factors</source>
+						<target state="translated">Превключва между различните степени на ускорение на времето</target>
 					</trans-unit>
 					<trans-unit id="misc_fps">
 						<source>Shows or hides the frame rate display</source>
+						<target state="translated">Показва или скрива честотата на кадрите</target>
 					</trans-unit>
 					<trans-unit id="misc_ai">
 						<source>Activates or deactivates the virtual driver (AI)</source>
+						<target state="translated">Включва или изключва виртуалния машинист (ИИ)</target>
 					</trans-unit>
 					<trans-unit id="misc_pause">
 						<source>Pauses or resumes the simulation</source>
+						<target state="translated">Поставя на пауза или възобновява симулацията</target>
 					</trans-unit>
 					<trans-unit id="misc_fullscreen">
 						<source>Toggles to or from fullscreen mode</source>
+						<target state="translated">Превключва режимa на цял екран</target>
 					</trans-unit>
 					<trans-unit id="misc_mute">
 						<source>Mutes sound or resumes playing sounds</source>
+						<target state="translated">Заглушава звука или възобновява възпроизвеждането му</target>
 					</trans-unit>
 					<trans-unit id="misc_quit">
 						<source>Quits the simulation</source>
+						<target state="translated">Излиза от симулацията</target>
 					</trans-unit>
 					<trans-unit id="misc_interface">
 						<source>Toggles through different interface modes</source>
+						<target state="translated">Превключва между различните режими на интерфейса</target>
 					</trans-unit>
 					<trans-unit id="misc_backface">
 						<source>Activates or deactivates backface culling</source>
+						<target state="translated">Включва или изключва скриването на задни повърхности</target>
 					</trans-unit>
 					<trans-unit id="misc_cpumode">
 						<source>Switches to or from reduced CPU mode</source>
+						<target state="translated">Превключва режима с намалено натоварване на процесора</target>
 					</trans-unit>
 					<trans-unit id="debug_wireframe">
 						<source>Activates or deactivates wireframe mode</source>
+						<target state="translated">Включва или изключва мрежестия режим</target>
 					</trans-unit>
 					<trans-unit id="debug_normals">
 						<source>Shows or hides vertex normals</source>
+						<target state="translated">Показва или скрива нормалите на върховете</target>
 					</trans-unit>
 					<trans-unit id="debug_brake_systems">
 						<source>Shows or hides brake system debug output</source>
+						<target state="translated">Показва или скрива диагностичните данни на спирачната система</target>
 					</trans-unit>
 					<trans-unit id="debug_ats">
 						<source>Shows or hides plugin debug output</source>
+						<target state="translated">Показва или скрива диагностичните данни на приставката</target>
 					</trans-unit>
 					<trans-unit id="debug_touch_mode">
 						<source>Shows or hides the touch range</source>
+						<target state="translated">Показва или скрива зоната за докосване</target>
 					</trans-unit>
 					<trans-unit id="route_information">
 						<source>Shows or hides the route information window</source>
+						<target state="translated">Показва или скрива прозореца с информация за линията</target>
 					</trans-unit>
 					<trans-unit id="show_events">
 						<source>Shows or hides event markers (For developers)</source>
+						<target state="translated">Показва или скрива маркерите на събитията (за разработчици)</target>
 					</trans-unit>
 					<trans-unit id="debug_renderer_mode">
 						<source>Toggles the renderer</source>
+						<target state="translated">Превключва режима на изобразяване</target>
 					</trans-unit>
 					<trans-unit id="wiper_speed_up">
 						<source>Increases the speed of the windscreen wipers</source>
+						<target state="translated">Увеличава скоростта на чистачките на предното стъкло</target>
 					</trans-unit>
 					<trans-unit id="wiper_speed_down">
 						<source>Decreases the speed of the windscreen wipers</source>
+						<target state="translated">Намалява скоростта на чистачките на предното стъкло</target>
 					</trans-unit>
 					<trans-unit id="fill_fuel">
 						<source>Fills fuel</source>
+						<target state="translated">Зарежда гориво</target>
 					</trans-unit>
 					<trans-unit id="headlights">
 						<source>Toggles the train headlights</source>
+						<target state="translated">Превключва фаровете на влака</target>
 					</trans-unit>
 					<trans-unit id="live_steam_injector">
 						<source>Activates or deactivates the live steam injector</source>
+						<target state="translated">Включва или изключва инжектора за прясна пара</target>
 					</trans-unit>
 					<trans-unit id="exhaust_steam_injector">
 						<source>Activates or deactivates the exhaust steam injector</source>
+						<target state="translated">Включва или изключва инжектора за отработена пара</target>
 					</trans-unit>
 					<trans-unit id="increase_cutoff">
 						<source>Increases the cutoff</source>
+						<target state="translated">Увеличава пълненето на цилиндрите</target>
 					</trans-unit>
 					<trans-unit id="decrease_cutoff">
 						<source>Decreases the cutoff</source>
+						<target state="translated">Намалява пълненето на цилиндрите</target>
 					</trans-unit>
 					<trans-unit id="blowers">
 						<source>Activates or deactivates the blowers</source>
+						<target state="translated">Включва или изключва сифона</target>
 					</trans-unit>
 					<trans-unit id="cylinder_cocks">
 						<source>Activates or deactivates the cylinder cocks</source>
+						<target state="translated">Включва или изключва продухвателните кранове на цилиндрите</target>
 					</trans-unit>
 					<trans-unit id="firebox_door_open">
 						<source>Opens the firebox door</source>
+						<target state="translated">Отваря вратата на пещта</target>
 					</trans-unit>
 					<trans-unit id="firebox_door_close">
 						<source>Closes the firebox door</source>
+						<target state="translated">Затваря вратата на пещта</target>
 					</trans-unit>
 					<trans-unit id="engine_start">
 						<source>Starts the engine</source>
+						<target state="translated">Стартира двигателя</target>
 					</trans-unit>
 					<trans-unit id="engine_stop">
 						<source>Stops the engine</source>
+						<target state="translated">Спира двигателя</target>
 					</trans-unit>
 					<trans-unit id="gear_up">
 						<source>Shifts up a gear in a train fitted with a gearbox</source>
+						<target state="translated">Превключва на по-висока предавка при влакове със скоростна кутия</target>
 					</trans-unit>
 					<trans-unit id="gear_down">
 						<source>Shifts down a gear in a train fitted with a gearbox</source>
+						<target state="translated">Превключва на по-ниска предавка при влакове със скоростна кутия</target>
 					</trans-unit>
 					<trans-unit id="raise_pantograph">
 						<source>Raises the pantograph</source>
+						<target state="translated">Вдига пантографа</target>
 					</trans-unit>
 					<trans-unit id="lower_pantograph">
 						<source>Lowers the pantograph</source>
+						<target state="translated">Сваля пантографа</target>
 					</trans-unit>
 					<trans-unit id="main_breaker">
 						<source>Toggles the main breaker</source>
+						<target state="translated">Превключва главния прекъсвач</target>
 					</trans-unit>
 					<trans-unit id="raildriver_speed_units">
 						<source>Toggles the RailDriver speed display units.</source>
+						<target state="translated">Превключва мерните единици на скоростомера на RailDriver.</target>
 					</trans-unit>
 					<trans-unit id="accessibility_current_speed">
 						<source>Accessibility: Audibly announces the current speed.</source>
+						<target state="translated">Достъпност: Съобщава гласово текущата скорост.</target>
 					</trans-unit>
 					<trans-unit id="accessibility_next_signal">
 						<source>Accessibility: Audibly announces the next signal distance and aspect.</source>
+						<target state="translated">Достъпност: Съобщава гласово разстоянието и показанието на следващия сигнал.</target>
 					</trans-unit>
 					<trans-unit id="accessibility_next_station">
 						<source>Accessibility: Audibly announces the the next station name and distance.</source>
+						<target state="translated">Достъпност: Съобщава гласово името и разстоянието до следващата станция.</target>
 					</trans-unit>
 					<trans-unit id="accessibility_next_limit">
 						<source>Accessibility: Audibly announces the the current and next speed limits.</source>
+						<target state="translated">Достъпност: Съобщава гласово текущото и следващото ограничение на скоростта.</target>
 					</trans-unit>
 					<trans-unit id="uncouple_front">
 						<source>Uncouples the front coupler for the selected car.</source>
+						<target state="translated">Разкачва предния сцеп на избрания вагон.</target>
 					</trans-unit>
 					<trans-unit id="uncouple_rear">
 						<source>Uncouples the rear coupler for the selected car.</source>
+						<target state="translated">Разкачва задния сцеп на избрания вагон.</target>
 					</trans-unit>
 					<trans-unit id="switch_menu">
 						<source>Shows the change switch menu</source>
+						<target state="translated">Показва менюто за превключване на стрелки</target>
 					</trans-unit>
 				</group>
 				<group id="keys">
 					<trans-unit id="0">
 						<source>0</source>
+						<target state="translated">0</target>
 					</trans-unit>
 					<trans-unit id="1">
 						<source>1</source>
+						<target state="translated">1</target>
 					</trans-unit>
 					<trans-unit id="2">
 						<source>2</source>
+						<target state="translated">2</target>
 					</trans-unit>
 					<trans-unit id="3">
 						<source>3</source>
+						<target state="translated">3</target>
 					</trans-unit>
 					<trans-unit id="4">
 						<source>4</source>
+						<target state="translated">4</target>
 					</trans-unit>
 					<trans-unit id="5">
 						<source>5</source>
+						<target state="translated">5</target>
 					</trans-unit>
 					<trans-unit id="6">
 						<source>6</source>
+						<target state="translated">6</target>
 					</trans-unit>
 					<trans-unit id="7">
 						<source>7</source>
+						<target state="translated">7</target>
 					</trans-unit>
 					<trans-unit id="8">
 						<source>8</source>
+						<target state="translated">8</target>
 					</trans-unit>
 					<trans-unit id="9">
 						<source>9</source>
+						<target state="translated">9</target>
 					</trans-unit>
 					<trans-unit id="ampersand">
 						<source>Ampersand</source>
+						<target state="translated">Амперсанд</target>
 					</trans-unit>
 					<trans-unit id="asterisk">
 						<source>Asterisk</source>
+						<target state="translated">Звездичка</target>
 					</trans-unit>
 					<trans-unit id="at">
 						<source>At</source>
+						<target state="translated">Маймунско а</target>
 					</trans-unit>
 					<trans-unit id="backquote">
 						<source>Backquote</source>
+						<target state="translated">Обратна единична кавичка</target>
 					</trans-unit>
 					<trans-unit id="backslash">
 						<source>Backslash</source>
+						<target state="translated">Обратна наклонена черта</target>
 					</trans-unit>
 					<trans-unit id="backspace">
 						<source>Backspace</source>
+						<target state="translated">Backspace</target>
 					</trans-unit>
 					<trans-unit id="break">
 						<source>Break</source>
+						<target state="translated">Break</target>
 					</trans-unit>
 					<trans-unit id="capslock">
 						<source>Capslock</source>
+						<target state="translated">Capslock</target>
 					</trans-unit>
 					<trans-unit id="caret">
 						<source>Caret</source>
+						<target state="translated">Циркумфлекс</target>
 					</trans-unit>
 					<trans-unit id="clear">
 						<source>Clear</source>
+						<target state="translated">Clear</target>
 					</trans-unit>
 					<trans-unit id="colon">
 						<source>Colon</source>
+						<target state="translated">Двоеточие</target>
 					</trans-unit>
 					<trans-unit id="comma">
 						<source>Comma</source>
+						<target state="translated">Запетая</target>
 					</trans-unit>
 					<trans-unit id="delete">
 						<source>Delete</source>
+						<target state="translated">Delete</target>
 					</trans-unit>
 					<trans-unit id="dollar">
 						<source>Dollar</source>
+						<target state="translated">Долар</target>
 					</trans-unit>
 					<trans-unit id="down">
 						<source>Down</source>
+						<target state="translated">Стрелка надолу</target>
 					</trans-unit>
 					<trans-unit id="end">
 						<source>End</source>
+						<target state="translated">End</target>
 					</trans-unit>
 					<trans-unit id="enter">
 						<source>Enter</source>
+						<target state="translated">Enter</target>
 					</trans-unit>
 					<trans-unit id="equals">
 						<source>Equals</source>
+						<target state="translated">Равно</target>
 					</trans-unit>
 					<trans-unit id="escape">
 						<source>Escape</source>
+						<target state="translated">Escape</target>
 					</trans-unit>
 					<trans-unit id="euro">
 						<source>Euro</source>
+						<target state="translated">Евро</target>
 					</trans-unit>
 					<trans-unit id="exclaim">
 						<source>Exclamation</source>
+						<target state="translated">Удивителен знак</target>
 					</trans-unit>
 					<trans-unit id="f1">
 						<source>F1</source>
+						<target state="translated">F1</target>
 					</trans-unit>
 					<trans-unit id="f2">
 						<source>F2</source>
+						<target state="translated">F2</target>
 					</trans-unit>
 					<trans-unit id="f3">
 						<source>F3</source>
+						<target state="translated">F3</target>
 					</trans-unit>
 					<trans-unit id="f4">
 						<source>F4</source>
+						<target state="translated">F4</target>
 					</trans-unit>
 					<trans-unit id="f5">
 						<source>F5</source>
+						<target state="translated">F5</target>
 					</trans-unit>
 					<trans-unit id="f6">
 						<source>F6</source>
+						<target state="translated">F6</target>
 					</trans-unit>
 					<trans-unit id="f7">
 						<source>F7</source>
+						<target state="translated">F7</target>
 					</trans-unit>
 					<trans-unit id="f8">
 						<source>F8</source>
+						<target state="translated">F8</target>
 					</trans-unit>
 					<trans-unit id="f9">
 						<source>F9</source>
+						<target state="translated">F9</target>
 					</trans-unit>
 					<trans-unit id="f10">
 						<source>F10</source>
+						<target state="translated">F10</target>
 					</trans-unit>
 					<trans-unit id="f11">
 						<source>F11</source>
+						<target state="translated">F11</target>
 					</trans-unit>
 					<trans-unit id="f12">
 						<source>F12</source>
+						<target state="translated">F12</target>
 					</trans-unit>
 					<trans-unit id="f13">
 						<source>F13</source>
+						<target state="translated">F13</target>
 					</trans-unit>
 					<trans-unit id="f14">
 						<source>F14</source>
+						<target state="translated">F14</target>
 					</trans-unit>
 					<trans-unit id="f15">
 						<source>F15</source>
+						<target state="translated">F15</target>
 					</trans-unit>
 					<trans-unit id="greater">
 						<source>Greater</source>
+						<target state="translated">По-голямо</target>
 					</trans-unit>
 					<trans-unit id="hash">
 						<source>Hash</source>
+						<target state="translated">Решетка</target>
 					</trans-unit>
 					<trans-unit id="help">
 						<source>Help</source>
+						<target state="translated">Help</target>
 					</trans-unit>
 					<trans-unit id="home">
 						<source>Home</source>
+						<target state="translated">Home</target>
 					</trans-unit>
 					<trans-unit id="insert">
 						<source>Insert</source>
+						<target state="translated">Insert</target>
 					</trans-unit>
 					<trans-unit id="kp0">
 						<source>Keypad 0</source>
+						<target state="translated">Цифров блок 0</target>
 					</trans-unit>
 					<trans-unit id="kp1">
 						<source>Keypad 1</source>
+						<target state="translated">Цифров блок 1</target>
 					</trans-unit>
 					<trans-unit id="kp2">
 						<source>Keypad 2</source>
+						<target state="translated">Цифров блок 2</target>
 					</trans-unit>
 					<trans-unit id="kp3">
 						<source>Keypad 3</source>
+						<target state="translated">Цифров блок 3</target>
 					</trans-unit>
 					<trans-unit id="kp4">
 						<source>Keypad 4</source>
+						<target state="translated">Цифров блок 4</target>
 					</trans-unit>
 					<trans-unit id="kp5">
 						<source>Keypad 5</source>
+						<target state="translated">Цифров блок 5</target>
 					</trans-unit>
 					<trans-unit id="kp6">
 						<source>Keypad 6</source>
+						<target state="translated">Цифров блок 6</target>
 					</trans-unit>
 					<trans-unit id="kp7">
 						<source>Keypad 7</source>
+						<target state="translated">Цифров блок 7</target>
 					</trans-unit>
 					<trans-unit id="kp8">
 						<source>Keypad 8</source>
+						<target state="translated">Цифров блок 8</target>
 					</trans-unit>
 					<trans-unit id="kp9">
 						<source>Keypad 9</source>
+						<target state="translated">Цифров блок 9</target>
 					</trans-unit>
 					<trans-unit id="kp_divide">
 						<source>Keypad Divide</source>
+						<target state="translated">Цифров блок Деление</target>
 					</trans-unit>
 					<trans-unit id="kp_enter">
 						<source>Keypad Enter</source>
+						<target state="translated">Цифров блок Enter</target>
 					</trans-unit>
 					<trans-unit id="kp_equals">
 						<source>Keypad Equals</source>
+						<target state="translated">Цифров блок Равно</target>
 					</trans-unit>
 					<trans-unit id="kp_minus">
 						<source>Keypad Minus</source>
+						<target state="translated">Цифров блок Минус</target>
 					</trans-unit>
 					<trans-unit id="kp_multiply">
 						<source>Keypad Multiply</source>
+						<target state="translated">Цифров блок Умножение</target>
 					</trans-unit>
 					<trans-unit id="kp_period">
 						<source>Keypad Period</source>
+						<target state="translated">Цифров блок Точка</target>
 					</trans-unit>
 					<trans-unit id="kp_plus">
 						<source>Keypad Plus</source>
+						<target state="translated">Цифров блок Плюс</target>
 					</trans-unit>
 					<trans-unit id="lalt">
 						<source>Left Alt</source>
+						<target state="translated">Ляв Alt</target>
 					</trans-unit>
 					<trans-unit id="lctrl">
 						<source>Left Ctrl</source>
+						<target state="translated">Ляв Ctrl</target>
 					</trans-unit>
 					<trans-unit id="left">
 						<source>Left</source>
+						<target state="translated">Стрелка наляво</target>
 					</trans-unit>
 					<trans-unit id="leftbracket">
 						<source>Left bracket</source>
+						<target state="translated">Лява квадратна скоба</target>
 					</trans-unit>
 					<trans-unit id="leftparen">
 						<source>Left parenthesis</source>
+						<target state="translated">Лява кръгла скоба</target>
 					</trans-unit>
 					<trans-unit id="less">
 						<source>Less</source>
+						<target state="translated">По-малко</target>
 					</trans-unit>
 					<trans-unit id="lmeta">
 						<source>Left Meta</source>
+						<target state="translated">Ляв Мета</target>
 					</trans-unit>
 					<trans-unit id="lshift">
 						<source>Left Shift</source>
+						<target state="translated">Ляв Shift</target>
 					</trans-unit>
 					<trans-unit id="lsuper">
 						<source>Left Application</source>
+						<target state="translated">Ляв клавиш за меню</target>
 					</trans-unit>
 					<trans-unit id="menu">
 						<source>Menu</source>
+						<target state="translated">Menu</target>
 					</trans-unit>
 					<trans-unit id="minus">
 						<source>Minus</source>
+						<target state="translated">Минус</target>
 					</trans-unit>
 					<trans-unit id="mode">
 						<source>Alt Gr</source>
+						<target state="translated">Alt Gr</target>
 					</trans-unit>
 					<trans-unit id="numlock">
 						<source>Numlock</source>
+						<target state="translated">Numlock</target>
 					</trans-unit>
 					<trans-unit id="pagedown">
 						<source>Page down</source>
+						<target state="translated">Page down</target>
 					</trans-unit>
 					<trans-unit id="pageup">
 						<source>Page up</source>
+						<target state="translated">Page up</target>
 					</trans-unit>
 					<trans-unit id="pause">
 						<source>Pause</source>
+						<target state="translated">Pause</target>
 					</trans-unit>
 					<trans-unit id="period">
 						<source>Period</source>
+						<target state="translated">Точка</target>
 					</trans-unit>
 					<trans-unit id="plus">
 						<source>Plus</source>
+						<target state="translated">Плюс</target>
 					</trans-unit>
 					<trans-unit id="power">
 						<source>Power</source>
+						<target state="translated">Power</target>
 					</trans-unit>
 					<trans-unit id="print">
 						<source>Print</source>
+						<target state="translated">Print</target>
 					</trans-unit>
 					<trans-unit id="question">
 						<source>Question</source>
+						<target state="translated">Въпросителен знак</target>
 					</trans-unit>
 					<trans-unit id="quote">
 						<source>Quote</source>
+						<target state="translated">Единична кавичка</target>
 					</trans-unit>
 					<trans-unit id="quotedbl">
 						<source>Quote double</source>
+						<target state="translated">Двойна кавичка</target>
 					</trans-unit>
 					<trans-unit id="ralt">
 						<source>Right Alt</source>
+						<target state="translated">Десен Alt</target>
 					</trans-unit>
 					<trans-unit id="rctrl">
 						<source>Right Ctrl</source>
+						<target state="translated">Десен Ctrl</target>
 					</trans-unit>
 					<trans-unit id="return">
 						<source>Return</source>
+						<target state="translated">Return</target>
 					</trans-unit>
 					<trans-unit id="right">
 						<source>Right</source>
+						<target state="translated">Стрелка надясно</target>
 					</trans-unit>
 					<trans-unit id="rightbracket">
 						<source>Right bracket</source>
+						<target state="translated">Дясна квадратна скоба</target>
 					</trans-unit>
 					<trans-unit id="rightparen">
 						<source>Right parenthesis</source>
+						<target state="translated">Дясна кръгла скоба</target>
 					</trans-unit>
 					<trans-unit id="rmeta">
 						<source>Right Meta</source>
+						<target state="translated">Десен Meta</target>
 					</trans-unit>
 					<trans-unit id="rshift">
 						<source>Right Shift</source>
+						<target state="translated">Десен Shift</target>
 					</trans-unit>
 					<trans-unit id="rsuper">
 						<source>Right Application</source>
+						<target state="translated">Десен клавиш за меню</target>
 					</trans-unit>
 					<trans-unit id="scrolllock">
 						<source>Scrolllock</source>
+						<target state="translated">Scrolllock</target>
 					</trans-unit>
 					<trans-unit id="semicolon">
 						<source>Semicolon</source>
+						<target state="translated">Точка и запетая</target>
 					</trans-unit>
 					<trans-unit id="slash">
 						<source>Slash</source>
+						<target state="translated">Наклонена черта</target>
 					</trans-unit>
 					<trans-unit id="space">
 						<source>Space</source>
+						<target state="translated">Интервал</target>
 					</trans-unit>
 					<trans-unit id="sysreq">
 						<source>SysRq</source>
+						<target state="translated">SysRq</target>
 					</trans-unit>
 					<trans-unit id="tab">
 						<source>Tab</source>
+						<target state="translated">Tab</target>
 					</trans-unit>
 					<trans-unit id="underscore">
 						<source>Underscore</source>
+						<target state="translated">Долна черта</target>
 					</trans-unit>
 					<trans-unit id="up">
 						<source>Up</source>
+						<target state="translated">Стрелка нагоре</target>
 					</trans-unit>
 					<trans-unit id="a">
 						<source>A</source>
+						<target state="translated">A</target>
 					</trans-unit>
 					<trans-unit id="b">
 						<source>B</source>
+						<target state="translated">B</target>
 					</trans-unit>
 					<trans-unit id="c">
 						<source>C</source>
+						<target state="translated">C</target>
 					</trans-unit>
 					<trans-unit id="d">
 						<source>D</source>
+						<target state="translated">D</target>
 					</trans-unit>
 					<trans-unit id="e">
 						<source>E</source>
+						<target state="translated">E</target>
 					</trans-unit>
 					<trans-unit id="f">
 						<source>F</source>
+						<target state="translated">F</target>
 					</trans-unit>
 					<trans-unit id="g">
 						<source>G</source>
+						<target state="translated">G</target>
 					</trans-unit>
 					<trans-unit id="h">
 						<source>H</source>
+						<target state="translated">H</target>
 					</trans-unit>
 					<trans-unit id="i">
 						<source>I</source>
+						<target state="translated">I</target>
 					</trans-unit>
 					<trans-unit id="j">
 						<source>J</source>
+						<target state="translated">J</target>
 					</trans-unit>
 					<trans-unit id="k">
 						<source>K</source>
+						<target state="translated">K</target>
 					</trans-unit>
 					<trans-unit id="l">
 						<source>L</source>
+						<target state="translated">L</target>
 					</trans-unit>
 					<trans-unit id="m">
 						<source>M</source>
+						<target state="translated">M</target>
 					</trans-unit>
 					<trans-unit id="n">
 						<source>N</source>
+						<target state="translated">N</target>
 					</trans-unit>
 					<trans-unit id="o">
 						<source>O</source>
+						<target state="translated">O</target>
 					</trans-unit>
 					<trans-unit id="p">
 						<source>P</source>
+						<target state="translated">P</target>
 					</trans-unit>
 					<trans-unit id="q">
 						<source>Q</source>
+						<target state="translated">Q</target>
 					</trans-unit>
 					<trans-unit id="r">
 						<source>R</source>
+						<target state="translated">R</target>
 					</trans-unit>
 					<trans-unit id="s">
 						<source>S</source>
+						<target state="translated">S</target>
 					</trans-unit>
 					<trans-unit id="t">
 						<source>T</source>
+						<target state="translated">T</target>
 					</trans-unit>
 					<trans-unit id="u">
 						<source>U</source>
+						<target state="translated">U</target>
 					</trans-unit>
 					<trans-unit id="v">
 						<source>V</source>
+						<target state="translated">V</target>
 					</trans-unit>
 					<trans-unit id="w">
 						<source>W</source>
+						<target state="translated">W</target>
 					</trans-unit>
 					<trans-unit id="x">
 						<source>X</source>
+						<target state="translated">X</target>
 					</trans-unit>
 					<trans-unit id="y">
 						<source>Y</source>
+						<target state="translated">Y</target>
 					</trans-unit>
 					<trans-unit id="z">
 						<source>Z</source>
+						<target state="translated">Z</target>
 					</trans-unit>
 				</group>
 				<group id="denshadego">
